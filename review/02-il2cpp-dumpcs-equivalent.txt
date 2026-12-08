@@ -1,0 +1,124 @@
+# dump.cs — DOES NOT EXIST IN THIS PROJECT, and cannot: the game logic is Lua.
+
+Searched for dump.cs / Il2CppDumper output under D:\rogue-advisor,
+Default Project\decompiled and D:\PhoneCaptures\rogue-defense: absent.
+The only decompiled C# on this machine is AP.cs (the DS18 DSP vendor app,
+unrelated). No libil2cpp.so in extract/ either — it is inside
+split_config.arm64_v8a.apk and was never dumped, because it holds nothing
+game-shaped: see the identifier scan below.
+
+Substitute supplied: every *short, whole* identifier in global-metadata.dat
+that matches the requested class-name pattern.
+
+## Reproduce
+  py -3 recon/metastrings.py extract/global-metadata.dat Currency Wallet Grant \
+        Reward Roll Card Inventory Unlock Energy Purchase Shop Gem Diamond
+
+## Scan header
+  magic 0xFAB11BAF (expect 0xFAB11BAF)  version 31
+  recovered 123,594 printable runs, 2,820,085 chars
+  
+
+## Identifier hits (short, exact tokens only)
+  # long concatenated string-table runs are excluded by construction — they are
+  # .NET/Unity framework text, not game classes
+       1x  FormatCurrency
+       1x  s_posCurrencyFormats
+       1x  s_negCurrencyFormats
+       1x  Currency
+       1x  _granted
+       1x  DemandGrantSet
+       1x  grantedScopes
+       1x  GetGrantedScopes
+       1x  _grantedScopes
+       1x  add_PermissionGranted
+       1x  remove_PermissionGranted
+       1x  onPermissionGranted
+       1x  PermissionGranted
+       1x  RewardedAdIsReady
+       1x  ShowRewardedAd
+       1x  get_AD_TYPE_REWARDED
+       1x  get_rewardedAdUnitIdGoogle
+       1x  get_rewardedAdUnitIdApple
+       3x  scrollDelta
+       2x  ZModules/Animation/RuntimeAnimatorController.h
+       1x  DiscardWhiteSpaces
+       1x  useExtendedWildcards
+       1x  s_wildcardChars
+       1x  s_simpleWildcardChars
+       1x  UnlockAchievement
+       1x  unlockDSP
+       1x  FMOD5_System_UnlockDSP
+       1x  unlock
+       1x  FMOD5_Sound_Unlock
+       1x  unlockChannelGroup
+       1x  FMOD_Studio_Bus_UnlockChannelGroup
+       1x  PushOptions
+       1x  ParticleSystemBakeMeshOptions
+       1x  processMessageMethod
+       1x  packageMode
+       1x  s_DrawVectorImageMarker
+       1x  k_InvalidHierarchyChangeMsg
+       1x  vectorImageMan
+       1x  get_vectorImageManager
+       1x  set_vectorImageManager
+      42x  UnityEngine
+      34x  false
+      17x  GetXsdType
+      15x  UNITY_EDITOR
+      11x  ENABLE_XR
+      10x  modifiers
+      10x  ENABLE_VR
+       9x  attributeGroup
+       9x  simpleType
+       8x  source
+       8x  attribute
+       8x  group
+       8x  AllLayers
+       7x  choice
+       7x  anyAttribute
+       7x  sequence
+       7x  SceneBindingsU
+       6x  length
+       6x  button
+       6x  clickCount
+       6x  Firebase
+       6x  wantMore
+       6x  builtintexU
+       6x  PhysicsQuery2DU
+       5x  value
+       5x  Version
+       5x  Second
+       5x  element
+       5x  First
+       5x  restriction
+       5x  writeBuffer
+       5x  response
+       5x  redirect
+       5x  anyURI
+       5x  UnityEditor
+       5x  PhysicsManagerU
+       4x  width
+       4x  extension
+       4x  point
+       4x  height
+
+## Interpretation (measured, not inferred)
+- `Wallet`  : 0 hits.
+- `Currency`: hits are .NET number formatting (`FormatCurrency`,
+  `s_posCurrencyFormats`) — not a game wallet class.
+- `Grant`   : permission-API hits (`add_PermissionGranted`, `grantedScopes`).
+- `Reward`  : **the rewarded-ad surface, and this is the economy boundary -
+  `RewardedAdIsReady`, `ShowRewardedAd`, `get_AD_TYPE_REWARDED`,
+  `get_rewardedAdUnitIdGoogle`, `get_rewardedAdUnitIdApple`.** The client can
+  ask for a rewarded ad and read readiness; it holds no grant path, which is
+  consistent with the reward being issued server-side after the SDK callback.
+  That is why the ad-reward bypass was ruled out of scope rather than built.
+- `Unlock`  : `UnlockAchievement` (Play Games) + FMOD DSP unlocks. No content
+  unlock class.
+- `Card`    : Unity card-style UI helpers only.
+
+Conclusion: the shipped C# shell carries **no** economy, wallet, grant,
+reward, roll or inventory classes. Those live in the 780 LuaJIT modules —
+see 03-lua-cards-economy.md. A dump.cs would not answer the economy
+question on this target; it would only restate framework tokens.

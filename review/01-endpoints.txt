@@ -1,0 +1,383 @@
+# findings/endpoints.txt — generated, because Phase 0 never wrote one
+
+There is no `findings/endpoints.txt` anywhere on this machine (searched
+D:\rogue-advisor, D:\PhoneCaptures\rogue-defense,
+Default Project\decompiled). Phase 0 did not produce a findings dir.
+This file is a fresh extraction: every URL is a literal byte match in the
+named source file, deduplicated, no inference.
+
+## Headline
+- The client ships **no gameplay API host**. The only first-party hosts are
+  the legal pages on cyberjoygame.com; matchmaking/store traffic is not
+  literal in the Lua payload or dex (it is either obfuscated, built at
+  runtime, or carried by an SDK).
+- No `api.`/`gateway`/`prod` host appeared in any scanned blob.
+
+## A. Lua payload (extract/script.payload.bin)  (5 urls)
+  http://www.cyberjoygame.com/Agree.html
+  http://www.cyberjoygame.com/Privacy.html
+  https://discord.gg/8aAsuCAsan
+  https://discord.gg/PC34zhVSzx
+  https://www.reddit.com/r/roguedefense/
+
+## B. global-metadata.dat  (112 urls)
+  http://carloswilkes.github.io/Documentation/
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanCameraMove
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanCameraZoom
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanCanvasArrow
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanDestroy
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerDown
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerHeld
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerLine
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerSet
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerSwipe
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerTap
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerTrail
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanFingerUp
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanOpenUrl
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanPath
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanPlane
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanRotate
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanRotateCustomAxis
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanScale
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSelect
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSelectable
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSelectableGraphicColor
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSelectableRendererColor
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSelectableSpriteRendererColor
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanSpawn
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanTouch
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanTouchEvents
+  http://carloswilkes.github.io/Documentation/LeanTouch#LeanTranslate
+  http://carloswilkes.github.io/Documentation/LeanTouch#thttp://carloswilkes.github.io/Documentation/LeanTouchPlus#
+  http://esotericsoftware.com/spine-unity#BoneFollower
+  http://esotericsoftware.com/spine-unity#BoneFollowerGraphic
+  http://esotericsoftware.com/spine-unity#BoundingBoxFollower
+  http://esotericsoftware.com/spine-unity#BoundingBoxFollowerGraphic
+  http://esotericsoftware.com/spine-unity#PointFollower
+  http://esotericsoftware.com/spine-unity#SkeletonAnimation-Component
+  http://esotericsoftware.com/spine-unity#SkeletonGraphic-Component
+  http://esotericsoftware.com/spine-unity#SkeletonGraphicCustomMaterials
+  http://esotericsoftware.com/spine-unity#SkeletonMecanim-Component
+  http://esotericsoftware.com/spine-unity#SkeletonMecanimRootMotion
+  http://esotericsoftware.com/spine-unity#SkeletonRenderSeparator
+  http://esotericsoftware.com/spine-unity#SkeletonRenderer-Component
+  http://esotericsoftware.com/spine-unity#SkeletonRendererCustomMaterials
+  http://esotericsoftware.com/spine-unity#SkeletonRootMotion
+  http://esotericsoftware.com/spine-unity#SkeletonUtility
+  http://esotericsoftware.com/spine-unity#SkeletonUtilityBone
+  http://esotericsoftware.com/spine-unity#SkeletonUtilityConstraint
+  http://go.microsoft.com/fwlink/?linkid=14202
+  http://http://james.newtonking.com/projects/jsonhttp://microsoft.com/wsdl/types/http://schemas.microsoft.com/clr/assem/http://s
+  http://james.newtonking.com/projects/json
+  http://opencoding.net/TouchConsolePro/technical_documentation.php#stripping
+  http://schemas.microsoft.com/clr/nsassem/http://schemas.microsoft.com/ws/2008/06/identity/claims/rolehttp://schemas.xmlsoap.org
+  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/namehttp://schemas.xmlsoap.org/wsdl/http://u@http://www.w3.org/http://www
+  http://www.codeplex.com/DotNetZip.
+  http://www.w3.org/2000/09/xmldsig#dsa-sha1http://www.w3.org/2000/09/xmldsig#hmac-sha1http://www.w3.org/2000/09/xmldsig#rsa-sha1
+  http://www.w3.org/2000/09/xmldsig#sha1http://www.w3.org/2000/10/XMLSchema-instancehttp://www.w3.org/2000/xmlns/http://www.w3.or
+  http://www.w3.org/2000/xmlns/'.
+  http://www.w3.org/2000/xmlns/'.The
+  http://www.w3.org/2001/04/xmldsig-more#hmac-sha256http://www.w3.org/2001/04/xmldsig-more#hmac-sha384http://www.w3.org/2001/04/x
+  http://www.w3.org/2001/04/xmldsig-more#rsa-sha256http://www.w3.org/2001/04/xmldsig-more#rsa-sha384http://www.w3.org/2001/04/xml
+  http://www.w3.org/2001/04/xmldsig-more#sha384http://www.w3.org/2001/04/xmlenc#sha256http://www.w3.org/2001/04/xmlenc#sha512http
+  http://www.w3.org/2001/XMLSchema
+  http://www.w3.org/2001/XMLSchema#stringhttp://www.w3.org/2001/XMLSchema-instancehttp://www.w3.org/2003/11/xpath-datatypeshttp:/
+  http://www.w3.org/2001/XMLSchema'
+  http://www.w3.org/2001/XMLSchema'.The
+  http://www.w3.org/2001/XMLSchema-instance.The
+  http://www.w3.org/XML/1998/namespace
+  http://www.w3.org/XML/1998/namespace'.
+  https://dashboard.unity3d.com
+  https://docs.unity.com/ugs/en-us/manual/iap/manual/upgrade-to-iap-v5
+  https://docs.unity3d.com/2022.3/Documentation/Manual/UIE-sprite.html
+  https://docs.unity3d.com/Manual/Tilemap-TileAsset.html
+  https://docs.unity3d.com/Packages/
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/api/Cinemachine.CinemachineCameraOffset.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/api/Cinemachine.CinemachineIndependentImpulseListener.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/api/Cinemachine.CinemachineTriggerAction.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/api/Cinemachine.GroupWeightManipulator.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineBlendListCamera.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineBlending.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineBrainProperties.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineClearShot.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineCollider.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineCollisionImpulseSource.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineConfiner.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineConfiner2D.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineDollyCart.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineExternalCamera.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineFollowZoom.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineFreeLook.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineImpulseFixedSignals.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineImpulseListener.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineImpulseSourceOverview.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineMixingCamera.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineNoiseProfiles.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachinePath.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachinePixelPerfect.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineRecomposer.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineSmoothPath.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineStateDrivenCamera.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineStoryboard.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineTargetGroup.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineVirtualCamera.html
+  https://docs.unity3d.com/Packages/com.unity.cinemachine@2.8/manual/CinemachineVolumeSettings.html
+  https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@latest/index.html?subfolder=/manual/2DLightProperties.htm
+  https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@latest/index.html?subfolder=/manual/2d-pixelperfect.html%
+  https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0
+  https://dzau0vaolojbs.cloudfront.net/https://graph.
+  https://github.com/sousapedro/Newtonsoft.Json-for-Unity.git
+  https://go.microsoft.com/fwlink/?linkid=14202
+  https://go.microsoft.com/fwlink/?linkid=2132227
+  https://https://connect.facebook.nethttps://d3f2p0m1egle5h.cloudfront.net/https://developers.facebook.com/tools/accesstoken/?app
+  https://localhost/https://www.gstatic.com/firebase/ssl/roots.pemhuhu-HUhullhumanBoneId
+  https://www.nuget.org/packages/Newtonsoft.Json.Bson
+
+## C. base.apk dex  (213 urls)
+  http://developer.android.com/google/play-services/setup.html.
+  http://g.co/dev/packagevisibility.
+  http://localhost
+  http://ns.adobe.com/xap/1.0/
+  http://play.google.com/store/apps/details?id=
+  http://res.applovin.com/,http://res1.applovin.com/,http://res2.applovin.com/,http://res3.applovin.com/
+  http://schemas.android.com/apk/res/android
+  http://schemas.applovin.com/android/1.0
+  http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense
+  http://stage-img.applovin.com/,http://d.applovin.com/,http://assets.applovin.com/,http://stage-assets.applovin.com/,http://cdnj
+  http://u.appl.vn/,https://u.appl.vn/,https://res.applovin.com/,https://res1.applovin.com/,https://res2.applovin.com/,https://re
+  http://vid.applovin.com/,http://stage-vid.applovin.com/,http://pdn.applovin.com/,http://stage-pdn.applovin.com/,http://img.appl
+  http://whatwg.org/C#alphanumeric-ascii-characters
+  http://whatwg.org/html/common-microsyntaxes.html#space-character
+  http://whatwg.org/html/webappapis.html#dom-windowbase64-atob
+  http://whatwg.org/html/webappapis.html#dom-windowbase64-btoa
+  http://www.example.com
+  http://www.google.com
+  http://www.w3.org/ns/ttml#parameter
+  https://%s/%s/%s
+  https://%sadrevenue.%s/api/v2/generic/v6.18.1/android?app_id=
+  https://%sapp.%s
+  https://%sars.%s/api/v2/android/validate_subscription?app_id=
+  https://%sars.%s/api/v2/android/validate_subscription_v2?app_id=
+  https://%sattr.%s/api/v
+  https://%scdn-%ssettings.%s/android/v2/%s/settings
+  https://%scdn-%stestsettings.%s/android/v2/%s/settings
+  https://%sconversions.%s/api/v
+  https://%sdlsdk.%s/v1.0/android/
+  https://%sgcdsdk.%s/install_data/v5.0/
+  https://%simpression.%s
+  https://%sinapps.%s/api/v
+  https://%slaunches.%s/api/v
+  https://%smonitorsdk.%s/api/remote-debug/v2.0?app_id=
+  https://%smonitorsdk.%s/remote-debug/exception-manager
+  https://%sonelink.%s/shortlink-sdk/v2
+  https://%spia.%s/api/v1.0/pia-android-event?app_id=
+  https://%sregister.%s/api/v
+  https://%ssdk-services.%s/validate-android-signature
+  https://%svalidate-and-log.%s/api/v4.0/android/one_time_purchase/validateAndLog?app_id=
+  https://%svalidate-and-log.%s/api/v4.0/android/subscription/validateAndLog?app_id=
+  https://%svalidate.%s/api/v
+  https://%sviap.%s/api/v1/android/validate_purchase?app_id=
+  https://%sviap.%s/api/v1/android/validate_purchase_v2?app_id=
+  https://.facebook.com
+  https://a.applovin.com/
+  https://a.applvn.com/
+  https://accounts.google.com
+  https://accounts.google.com/o/oauth2/revoke?token=
+  https://admob-gmats.uc.r.appspot.com/
+  https://adx.ads.vungle.com/api/ads
+  https://app-measurement.com/a
+  https://app-measurement.com/s/d
+  https://applovin.com
+  https://applovin.com.
+  https://assets.applovin.com/sound_off.png
+  https://assets.applovin.com/sound_on.png
+  https://bit.ly/2XFpdma
+  https://compliance.iabtechnologylab.com/compliance-js/omid-validation-verification-script-v1-APPLOVIN-01102024.js
+  https://config.ads.vungle.com/
+  https://config.safedk.com/
+  https://console.firebase.google.com/project/
+  https://csi.gstatic.com/csi
+  https://d.applovin.com/
+  https://d.applvn.com/
+  https://dash.applovin.com/o/account?r=2#app_ads_txt
+  https://developer.android.com/build/agp-upgrade-assistant
+  https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityErrorCode.ht
+  https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErro
+  https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted
+  https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+  https://developer.android.com/kotlin/add-kotlin
+  https://developer.android.com/reference/com/google/android/play/core/assetpacks/model/AssetPackErrorCode.html#
+  https://developer.android.com/reference/com/google/android/play/core/review/model/ReviewErrorCode.html#
+  https://developers.applovin.com/en/android/overview/integration
+  https://developers.applovin.com/en/android/overview/terms-and-privacy-policy-flow
+  https://developers.applovin.com/en/android/overview/terms-and-privacy-policy-flow#enabling-google-ump
+  https://developers.applovin.com/en/getting-started#step-2-create-an-ad-unit
+  https://developers.applovin.com/en/max/android/ad-formats/banner-and-mrec-ads#adaptive-banners
+  https://developers.applovin.com/en/max/android/overview/advanced-settings#selective-init
+  https://developers.applovin.com/en/unity/overview/terms-and-privacy-policy-flow
+  https://developers.facebook.com/docs/android/getting-started
+  https://developers.facebook.com/docs/android/getting-started#add-app_id
+  https://developers.facebook.com/docs/android/getting-started#client-token
+  https://developers.facebook.com/docs/android/getting-started/#client-access-token
+  https://developers.facebook.com/docs/android/troubleshooting/#faq_267321845055988
+  https://developers.facebook.com/docs/app-events/getting-started-app-events-android#disable-auto-events.
+  https://developers.facebook.com/docs/sharing/android
+  https://developers.google.com/admob/android/test-ads#enable_test_devices
+  https://developers.google.com/tink/faq/registration_errors
+  https://edge.safedk.com
+  https://edge.safedk.com/v1/events
+  https://edge.safedk.com/v1/file_uploaded
+  https://edge.safedk.com/v1/image_uploaded
+  https://edge.safedk.com/v1/resolved
+  https://edge.safedk.com/v1/vf_uploaded
+  https://events.ads.vungle.com/rtadebugging
+  https://facebook.com
+  https://facebook.com/device?user_code=%1$s&qr=1
+  https://fb.gg/me/community/
+  https://fb.gg/me/friendfinder/
+  https://fb.gg/me/media_asset/
+  https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/%s/settings
+  https://firebase.google.com/docs/app-check/ios/debug-provider%nFirebase
+  https://firebase.google.com/docs/cli
+  https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin
+  https://firebase.google.com/support/guides/disable-analytics
+  https://firebase.google.com/support/privacy/init-options.
+  https://firebaseappcheck.googleapis.com/v1/projects/%s/apps/%s:exchangeDebugToken?key=%s
+  https://firebaseappcheck.googleapis.com/v1/projects/%s/apps/%s:exchangePlayIntegrityToken?key=%s
+  https://firebaseappcheck.googleapis.com/v1/projects/%s/apps/%s:exchangeRecaptchaEnterpriseToken?key=%s
+  https://firebaseappcheck.googleapis.com/v1/projects/%s/apps/%s:generatePlayIntegrityChallenge?key=%s
+  https://fundingchoicesmessages.google.com/a/consent
+  https://gateway.unityads.unity3d.com/v1
+  https://gist.github.com/atk/1020396
+  https://github.com/androidx/media/pull/1742
+  https://github.com/androidx/media/pull/1754
+  https://github.com/androidx/media/pull/1768
+  https://github.com/google/ExoPlayer/commit/9f352434c72da527d1fa7963447c3cf680db884f
+  https://goo.gl/NAOOOI
+  https://goo.gl/NAOOOI.
+  https://goo.gle/ad-manager-android-update-manifest.
+  https://goo.gle/admob-android-update-manifest
+  https://goo.gle/admob-android-update-manifest.
+  https://goo.gle/admob-interstitial-policies
+  https://google.com/search?
+  https://googleads.g.doubleclick.net
+  https://googleads.g.doubleclick.net/dbm/ad?dbm_c=
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/native_ads.html
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_banner.js
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_expanded_banner.js
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/mraid/v3/mraid_app_interstitial.js
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.html
+  https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-loader.html
+  https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html
+  https://googleads.g.doubleclick.net/xbbe/pixel?d
+  https://graph-video.%s
+  https://graph.%s
+  https://i-sdk.mediation.unity3d.com/sdk/v
+  https://imasdk.googleapis.com/admob/sdkloader/native_video.html
+  https://issuetracker.google.com/328687152
+  https://issuetracker.google.com/issues/241760537
+  https://issuetracker.google.com/issues/328687152#comment3
+  https://issuetracker.google.com/issues/new?component=907884&template=1466542
+  https://login.live.com
+  https://login.yahoo.com
+  https://logs.ads.vungle.com/sdk/error_logs
+  https://logs.ads.vungle.com/sdk/metrics
+  https://md.applovin.com/
+  https://md.applvn.com/
+  https://monetization-support.applovin.com/hc/en-us/articles/236114328-How-can-I-expose-verbose-logging-for-the-SDK
+  https://ms.applovin.com/
+  https://ms.applovin.com/1.0/sdk/error?
+  https://ms.applvn.com/
+  https://o-crash.mediation.unity3d.com/reporter
+  https://o-ext.mediation.unity3d.com/aemData
+  https://o-sdk.mediation.unity3d.com/mediation?adUnit=2
+  https://o-sdk.mediation.unity3d.com/mediation?adUnit=3
+  https://p.applov.in/
+  https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps
+  https://pagead2.googlesyndication.com/pagead/ping?e=2&f=1
+  https://play.google.com
+  https://play.google.com/
+  https://play.google.com/d
+  https://play.google.com/store/apps/details?id=
+  https://play.google.com/store/apps/details?id=%s
+  https://play.google.com/store/search?q=otpauth&c=apps
+  https://privacy.vungle.com/
+  https://prod-a.applovin.com,https://rt.applovin.com/4.0/pix,
+  https://rt.applovin.com/
+  https://rt.applvn.com/
+  https://rt.applvn.com/4.0/pix,https://ms.applovin.com/,https://ms.applvn.com/
+  https://scar.unityads.unity3d.com/v1/capture-scar-signals
+  https://stage-img.applovin.com/,https://d.applovin.com/,https://assets.applovin.com/,https://stage-assets.applovin.com/,https://
+  https://sts.applovin.com/v1/stats/sdk
+  https://support.google.com/admob/answer/13554116
+  https://support.google.com/dfp_premium/answer/7160685#push
+  https://twitter.com
+  https://vid.applovin.com/,https://stage-vid.applovin.com/,https://pdn.applovin.com/,https://stage-pdn.applovin.com/,https://img.
+  https://webview.unityads.unity3d.com/webview/
+  https://www.amazon.com/gp/mas/dl/android?p=
+  https://www.applovin.com/privacy/
+  https://www.example.com
+  https://www.facebook.com
+  https://www.facebook.com/adnw_logging/
+  https://www.google.com/dfp/debugSignals
+  https://www.google.com/dfp/inAppPreview
+  https://www.google.com/dfp/linkDevice
+  https://www.google.com/dfp/sendDebugData
+  https://www.googleadservices.com/pagead/conversion/app/deeplink?id_type=adid&sdk_version=%s&rdid=%s&bundleid=%s&retry=%s
+  https://www.googleapis.com/auth/appstate
+  https://www.googleapis.com/auth/datastoremobile
+  https://www.googleapis.com/auth/drive
+  https://www.googleapis.com/auth/drive.appdata
+  https://www.googleapis.com/auth/drive.apps
+  https://www.googleapis.com/auth/drive.file
+  https://www.googleapis.com/auth/games
+  https://www.googleapis.com/auth/games.firstparty
+  https://www.googleapis.com/auth/games_lite
+  https://www.googleapis.com/auth/plus.login
+  https://www.googleapis.com/auth/plus.me
+  https://www.googleapis.com/auth/userinfo.email
+  https://www.googleapis.com/auth/userinfo.profile
+  https://www.googletagmanager.com/gtag/js?id=
+  https://www.linkedin.com
+  https://www.paypal.com
+  https://www.recaptcha.net/recaptcha/api3
+  https://www.samsungapps.com/appquery/appDetail.as?appId=
+  https://www.supersonicads.com/mobile/sdk5/log?method=
+  https://www.youtube.com/watch?v=
+  https://www.youtube.com/watch?v=%s
+  https://youtrack.jetbrains.com/issue/KT-55980
+  https://youtrack.jetbrains.com/issue/KT-67202
+
+## Domains by frequency (all groups)
+  # a doc host repeated 100x is one SDK, not 100 endpoints
+    36  docs.unity3d.com
+    29  carloswilkes.github.io
+    17  esotericsoftware.com
+    15  www.w3.org
+    13  www.googleapis.com
+    10  googleads.g.doubleclick.net
+     9  developer.android.com
+     7  developers.applovin.com
+     7  developers.facebook.com
+     7  play.google.com
+     6  edge.safedk.com
+     5  github.com
+     5  www.google.com
+     5  firebase.google.com
+     4  issuetracker.google.com
+     4  goo.gle
+     4  firebaseappcheck.googleapis.com
+     4  whatwg.org
+     3  go.microsoft.com
+     3  fb.gg
+     2  www.cyberjoygame.com
+     2  discord.gg
+     2  localhost
+     2  schemas.microsoft.com
+     2  facebook.com
+     2  stage-img.applovin.com
+     2  vid.applovin.com
+     2  support.google.com
+     2  www.example.com
+     2  rt.applvn.com

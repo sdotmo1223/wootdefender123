@@ -22,6 +22,7 @@
 | `local-only/` | **294 MB — gitignored** | the raw screen-capture corpus: 497 decision-panel/scene PNGs + fingerprints + contact sheets, plus the 4-era capture metadata |
 | `extract/` | 44 MB | the unpacked payload: `global-metadata.dat`, `script.ab` + decrypted `script.payload.bin`, per-module disassembly dumps, `en_us` TextAsset, 40 LuaJIT modules |
 | `captures/` | 842 KB | capture/OCR metadata: `combined*.jsonl`, OCR JSON, capture logs, self-test |
+| `review/` | 155 KB | **review pack** for a third-party reviewer: repo tree, `findings/endpoints.txt` (rebuilt), IL2CPP identifier scan standing in for a nonexistent `dump.cs`, Lua/economy inventory, save-schema status, full decoded AndroidManifest + ad-SDK list. Regenerate with `py -3 recon/make_review_pack.py`. Start at `review/06-README.md`. |
 
 ### Not in here (deliberately)
 
