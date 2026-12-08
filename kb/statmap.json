@@ -1,0 +1,210 @@
+{
+  "_note": "Schema rule 2 decision file: engine property name -> model stat. Read by recon/emit_kb.py. This is the one place a human opinion enters; 'model': null means the advisor cannot represent the effect and the property is published but dropped from scoring, never guessed.",
+  "version": 1,
+  "status": "proposed",
+  "decided_by": null,
+  "source_of_names": "kb/enums.json -> BattlePropEnum (script.payload.bin:_enums.lua)",
+  "source_of_semantics": "the game's own en_us card descriptions (recon/l10n.py), card-by-card",
+  "model_stats": ["damage", "attack_speed", "crit_chance", "crit_mult", "hp", "armor", "regen", "economy"],
+  "model_note": "The advisor model is survival-first and generic. A property is mapped only when its effect is a change to one of those eight numbers. Weapon mechanics (extra projectiles, radius, penetration, cooldown) are deliberately unmapped: representing them needs a weapon-DPS model that does not exist yet.",
+  "props": {
+    "DmgAddPer": {
+      "id": 220, "model": {"stat": "damage", "mode": "mul", "scale": 0.01, "offset": 1},
+      "confidence": "derived", "semantics": "all DMG +N%",
+      "evidence_local": "72 of 264 cards carry it; 25 carry it alone and every one of those descriptions reads 'DMG +N%' with the same N (card 102 'All Bullets DMG +50%', 121 'Cruise bullet DMG +200%', 201 'Main beam DMG +50%', 501 'Distortion Field DMG +50%', 601 'Mortar DMG +50%')",
+      "caveat": "The engine has several damage buckets (DmgAdd 200, DmgFinalAddPer 210, DmgAddMain 221, DmgAddAfterHit 225). DmgAddPer is the common one; treating it as a plain damage multiplier is right for a single card, and wrong only where two buckets multiply out of order in the live formula, which is not decoded yet."
+    },
+    "DmgFinalAddPer": {
+      "id": 210, "model": {"stat": "damage", "mode": "mul", "scale": 0.01, "offset": 1},
+      "confidence": "derived", "semantics": "final DMG +N% (a separate multiplier from DmgAddPer)",
+      "evidence_local": "no card carries it; 8 non-card rouge entries do, all value 50"
+    },
+    "MaxHp": {
+      "id": 1, "model": {"stat": "hp", "mode": "add", "scale": 1, "offset": 0},
+      "confidence": "derived", "semantics": "max HP +N (flat)",
+      "evidence_local": "no card carries it"
+    },
+    "MaxHpAddPer": {
+      "id": 2, "model": {"stat": "hp", "mode": "mul", "scale": 0.01, "offset": 1},
+      "confidence": "derived", "semantics": "max HP +N%",
+      "evidence_local": "no card carries it"
+    },
+    "CritRate": {
+      "id": 104, "model": {"stat": "crit_chance", "mode": "add", "scale": 0.01, "offset": 0},
+      "confidence": "derived", "semantics": "CRIT rate +N percentage points",
+      "evidence_local": "3 non-card entries (92301..92303) pair it with DmgAddPer 40 as '+40% DMG, +30% CRIT rate'; no card carries it"
+    },
+    "CritDmg": {
+      "id": 105, "model": {"stat": "crit_mult", "mode": "add", "scale": 0.01, "offset": 0},
+      "confidence": "derived", "semantics": "CRIT DMG +N percentage points",
+      "evidence_local": "no entry carries it in battle_rouge.lua"
+    },
+    "AtkAddPer": {
+      "id": 4, "model": {"stat": "damage", "mode": "mul", "scale": 0.01, "offset": 1},
+      "confidence": "derived", "semantics": "ATK +N%",
+      "evidence_local": "no card carries it"
+    },
+    "AtkIntervalAddPer": {
+      "id": 6, "model": {"stat": "attack_speed", "mode": "mul", "scale": -0.01, "offset": 1},
+      "confidence": "inferred", "semantics": "attack/damage interval N% (negative = faster)",
+      "evidence_local": "card 703 'Focus Laser DMG interval -20%' (value -20), card 522 'DMG Interval -30%' (value -30)",
+      "caveat": "A -20% interval is +25% rate, not +20%. The linear form is exact only for small values; it is marked inferred for that reason."
+    },
+    "CdAddPer": {
+      "id": 103, "model": null,
+      "confidence": "observed", "semantics": "skill cooldown SPEED +N% (the game's own word is speed, so the interval falls as the value rises)",
+      "evidence_local": "card 422 'Thunder Core cooldown speed +30%' (value 30), 721/823 'Focus Laser cooldown speed +50%'",
+      "why_unmapped": "the model has no per-skill cooldown; folding it into attack_speed would misprice skills that are not the weapon"
+    },
+    "AtkInterval": {
+      "id": 5, "model": {"stat": "attack_speed", "mode": "mul", "scale": -0.01, "offset": 1},
+      "confidence": "inferred", "semantics": "attack interval N (seconds, negative = faster)",
+      "evidence_local": "1 card; same axis as AtkIntervalAddPer",
+      "caveat": "seconds, not percent, so the linear multiplier form is only an approximation; marked inferred"
+    },
+    "BallisticSpeedAddPer": {
+      "id": 10, "model": null,
+      "confidence": "observed", "semantics": "projectile speed +N%",
+      "evidence_local": "1 card",
+      "why_unmapped": "travel speed changes hit timing, not damage; the model has no projectile term"
+    },
+    "DmgRangeAddPer": {
+      "id": 14, "model": null,
+      "confidence": "observed", "semantics": "effect/explosion radius or bullet width +N%",
+      "evidence_local": "11 solo cards: 110 'Bullet Explosion radius +50%', 307 'Flame Missile Explosion radius +30%', 621 'Mortar Explosion area +70%', 1003 'Lightning Bomb Explosion radius +20%'",
+      "why_unmapped": "area coverage, not a stat in the model"
+    },
+    "AtkRangeAddPer": {
+      "id": 8, "model": null,
+      "confidence": "observed", "semantics": "attack range +N%",
+      "evidence_local": "card 625 'Mortar range +70%' (value 70); card 609 pairs it with DmgAddPer 50 as 'penetration DMG +50%, range +70%'"
+    },
+    "Salvo": {
+      "id": 54, "model": null,
+      "confidence": "observed", "semantics": "extra projectiles / extra effect instances (+N)",
+      "evidence_local": "11 solo cards: 107 'Bullets +1', 309 'Small Flame Missile +3', 405 \"Chain Lightning's target +4\", 541 'Release an additional Distortion Field'"
+    },
+    "DamageNum": {
+      "id": 52, "model": null,
+      "confidence": "observed", "semantics": "per-weapon count/stack value; unit depends on the consumer",
+      "evidence_local": "card 1202 'Matrix Drone attack count +2' (value 2) but card 1009 'Electro Matrix duration +2s' carries value 4 for the same property, so the unit is consumer-defined and is NOT one number"
+    },
+    "DamageNumAddPer": {
+      "id": 82, "model": null,
+      "confidence": "observed", "semantics": "effect DURATION +N% on most cards",
+      "evidence_local": "card 202 'Beam duration +50%', 503 'Field duration +30%', 225 'Doubles duration, cooldown speed +20%'",
+      "caveat": "cards 771/871 read 'Automatically gains additional effect bonuses' with value 100/60, which does not fit the duration reading; do not model it"
+    },
+    "PenetrateNum": {
+      "id": 80, "model": null,
+      "confidence": "observed", "semantics": "penetration +N targets",
+      "evidence_local": "card 104 'All Bullets Penetration +1', 125 'All bullets penetration +2', 641 'Mortar bullet penetration +1', 1004 'Lightning Bomb bounces +1'"
+    },
+    "BulletWallBounceNum": {
+      "id": 304, "model": null,
+      "confidence": "observed", "semantics": "wall reflections / bounces +N",
+      "evidence_local": "card 126 'Main bullets reflection +2', 1141 'All Traction Fields can reflect' (value 99 = 'always')"
+    },
+    "ReflectAdd": {
+      "id": 61, "model": null,
+      "confidence": "observed", "semantics": "extra reflection +N",
+      "evidence_local": "card 206 'Main beam reflection +1', 209 'Deflected Beam reflections +1'"
+    },
+    "RunningFire": {
+      "id": 53, "model": null,
+      "confidence": "observed", "semantics": "+1 weapon instance/firing line (paired with DmgAddPer -15)",
+      "evidence_local": "card 401 'Thunder Core +1, DMG -15%', 602 'Mortar bullet +1, DMG -15%', 101 'Bullets +1, DMG -15%'"
+    },
+    "TriggerProbabilityAddPer": {
+      "id": 262, "model": null,
+      "confidence": "observed", "semantics": "proc chance +N percentage points",
+      "evidence_local": "card 111 'Explosion DMG +60%, explosion chance +10%', 909 'All Phantom Darts split chance +40%'"
+    },
+    "NegativeEffectAddPer": {
+      "id": 60, "model": null,
+      "confidence": "observed", "semantics": "negative-effect strength +N%",
+      "evidence_local": "no solo card; appears on 4 cards"
+    },
+    "KnockBackIntensityUpAddPer": {
+      "id": 70, "model": null,
+      "confidence": "observed", "semantics": "knockback intensity +N%",
+      "evidence_local": "card 603 'Mortar knockback +50%, DMG +30%' (pairs 70=50 with DmgAddPer=30 in that order)"
+    },
+    "LiveDuration": {
+      "id": 93, "model": null,
+      "confidence": "observed", "semantics": "effect lifetime +N seconds",
+      "evidence_local": "card 827 'Flame Trail duration +2s' (value 2)"
+    },
+    "LiveDurationAddPer": {
+      "id": 94, "model": null,
+      "confidence": "observed", "semantics": "effect lifetime +N%",
+      "evidence_local": "card 1105 'Portal duration (entrance and exit) +100%'"
+    },
+    "MoveSpeedAddPer": {
+      "id": 12, "model": null,
+      "confidence": "observed", "semantics": "movement speed +N%",
+      "evidence_local": "no solo card"
+    },
+    "BulletDmgAddPerAfterHit": {
+      "id": 305, "model": null, "confidence": "observed",
+      "semantics": "bullet DMG +N% per hit, stacking", "evidence_local": "card 708 family 'Damage stacking'"
+    },
+    "BulletDmgAddPerAfterHitMax": {
+      "id": 309, "model": null, "confidence": "observed",
+      "semantics": "cap on the per-hit stacking damage bonus (+N%)",
+      "evidence_local": "card 708 'Damage stacking cap increased to 400%' (value 200 added to a 200 base)"
+    },
+    "BulletDmgAddPerFor1": {
+      "id": 313, "model": null, "confidence": "observed",
+      "semantics": "conditional bullet DMG cap (+N%)",
+      "evidence_local": "card 922 'Phantom Dart DMG increases with target HP (MAX: 150%)'"
+    },
+    "BulletDmgNumAddFor1": {
+      "id": 314, "model": null, "confidence": "observed",
+      "semantics": "conditional extra bullet count", "evidence_local": "3 cards"
+    },
+    "BulletDmgRangeAddAfterStep": {
+      "id": 311, "model": null, "confidence": "observed",
+      "semantics": "radius grows with flight distance", "evidence_local": "card 1121 'Traction Field radius increases with flight distance'"
+    },
+    "TwinLaserDamageLayer": {
+      "id": 315, "model": null, "confidence": "observed",
+      "semantics": "TwinLaser stacking layers", "evidence_local": "4 cards"
+    },
+    "BeeColonyNum": {
+      "id": 403, "model": null, "confidence": "observed",
+      "semantics": "extra drone count", "evidence_local": "card 1203 'Matrix Drone +2, DMG -15%'"
+    },
+    "RangerBegan": {
+      "id": 601, "model": null, "confidence": "observed",
+      "semantics": "pod/summon aura value; description is untranslated in en_us (Chinese) on cards 191/193",
+      "evidence_local": "card 191 value 3 with a Chinese description about a 3% damage-boost field"
+    },
+    "RangerPenetrateNum": { "id": 603, "model": null, "confidence": "observed", "semantics": "pod/summon penetration", "evidence_local": "3 cards" },
+    "MoveDurationAddPer": { "id": 266, "model": null, "confidence": "observed", "semantics": "movement/effect duration +N%", "evidence_local": "1 card" },
+    "SlowdownIntensityUp": { "id": 97, "model": null, "confidence": "observed", "semantics": "slow effect strength", "evidence_local": "card 525 (value -10, i.e. the slow itself is weakened to buy stacking)" },
+    "ProtalProbability": { "id": 91, "model": null, "confidence": "observed", "semantics": "portal creation chance +N", "evidence_local": "card 1104 'When Traction Field hits the first enemy, a portal is created'" },
+    "DragIntensity": { "id": 89, "model": null, "confidence": "observed", "semantics": "pull/gravity strength", "evidence_local": "card 1323 'Singularity pulls enemies along the path'" },
+    "DragIntensityAddPer": { "id": 90, "model": null, "confidence": "observed", "semantics": "pull strength +N%", "evidence_local": "2 cards" },
+    "BoosterAddPer": { "id": 22, "model": null, "confidence": "observed", "semantics": "charged-state duration +N%", "evidence_local": "card 103 'Doubles charged state duration'" },
+    "BoosterEnergyAddPer": { "id": 68, "model": null, "confidence": "observed", "semantics": "charge speed +N%", "evidence_local": "card 106 'Doubles charging speed'" },
+    "RunningFireProbabilityPer": { "id": 74, "model": null, "confidence": "observed", "semantics": "chance for the extra firing line", "evidence_local": "1 card" },
+    "RunningFireInterval": { "id": 75, "model": null, "confidence": "observed", "semantics": "interval between extra shots", "evidence_local": "3 cards" },
+    "BuffMaxStackAddNum": { "id": 76, "model": null, "confidence": "observed", "semantics": "buff max stacks +N", "evidence_local": "1 card" },
+    "ParalysisTimeAddPer": { "id": 81, "model": null, "confidence": "observed", "semantics": "paralyse duration +N%", "evidence_local": "card 408 with value 100 on a Paralyze duration line" },
+    "DamageNumMul": { "id": 111, "model": null, "confidence": "observed", "semantics": "multiplier on a per-weapon count", "evidence_local": "card 1124 'Traction Field flight distance doubled'" },
+    "DamageNature3Per": { "id": 243, "model": null, "confidence": "observed", "semantics": "Electric DMG +N% (one element only)", "evidence_local": "card 1041 'All Electric DMG +80%'" },
+    "BattlePropParam1": { "id": 381, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch; meaning differs per consumer", "evidence_local": "card 822 'Firewheel stays for an additional 10s' (50) vs 1221 'evolves to level 2 after 3 attacks' (3)" },
+    "BattlePropParam2": { "id": 382, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "card 1222 (value 2)" },
+    "BattlePropParam3": { "id": 383, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "card 1223 'level 3 after 3 attacks'" },
+    "BattlePropParam4": { "id": 384, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "4 cards" },
+    "BattlePropParam5": { "id": 385, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "3 cards" },
+    "BattlePropParam6": { "id": 386, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "card 1241 'release a electroshock at enemies in close range' chance 50" },
+    "BattlePropParam7": { "id": 387, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "card 1243 'Matrix Drone DMG +30% after each attack'" },
+    "BattlePropParam8": { "id": 388, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "2 cards" },
+    "BattlePropParam9": { "id": 389, "model": null, "confidence": "observed", "semantics": "per-weapon escape hatch", "evidence_local": "1 card" },
+    "ReflectAddPer": { "id": 62, "model": null, "confidence": "observed", "semantics": "reflection damage +N%", "evidence_local": "no card" }
+  },
+  "buff_note": "battle_rouge._attachBuffs is buffId -> params. The 23 ids the cards use all exist in battle_buff.lua (61 entries). Their _type field indexes BattleBuffTypeEnum, which is where the readable name comes from; only one buff has an en_us text line (SID_BATTLE_BUFF_TEXTSID_1 = 'Slowed'), so buff text is usually absent.",
+  "drop_rule": "A property with model: null is published in the KB as {prop, id, value} so the card's effect stays readable, and is dropped from `ops` so it cannot affect a score. Never substitute a similar stat."
+}

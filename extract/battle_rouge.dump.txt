@@ -1,0 +1,7655 @@
+== battle_rouge.lua flags=0x8 protos=5
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/_config/battle_rouge.lua
+
+===== proto #0  187B flags=0x0 params=2 frame=6 bc=23 uv=3 kgc=1 kn=1
+  kgc[0] = '_encryptOffset'
+  kn[0] = -8205
+; framesize=6 params=2 uv=3 kgc=1 kn=1 bc=23 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r1
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] MOV      r1 r2
+  [0005] ISNEP    r1 nil
+  [0006] JMP      r2 -> 9
+  [0007] KPRI     r2 nil
+  [0008] RET1     r2 2
+  [0009] UGET     r2 uv1
+  [0010] MOV      r4 r0
+  [0011] UNM      r5 r1
+  [0012] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0013] ISF      r2
+  [0014] JMP      r3 -> 22
+  [0015] UNM      r3 r1
+  [0016] TGETV    r3 r0 r3
+  [0017] UGET     r4 uv2
+  [0018] TGETS    r4 r4 '_encryptOffset'
+  [0019] ADDVV    r3 r3 r4
+  [0020] ADDVN    r3 r3 kn[0]=-8205
+  [0021] RET1     r3 2
+  [0022] RET0     r0 1
+
+===== proto #1  60B flags=0x0 params=2 frame=3 bc=5 uv=1 kgc=0 kn=0
+; framesize=3 params=2 uv=1 kgc=0 kn=0 bc=5 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETV    r2 r2 r1
+  [0003] TGETV    r2 r0 r2
+  [0004] RET1     r2 2
+
+===== proto #2  492B flags=0x0 params=2 frame=13 bc=66 uv=7 kgc=2 kn=4
+  kgc[0] = '_encryptOffset'
+  kgc[1] = 'dup'
+  kn[0] = 0
+  kn[1] = -8205
+  kn[2] = 1
+  kn[3] = 2
+; framesize=13 params=2 uv=7 kgc=2 kn=4 bc=66 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'dup'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] UGET     r3 uv1
+  [0006] TGETV    r3 r3 r2
+  [0007] ISNEP    r3 nil
+  [0008] JMP      r3 -> 11
+  [0009] KPRI     r3 nil
+  [0010] RET1     r3 2
+  [0011] UGET     r3 uv1
+  [0012] TGETV    r3 r3 r2
+  [0013] TGETV    r3 r0 r3
+  [0014] ISNEP    r3 nil
+  [0015] JMP      r4 -> 17
+  [0016] RET0     r0 1
+  [0017] UGET     r4 uv2
+  [0018] TGETV    r4 r4 r2
+  [0019] ISNEN    r4 kn[0]=0
+  [0020] JMP      r5 -> 27
+  [0021] UGET     r5 uv3
+  [0022] TGETS    r5 r5 '_encryptOffset'
+  [0023] ADDVV    r5 r3 r5
+  [0024] ADDVN    r5 r5 kn[1]=-8205
+  [0025] RET1     r5 2
+  [0026] JMP      r5 -> 65
+  [0027] ISNEN    r4 kn[2]=1
+  [0028] JMP      r5 -> 44
+  [0029] TGETB    r5 r3 0
+  [0030] ISNEP    r5 nil
+  [0031] JMP      r5 -> 65
+  [0032] UGET     r5 uv4
+  [0033] MOV      r7 r3
+  [0034] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0035] ISNEP    r5 nil
+  [0036] JMP      r5 -> 41
+  [0037] UGET     r5 uv5
+  [0038] MOV      r7 r3
+  [0039] UGET     r8 uv6
+  [0040] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0041] KPRI     r5 true
+  [0042] TSETB    r5 r3 0
+  [0043] JMP      r5 -> 65
+  [0044] ISNEN    r4 kn[3]=2
+  [0045] JMP      r5 -> 65
+  [0046] TGETB    r5 r3 0
+  [0047] ISNEP    r5 nil
+  [0048] JMP      r5 -> 65
+  [0049] KSHORT   r5 1
+  [0050] LEN      r6 r3
+  [0051] KSHORT   r7 1
+  [0052] FORI     r5 -> 63
+  [0053] UGET     r9 uv4
+  [0054] TGETV    r11 r3 r8
+  [0055] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0056] ISNEP    r9 nil
+  [0057] JMP      r9 -> 62
+  [0058] UGET     r9 uv5
+  [0059] TGETV    r11 r3 r8
+  [0060] UGET     r12 uv6
+  [0061] CALL     r9 r1 3   ; nargs=2 nres=0 args=r11..r12
+  [0062] FORL     r5 -> 53
+  [0063] KPRI     r5 true
+  [0064] TSETB    r5 r3 0
+  [0065] RET1     r3 2
+
+===== proto #3  123B flags=0x0 params=3 frame=7 bc=10 uv=0 kgc=5 kn=0
+  kgc[0] = 'assert'
+  kgc[1] = 'This is a read-only table!'
+  kgc[2] = 'ERROR'
+  kgc[3] = 'f'
+  kgc[4] = 'log'
+; framesize=7 params=3 uv=0 kgc=5 kn=0 bc=10 children=0
+  [0001] GGET     r3 'log'
+  [0002] TGETS    r3 r3 'f'
+  [0003] KSTR     r5 'ERROR'
+  [0004] KSTR     r6 'This is a read-only table!'
+  [0005] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0006] GGET     r3 'assert'
+  [0007] KPRI     r5 false
+  [0008] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0009] RET0     r0 1
+
+===== proto #4  28341B flags=0x3 params=0 frame=20 bc=2248 uv=0 kgc=884 kn=107
+  kgc[0] = 'pairs'
+  kgc[1] = '__newindex'
+  kgc[2] CHILD #3
+  kgc[3] CHILD #2
+  kgc[4] = '__call'
+  kgc[5] TABLE 0 entries
+  kgc[6] CHILD #1
+  kgc[7] = '__index'
+  kgc[8] TABLE 0 entries
+  kgc[9] CHILD #0
+  kgc[10] TABLE 11 entries
+      'k16522754' -> 7
+      'k12477976' -> 9
+      'k5969036' -> 8
+      'k1645803' -> 11
+      'k7595188' -> 6
+      'k13016324' -> 10
+      'k16514175' -> 3
+      'k1213589' -> 5
+      'k977913' -> 4
+      'k1644150' -> 1
+      'k6686290' -> 2
+  kgc[11] TABLE 6 entries
+      1 -> None
+      2 -> 21303
+      3 -> 21303
+      4 -> 213
+      5 -> 21303
+      6 -> 21303
+  kgc[12] TABLE 2 entries
+      82.0 -> 50
+      382.0 -> 100
+  kgc[13] TABLE 7 entries
+      1 -> None
+      2 -> 21302
+      3 -> 21302
+      4 -> 213
+      5 -> 21302
+      6 -> None
+      7 -> 21300
+  kgc[14] TABLE 3 entries
+      6.0 -> -50
+      386.0 -> 100000
+      385.0 -> 10
+  kgc[15] TABLE 7 entries
+      1 -> None
+      2 -> 21304
+      3 -> 21304
+      4 -> 213
+      5 -> 21304
+      6 -> None
+      7 -> 21300
+  kgc[16] TABLE 1 entries
+      381.0 -> 100
+  kgc[17] TABLE 7 entries
+      1 -> None
+      2 -> 21301
+      3 -> 21301
+      4 -> 213
+      5 -> 21301
+      6 -> None
+      7 -> 21300
+  kgc[18] TABLE 1 entries
+      383.0 -> 100
+  kgc[19] TABLE 7 entries
+      1 -> None
+      2 -> 21251
+      3 -> 21202
+      4 -> 212
+      5 -> None
+      6 -> None
+      7 -> 21202
+  kgc[20] TABLE 7 entries
+      1 -> None
+      2 -> 21204
+      3 -> 21204
+      4 -> 212
+      5 -> 21204
+      6 -> None
+      7 -> 21201
+  kgc[21] TABLE 1 entries
+      54.0 -> 5
+  kgc[22] TABLE 7 entries
+      1 -> None
+      2 -> 21203
+      3 -> 21203
+      4 -> 212
+      5 -> None
+      6 -> None
+      7 -> 21201
+  kgc[23] TABLE 7 entries
+      1 -> None
+      2 -> 21202
+      3 -> 21202
+      4 -> 212
+      5 -> 21202
+      6 -> 21202
+      7 -> 21201
+  kgc[24] TABLE 1 entries
+      266.0 -> 50
+  kgc[25] TABLE 7 entries
+      1 -> None
+      2 -> 21201
+      3 -> 21201
+      4 -> 212
+      5 -> None
+      6 -> None
+      7 -> 21201
+  kgc[26] TABLE 7 entries
+      1 -> None
+      2 -> 21104
+      3 -> 21104
+      4 -> 211
+      5 -> None
+      6 -> 21104
+      7 -> 21101
+  kgc[27] TABLE 1 entries
+      54.0 -> 2
+  kgc[28] TABLE 7 entries
+      1 -> None
+      2 -> 21103
+      3 -> 21103
+      4 -> 211
+      5 -> None
+      6 -> None
+      7 -> 21100
+  kgc[29] TABLE 1 entries
+      603.0 -> 5
+  kgc[30] TABLE 7 entries
+      1 -> None
+      2 -> 21102
+      3 -> 21102
+      4 -> 211
+      5 -> None
+      6 -> None
+      7 -> 21100
+  kgc[31] TABLE 2 entries
+      381.0 -> 2
+      262.0 -> 50
+  kgc[32] TABLE 7 entries
+      1 -> None
+      2 -> 21101
+      3 -> 21101
+      4 -> 211
+      5 -> 21101
+      6 -> None
+      7 -> 21100
+  kgc[33] TABLE 6 entries
+      1 -> None
+      2 -> 21004
+      3 -> 21004
+      4 -> 210
+      5 -> 21004
+      6 -> 21004
+  kgc[34] TABLE 5 entries
+      1 -> None
+      2 -> 21003
+      3 -> 21003
+      4 -> 210
+      5 -> 21003
+  kgc[35] TABLE 1 entries
+      94.0 -> 100
+  kgc[36] TABLE 7 entries
+      1 -> None
+      2 -> 21002
+      3 -> 21002
+      4 -> 210
+      5 -> None
+      6 -> None
+      7 -> 21000
+  kgc[37] TABLE 6 entries
+      1 -> None
+      2 -> 21001
+      3 -> 21001
+      4 -> 210
+      5 -> None
+      6 -> 21001
+  kgc[38] TABLE 1 entries
+      388.0 -> 4
+  kgc[39] TABLE 7 entries
+      1 -> None
+      2 -> 2090401
+      3 -> 20904
+      4 -> 209
+      5 -> 20905
+      6 -> None
+      7 -> 20901
+  kgc[40] TABLE 1 entries
+      54.0 -> 2
+  kgc[41] TABLE 7 entries
+      1 -> None
+      2 -> 20904
+      3 -> 20904
+      4 -> 209
+      5 -> None
+      6 -> None
+      7 -> 20900
+  kgc[42] TABLE 1 entries
+      82.0 -> 100
+  kgc[43] TABLE 7 entries
+      1 -> None
+      2 -> 2090301
+      3 -> 20903
+      4 -> 209
+      5 -> None
+      6 -> None
+      7 -> 20901
+  kgc[44] TABLE 2 entries
+      82.0 -> 100
+      94.0 -> 100
+  kgc[45] TABLE 7 entries
+      1 -> None
+      2 -> 20903
+      3 -> 20903
+      4 -> 209
+      5 -> None
+      6 -> None
+      7 -> 20900
+  kgc[46] TABLE 1 entries
+      6.0 -> -35
+  kgc[47] TABLE 7 entries
+      1 -> None
+      2 -> 2090201
+      3 -> 20902
+      4 -> 209
+      5 -> None
+      6 -> None
+      7 -> 20901
+  kgc[48] TABLE 1 entries
+      384.0 -> 2
+  kgc[49] TABLE 7 entries
+      1 -> None
+      2 -> 20902
+      3 -> 20902
+      4 -> 209
+      5 -> 20904
+      6 -> None
+      7 -> 20900
+  kgc[50] TABLE 2 entries
+      383.0 -> 1
+      384.0 -> 0.75
+  kgc[51] TABLE 7 entries
+      1 -> None
+      2 -> 2090101
+      3 -> 20901
+      4 -> 209
+      5 -> 20904
+      6 -> None
+      7 -> 20900
+  kgc[52] TABLE 1 entries
+      382.0 -> 50
+  kgc[53] TABLE 7 entries
+      1 -> None
+      2 -> 20901
+      3 -> 20901
+      4 -> 209
+      5 -> 20902
+      6 -> None
+      7 -> 20900
+  kgc[54] TABLE 5 entries
+      1 -> None
+      2 -> 20804
+      3 -> 20804
+      4 -> 208
+      5 -> 20804
+  kgc[55] TABLE 2 entries
+      220.0 -> 200
+      89.0 -> 0.6
+  kgc[56] TABLE 7 entries
+      1 -> None
+      2 -> 20803
+      3 -> 20803
+      4 -> 208
+      5 -> 20803
+      6 -> None
+      7 -> 20800
+  kgc[57] TABLE 2 entries
+      82.0 -> 100
+      14.0 -> 30
+  kgc[58] TABLE 7 entries
+      1 -> None
+      2 -> 20802
+      3 -> 20802
+      4 -> 208
+      5 -> None
+      6 -> None
+      7 -> 20800
+  kgc[59] TABLE 6 entries
+      1 -> None
+      2 -> 2080102
+      3 -> 20801
+      4 -> 208
+      5 -> None
+      6 -> 20802
+  kgc[60] TABLE 6 entries
+      1 -> None
+      2 -> 2080101
+      3 -> 20801
+      4 -> 208
+      5 -> None
+      6 -> 20801
+  kgc[61] TABLE 1 entries
+      381.0 -> 4
+  kgc[62] TABLE 7 entries
+      1 -> None
+      2 -> 20801
+      3 -> 20801
+      4 -> 208
+      5 -> 20801
+      6 -> None
+      7 -> 20800
+  kgc[63] TABLE 1 entries
+      405.0 -> 0.05
+  kgc[64] TABLE 7 entries
+      1 -> None
+      2 -> 20704
+      3 -> 20704
+      4 -> 207
+      5 -> 20704
+      6 -> 20704
+      7 -> 20700
+  kgc[65] TABLE 1 entries
+      54.0 -> 2
+  kgc[66] TABLE 7 entries
+      1 -> None
+      2 -> 20703
+      3 -> 20703
+      4 -> 207
+      5 -> None
+      6 -> None
+      7 -> 20700
+  kgc[67] TABLE 7 entries
+      1 -> None
+      2 -> 20702
+      3 -> 20702
+      4 -> 207
+      5 -> None
+      6 -> 20702
+      7 -> 20700
+  kgc[68] TABLE 4 entries
+      1 -> None
+      2 -> 20701
+      3 -> 20701
+      4 -> 207
+  kgc[69] TABLE 1 entries
+      603.0 -> 2
+  kgc[70] TABLE 7 entries
+      1 -> None
+      2 -> 20604
+      3 -> 20604
+      4 -> 206
+      5 -> None
+      6 -> 20604
+      7 -> 20700
+  kgc[71] TABLE 2 entries
+      384.0 -> 50
+      385.0 -> 100
+  kgc[72] TABLE 7 entries
+      1 -> None
+      2 -> 20603
+      3 -> 20603
+      4 -> 206
+      5 -> None
+      6 -> None
+      7 -> 20600
+  kgc[73] TABLE 5 entries
+      1 -> None
+      2 -> 20602
+      3 -> 20602
+      4 -> 206
+      5 -> 20602
+  kgc[74] TABLE 1 entries
+      14.0 -> 100
+  kgc[75] TABLE 7 entries
+      1 -> None
+      2 -> 20601
+      3 -> 20601
+      4 -> 206
+      5 -> None
+      6 -> None
+      7 -> 20600
+  kgc[76] TABLE 6 entries
+      1 -> None
+      2 -> 20504
+      3 -> 20504
+      4 -> 205
+      5 -> 20504
+      6 -> 20504
+  kgc[77] TABLE 1 entries
+      52.0 -> 4
+  kgc[78] TABLE 7 entries
+      1 -> None
+      2 -> 20503
+      3 -> 20503
+      4 -> 205
+      5 -> None
+      6 -> None
+      7 -> 20500
+  kgc[79] TABLE 6 entries
+      1 -> None
+      2 -> 20502
+      3 -> 20502
+      4 -> 205
+      5 -> 20502
+      6 -> 20502
+  kgc[80] TABLE 5 entries
+      1 -> None
+      2 -> 20501
+      3 -> 20501
+      4 -> 205
+      5 -> 20501
+  kgc[81] TABLE 5 entries
+      1 -> None
+      2 -> 20405
+      3 -> 20405
+      4 -> 204
+      5 -> 20405
+  kgc[82] TABLE 5 entries
+      1 -> None
+      2 -> 20404
+      3 -> 20404
+      4 -> 204
+      5 -> 20404
+  kgc[83] TABLE 1 entries
+      5.0 -> 1
+  kgc[84] TABLE 6 entries
+      1 -> None
+      2 -> 20403
+      3 -> 20403
+      4 -> 204
+      5 -> 20403
+      6 -> 20403
+  kgc[85] TABLE 1 entries
+      20402.0 -> 5
+  kgc[86] TABLE 7 entries
+      1 -> None
+      2 -> 20402
+      3 -> 20402
+      4 -> 204
+      5 -> None
+      6 -> 20402
+      7 -> 20401
+  kgc[87] TABLE 1 entries
+      220.0 -> 150
+  kgc[88] TABLE 1 entries
+      401.0 -> 0.2
+  kgc[89] TABLE 7 entries
+      1 -> None
+      2 -> 20304
+      3 -> 20304
+      4 -> 203
+      5 -> None
+      6 -> None
+      7 -> 20300
+  kgc[90] TABLE 1 entries
+      603.0 -> 2
+  kgc[91] TABLE 7 entries
+      1 -> None
+      2 -> 20303
+      3 -> 20303
+      4 -> 203
+      5 -> None
+      6 -> None
+      7 -> 20300
+  kgc[92] TABLE 1 entries
+      20301.0 -> 100
+  kgc[93] TABLE 7 entries
+      1 -> None
+      2 -> 20302
+      3 -> 20302
+      4 -> 203
+      5 -> None
+      6 -> None
+      7 -> 20300
+  kgc[94] TABLE 2 entries
+      53.0 -> 20
+      75.0 -> -0.05
+  kgc[95] TABLE 7 entries
+      1 -> None
+      2 -> 20301
+      3 -> 20301
+      4 -> 203
+      5 -> None
+      6 -> None
+      7 -> 20300
+  kgc[96] TABLE 3 entries
+      75.0 -> 0.1
+      74.0 -> 80
+      53.0 -> 2
+  kgc[97] TABLE 7 entries
+      1 -> None
+      2 -> 20204
+      3 -> 20204
+      4 -> 202
+      5 -> None
+      6 -> None
+      7 -> 20200
+  kgc[98] TABLE 1 entries
+      6.0 -> -50
+  kgc[99] TABLE 7 entries
+      1 -> None
+      2 -> 20203
+      3 -> 20203
+      4 -> 202
+      5 -> None
+      6 -> None
+      7 -> 20200
+  kgc[100] TABLE 5 entries
+      1 -> None
+      2 -> 20202
+      3 -> 20202
+      4 -> 202
+      5 -> 20202
+  kgc[101] TABLE 1 entries
+      94.0 -> 100
+  kgc[102] TABLE 7 entries
+      1 -> None
+      2 -> 20201
+      3 -> 20201
+      4 -> 202
+      5 -> None
+      6 -> None
+      7 -> 20200
+  kgc[103] TABLE 6 entries
+      1 -> None
+      2 -> 20104
+      3 -> 20104
+      4 -> 201
+      5 -> None
+      6 -> 20104
+  kgc[104] TABLE 2 entries
+      53.0 -> 1
+      75.0 -> 0.5
+  kgc[105] TABLE 7 entries
+      1 -> None
+      2 -> 20103
+      3 -> 20103
+      4 -> 201
+      5 -> None
+      6 -> None
+      7 -> 20100
+  kgc[106] TABLE 6 entries
+      1 -> None
+      2 -> 20102
+      3 -> 20102
+      4 -> 201
+      5 -> None
+      6 -> 20102
+  kgc[107] TABLE 1 entries
+      14.0 -> 100
+  kgc[108] TABLE 7 entries
+      1 -> None
+      2 -> 20101
+      3 -> 20101
+      4 -> 201
+      5 -> None
+      6 -> None
+      7 -> 20100
+  kgc[109] TABLE 6 entries
+      1 -> None
+      2 -> 10031
+      3 -> 10031
+      4 -> 100
+      5 -> None
+      6 -> 10031
+  kgc[110] TABLE 6 entries
+      1 -> None
+      2 -> 10029
+      3 -> 10029
+      4 -> 100
+      5 -> None
+      6 -> 10029
+  kgc[111] TABLE 6 entries
+      1 -> None
+      2 -> 10027
+      3 -> 10027
+      4 -> 100
+      5 -> None
+      6 -> 10027
+  kgc[112] TABLE 6 entries
+      1 -> None
+      2 -> 10026
+      3 -> 10026
+      4 -> 100
+      5 -> None
+      6 -> 10026
+  kgc[113] TABLE 6 entries
+      1 -> None
+      2 -> 10025
+      3 -> 10025
+      4 -> 100
+      5 -> None
+      6 -> 10025
+  kgc[114] TABLE 6 entries
+      1 -> None
+      2 -> 10024
+      3 -> 10024
+      4 -> 100
+      5 -> None
+      6 -> 10024
+  kgc[115] TABLE 6 entries
+      1 -> None
+      2 -> 10023
+      3 -> 10023
+      4 -> 100
+      5 -> None
+      6 -> 10023
+  kgc[116] TABLE 6 entries
+      1 -> None
+      2 -> 10021
+      3 -> 10021
+      4 -> 100
+      5 -> None
+      6 -> 10021
+  kgc[117] TABLE 4 entries
+      1 -> None
+      2 -> 10005
+      3 -> 10005
+      4 -> 100
+  kgc[118] TABLE 1 entries
+      35.0 -> 2
+  kgc[119] TABLE 7 entries
+      1 -> None
+      2 -> 1000401
+      3 -> 10004
+      4 -> 100
+      5 -> None
+      6 -> None
+      7 -> 10004
+  kgc[120] TABLE 2 entries
+      1 -> None
+      2 -> 1000401
+  kgc[121] TABLE 6 entries
+      1 -> None
+      2 -> 10004
+      3 -> 10004
+      4 -> 100
+      5 -> None
+      6 -> 10005
+  kgc[122] TABLE 6 entries
+      1 -> None
+      2 -> 10003
+      3 -> 10003
+      4 -> 100
+      5 -> 10004
+      6 -> 10004
+  kgc[123] TABLE 6 entries
+      1 -> None
+      2 -> 10002
+      3 -> 10002
+      4 -> 100
+      5 -> None
+      6 -> 10003
+  kgc[124] TABLE 6 entries
+      1 -> None
+      2 -> 1000101
+      3 -> 10001
+      4 -> 100
+      5 -> 10001
+      6 -> 10002
+  kgc[125] TABLE 2 entries
+      1 -> None
+      2 -> 1000101
+  kgc[126] TABLE 6 entries
+      1 -> None
+      2 -> 10001
+      3 -> 10001
+      4 -> 100
+      5 -> None
+      6 -> 10001
+  kgc[127] TABLE 1 entries
+      14.0 -> 30
+  kgc[128] TABLE 7 entries
+      1 -> None
+      2 -> 137101
+      3 -> 1371
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[129] TABLE 1 entries
+      14.0 -> 30
+  kgc[130] TABLE 7 entries
+      1 -> None
+      2 -> 1371
+      3 -> 1371
+      4 -> 13
+      5 -> 10000
+      6 -> None
+      7 -> 13
+  kgc[131] TABLE 6 entries
+      1 -> None
+      2 -> 134402
+      3 -> 1344
+      4 -> 13
+      5 -> None
+      6 -> 1315
+  kgc[132] TABLE 6 entries
+      1 -> None
+      2 -> 134401
+      3 -> 1344
+      4 -> 13
+      5 -> None
+      6 -> 1314
+  kgc[133] TABLE 5 entries
+      1 -> None
+      2 -> 1344
+      3 -> 1344
+      4 -> 13
+      5 -> 1303
+  kgc[134] TABLE 6 entries
+      1 -> None
+      2 -> 1343
+      3 -> 1343
+      4 -> 13
+      5 -> 1306
+      6 -> 1317
+  kgc[135] TABLE 6 entries
+      1 -> None
+      2 -> 1342
+      3 -> 1342
+      4 -> 13
+      5 -> 1304
+      6 -> 1316
+  kgc[136] TABLE 6 entries
+      1 -> None
+      2 -> 134101
+      3 -> 1341
+      4 -> 13
+      5 -> None
+      6 -> 503
+  kgc[137] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      24.0 -> 5
+      57.0 -> 5
+  kgc[138] TABLE 7 entries
+      1 -> None
+      2 -> 1341
+      3 -> 1341
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[139] TABLE 5 entries
+      1 -> None
+      2 -> 1324
+      3 -> 1324
+      4 -> 13
+      5 -> 1305
+  kgc[140] TABLE 1 entries
+      89.0 -> 2
+  kgc[141] TABLE 7 entries
+      1 -> None
+      2 -> 1323
+      3 -> 1323
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[142] TABLE 1 entries
+      103.0 -> 50
+  kgc[143] TABLE 7 entries
+      1 -> None
+      2 -> 132201
+      3 -> 1322
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[144] TABLE 1 entries
+      220.0 -> 50
+  kgc[145] TABLE 7 entries
+      1 -> None
+      2 -> 1322
+      3 -> 1322
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[146] TABLE 1 entries
+      11.0 -> 5
+  kgc[147] TABLE 7 entries
+      1 -> None
+      2 -> 132101
+      3 -> 1321
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[148] TABLE 1 entries
+      11.0 -> 5
+  kgc[149] TABLE 7 entries
+      1 -> None
+      2 -> 1321
+      3 -> 1321
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[150] TABLE 6 entries
+      1 -> None
+      2 -> 1309
+      3 -> 1309
+      4 -> 13
+      5 -> None
+      6 -> 1313
+  kgc[151] TABLE 5 entries
+      1 -> None
+      2 -> 1308
+      3 -> 1308
+      4 -> 13
+      5 -> 1301
+  kgc[152] TABLE 1 entries
+      220.0 -> -15
+  kgc[153] TABLE 7 entries
+      1 -> None
+      2 -> 130702
+      3 -> 1307
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[154] TABLE 1 entries
+      220.0 -> -15
+  kgc[155] TABLE 7 entries
+      1 -> None
+      2 -> 130701
+      3 -> 1307
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[156] TABLE 1 entries
+      54.0 -> 2
+  kgc[157] TABLE 7 entries
+      1 -> None
+      2 -> 1307
+      3 -> 1307
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[158] TABLE 1 entries
+      315.0 -> 50
+  kgc[159] TABLE 7 entries
+      1 -> None
+      2 -> 130601
+      3 -> 1306
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[160] TABLE 6 entries
+      1 -> None
+      2 -> 1306
+      3 -> 1306
+      4 -> 13
+      5 -> None
+      6 -> 1312
+  kgc[161] TABLE 1 entries
+      315.0 -> 50
+  kgc[162] TABLE 7 entries
+      1 -> None
+      2 -> 130501
+      3 -> 1305
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[163] TABLE 4 entries
+      1 -> None
+      2 -> 9999
+      3 -> 4
+      4 -> 3
+  kgc[164] TABLE 7 entries
+      1 -> None
+      2 -> 1305
+      3 -> 1305
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[165] TABLE 6 entries
+      1 -> None
+      2 -> 1304
+      3 -> 1304
+      4 -> 13
+      5 -> None
+      6 -> 1311
+  kgc[166] TABLE 1 entries
+      220.0 -> 150
+  kgc[167] TABLE 7 entries
+      1 -> None
+      2 -> 1303
+      3 -> 1303
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[168] TABLE 1 entries
+      14.0 -> 25
+  kgc[169] TABLE 7 entries
+      1 -> None
+      2 -> 130201
+      3 -> 1302
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 1303
+  kgc[170] TABLE 1 entries
+      14.0 -> 25
+  kgc[171] TABLE 7 entries
+      1 -> None
+      2 -> 1302
+      3 -> 1302
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[172] TABLE 1 entries
+      220.0 -> 150
+  kgc[173] TABLE 7 entries
+      1 -> None
+      2 -> 1301
+      3 -> 1301
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[174] TABLE 1 entries
+      52.0 -> 3
+  kgc[175] TABLE 4 entries
+      1 -> None
+      2 -> 127101
+      3 -> 1271
+      4 -> 12
+  kgc[176] TABLE 7 entries
+      1 -> None
+      2 -> 1271
+      3 -> 1271
+      4 -> 12
+      5 -> 10000
+      6 -> None
+      7 -> 12
+  kgc[177] TABLE 6 entries
+      1 -> None
+      2 -> 1265
+      3 -> 1265
+      4 -> 12
+      5 -> None
+      6 -> 1207
+  kgc[178] TABLE 1 entries
+      39.0 -> 1
+  kgc[179] TABLE 7 entries
+      1 -> None
+      2 -> 1264
+      3 -> 1264
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[180] TABLE 6 entries
+      1 -> None
+      2 -> 1263
+      3 -> 1263
+      4 -> 12
+      5 -> 1214
+      6 -> 1205
+  kgc[181] TABLE 1 entries
+      80.0 -> 1
+  kgc[182] TABLE 7 entries
+      1 -> None
+      2 -> 126202
+      3 -> 1262
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+  kgc[183] TABLE 1 entries
+      80.0 -> 1
+  kgc[184] TABLE 7 entries
+      1 -> None
+      2 -> 126201
+      3 -> 1262
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+  kgc[185] TABLE 1 entries
+      80.0 -> 1
+  kgc[186] TABLE 7 entries
+      1 -> None
+      2 -> 1262
+      3 -> 1262
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1201
+  kgc[187] TABLE 1 entries
+      52.0 -> 1
+  kgc[188] TABLE 7 entries
+      1 -> None
+      2 -> 126102
+      3 -> 1261
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+  kgc[189] TABLE 1 entries
+      52.0 -> 1
+  kgc[190] TABLE 7 entries
+      1 -> None
+      2 -> 126101
+      3 -> 1261
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+  kgc[191] TABLE 1 entries
+      52.0 -> 1
+  kgc[192] TABLE 7 entries
+      1 -> None
+      2 -> 1261
+      3 -> 1261
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1201
+  kgc[193] TABLE 10 entries
+      1 -> None
+      2 -> 124402
+      3 -> 1244
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+      8 -> None
+      9 -> None
+      10 -> '12-1204-1'
+  kgc[194] TABLE 10 entries
+      1 -> None
+      2 -> 124401
+      3 -> 1244
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+      8 -> None
+      9 -> None
+      10 -> '12-1204-1'
+  kgc[195] TABLE 10 entries
+      1 -> None
+      2 -> 1244
+      3 -> 1244
+      4 -> 12
+      5 -> None
+      6 -> 1204
+      7 -> 1201
+      8 -> None
+      9 -> None
+      10 -> '12-1204-1'
+  kgc[196] TABLE 1 entries
+      387.0 -> 30
+  kgc[197] TABLE 7 entries
+      1 -> None
+      2 -> 1243
+      3 -> 1243
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 12
+  kgc[198] TABLE 5 entries
+      1 -> None
+      2 -> 1242
+      3 -> 1242
+      4 -> 12
+      5 -> 1201
+  kgc[199] TABLE 1 entries
+      386.0 -> 50
+  kgc[200] TABLE 7 entries
+      1 -> None
+      2 -> 1241
+      3 -> 1241
+      4 -> 12
+      5 -> None
+      6 -> 1206
+      7 -> 12
+  kgc[201] TABLE 2 entries
+      389.0 -> 5
+      385.0 -> 50
+  kgc[202] TABLE 7 entries
+      1 -> None
+      2 -> 1225
+      3 -> 1225
+      4 -> 12
+      5 -> 1207
+      6 -> None
+      7 -> 12
+  kgc[203] TABLE 2 entries
+      384.0 -> 2
+      388.0 -> 50
+  kgc[204] TABLE 7 entries
+      1 -> None
+      2 -> 1224
+      3 -> 1224
+      4 -> 12
+      5 -> 1206
+      6 -> None
+      7 -> 12
+  kgc[205] TABLE 1 entries
+      383.0 -> 3
+  kgc[206] TABLE 7 entries
+      1 -> None
+      2 -> 1223
+      3 -> 1223
+      4 -> 12
+      5 -> 1205
+      6 -> None
+      7 -> 1202
+  kgc[207] TABLE 1 entries
+      382.0 -> 2
+  kgc[208] TABLE 7 entries
+      1 -> None
+      2 -> 1222
+      3 -> 1222
+      4 -> 12
+      5 -> 1204
+      6 -> None
+      7 -> 12
+  kgc[209] TABLE 1 entries
+      381.0 -> 3
+  kgc[210] TABLE 7 entries
+      1 -> None
+      2 -> 1221
+      3 -> 1221
+      4 -> 12
+      5 -> 1203
+      6 -> None
+      7 -> 1201
+  kgc[211] TABLE 6 entries
+      1 -> None
+      2 -> 1209
+      3 -> 1209
+      4 -> 12
+      5 -> 1213
+      6 -> 1209
+  kgc[212] TABLE 6 entries
+      1 -> None
+      2 -> 1208
+      3 -> 1208
+      4 -> 12
+      5 -> 1212
+      6 -> 1208
+  kgc[213] TABLE 6 entries
+      1 -> None
+      2 -> 1207
+      3 -> 1207
+      4 -> 12
+      5 -> 1211
+      6 -> 1207
+  kgc[214] TABLE 5 entries
+      1 -> None
+      2 -> 1206
+      3 -> 1206
+      4 -> 12
+      5 -> 1209
+  kgc[215] TABLE 1 entries
+      14.0 -> 30
+  kgc[216] TABLE 1 entries
+      1.0 -> 5
+  kgc[217] TABLE 7 entries
+      1 -> None
+      2 -> 1205
+      3 -> 1205
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1205
+  kgc[218] TABLE 6 entries
+      1 -> None
+      2 -> 1204
+      3 -> 1204
+      4 -> 12
+      5 -> 1208
+      6 -> 1205
+  kgc[219] TABLE 1 entries
+      220.0 -> -15
+  kgc[220] TABLE 7 entries
+      1 -> None
+      2 -> 120303
+      3 -> 1203
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+  kgc[221] TABLE 1 entries
+      220.0 -> -15
+  kgc[222] TABLE 7 entries
+      1 -> None
+      2 -> 120302
+      3 -> 1203
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+  kgc[223] TABLE 1 entries
+      220.0 -> -15
+  kgc[224] TABLE 7 entries
+      1 -> None
+      2 -> 120301
+      3 -> 1203
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1201
+  kgc[225] TABLE 1 entries
+      403.0 -> 2
+  kgc[226] TABLE 7 entries
+      1 -> None
+      2 -> 1203
+      3 -> 1203
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[227] TABLE 1 entries
+      52.0 -> 2
+  kgc[228] TABLE 7 entries
+      1 -> None
+      2 -> 120202
+      3 -> 1202
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+  kgc[229] TABLE 1 entries
+      52.0 -> 2
+  kgc[230] TABLE 7 entries
+      1 -> None
+      2 -> 120201
+      3 -> 1202
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+  kgc[231] TABLE 1 entries
+      52.0 -> 2
+  kgc[232] TABLE 7 entries
+      1 -> None
+      2 -> 1202
+      3 -> 1202
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1201
+  kgc[233] TABLE 1 entries
+      220.0 -> 50
+  kgc[234] TABLE 7 entries
+      1 -> None
+      2 -> 120102
+      3 -> 1201
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1203
+  kgc[235] TABLE 1 entries
+      220.0 -> 50
+  kgc[236] TABLE 7 entries
+      1 -> None
+      2 -> 120101
+      3 -> 1201
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1202
+  kgc[237] TABLE 1 entries
+      220.0 -> 50
+  kgc[238] TABLE 7 entries
+      1 -> None
+      2 -> 1201
+      3 -> 1201
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 1201
+  kgc[239] TABLE 1 entries
+      210.0 -> 50
+  kgc[240] TABLE 7 entries
+      1 -> None
+      2 -> 1173
+      3 -> 1173
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[241] TABLE 1 entries
+      14.0 -> 30
+  kgc[242] TABLE 7 entries
+      1 -> None
+      2 -> 117101
+      3 -> 1171
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[243] TABLE 2 entries
+      1 -> None
+      2 -> 117101
+  kgc[244] TABLE 7 entries
+      1 -> None
+      2 -> 1171
+      3 -> 1171
+      4 -> 11
+      5 -> 10000
+      6 -> None
+      7 -> 11
+  kgc[245] TABLE 1 entries
+      111304.0 -> 3
+  kgc[246] TABLE 7 entries
+      1 -> None
+      2 -> 1162
+      3 -> 1162
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[247] TABLE 7 entries
+      1 -> None
+      2 -> 1161
+      3 -> 1161
+      4 -> 11
+      5 -> None
+      6 -> 1106
+      7 -> 11
+  kgc[248] TABLE 7 entries
+      1 -> None
+      2 -> 1144
+      3 -> 1144
+      4 -> 11
+      5 -> 1101
+      6 -> 1107
+      7 -> 11
+  kgc[249] TABLE 7 entries
+      1 -> None
+      2 -> 1143
+      3 -> 1143
+      4 -> 11
+      5 -> None
+      6 -> 1105
+      7 -> 11
+  kgc[250] TABLE 2 entries
+      24.0 -> 5
+      57.0 -> 5
+  kgc[251] TABLE 7 entries
+      1 -> None
+      2 -> 114201
+      3 -> 1142
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[252] TABLE 2 entries
+      1 -> None
+      2 -> 114201
+  kgc[253] TABLE 7 entries
+      1 -> None
+      2 -> 1142
+      3 -> 1142
+      4 -> 11
+      5 -> None
+      6 -> 503
+      7 -> 11
+  kgc[254] TABLE 1 entries
+      304.0 -> 99
+  kgc[255] TABLE 7 entries
+      1 -> None
+      2 -> 114101
+      3 -> 1141
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1105
+  kgc[256] TABLE 2 entries
+      1 -> None
+      2 -> 114101
+  kgc[257] TABLE 1 entries
+      304.0 -> 99
+  kgc[258] TABLE 7 entries
+      1 -> None
+      2 -> 1141
+      3 -> 1141
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[259] TABLE 1 entries
+      111.0 -> 2
+  kgc[260] TABLE 7 entries
+      1 -> None
+      2 -> 1124
+      3 -> 1124
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[261] TABLE 2 entries
+      220.0 -> 80
+      90.0 -> 100
+  kgc[262] TABLE 7 entries
+      1 -> None
+      2 -> 1123
+      3 -> 1123
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[263] TABLE 1 entries
+      54.0 -> 1
+  kgc[264] TABLE 7 entries
+      1 -> None
+      2 -> 1122
+      3 -> 1122
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[265] TABLE 1 entries
+      311.0 -> 5
+  kgc[266] TABLE 7 entries
+      1 -> None
+      2 -> 1121
+      3 -> 1121
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[267] TABLE 1 entries
+      220.0 -> 250
+  kgc[268] TABLE 7 entries
+      1 -> None
+      2 -> 1109
+      3 -> 1109
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1103
+  kgc[269] TABLE 2 entries
+      90.0 -> 50
+      14.0 -> 50
+  kgc[270] TABLE 7 entries
+      1 -> None
+      2 -> 1108
+      3 -> 1108
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1103
+  kgc[271] TABLE 7 entries
+      1 -> None
+      2 -> 1107
+      3 -> 1107
+      4 -> 11
+      5 -> None
+      6 -> 1103
+      7 -> 11
+  kgc[272] TABLE 1 entries
+      14.0 -> 100
+  kgc[273] TABLE 7 entries
+      1 -> None
+      2 -> 110601
+      3 -> 1106
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1102
+  kgc[274] = '_430'
+  kgc[275] TABLE 1 entries
+      14.0 -> 100
+  kgc[276] TABLE 7 entries
+      1 -> None
+      2 -> 1106
+      3 -> 1106
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1101
+  kgc[277] TABLE 1 entries
+      94.0 -> 100
+  kgc[278] TABLE 7 entries
+      1 -> None
+      2 -> 1105
+      3 -> 1105
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 1102
+  kgc[279] TABLE 7 entries
+      1 -> None
+      2 -> 110401
+      3 -> 1104
+      4 -> 11
+      5 -> None
+      6 -> 1102
+      7 -> 11
+  kgc[280] TABLE 2 entries
+      1 -> None
+      2 -> 110401
+  kgc[281] TABLE 1 entries
+      91.0 -> 100
+  kgc[282] TABLE 7 entries
+      1 -> None
+      2 -> 1104
+      3 -> 1104
+      4 -> 11
+      5 -> None
+      6 -> 1101
+      7 -> 11
+  kgc[283] TABLE 1 entries
+      52.0 -> 3
+  kgc[284] TABLE 7 entries
+      1 -> None
+      2 -> 1103
+      3 -> 1103
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[285] TABLE 1 entries
+      14.0 -> 25
+  kgc[286] TABLE 7 entries
+      1 -> None
+      2 -> 1102
+      3 -> 1102
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[287] TABLE 1 entries
+      220.0 -> 50
+  kgc[288] TABLE 7 entries
+      1 -> None
+      2 -> 1101
+      3 -> 1101
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[289] TABLE 1 entries
+      210.0 -> 50
+  kgc[290] TABLE 7 entries
+      1 -> None
+      2 -> 1074
+      3 -> 1074
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[291] TABLE 1 entries
+      14.0 -> 50
+  kgc[292] TABLE 7 entries
+      1 -> None
+      2 -> 1073
+      3 -> 1073
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+  kgc[293] TABLE 1 entries
+      80.0 -> 1
+  kgc[294] TABLE 7 entries
+      1 -> None
+      2 -> 107101
+      3 -> 1071
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 10
+  kgc[295] TABLE 2 entries
+      1 -> None
+      2 -> 107101
+  kgc[296] TABLE 7 entries
+      1 -> None
+      2 -> 1071
+      3 -> 1071
+      4 -> 10
+      5 -> 10000
+      6 -> None
+      7 -> 10
+  kgc[297] TABLE 6 entries
+      1 -> None
+      2 -> 104404
+      3 -> 1044
+      4 -> 10
+      5 -> None
+      6 -> 1023
+  kgc[298] TABLE 6 entries
+      1 -> None
+      2 -> 104403
+      3 -> 1044
+      4 -> 10
+      5 -> None
+      6 -> 1022
+  kgc[299] TABLE 6 entries
+      1 -> None
+      2 -> 104402
+      3 -> 1044
+      4 -> 10
+      5 -> None
+      6 -> 1021
+  kgc[300] TABLE 4 entries
+      1 -> None
+      2 -> 104401
+      3 -> 1044
+      4 -> 12
+  kgc[301] TABLE 5 entries
+      1 -> None
+      2 -> 1044
+      3 -> 1044
+      4 -> 10
+      5 -> 1006
+  kgc[302] TABLE 6 entries
+      1 -> None
+      2 -> 1043
+      3 -> 1043
+      4 -> 10
+      5 -> None
+      6 -> 1007
+  kgc[303] TABLE 6 entries
+      1 -> None
+      2 -> 1042
+      3 -> 1042
+      4 -> 10
+      5 -> None
+      6 -> 1006
+  kgc[304] TABLE 1 entries
+      243.0 -> 80
+  kgc[305] TABLE 12 entries
+      1 -> None
+      2 -> 1041
+      3 -> 1041
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> -1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[306] TABLE 6 entries
+      1 -> None
+      2 -> 1024
+      3 -> 1024
+      4 -> 10
+      5 -> None
+      6 -> 1003
+  kgc[307] TABLE 1 entries
+      15.0 -> 1
+  kgc[308] TABLE 7 entries
+      1 -> None
+      2 -> 120305
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1008
+  kgc[309] TABLE 1 entries
+      15.0 -> 1
+  kgc[310] TABLE 12 entries
+      1 -> None
+      2 -> 102304
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1002
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[311] TABLE 1 entries
+      15.0 -> 1
+  kgc[312] TABLE 12 entries
+      1 -> None
+      2 -> 102303
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[313] TABLE 1 entries
+      15.0 -> 1
+  kgc[314] TABLE 12 entries
+      1 -> None
+      2 -> 102302
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[315] TABLE 1 entries
+      103.0 -> 50
+  kgc[316] TABLE 12 entries
+      1 -> None
+      2 -> 102301
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 0
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[317] TABLE 5 entries
+      1 -> None
+      2 -> 102301
+      3 -> 102302
+      4 -> 102303
+      5 -> 102304
+  kgc[318] TABLE 12 entries
+      1 -> None
+      2 -> 1023
+      3 -> 1023
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[319] TABLE 6 entries
+      1 -> None
+      2 -> 102201
+      3 -> 1022
+      4 -> 10
+      5 -> None
+      6 -> 1008
+  kgc[320] TABLE 2 entries
+      1 -> None
+      2 -> 102201
+  kgc[321] TABLE 6 entries
+      1 -> None
+      2 -> 1022
+      3 -> 1022
+      4 -> 10
+      5 -> None
+      6 -> 1005
+  kgc[322] TABLE 6 entries
+      1 -> None
+      2 -> 1021
+      3 -> 1021
+      4 -> 10
+      5 -> 1003
+      6 -> 1004
+  kgc[323] TABLE 1 entries
+      52.0 -> 4
+  kgc[324] TABLE 7 entries
+      1 -> None
+      2 -> 100901
+      3 -> 1009
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+  kgc[325] TABLE 1 entries
+      52.0 -> 4
+  kgc[326] TABLE 7 entries
+      1 -> None
+      2 -> 1009
+      3 -> 1009
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1002
+  kgc[327] TABLE 1 entries
+      220.0 -> 100
+  kgc[328] TABLE 7 entries
+      1 -> None
+      2 -> 1008
+      3 -> 1008
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1002
+  kgc[329] TABLE 6 entries
+      1 -> None
+      2 -> 1007
+      3 -> 1007
+      4 -> 10
+      5 -> None
+      6 -> 1002
+  kgc[330] TABLE 5 entries
+      1 -> None
+      2 -> 1006
+      3 -> 1006
+      4 -> 10
+      5 -> 1001
+  kgc[331] TABLE 5 entries
+      1 -> None
+      2 -> 1005
+      3 -> 1005
+      4 -> 10
+      5 -> 1002
+  kgc[332] TABLE 1 entries
+      220.0 -> -15
+  kgc[333] TABLE 7 entries
+      1 -> None
+      2 -> 100402
+      3 -> 1004
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+  kgc[334] TABLE 1 entries
+      220.0 -> -15
+  kgc[335] TABLE 7 entries
+      1 -> None
+      2 -> 100401
+      3 -> 1004
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+  kgc[336] TABLE 1 entries
+      80.0 -> 1
+  kgc[337] TABLE 7 entries
+      1 -> None
+      2 -> 1004
+      3 -> 1004
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 10
+  kgc[338] TABLE 1 entries
+      14.0 -> 20
+  kgc[339] TABLE 7 entries
+      1 -> None
+      2 -> 100301
+      3 -> 1003
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+  kgc[340] TABLE 1 entries
+      14.0 -> 20
+  kgc[341] TABLE 7 entries
+      1 -> None
+      2 -> 1003
+      3 -> 1003
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+  kgc[342] TABLE 1 entries
+      220.0 -> -15
+  kgc[343] TABLE 7 entries
+      1 -> None
+      2 -> 100202
+      3 -> 1002
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+  kgc[344] TABLE 1 entries
+      220.0 -> -15
+  kgc[345] TABLE 7 entries
+      1 -> None
+      2 -> 100201
+      3 -> 1002
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+  kgc[346] TABLE 2 entries
+      1 -> None
+      2 -> 100201
+  kgc[347] TABLE 2 entries
+      220.0 -> -15
+      53.0 -> 1
+  kgc[348] TABLE 7 entries
+      1 -> None
+      2 -> 1002
+      3 -> 1002
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 10
+  kgc[349] TABLE 1 entries
+      220.0 -> 50
+  kgc[350] TABLE 7 entries
+      1 -> None
+      2 -> 100101
+      3 -> 1001
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1005
+  kgc[351] TABLE 2 entries
+      1 -> None
+      2 -> 100101
+  kgc[352] TABLE 1 entries
+      220.0 -> 50
+  kgc[353] TABLE 7 entries
+      1 -> None
+      2 -> 1001
+      3 -> 1001
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 1001
+  kgc[354] TABLE 1 entries
+      210.0 -> 50
+  kgc[355] TABLE 12 entries
+      1 -> None
+      2 -> 973
+      3 -> 973
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 0
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[356] TABLE 1 entries
+      80.0 -> 4
+  kgc[357] TABLE 12 entries
+      1 -> None
+      2 -> 97101
+      3 -> 971
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[358] TABLE 2 entries
+      1 -> None
+      2 -> 97101
+  kgc[359] TABLE 12 entries
+      1 -> None
+      2 -> 971
+      3 -> 971
+      4 -> 9
+      5 -> 10000
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[360] TABLE 6 entries
+      1 -> None
+      2 -> 944
+      3 -> 944
+      4 -> 9
+      5 -> None
+      6 -> 906
+  kgc[361] TABLE 12 entries
+      1 -> None
+      2 -> 94301
+      3 -> 943
+      4 -> 9
+      5 -> None
+      6 -> 905
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[362] TABLE 3 entries
+      1 -> None
+      2 -> 94301
+      3 -> 94302
+  kgc[363] TABLE 12 entries
+      1 -> None
+      2 -> 943
+      3 -> 943
+      4 -> 9
+      5 -> None
+      6 -> 904
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[364] TABLE 2 entries
+      304.0 -> 1
+      80.0 -> 1
+  kgc[365] TABLE 12 entries
+      1 -> None
+      2 -> 94203
+      3 -> 942
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 902
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[366] TABLE 2 entries
+      304.0 -> 1
+      80.0 -> 1
+  kgc[367] TABLE 12 entries
+      1 -> None
+      2 -> 94202
+      3 -> 942
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 901
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[368] TABLE 2 entries
+      304.0 -> 1
+      80.0 -> 1
+  kgc[369] TABLE 12 entries
+      1 -> None
+      2 -> 94201
+      3 -> 942
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[370] TABLE 4 entries
+      1 -> None
+      2 -> 94201
+      3 -> 94202
+      4 -> 94203
+  kgc[371] TABLE 12 entries
+      1 -> None
+      2 -> 942
+      3 -> 942
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[372] TABLE 1 entries
+      23.0 -> 5
+  kgc[373] TABLE 12 entries
+      1 -> None
+      2 -> 94103
+      3 -> 941
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 902
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[374] TABLE 1 entries
+      23.0 -> 5
+  kgc[375] TABLE 12 entries
+      1 -> None
+      2 -> 94102
+      3 -> 941
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 901
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[376] TABLE 1 entries
+      23.0 -> 5
+  kgc[377] TABLE 12 entries
+      1 -> None
+      2 -> 94101
+      3 -> 941
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[378] TABLE 4 entries
+      1 -> None
+      2 -> 94101
+      3 -> 94102
+      4 -> 94103
+  kgc[379] TABLE 12 entries
+      1 -> None
+      2 -> 941
+      3 -> 941
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[380] TABLE 2 entries
+      314.0 -> 1
+      381.0 -> 5
+  kgc[381] TABLE 12 entries
+      1 -> None
+      2 -> 92403
+      3 -> 924
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 902
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[382] TABLE 2 entries
+      314.0 -> 1
+      381.0 -> 5
+  kgc[383] TABLE 12 entries
+      1 -> None
+      2 -> 92402
+      3 -> 924
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 901
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[384] TABLE 2 entries
+      314.0 -> 1
+      381.0 -> 5
+  kgc[385] TABLE 12 entries
+      1 -> None
+      2 -> 92401
+      3 -> 924
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[386] TABLE 4 entries
+      1 -> None
+      2 -> 92401
+      3 -> 92402
+      4 -> 92403
+  kgc[387] TABLE 12 entries
+      1 -> None
+      2 -> 924
+      3 -> 924
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[388] TABLE 2 entries
+      220.0 -> 40
+      104.0 -> 30
+  kgc[389] TABLE 12 entries
+      1 -> None
+      2 -> 92303
+      3 -> 923
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 902
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[390] TABLE 2 entries
+      220.0 -> 40
+      104.0 -> 30
+  kgc[391] TABLE 12 entries
+      1 -> None
+      2 -> 92302
+      3 -> 923
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 901
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[392] TABLE 2 entries
+      220.0 -> 40
+      104.0 -> 30
+  kgc[393] TABLE 12 entries
+      1 -> None
+      2 -> 92301
+      3 -> 923
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[394] TABLE 4 entries
+      1 -> None
+      2 -> 92301
+      3 -> 92302
+      4 -> 92303
+  kgc[395] TABLE 12 entries
+      1 -> None
+      2 -> 923
+      3 -> 923
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[396] TABLE 1 entries
+      313.0 -> 150
+  kgc[397] TABLE 12 entries
+      1 -> None
+      2 -> 922
+      3 -> 922
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[398] TABLE 2 entries
+      70.0 -> 100
+      80.0 -> 3
+  kgc[399] TABLE 12 entries
+      1 -> None
+      2 -> 921
+      3 -> 921
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[400] TABLE 1 entries
+      262.0 -> 40
+  kgc[401] TABLE 12 entries
+      1 -> None
+      2 -> 909
+      3 -> 909
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[402] TABLE 12 entries
+      1 -> None
+      2 -> 908
+      3 -> 908
+      4 -> 9
+      5 -> None
+      6 -> 902
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[403] TABLE 12 entries
+      1 -> None
+      2 -> 907
+      3 -> 907
+      4 -> 9
+      5 -> None
+      6 -> 901
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[404] TABLE 12 entries
+      1 -> None
+      2 -> 906
+      3 -> 906
+      4 -> 9
+      5 -> 902
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[405] TABLE 12 entries
+      1 -> None
+      2 -> 905
+      3 -> 905
+      4 -> 9
+      5 -> 901
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[406] TABLE 12 entries
+      1 -> None
+      2 -> 904
+      3 -> 904
+      4 -> 9
+      5 -> None
+      6 -> 903
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[407] TABLE 2 entries
+      220.0 -> 30
+      80.0 -> 1
+  kgc[408] TABLE 12 entries
+      1 -> None
+      2 -> 903
+      3 -> 903
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[409] TABLE 2 entries
+      54.0 -> 1
+      220.0 -> -15
+  kgc[410] TABLE 12 entries
+      1 -> None
+      2 -> 902
+      3 -> 902
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[411] TABLE 1 entries
+      220.0 -> 50
+  kgc[412] TABLE 12 entries
+      1 -> None
+      2 -> 901
+      3 -> 901
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[413] TABLE 1 entries
+      81301.0 -> 5
+  kgc[414] TABLE 7 entries
+      1 -> None
+      2 -> 881
+      3 -> 881
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 804
+  kgc[415] TABLE 1 entries
+      82.0 -> 60
+  kgc[416] TABLE 7 entries
+      1 -> None
+      2 -> 871
+      3 -> 871
+      4 -> 8
+      5 -> 10000
+      6 -> None
+      7 -> 8
+  kgc[417] TABLE 7 entries
+      1 -> None
+      2 -> 861
+      3 -> 861
+      4 -> 8
+      5 -> None
+      6 -> 803
+      7 -> 8
+  kgc[418] TABLE 6 entries
+      1 -> None
+      2 -> 844
+      3 -> 844
+      4 -> 8
+      5 -> 810
+      6 -> 808
+  kgc[419] TABLE 7 entries
+      1 -> None
+      2 -> 843
+      3 -> 843
+      4 -> 8
+      5 -> 809
+      6 -> 806
+      7 -> 8
+  kgc[420] TABLE 7 entries
+      1 -> None
+      2 -> 842
+      3 -> 842
+      4 -> 8
+      5 -> 807
+      6 -> 807
+      7 -> 8
+  kgc[421] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 20
+  kgc[422] TABLE 7 entries
+      1 -> None
+      2 -> 84101
+      3 -> 841
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[423] TABLE 2 entries
+      1 -> None
+      2 -> 84101
+  kgc[424] TABLE 7 entries
+      1 -> None
+      2 -> 841
+      3 -> 841
+      4 -> 8
+      5 -> None
+      6 -> 805
+      7 -> 8
+  kgc[425] TABLE 1 entries
+      93.0 -> 2
+  kgc[426] TABLE 7 entries
+      1 -> None
+      2 -> 827
+      3 -> 827
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 804
+  kgc[427] TABLE 1 entries
+      220.0 -> 60
+  kgc[428] TABLE 7 entries
+      1 -> None
+      2 -> 826
+      3 -> 826
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 804
+  kgc[429] TABLE 7 entries
+      1 -> None
+      2 -> 825
+      3 -> 825
+      4 -> 8
+      5 -> 808
+      6 -> 804
+      7 -> 8
+  kgc[430] TABLE 7 entries
+      1 -> None
+      2 -> 824
+      3 -> 824
+      4 -> 8
+      5 -> 806
+      6 -> None
+      7 -> 8
+  kgc[431] TABLE 1 entries
+      103.0 -> 50
+  kgc[432] TABLE 7 entries
+      1 -> None
+      2 -> 823
+      3 -> 823
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[433] TABLE 1 entries
+      381.0 -> 50
+  kgc[434] TABLE 7 entries
+      1 -> None
+      2 -> 822
+      3 -> 822
+      4 -> 8
+      5 -> 804
+      6 -> None
+      7 -> 8
+  kgc[435] TABLE 2 entries
+      220.0 -> 60
+      10.0 -> 30
+  kgc[436] TABLE 7 entries
+      1 -> None
+      2 -> 821
+      3 -> 821
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[437] TABLE 2 entries
+      220.0 -> 50
+      52.0 -> 10
+  kgc[438] TABLE 7 entries
+      1 -> None
+      2 -> 806
+      3 -> 806
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 801
+  kgc[439] TABLE 7 entries
+      1 -> None
+      2 -> 805
+      3 -> 805
+      4 -> 8
+      5 -> 802
+      6 -> 801
+      7 -> 8
+  kgc[440] TABLE 7 entries
+      1 -> None
+      2 -> 804
+      3 -> 804
+      4 -> 8
+      5 -> 801
+      6 -> 801
+      7 -> 8
+  kgc[441] TABLE 2 entries
+      52.0 -> 22
+      220.0 -> 20
+  kgc[442] TABLE 7 entries
+      1 -> None
+      2 -> 803
+      3 -> 803
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[443] TABLE 1 entries
+      14.0 -> 25
+  kgc[444] TABLE 7 entries
+      1 -> None
+      2 -> 802
+      3 -> 802
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[445] TABLE 1 entries
+      220.0 -> 50
+  kgc[446] TABLE 7 entries
+      1 -> None
+      2 -> 801
+      3 -> 801
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[447] TABLE 1 entries
+      82.0 -> 100
+  kgc[448] TABLE 7 entries
+      1 -> None
+      2 -> 77102
+      3 -> 771
+      4 -> 7
+      5 -> 10000
+      6 -> None
+      7 -> 703
+  kgc[449] TABLE 1 entries
+      82.0 -> 100
+  kgc[450] TABLE 7 entries
+      1 -> None
+      2 -> 77101
+      3 -> 771
+      4 -> 7
+      5 -> 10000
+      6 -> None
+      7 -> 701
+  kgc[451] TABLE 1 entries
+      82.0 -> 100
+  kgc[452] TABLE 7 entries
+      1 -> None
+      2 -> 771
+      3 -> 771
+      4 -> 7
+      5 -> 10000
+      6 -> None
+      7 -> 7
+  kgc[453] TABLE 7 entries
+      1 -> None
+      2 -> 762
+      3 -> 762
+      4 -> 7
+      5 -> None
+      6 -> 706
+      7 -> 7
+  kgc[454] TABLE 7 entries
+      1 -> None
+      2 -> 761
+      3 -> 761
+      4 -> 7
+      5 -> None
+      6 -> 708
+      7 -> 7
+  kgc[455] TABLE 6 entries
+      1 -> None
+      2 -> 744
+      3 -> 744
+      4 -> 7
+      5 -> None
+      6 -> 710
+  kgc[456] TABLE 7 entries
+      1 -> None
+      2 -> 743
+      3 -> 743
+      4 -> 7
+      5 -> None
+      6 -> 709
+      7 -> 7
+  kgc[457] TABLE 7 entries
+      1 -> None
+      2 -> 742
+      3 -> 742
+      4 -> 7
+      5 -> 704
+      6 -> 707
+      7 -> 7
+  kgc[458] TABLE 7 entries
+      1 -> None
+      2 -> 741
+      3 -> 741
+      4 -> 7
+      5 -> None
+      6 -> 704
+      7 -> 7
+  kgc[459] TABLE 1 entries
+      11.0 -> 5
+  kgc[460] TABLE 7 entries
+      1 -> None
+      2 -> 72503
+      3 -> 725
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 708
+  kgc[461] TABLE 1 entries
+      11.0 -> 5
+  kgc[462] TABLE 7 entries
+      1 -> None
+      2 -> 72502
+      3 -> 725
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 703
+  kgc[463] TABLE 1 entries
+      11.0 -> 5
+  kgc[464] TABLE 7 entries
+      1 -> None
+      2 -> 72501
+      3 -> 725
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 701
+  kgc[465] TABLE 4 entries
+      1 -> None
+      2 -> 72501
+      3 -> 72502
+      4 -> 72503
+  kgc[466] TABLE 1 entries
+      11.0 -> 5
+  kgc[467] TABLE 7 entries
+      1 -> None
+      2 -> 725
+      3 -> 725
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[468] TABLE 7 entries
+      1 -> None
+      2 -> 723
+      3 -> 723
+      4 -> 7
+      5 -> None
+      6 -> 703
+      7 -> 7
+  kgc[469] TABLE 7 entries
+      1 -> None
+      2 -> 722
+      3 -> 722
+      4 -> 7
+      5 -> 702
+      6 -> None
+      7 -> 7
+  kgc[470] TABLE 1 entries
+      103.0 -> 30
+  kgc[471] TABLE 7 entries
+      1 -> None
+      2 -> 721
+      3 -> 721
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[472] TABLE 2 entries
+      82.0 -> 20
+      220.0 -> 20
+  kgc[473] TABLE 7 entries
+      1 -> None
+      2 -> 709
+      3 -> 709
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[474] TABLE 1 entries
+      309.0 -> 200
+  kgc[475] TABLE 7 entries
+      1 -> None
+      2 -> 708
+      3 -> 708
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[476] TABLE 1 entries
+      54.0 -> 2
+  kgc[477] TABLE 7 entries
+      1 -> None
+      2 -> 707
+      3 -> 707
+      4 -> 7
+      5 -> 703
+      6 -> None
+      7 -> 701
+  kgc[478] TABLE 7 entries
+      1 -> None
+      2 -> 706
+      3 -> 706
+      4 -> 7
+      5 -> None
+      6 -> 702
+      7 -> 701
+  kgc[479] TABLE 7 entries
+      1 -> None
+      2 -> 705
+      3 -> 705
+      4 -> 7
+      5 -> 701
+      6 -> None
+      7 -> 7
+  kgc[480] TABLE 2 entries
+      309.0 -> 200
+      305.0 -> 6
+  kgc[481] TABLE 7 entries
+      1 -> None
+      2 -> 704
+      3 -> 704
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[482] TABLE 1 entries
+      6.0 -> -20
+  kgc[483] TABLE 7 entries
+      1 -> None
+      2 -> 70302
+      3 -> 703
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 703
+  kgc[484] TABLE 1 entries
+      6.0 -> -20
+  kgc[485] TABLE 7 entries
+      1 -> None
+      2 -> 70301
+      3 -> 703
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 701
+  kgc[486] TABLE 1 entries
+      6.0 -> -20
+  kgc[487] TABLE 7 entries
+      1 -> None
+      2 -> 703
+      3 -> 703
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[488] TABLE 1 entries
+      54.0 -> 2
+  kgc[489] TABLE 7 entries
+      1 -> None
+      2 -> 70201
+      3 -> 702
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 701
+  kgc[490] TABLE 6 entries
+      1 -> None
+      2 -> 702
+      3 -> 702
+      4 -> 7
+      5 -> None
+      6 -> 701
+  kgc[491] TABLE 1 entries
+      220.0 -> 50
+  kgc[492] TABLE 7 entries
+      1 -> None
+      2 -> 701
+      3 -> 701
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[493] TABLE 1 entries
+      210.0 -> 50
+  kgc[494] TABLE 7 entries
+      1 -> None
+      2 -> 674
+      3 -> 674
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[495] TABLE 1 entries
+      53.0 -> 2
+  kgc[496] TABLE 7 entries
+      1 -> None
+      2 -> 672
+      3 -> 672
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[497] TABLE 1 entries
+      14.0 -> 30
+  kgc[498] TABLE 7 entries
+      1 -> None
+      2 -> 67101
+      3 -> 671
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[499] TABLE 2 entries
+      1 -> None
+      2 -> 67101
+  kgc[500] TABLE 7 entries
+      1 -> None
+      2 -> 671
+      3 -> 671
+      4 -> 6
+      5 -> 10000
+      6 -> None
+      7 -> 6
+  kgc[501] TABLE 1 entries
+      61302.0 -> 5
+  kgc[502] TABLE 7 entries
+      1 -> None
+      2 -> 66204
+      3 -> 662
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 624
+  kgc[503] TABLE 1 entries
+      61302.0 -> 5
+  kgc[504] TABLE 7 entries
+      1 -> None
+      2 -> 66203
+      3 -> 662
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 622
+  kgc[505] TABLE 1 entries
+      61302.0 -> 5
+  kgc[506] TABLE 7 entries
+      1 -> None
+      2 -> 66202
+      3 -> 662
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 603
+  kgc[507] TABLE 1 entries
+      61302.0 -> 5
+  kgc[508] TABLE 7 entries
+      1 -> None
+      2 -> 66201
+      3 -> 662
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[509] TABLE 3 entries
+      1 -> None
+      2 -> 66201
+      3 -> 66202
+  kgc[510] TABLE 1 entries
+      61302.0 -> 5
+  kgc[511] TABLE 7 entries
+      1 -> None
+      2 -> 662
+      3 -> 662
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[512] TABLE 6 entries
+      1 -> None
+      2 -> 66101
+      3 -> 661
+      4 -> 6
+      5 -> None
+      6 -> 603
+  kgc[513] TABLE 2 entries
+      1 -> None
+      2 -> 66101
+  kgc[514] TABLE 6 entries
+      1 -> None
+      2 -> 661
+      3 -> 661
+      4 -> 6
+      5 -> 608
+      6 -> 602
+  kgc[515] TABLE 6 entries
+      1 -> None
+      2 -> 644
+      3 -> 644
+      4 -> 6
+      5 -> None
+      6 -> 608
+  kgc[516] TABLE 1 entries
+      220.0 -> 100
+  kgc[517] TABLE 7 entries
+      1 -> None
+      2 -> 64301
+      3 -> 643
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[518] TABLE 2 entries
+      1 -> None
+      2 -> 64301
+  kgc[519] TABLE 1 entries
+      220.0 -> 100
+  kgc[520] TABLE 7 entries
+      1 -> None
+      2 -> 643
+      3 -> 643
+      4 -> 6
+      5 -> 607
+      6 -> None
+      7 -> 601
+  kgc[521] TABLE 6 entries
+      1 -> None
+      2 -> 642
+      3 -> 642
+      4 -> 6
+      5 -> None
+      6 -> 606
+  kgc[522] TABLE 1 entries
+      80.0 -> 1
+  kgc[523] TABLE 7 entries
+      1 -> None
+      2 -> 641
+      3 -> 641
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[524] TABLE 1 entries
+      8.0 -> 70
+  kgc[525] TABLE 7 entries
+      1 -> None
+      2 -> 625
+      3 -> 625
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[526] TABLE 1 entries
+      18.0 -> 1
+  kgc[527] TABLE 7 entries
+      1 -> None
+      2 -> 62401
+      3 -> 624
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[528] TABLE 2 entries
+      1 -> None
+      2 -> 62401
+  kgc[529] TABLE 6 entries
+      1 -> None
+      2 -> 624
+      3 -> 624
+      4 -> 6
+      5 -> 602
+      6 -> 605
+  kgc[530] TABLE 5 entries
+      1 -> None
+      2 -> 623
+      3 -> 623
+      4 -> 6
+      5 -> 601
+  kgc[531] TABLE 6 entries
+      1 -> None
+      2 -> 622
+      3 -> 622
+      4 -> 6
+      5 -> None
+      6 -> 604
+  kgc[532] TABLE 1 entries
+      14.0 -> 70
+  kgc[533] TABLE 7 entries
+      1 -> None
+      2 -> 621
+      3 -> 621
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[534] TABLE 2 entries
+      220.0 -> 50
+      8.0 -> 70
+  kgc[535] TABLE 7 entries
+      1 -> None
+      2 -> 609
+      3 -> 609
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 607
+  kgc[536] TABLE 5 entries
+      1 -> None
+      2 -> 608
+      3 -> 608
+      4 -> 6
+      5 -> 606
+  kgc[537] TABLE 6 entries
+      1 -> None
+      2 -> 607
+      3 -> 607
+      4 -> 6
+      5 -> 605
+      6 -> 607
+  kgc[538] TABLE 1 entries
+      70.0 -> 50
+  kgc[539] TABLE 7 entries
+      1 -> None
+      2 -> 60601
+      3 -> 606
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 603
+  kgc[540] TABLE 2 entries
+      1 -> None
+      2 -> 60601
+  kgc[541] TABLE 1 entries
+      54.0 -> 2
+  kgc[542] TABLE 7 entries
+      1 -> None
+      2 -> 606
+      3 -> 606
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 602
+  kgc[543] TABLE 1 entries
+      220.0 -> 25
+  kgc[544] TABLE 7 entries
+      1 -> None
+      2 -> 60501
+      3 -> 605
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 603
+  kgc[545] TABLE 2 entries
+      1 -> None
+      2 -> 60501
+  kgc[546] TABLE 1 entries
+      54.0 -> 2
+  kgc[547] TABLE 7 entries
+      1 -> None
+      2 -> 605
+      3 -> 605
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 602
+  kgc[548] TABLE 6 entries
+      1 -> None
+      2 -> 60401
+      3 -> 604
+      4 -> 6
+      5 -> None
+      6 -> 603
+  kgc[549] TABLE 2 entries
+      1 -> None
+      2 -> 60401
+  kgc[550] TABLE 6 entries
+      1 -> None
+      2 -> 604
+      3 -> 604
+      4 -> 6
+      5 -> 603
+      6 -> 602
+  kgc[551] TABLE 1 entries
+      220.0 -> 30
+  kgc[552] TABLE 7 entries
+      1 -> None
+      2 -> 60301
+      3 -> 603
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[553] TABLE 2 entries
+      1 -> None
+      2 -> 60301
+  kgc[554] TABLE 2 entries
+      220.0 -> 30
+      70.0 -> 50
+  kgc[555] TABLE 7 entries
+      1 -> None
+      2 -> 603
+      3 -> 603
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[556] TABLE 1 entries
+      220.0 -> -15
+  kgc[557] TABLE 7 entries
+      1 -> None
+      2 -> 60201
+      3 -> 602
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[558] TABLE 2 entries
+      1 -> None
+      2 -> 60201
+  kgc[559] TABLE 2 entries
+      220.0 -> -15
+      53.0 -> 1
+  kgc[560] TABLE 7 entries
+      1 -> None
+      2 -> 602
+      3 -> 602
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[561] TABLE 1 entries
+      220.0 -> 50
+  kgc[562] TABLE 7 entries
+      1 -> None
+      2 -> 60101
+      3 -> 601
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 601
+  kgc[563] TABLE 2 entries
+      1 -> None
+      2 -> 60101
+  kgc[564] TABLE 1 entries
+      220.0 -> 50
+  kgc[565] TABLE 7 entries
+      1 -> None
+      2 -> 601
+      3 -> 601
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[566] TABLE 1 entries
+      210.0 -> 35
+  kgc[567] TABLE 7 entries
+      1 -> None
+      2 -> 573
+      3 -> 573
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[568] TABLE 1 entries
+      82.0 -> 50
+  kgc[569] TABLE 7 entries
+      1 -> None
+      2 -> 57101
+      3 -> 571
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[570] TABLE 2 entries
+      1 -> None
+      2 -> 57101
+  kgc[571] TABLE 7 entries
+      1 -> None
+      2 -> 571
+      3 -> 571
+      4 -> 5
+      5 -> 10000
+      6 -> None
+      7 -> 5
+  kgc[572] TABLE 4 entries
+      1 -> None
+      2 -> 1.5
+      3 -> 1
+      4 -> 30
+  kgc[573] TABLE 7 entries
+      1 -> None
+      2 -> 544
+      3 -> 544
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[574] TABLE 7 entries
+      1 -> None
+      2 -> 543
+      3 -> 543
+      4 -> 5
+      5 -> 504
+      6 -> None
+      7 -> 5
+  kgc[575] TABLE 7 entries
+      1 -> None
+      2 -> 542
+      3 -> 542
+      4 -> 5
+      5 -> None
+      6 -> 502
+      7 -> 5
+  kgc[576] TABLE 1 entries
+      54.0 -> 1
+  kgc[577] TABLE 7 entries
+      1 -> None
+      2 -> 541
+      3 -> 541
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[578] TABLE 1 entries
+      220.0 -> 100
+  kgc[579] TABLE 1 entries
+      406.0 -> 0.1
+  kgc[580] TABLE 7 entries
+      1 -> None
+      2 -> 526
+      3 -> 526
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[581] TABLE 1 entries
+      97.0 -> -10
+  kgc[582] TABLE 7 entries
+      1 -> None
+      2 -> 525
+      3 -> 525
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[583] TABLE 7 entries
+      1 -> None
+      2 -> 524
+      3 -> 524
+      4 -> 5
+      5 -> 503
+      6 -> None
+      7 -> 5
+  kgc[584] TABLE 7 entries
+      1 -> None
+      2 -> 523
+      3 -> 523
+      4 -> 5
+      5 -> None
+      6 -> 501
+      7 -> 5
+  kgc[585] TABLE 1 entries
+      103.0 -> 50
+  kgc[586] TABLE 7 entries
+      1 -> None
+      2 -> 52201
+      3 -> 522
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[587] TABLE 1 entries
+      6.0 -> -30
+  kgc[588] TABLE 7 entries
+      1 -> None
+      2 -> 522
+      3 -> 522
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[589] TABLE 5 entries
+      1 -> None
+      2 -> 512
+      3 -> 512
+      4 -> 5
+      5 -> 508
+  kgc[590] TABLE 7 entries
+      1 -> None
+      2 -> 511
+      3 -> 511
+      4 -> 5
+      5 -> 507
+      6 -> 504
+      7 -> 5
+  kgc[591] TABLE 7 entries
+      1 -> None
+      2 -> 510
+      3 -> 510
+      4 -> 5
+      5 -> 506
+      6 -> 505
+      7 -> 5
+  kgc[592] TABLE 7 entries
+      1 -> None
+      2 -> 509
+      3 -> 509
+      4 -> 5
+      5 -> 505
+      6 -> None
+      7 -> 5
+  kgc[593] TABLE 2 entries
+      24.0 -> 5
+      57.0 -> 5
+  kgc[594] TABLE 7 entries
+      1 -> None
+      2 -> 508
+      3 -> 508
+      4 -> 5
+      5 -> None
+      6 -> 503
+      7 -> 5
+  kgc[595] TABLE 1 entries
+      14.0 -> 22
+  kgc[596] TABLE 7 entries
+      1 -> None
+      2 -> 50702
+      3 -> 507
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 501
+  kgc[597] TABLE 1 entries
+      14.0 -> 22
+  kgc[598] TABLE 7 entries
+      1 -> None
+      2 -> 50701
+      3 -> 507
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 502
+  kgc[599] TABLE 1 entries
+      14.0 -> 22
+  kgc[600] TABLE 7 entries
+      1 -> None
+      2 -> 507
+      3 -> 507
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[601] TABLE 4 entries
+      1 -> None
+      2 -> 0.3
+      3 -> 1
+      4 -> 2.5
+  kgc[602] TABLE 7 entries
+      1 -> None
+      2 -> 506
+      3 -> 506
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[603] TABLE 4 entries
+      1 -> None
+      2 -> 0.3
+      3 -> 1
+      4 -> 5
+  kgc[604] TABLE 7 entries
+      1 -> None
+      2 -> 505
+      3 -> 505
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[605] TABLE 1 entries
+      82.0 -> 30
+  kgc[606] TABLE 7 entries
+      1 -> None
+      2 -> 503
+      3 -> 503
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[607] TABLE 2 entries
+      220.0 -> 30
+      76.0 -> 1
+  kgc[608] TABLE 7 entries
+      1 -> None
+      2 -> 502
+      3 -> 502
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[609] TABLE 1 entries
+      220.0 -> 50
+  kgc[610] TABLE 7 entries
+      1 -> None
+      2 -> 501
+      3 -> 501
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[611] TABLE 1 entries
+      210.0 -> 50
+  kgc[612] TABLE 7 entries
+      1 -> None
+      2 -> 473
+      3 -> 473
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[613] TABLE 1 entries
+      14.0 -> 50
+  kgc[614] TABLE 7 entries
+      1 -> None
+      2 -> 47101
+      3 -> 471
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[615] TABLE 2 entries
+      1 -> None
+      2 -> 47101
+  kgc[616] TABLE 7 entries
+      1 -> None
+      2 -> 471
+      3 -> 471
+      4 -> 4
+      5 -> 10000
+      6 -> None
+      7 -> 4
+  kgc[617] TABLE 4 entries
+      1 -> None
+      2 -> 462
+      3 -> 462
+      4 -> 4
+  kgc[618] TABLE 1 entries
+      1.0 -> 1
+  kgc[619] TABLE 7 entries
+      1 -> None
+      2 -> 461
+      3 -> 461
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[620] TABLE 6 entries
+      1 -> None
+      2 -> 44401
+      3 -> 444
+      4 -> 4
+      5 -> None
+      6 -> 414
+  kgc[621] TABLE 6 entries
+      1 -> None
+      2 -> 444
+      3 -> 444
+      4 -> 4
+      5 -> 409
+      6 -> 413
+  kgc[622] TABLE 4 entries
+      1 -> None
+      2 -> 0.3
+      3 -> 1
+      4 -> 50
+  kgc[623] TABLE 7 entries
+      1 -> None
+      2 -> 44301
+      3 -> 443
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 402
+  kgc[624] TABLE 2 entries
+      1 -> None
+      2 -> 44301
+  kgc[625] TABLE 4 entries
+      1 -> None
+      2 -> 0.3
+      3 -> 1
+      4 -> 50
+  kgc[626] TABLE 7 entries
+      1 -> None
+      2 -> 443
+      3 -> 443
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[627] TABLE 7 entries
+      1 -> None
+      2 -> 44201
+      3 -> 442
+      4 -> 4
+      5 -> None
+      6 -> 409
+      7 -> 408
+  kgc[628] TABLE 2 entries
+      1 -> None
+      2 -> 44201
+  kgc[629] TABLE 7 entries
+      1 -> None
+      2 -> 442
+      3 -> 442
+      4 -> 4
+      5 -> None
+      6 -> 408
+      7 -> 4
+  kgc[630] TABLE 7 entries
+      1 -> None
+      2 -> 44101
+      3 -> 441
+      4 -> 4
+      5 -> None
+      6 -> 407
+      7 -> 406
+  kgc[631] TABLE 2 entries
+      1 -> None
+      2 -> 44101
+  kgc[632] TABLE 7 entries
+      1 -> None
+      2 -> 441
+      3 -> 441
+      4 -> 4
+      5 -> None
+      6 -> 406
+      7 -> 4
+  kgc[633] TABLE 6 entries
+      1 -> None
+      2 -> 426
+      3 -> 426
+      4 -> 4
+      5 -> None
+      6 -> 412
+  kgc[634] TABLE 7 entries
+      1 -> None
+      2 -> 425
+      3 -> 425
+      4 -> 4
+      5 -> 406
+      6 -> 404
+      7 -> 4
+  kgc[635] TABLE 6 entries
+      1 -> None
+      2 -> 424
+      3 -> 424
+      4 -> 4
+      5 -> None
+      6 -> 411
+  kgc[636] TABLE 1 entries
+      103.0 -> 30
+  kgc[637] TABLE 7 entries
+      1 -> None
+      2 -> 422
+      3 -> 422
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[638] TABLE 7 entries
+      1 -> None
+      2 -> 421
+      3 -> 421
+      4 -> 4
+      5 -> 404
+      6 -> None
+      7 -> 4
+  kgc[639] TABLE 6 entries
+      1 -> None
+      2 -> 410
+      3 -> 410
+      4 -> 4
+      5 -> 408
+      6 -> 412
+  kgc[640] TABLE 7 entries
+      1 -> None
+      2 -> 409
+      3 -> 409
+      4 -> 4
+      5 -> 405
+      6 -> None
+      7 -> 4
+  kgc[641] TABLE 1 entries
+      81.0 -> 100
+  kgc[642] TABLE 7 entries
+      1 -> None
+      2 -> 408
+      3 -> 408
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[643] TABLE 1 entries
+      15.0 -> 1.5
+  kgc[644] TABLE 7 entries
+      1 -> None
+      2 -> 407
+      3 -> 407
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[645] TABLE 1 entries
+      220.0 -> 100
+  kgc[646] TABLE 1 entries
+      15.0 -> 1.5
+  kgc[647] TABLE 7 entries
+      1 -> None
+      2 -> 406
+      3 -> 406
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 402
+  kgc[648] TABLE 1 entries
+      54.0 -> 4
+  kgc[649] TABLE 7 entries
+      1 -> None
+      2 -> 405
+      3 -> 405
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 402
+  kgc[650] TABLE 7 entries
+      1 -> None
+      2 -> 404
+      3 -> 404
+      4 -> 4
+      5 -> 402
+      6 -> 402
+      7 -> 4
+  kgc[651] TABLE 1 entries
+      220.0 -> 50
+  kgc[652] TABLE 7 entries
+      1 -> None
+      2 -> 403
+      3 -> 403
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[653] TABLE 2 entries
+      220.0 -> 30
+      14.0 -> 30
+  kgc[654] TABLE 7 entries
+      1 -> None
+      2 -> 402
+      3 -> 402
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[655] TABLE 2 entries
+      220.0 -> -15
+      53.0 -> 1
+  kgc[656] TABLE 7 entries
+      1 -> None
+      2 -> 401
+      3 -> 401
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[657] TABLE 1 entries
+      210.0 -> 50
+  kgc[658] TABLE 7 entries
+      1 -> None
+      2 -> 374
+      3 -> 374
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[659] TABLE 1 entries
+      54.0 -> 3
+  kgc[660] TABLE 7 entries
+      1 -> None
+      2 -> 372
+      3 -> 372
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[661] TABLE 1 entries
+      14.0 -> 30
+  kgc[662] TABLE 7 entries
+      1 -> None
+      2 -> 37101
+      3 -> 371
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[663] TABLE 2 entries
+      1 -> None
+      2 -> 37101
+  kgc[664] TABLE 7 entries
+      1 -> None
+      2 -> 371
+      3 -> 371
+      4 -> 3
+      5 -> 10000
+      6 -> None
+      7 -> 3
+  kgc[665] TABLE 7 entries
+      1 -> None
+      2 -> 36301
+      3 -> 363
+      4 -> 3
+      5 -> 306
+      6 -> 304
+      7 -> 301
+  kgc[666] TABLE 2 entries
+      1 -> None
+      2 -> 36301
+  kgc[667] TABLE 7 entries
+      1 -> None
+      2 -> 363
+      3 -> 363
+      4 -> 3
+      5 -> 306
+      6 -> 304
+      7 -> 3
+  kgc[668] TABLE 1 entries
+      31304.0 -> 1
+  kgc[669] TABLE 7 entries
+      1 -> None
+      2 -> 36101
+      3 -> 361
+      4 -> 3
+      5 -> None
+      6 -> 308
+      7 -> 301
+  kgc[670] TABLE 2 entries
+      1 -> None
+      2 -> 36101
+  kgc[671] TABLE 1 entries
+      31304.0 -> 1
+  kgc[672] TABLE 7 entries
+      1 -> None
+      2 -> 361
+      3 -> 361
+      4 -> 3
+      5 -> None
+      6 -> 308
+      7 -> 3
+  kgc[673] TABLE 1 entries
+      315.0 -> 50
+  kgc[674] TABLE 7 entries
+      1 -> None
+      2 -> 34501
+      3 -> 345
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[675] TABLE 1 entries
+      1300.0 -> 9999
+  kgc[676] TABLE 7 entries
+      1 -> None
+      2 -> 345
+      3 -> 345
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[677] TABLE 7 entries
+      1 -> None
+      2 -> 344
+      3 -> 344
+      4 -> 3
+      5 -> 304
+      6 -> 309
+      7 -> 3
+  kgc[678] TABLE 6 entries
+      1 -> None
+      2 -> 343
+      3 -> 343
+      4 -> 3
+      5 -> None
+      6 -> 310
+  kgc[679] TABLE 3 entries
+      1 -> None
+      2 -> 34201
+      3 -> 34202
+  kgc[680] TABLE 6 entries
+      1 -> None
+      2 -> 342
+      3 -> 342
+      4 -> 3
+      5 -> None
+      6 -> 311
+  kgc[681] TABLE 7 entries
+      1 -> None
+      2 -> 326
+      3 -> 326
+      4 -> 3
+      5 -> 303
+      6 -> 308
+      7 -> 3
+  kgc[682] TABLE 1 entries
+      220.0 -> 200
+  kgc[683] TABLE 7 entries
+      1 -> None
+      2 -> 32501
+      3 -> 325
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 304
+  kgc[684] TABLE 2 entries
+      1 -> None
+      2 -> 32501
+  kgc[685] TABLE 1 entries
+      220.0 -> 200
+  kgc[686] TABLE 7 entries
+      1 -> None
+      2 -> 325
+      3 -> 325
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[687] TABLE 7 entries
+      1 -> None
+      2 -> 324
+      3 -> 324
+      4 -> 3
+      5 -> None
+      6 -> 303
+      7 -> 301
+  kgc[688] TABLE 7 entries
+      1 -> None
+      2 -> 323
+      3 -> 323
+      4 -> 3
+      5 -> None
+      6 -> 305
+      7 -> 301
+  kgc[689] TABLE 1 entries
+      54.0 -> 2
+  kgc[690] TABLE 7 entries
+      1 -> None
+      2 -> 321
+      3 -> 321
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[691] TABLE 6 entries
+      1 -> None
+      2 -> 312
+      3 -> 312
+      4 -> 3
+      5 -> None
+      6 -> 312
+  kgc[692] TABLE 1 entries
+      31304.0 -> 5
+  kgc[693] TABLE 7 entries
+      1 -> None
+      2 -> 31101
+      3 -> 311
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[694] TABLE 2 entries
+      1 -> None
+      2 -> 31101
+  kgc[695] TABLE 1 entries
+      31304.0 -> 5
+  kgc[696] TABLE 7 entries
+      1 -> None
+      2 -> 311
+      3 -> 311
+      4 -> 3
+      5 -> None
+      6 -> 308
+      7 -> 3
+  kgc[697] TABLE 7 entries
+      1 -> None
+      2 -> 310
+      3 -> 310
+      4 -> 3
+      5 -> 302
+      6 -> 304
+      7 -> 304
+  kgc[698] TABLE 1 entries
+      54.0 -> 3
+  kgc[699] TABLE 7 entries
+      1 -> None
+      2 -> 309
+      3 -> 309
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 304
+  kgc[700] TABLE 1 entries
+      54.0 -> 2
+  kgc[701] TABLE 7 entries
+      1 -> None
+      2 -> 30801
+      3 -> 308
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 304
+  kgc[702] TABLE 6 entries
+      1 -> None
+      2 -> 308
+      3 -> 308
+      4 -> 3
+      5 -> 305
+      6 -> 304
+  kgc[703] TABLE 1 entries
+      14.0 -> 30
+  kgc[704] TABLE 7 entries
+      1 -> None
+      2 -> 307
+      3 -> 307
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[705] TABLE 1 entries
+      220.0 -> 100
+  kgc[706] TABLE 7 entries
+      1 -> None
+      2 -> 306
+      3 -> 306
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 308
+  kgc[707] TABLE 7 entries
+      1 -> None
+      2 -> 305
+      3 -> 305
+      4 -> 3
+      5 -> 301
+      6 -> 302
+      7 -> 301
+  kgc[708] TABLE 1 entries
+      220.0 -> 50
+  kgc[709] TABLE 7 entries
+      1 -> None
+      2 -> 30301
+      3 -> 303
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[710] TABLE 2 entries
+      1 -> None
+      2 -> 30301
+  kgc[711] TABLE 1 entries
+      220.0 -> 50
+  kgc[712] TABLE 7 entries
+      1 -> None
+      2 -> 303
+      3 -> 303
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[713] TABLE 1 entries
+      220.0 -> -15
+  kgc[714] TABLE 7 entries
+      1 -> None
+      2 -> 30201
+      3 -> 302
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 301
+  kgc[715] TABLE 2 entries
+      1 -> None
+      2 -> 30201
+  kgc[716] TABLE 2 entries
+      54.0 -> 1
+      220.0 -> -15
+  kgc[717] TABLE 7 entries
+      1 -> None
+      2 -> 302
+      3 -> 302
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[718] TABLE 7 entries
+      1 -> None
+      2 -> 301
+      3 -> 301
+      4 -> 3
+      5 -> None
+      6 -> 301
+      7 -> 3
+  kgc[719] TABLE 1 entries
+      210.0 -> 50
+  kgc[720] TABLE 7 entries
+      1 -> None
+      2 -> 273
+      3 -> 273
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[721] TABLE 1 entries
+      14.0 -> 50
+  kgc[722] TABLE 7 entries
+      1 -> None
+      2 -> 27101
+      3 -> 271
+      4 -> 2
+      5 -> 204
+      6 -> None
+      7 -> 2
+  kgc[723] TABLE 2 entries
+      1 -> None
+      2 -> 27101
+  kgc[724] TABLE 7 entries
+      1 -> None
+      2 -> 271
+      3 -> 271
+      4 -> 2
+      5 -> 10000
+      6 -> None
+      7 -> 2
+  kgc[725] TABLE 7 entries
+      1 -> None
+      2 -> 261
+      3 -> 261
+      4 -> 2
+      5 -> None
+      6 -> 205
+      7 -> 2
+  kgc[726] TABLE 5 entries
+      1 -> None
+      2 -> 244
+      3 -> 244
+      4 -> 2
+      5 -> 206
+  kgc[727] TABLE 7 entries
+      1 -> None
+      2 -> 243
+      3 -> 243
+      4 -> 2
+      5 -> None
+      6 -> 204
+      7 -> 2
+  kgc[728] TABLE 7 entries
+      1 -> None
+      2 -> 242
+      3 -> 242
+      4 -> 2
+      5 -> 202
+      6 -> 203
+      7 -> 2
+  kgc[729] TABLE 1 entries
+      15.0 -> 1.5
+  kgc[730] TABLE 7 entries
+      1 -> None
+      2 -> 241
+      3 -> 241
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[731] TABLE 7 entries
+      1 -> None
+      2 -> 227
+      3 -> 227
+      4 -> 2
+      5 -> None
+      6 -> 206
+      7 -> 2
+  kgc[732] TABLE 1 entries
+      60.0 -> 100
+  kgc[733] TABLE 7 entries
+      1 -> None
+      2 -> 22604
+      3 -> 226
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 205
+  kgc[734] TABLE 1 entries
+      60.0 -> 100
+  kgc[735] TABLE 7 entries
+      1 -> None
+      2 -> 22603
+      3 -> 226
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 202
+  kgc[736] TABLE 1 entries
+      60.0 -> 100
+  kgc[737] TABLE 7 entries
+      1 -> None
+      2 -> 22602
+      3 -> 226
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 201
+  kgc[738] TABLE 1 entries
+      60.0 -> 100
+  kgc[739] TABLE 7 entries
+      1 -> None
+      2 -> 22601
+      3 -> 226
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[740] TABLE 4 entries
+      1 -> None
+      2 -> 22601
+      3 -> 22602
+      4 -> 22603
+  kgc[741] TABLE 7 entries
+      1 -> None
+      2 -> 226
+      3 -> 226
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[742] TABLE 1 entries
+      103.0 -> 20
+  kgc[743] TABLE 7 entries
+      1 -> None
+      2 -> 22501
+      3 -> 225
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 0
+  kgc[744] TABLE 1 entries
+      82.0 -> 100
+  kgc[745] TABLE 7 entries
+      1 -> None
+      2 -> 225
+      3 -> 225
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[746] TABLE 7 entries
+      1 -> None
+      2 -> 222
+      3 -> 222
+      4 -> 2
+      5 -> 203
+      6 -> None
+      7 -> 2
+  kgc[747] TABLE 2 entries
+      220.0 -> 60
+      14.0 -> 100
+  kgc[748] TABLE 7 entries
+      1 -> None
+      2 -> 221
+      3 -> 221
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[749] TABLE 1 entries
+      54.0 -> 1
+  kgc[750] TABLE 7 entries
+      1 -> None
+      2 -> 211
+      3 -> 211
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 202
+  kgc[751] TABLE 7 entries
+      1 -> None
+      2 -> 210
+      3 -> 210
+      4 -> 2
+      5 -> 201
+      6 -> 202
+      7 -> 2
+  kgc[752] TABLE 1 entries
+      61.0 -> 1
+  kgc[753] TABLE 7 entries
+      1 -> None
+      2 -> 209
+      3 -> 209
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 201
+  kgc[754] TABLE 7 entries
+      1 -> None
+      2 -> 207
+      3 -> 207
+      4 -> 2
+      5 -> 205
+      6 -> 201
+      7 -> 2
+  kgc[755] TABLE 1 entries
+      61.0 -> 1
+  kgc[756] TABLE 7 entries
+      1 -> None
+      2 -> 206
+      3 -> 206
+      4 -> 2
+      5 -> 204
+      6 -> None
+      7 -> 2
+  kgc[757] TABLE 1 entries
+      11.0 -> 5
+  kgc[758] TABLE 7 entries
+      1 -> None
+      2 -> 204
+      3 -> 204
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 202
+  kgc[759] TABLE 1 entries
+      1.0 -> 5
+  kgc[760] TABLE 7 entries
+      1 -> None
+      2 -> 203
+      3 -> 203
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 201
+  kgc[761] TABLE 1 entries
+      82.0 -> 50
+  kgc[762] TABLE 7 entries
+      1 -> None
+      2 -> 202
+      3 -> 202
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[763] TABLE 1 entries
+      220.0 -> 50
+  kgc[764] TABLE 7 entries
+      1 -> None
+      2 -> 201
+      3 -> 201
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[765] TABLE 1 entries
+      601.0 -> 3
+  kgc[766] TABLE 7 entries
+      1 -> None
+      2 -> 193
+      3 -> 193
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[767] TABLE 2 entries
+      12.0 -> 50
+      103.0 -> 100
+  kgc[768] TABLE 7 entries
+      1 -> None
+      2 -> 192
+      3 -> 192
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 199
+  kgc[769] TABLE 1 entries
+      601.0 -> 3
+  kgc[770] TABLE 7 entries
+      1 -> None
+      2 -> 191
+      3 -> 191
+      4 -> 1
+      5 -> None
+      6 -> 199
+      7 -> -1
+  kgc[771] TABLE 4 entries
+      1 -> None
+      2 -> 1
+      3 -> 3
+      4 -> 151
+  kgc[772] TABLE 12 entries
+      1 -> None
+      2 -> 161
+      3 -> 161
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[773] TABLE 1 entries
+      315.0 -> 50
+  kgc[774] TABLE 7 entries
+      1 -> None
+      2 -> 14603
+      3 -> 146
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> -1
+  kgc[775] TABLE 4 entries
+      1 -> None
+      2 -> 9999
+      3 -> 1
+      4 -> 15
+  kgc[776] TABLE 7 entries
+      1 -> None
+      2 -> 14602
+      3 -> 146
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+  kgc[777] TABLE 4 entries
+      1 -> None
+      2 -> 9999
+      3 -> 1
+      4 -> 15
+  kgc[778] TABLE 7 entries
+      1 -> None
+      2 -> 14601
+      3 -> 146
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+  kgc[779] TABLE 4 entries
+      1 -> None
+      2 -> 9999
+      3 -> 1
+      4 -> 15
+  kgc[780] TABLE 7 entries
+      1 -> None
+      2 -> 146
+      3 -> 146
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+  kgc[781] TABLE 6 entries
+      1 -> None
+      2 -> 145
+      3 -> 145
+      4 -> 1
+      5 -> 108
+      6 -> 108
+  kgc[782] TABLE 12 entries
+      1 -> None
+      2 -> 144
+      3 -> 144
+      4 -> 1
+      5 -> None
+      6 -> 105
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[783] TABLE 12 entries
+      1 -> None
+      2 -> 143
+      3 -> 143
+      4 -> 1
+      5 -> None
+      6 -> 103
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[784] TABLE 12 entries
+      1 -> None
+      2 -> 14201
+      3 -> 142
+      4 -> 1
+      5 -> None
+      6 -> 107
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[785] TABLE 2 entries
+      1 -> None
+      2 -> 14201
+  kgc[786] TABLE 12 entries
+      1 -> None
+      2 -> 142
+      3 -> 142
+      4 -> 1
+      5 -> 106
+      6 -> 106
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[787] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[788] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[789] TABLE 7 entries
+      1 -> None
+      2 -> 14104
+      3 -> 141
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+  kgc[790] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[791] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[792] TABLE 12 entries
+      1 -> None
+      2 -> 14102
+      3 -> 141
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[793] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[794] TABLE 4 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+      4 -> 10
+  kgc[795] TABLE 12 entries
+      1 -> None
+      2 -> 14101
+      3 -> 141
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[796] TABLE 12 entries
+      1 -> None
+      2 -> 141
+      3 -> 141
+      4 -> 1
+      5 -> None
+      6 -> 503
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[797] TABLE 1 entries
+      11.0 -> 5
+  kgc[798] TABLE 7 entries
+      1 -> None
+      2 -> 12702
+      3 -> 127
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+  kgc[799] TABLE 1 entries
+      11.0 -> 5
+  kgc[800] TABLE 7 entries
+      1 -> None
+      2 -> 12701
+      3 -> 127
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+  kgc[801] TABLE 1 entries
+      11.0 -> 5
+  kgc[802] TABLE 7 entries
+      1 -> None
+      2 -> 127
+      3 -> 127
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+  kgc[803] TABLE 1 entries
+      304.0 -> 2
+  kgc[804] TABLE 12 entries
+      1 -> None
+      2 -> 12601
+      3 -> 126
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[805] TABLE 1 entries
+      304.0 -> 2
+  kgc[806] TABLE 12 entries
+      1 -> None
+      2 -> 126
+      3 -> 126
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[807] TABLE 1 entries
+      80.0 -> 2
+  kgc[808] TABLE 12 entries
+      1 -> None
+      2 -> 12502
+      3 -> 125
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[809] TABLE 1 entries
+      80.0 -> 2
+  kgc[810] TABLE 12 entries
+      1 -> None
+      2 -> 12501
+      3 -> 125
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[811] = '_429'
+  kgc[812] TABLE 1 entries
+      80.0 -> 2
+  kgc[813] TABLE 12 entries
+      1 -> None
+      2 -> 125
+      3 -> 125
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[814] TABLE 2 entries
+      1 -> None
+      2 -> 12301
+  kgc[815] TABLE 2 entries
+      12.0 -> 50
+      103.0 -> 100
+  kgc[816] TABLE 12 entries
+      1 -> None
+      2 -> 123
+      3 -> 123
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[817] TABLE 1 entries
+      220.0 -> 100
+  kgc[818] TABLE 1 entries
+      402.0 -> 0.1
+  kgc[819] TABLE 12 entries
+      1 -> None
+      2 -> 12201
+      3 -> 122
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[820] TABLE 2 entries
+      1 -> None
+      2 -> 12201
+  kgc[821] TABLE 1 entries
+      220.0 -> 100
+  kgc[822] TABLE 1 entries
+      401.0 -> 0.1
+  kgc[823] TABLE 12 entries
+      1 -> None
+      2 -> 122
+      3 -> 122
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[824] TABLE 2 entries
+      1 -> None
+      2 -> 12101
+  kgc[825] TABLE 1 entries
+      220.0 -> 200
+  kgc[826] TABLE 12 entries
+      1 -> None
+      2 -> 121
+      3 -> 121
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[827] TABLE 2 entries
+      220.0 -> 60
+      262.0 -> 10
+  kgc[828] TABLE 12 entries
+      1 -> None
+      2 -> 111
+      3 -> 111
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 102
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[829] TABLE 1 entries
+      14.0 -> 50
+  kgc[830] TABLE 12 entries
+      1 -> None
+      2 -> 110
+      3 -> 110
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 102
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[831] TABLE 12 entries
+      1 -> None
+      2 -> 109
+      3 -> 109
+      4 -> 1
+      5 -> None
+      6 -> 102
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[832] TABLE 2 entries
+      1 -> None
+      2 -> 10801
+  kgc[833] TABLE 12 entries
+      1 -> None
+      2 -> 108
+      3 -> 108
+      4 -> 1
+      5 -> None
+      6 -> 198
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[834] TABLE 1 entries
+      54.0 -> 1
+  kgc[835] TABLE 12 entries
+      1 -> None
+      2 -> 10701
+      3 -> 107
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[836] TABLE 2 entries
+      1 -> None
+      2 -> 10701
+  kgc[837] TABLE 1 entries
+      54.0 -> 1
+  kgc[838] TABLE 12 entries
+      1 -> None
+      2 -> 107
+      3 -> 107
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[839] TABLE 1 entries
+      68.0 -> 100
+  kgc[840] TABLE 12 entries
+      1 -> None
+      2 -> 106
+      3 -> 106
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[841] TABLE 12 entries
+      1 -> None
+      2 -> 105
+      3 -> 105
+      4 -> 1
+      5 -> 101
+      6 -> None
+      7 -> None
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[842] TABLE 1 entries
+      80.0 -> 1
+  kgc[843] TABLE 12 entries
+      1 -> None
+      2 -> 10402
+      3 -> 104
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[844] TABLE 1 entries
+      80.0 -> 1
+  kgc[845] TABLE 12 entries
+      1 -> None
+      2 -> 10401
+      3 -> 104
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[846] TABLE 2 entries
+      1 -> None
+      2 -> 10401
+  kgc[847] TABLE 1 entries
+      80.0 -> 1
+  kgc[848] TABLE 12 entries
+      1 -> None
+      2 -> 104
+      3 -> 104
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[849] TABLE 1 entries
+      22.0 -> 100
+  kgc[850] TABLE 12 entries
+      1 -> None
+      2 -> 103
+      3 -> 103
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[851] TABLE 1 entries
+      220.0 -> 50
+  kgc[852] TABLE 12 entries
+      1 -> None
+      2 -> 10202
+      3 -> 102
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 198
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[853] TABLE 1 entries
+      220.0 -> 50
+  kgc[854] TABLE 12 entries
+      1 -> None
+      2 -> 10201
+      3 -> 102
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[855] TABLE 2 entries
+      1 -> None
+      2 -> 10201
+  kgc[856] TABLE 1 entries
+      220.0 -> 50
+  kgc[857] TABLE 12 entries
+      1 -> None
+      2 -> 102
+      3 -> 102
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[858] TABLE 2 entries
+      54.0 -> 1
+      220.0 -> -15
+  kgc[859] TABLE 12 entries
+      1 -> None
+      2 -> 10101
+      3 -> 101
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 101
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[860] TABLE 2 entries
+      1 -> None
+      2 -> 10101
+  kgc[861] TABLE 2 entries
+      54.0 -> 1
+      220.0 -> -15
+  kgc[862] TABLE 12 entries
+      1 -> None
+      2 -> 101
+      3 -> 101
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+      8 -> None
+      9 -> None
+      10 -> None
+      11 -> None
+      12 -> 1
+  kgc[863] TABLE 3 entries
+      1 -> None
+      2 -> 100
+      3 -> 100
+  kgc[864] TABLE 7 entries
+      1 -> None
+      2 -> 13
+      3 -> 13
+      4 -> 13
+      5 -> None
+      6 -> None
+      7 -> 13
+  kgc[865] TABLE 7 entries
+      1 -> None
+      2 -> 12
+      3 -> 12
+      4 -> 12
+      5 -> None
+      6 -> None
+      7 -> 12
+  kgc[866] TABLE 7 entries
+      1 -> None
+      2 -> 11
+      3 -> 11
+      4 -> 11
+      5 -> None
+      6 -> None
+      7 -> 11
+  kgc[867] TABLE 7 entries
+      1 -> None
+      2 -> 10
+      3 -> 10
+      4 -> 10
+      5 -> None
+      6 -> None
+      7 -> 10
+  kgc[868] TABLE 7 entries
+      1 -> None
+      2 -> 9
+      3 -> 9
+      4 -> 9
+      5 -> None
+      6 -> None
+      7 -> 9
+  kgc[869] TABLE 7 entries
+      1 -> None
+      2 -> 8
+      3 -> 8
+      4 -> 8
+      5 -> None
+      6 -> None
+      7 -> 8
+  kgc[870] TABLE 7 entries
+      1 -> None
+      2 -> 7
+      3 -> 7
+      4 -> 7
+      5 -> None
+      6 -> None
+      7 -> 7
+  kgc[871] TABLE 7 entries
+      1 -> None
+      2 -> 6
+      3 -> 6
+      4 -> 6
+      5 -> None
+      6 -> None
+      7 -> 6
+  kgc[872] TABLE 7 entries
+      1 -> None
+      2 -> 5
+      3 -> 5
+      4 -> 5
+      5 -> None
+      6 -> None
+      7 -> 5
+  kgc[873] TABLE 7 entries
+      1 -> None
+      2 -> 4
+      3 -> 4
+      4 -> 4
+      5 -> None
+      6 -> None
+      7 -> 4
+  kgc[874] TABLE 7 entries
+      1 -> None
+      2 -> 3
+      3 -> 3
+      4 -> 3
+      5 -> None
+      6 -> None
+      7 -> 3
+  kgc[875] TABLE 7 entries
+      1 -> None
+      2 -> 2
+      3 -> 2
+      4 -> 2
+      5 -> None
+      6 -> None
+      7 -> 2
+  kgc[876] TABLE 7 entries
+      1 -> None
+      2 -> 1
+      3 -> 1
+      4 -> 1
+      5 -> None
+      6 -> None
+      7 -> 1
+  kgc[877] = 'getmetatable'
+  kgc[878] = 'setmetatable'
+  kgc[879] = 'rawget'
+  kgc[880] = 'tonumber'
+  kgc[881] = 'lc'
+  kgc[882] = 'duplicate_define'
+  kgc[883] = 'requireLua'
+  kn[0] = 34501
+  kn[1] = 36101
+  kn[2] = 36301
+  kn[3] = 37101
+  kn[4] = 44101
+  kn[5] = 44201
+  kn[6] = 44301
+  kn[7] = 44401
+  kn[8] = 47101
+  kn[9] = 50701
+  kn[10] = 50702
+  kn[11] = 52201
+  kn[12] = 57101
+  kn[13] = 60101
+  kn[14] = 60201
+  kn[15] = 60301
+  kn[16] = 60401
+  kn[17] = 60501
+  kn[18] = 60601
+  kn[19] = 62401
+  kn[20] = 64301
+  kn[21] = 66101
+  kn[22] = 66201
+  kn[23] = 66202
+  kn[24] = 66203
+  kn[25] = 66204
+  kn[26] = 67101
+  kn[27] = 70201
+  kn[28] = 70301
+  kn[29] = 70302
+  kn[30] = 72501
+  kn[31] = 72502
+  kn[32] = 72503
+  kn[33] = 77101
+  kn[34] = 77102
+  kn[35] = 81301
+  kn[36] = 84101
+  kn[37] = 92301
+  kn[38] = 92302
+  kn[39] = 92303
+  kn[40] = 92401
+  kn[41] = 92402
+  kn[42] = 92403
+  kn[43] = 94101
+  kn[44] = 94102
+  kn[45] = 94103
+  kn[46] = 94201
+  kn[47] = 94202
+  kn[48] = 94203
+  kn[49] = 94301
+  kn[50] = 97101
+  kn[51] = 100101
+  kn[52] = 100201
+  kn[53] = 100202
+  kn[54] = 100301
+  kn[55] = 100401
+  kn[56] = 100402
+  kn[57] = 100901
+  kn[58] = 102201
+  kn[59] = 102301
+  kn[60] = 102302
+  kn[61] = 102303
+  kn[62] = 102304
+  kn[63] = 120305
+  kn[64] = 104401
+  kn[65] = 104402
+  kn[66] = 104403
+  kn[67] = 104404
+  kn[68] = 107101
+  kn[69] = 110401
+  kn[70] = 110601
+  kn[71] = 114101
+  kn[72] = 114201
+  kn[73] = 117101
+  kn[74] = 120101
+  kn[75] = 120102
+  kn[76] = 120201
+  kn[77] = 120202
+  kn[78] = 120301
+  kn[79] = 120302
+  kn[80] = 120303
+  kn[81] = 124401
+  kn[82] = 124402
+  kn[83] = 126101
+  kn[84] = 126102
+  kn[85] = 126201
+  kn[86] = 126202
+  kn[87] = 127101
+  kn[88] = 130201
+  kn[89] = 130501
+  kn[90] = 130601
+  kn[91] = 130701
+  kn[92] = 130702
+  kn[93] = 132101
+  kn[94] = 132201
+  kn[95] = 134101
+  kn[96] = 134401
+  kn[97] = 134402
+  kn[98] = 137101
+  kn[99] = 1000101
+  kn[100] = 1000401
+  kn[101] = 2080101
+  kn[102] = 2080102
+  kn[103] = 2090101
+  kn[104] = 2090201
+  kn[105] = 2090301
+  kn[106] = 2090401
+; framesize=20 params=0 uv=0 kgc=884 kn=107 bc=2248 children=4
+  [0001] GGET     r0 'requireLua'
+  [0002] KSTR     r2 'duplicate_define'
+  [0003] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0004] GGET     r1 'lc'
+  [0005] GGET     r2 'tonumber'
+  [0006] GGET     r3 'rawget'
+  [0007] GGET     r4 'setmetatable'
+  [0008] GGET     r5 'getmetatable'
+  [0009] TNEW     r6 18432
+  [0010] TDUP     r7 <table 7 entries> [tab 7]
+  [0011] TSETB    r7 r6 1
+  [0012] TDUP     r7 <table 7 entries> [tab 8]
+  [0013] TSETB    r7 r6 2
+  [0014] TDUP     r7 <table 7 entries> [tab 9]
+  [0015] TSETB    r7 r6 3
+  [0016] TDUP     r7 <table 7 entries> [tab 10]
+  [0017] TSETB    r7 r6 4
+  [0018] TDUP     r7 <table 7 entries> [tab 11]
+  [0019] TSETB    r7 r6 5
+  [0020] TDUP     r7 <table 7 entries> [tab 12]
+  [0021] TSETB    r7 r6 6
+  [0022] TDUP     r7 <table 7 entries> [tab 13]
+  [0023] TSETB    r7 r6 7
+  [0024] TDUP     r7 <table 7 entries> [tab 14]
+  [0025] TSETB    r7 r6 8
+  [0026] TDUP     r7 <table 7 entries> [tab 15]
+  [0027] TSETB    r7 r6 9
+  [0028] TDUP     r7 <table 7 entries> [tab 16]
+  [0029] TSETB    r7 r6 10
+  [0030] TDUP     r7 <table 7 entries> [tab 17]
+  [0031] TSETB    r7 r6 11
+  [0032] TDUP     r7 <table 7 entries> [tab 18]
+  [0033] TSETB    r7 r6 12
+  [0034] TDUP     r7 <table 7 entries> [tab 19]
+  [0035] TSETB    r7 r6 13
+  [0036] TDUP     r7 <table 3 entries> [tab 20]
+  [0037] TSETB    r7 r6 100
+  [0038] TDUP     r7 <table 12 entries> [tab 21]
+  [0039] TDUP     r8 <table 2 entries> [tab 22]
+  [0040] TSETB    r8 r7 8
+  [0041] TDUP     r8 <table 2 entries> [tab 23]
+  [0042] TSETB    r8 r7 10
+  [0043] TSETB    r7 r6 101
+  [0044] TDUP     r7 <table 12 entries> [tab 24]
+  [0045] TDUP     r8 <table 2 entries> [tab 25]
+  [0046] TSETB    r8 r7 8
+  [0047] KSHORT   r8 10101
+  [0048] TSETV    r7 r6 r8
+  [0049] TDUP     r7 <table 12 entries> [tab 26]
+  [0050] TDUP     r8 <table 1 entries> [tab 27]
+  [0051] TSETB    r8 r7 8
+  [0052] TDUP     r8 <table 2 entries> [tab 28]
+  [0053] TSETB    r8 r7 10
+  [0054] TSETB    r7 r6 102
+  [0055] TDUP     r7 <table 12 entries> [tab 29]
+  [0056] TDUP     r8 <table 1 entries> [tab 30]
+  [0057] TSETB    r8 r7 8
+  [0058] KSHORT   r8 10201
+  [0059] TSETV    r7 r6 r8
+  [0060] TDUP     r7 <table 12 entries> [tab 31]
+  [0061] TDUP     r8 <table 1 entries> [tab 32]
+  [0062] TSETB    r8 r7 8
+  [0063] KSHORT   r8 10202
+  [0064] TSETV    r7 r6 r8
+  [0065] TDUP     r7 <table 12 entries> [tab 33]
+  [0066] TDUP     r8 <table 1 entries> [tab 34]
+  [0067] TSETB    r8 r7 8
+  [0068] TSETB    r7 r6 103
+  [0069] TDUP     r7 <table 12 entries> [tab 35]
+  [0070] TDUP     r8 <table 1 entries> [tab 36]
+  [0071] TSETB    r8 r7 8
+  [0072] TDUP     r8 <table 2 entries> [tab 37]
+  [0073] TSETB    r8 r7 10
+  [0074] TSETB    r7 r6 104
+  [0075] TDUP     r7 <table 12 entries> [tab 38]
+  [0076] TDUP     r8 <table 1 entries> [tab 39]
+  [0077] TSETB    r8 r7 8
+  [0078] KSHORT   r8 10401
+  [0079] TSETV    r7 r6 r8
+  [0080] TDUP     r7 <table 12 entries> [tab 40]
+  [0081] TDUP     r8 <table 1 entries> [tab 41]
+  [0082] TSETB    r8 r7 8
+  [0083] KSHORT   r8 10402
+  [0084] TSETV    r7 r6 r8
+  [0085] TDUP     r7 <table 12 entries> [tab 42]
+  [0086] TSETB    r7 r6 105
+  [0087] TDUP     r7 <table 12 entries> [tab 43]
+  [0088] TDUP     r8 <table 1 entries> [tab 44]
+  [0089] TSETB    r8 r7 8
+  [0090] TSETB    r7 r6 106
+  [0091] TDUP     r7 <table 12 entries> [tab 45]
+  [0092] TDUP     r8 <table 1 entries> [tab 46]
+  [0093] TSETB    r8 r7 8
+  [0094] TDUP     r8 <table 2 entries> [tab 47]
+  [0095] TSETB    r8 r7 10
+  [0096] TSETB    r7 r6 107
+  [0097] TDUP     r7 <table 12 entries> [tab 48]
+  [0098] TDUP     r8 <table 1 entries> [tab 49]
+  [0099] TSETB    r8 r7 8
+  [0100] KSHORT   r8 10701
+  [0101] TSETV    r7 r6 r8
+  [0102] TDUP     r7 <table 12 entries> [tab 50]
+  [0103] TDUP     r8 <table 2 entries> [tab 51]
+  [0104] TSETB    r8 r7 10
+  [0105] TSETB    r7 r6 108
+  [0106] TDUP     r7 <table 12 entries> [tab 52]
+  [0107] TSETB    r7 r6 109
+  [0108] TDUP     r7 <table 12 entries> [tab 53]
+  [0109] TDUP     r8 <table 1 entries> [tab 54]
+  [0110] TSETB    r8 r7 8
+  [0111] TSETB    r7 r6 110
+  [0112] TDUP     r7 <table 12 entries> [tab 55]
+  [0113] TDUP     r8 <table 2 entries> [tab 56]
+  [0114] TSETB    r8 r7 8
+  [0115] TSETB    r7 r6 111
+  [0116] TDUP     r7 <table 12 entries> [tab 57]
+  [0117] TDUP     r8 <table 1 entries> [tab 58]
+  [0118] TSETB    r8 r7 8
+  [0119] TDUP     r8 <table 2 entries> [tab 59]
+  [0120] TSETB    r8 r7 10
+  [0121] TSETB    r7 r6 121
+  [0122] TDUP     r7 <table 12 entries> [tab 60]
+  [0123] TDUP     r8 <table 1 entries> [tab 61]
+  [0124] TSETB    r8 r7 7
+  [0125] TDUP     r8 <table 1 entries> [tab 62]
+  [0126] TSETB    r8 r7 8
+  [0127] TDUP     r8 <table 2 entries> [tab 63]
+  [0128] TSETB    r8 r7 10
+  [0129] TSETB    r7 r6 122
+  [0130] TDUP     r7 <table 12 entries> [tab 64]
+  [0131] TDUP     r8 <table 1 entries> [tab 65]
+  [0132] TSETB    r8 r7 7
+  [0133] TDUP     r8 <table 1 entries> [tab 66]
+  [0134] TSETB    r8 r7 8
+  [0135] KSHORT   r8 12201
+  [0136] TSETV    r7 r6 r8
+  [0137] TDUP     r7 <table 12 entries> [tab 67]
+  [0138] TDUP     r8 <table 2 entries> [tab 68]
+  [0139] TSETB    r8 r7 8
+  [0140] TDUP     r8 <table 2 entries> [tab 69]
+  [0141] TSETB    r8 r7 10
+  [0142] TSETB    r7 r6 123
+  [0143] TDUP     r7 <table 12 entries> [tab 70]
+  [0144] TDUP     r8 <table 1 entries> [tab 71]
+  [0145] TSETB    r8 r7 8
+  [0146] TGETS    r8 r0 '_429'
+  [0147] TSETB    r8 r7 10
+  [0148] TSETB    r7 r6 125
+  [0149] TDUP     r7 <table 12 entries> [tab 73]
+  [0150] TDUP     r8 <table 1 entries> [tab 74]
+  [0151] TSETB    r8 r7 8
+  [0152] KSHORT   r8 12501
+  [0153] TSETV    r7 r6 r8
+  [0154] TDUP     r7 <table 12 entries> [tab 75]
+  [0155] TDUP     r8 <table 1 entries> [tab 76]
+  [0156] TSETB    r8 r7 8
+  [0157] KSHORT   r8 12502
+  [0158] TSETV    r7 r6 r8
+  [0159] TDUP     r7 <table 12 entries> [tab 77]
+  [0160] TDUP     r8 <table 1 entries> [tab 78]
+  [0161] TSETB    r8 r7 8
+  [0162] TGETS    r8 r0 '_429'
+  [0163] TSETB    r8 r7 10
+  [0164] TSETB    r7 r6 126
+  [0165] TDUP     r7 <table 12 entries> [tab 79]
+  [0166] TDUP     r8 <table 1 entries> [tab 80]
+  [0167] TSETB    r8 r7 8
+  [0168] KSHORT   r8 12601
+  [0169] TSETV    r7 r6 r8
+  [0170] TDUP     r7 <table 7 entries> [tab 81]
+  [0171] TDUP     r8 <table 1 entries> [tab 82]
+  [0172] TSETB    r8 r7 7
+  [0173] TSETB    r7 r6 127
+  [0174] TDUP     r7 <table 7 entries> [tab 83]
+  [0175] TDUP     r8 <table 1 entries> [tab 84]
+  [0176] TSETB    r8 r7 7
+  [0177] KSHORT   r8 12701
+  [0178] TSETV    r7 r6 r8
+  [0179] TDUP     r7 <table 7 entries> [tab 85]
+  [0180] TDUP     r8 <table 1 entries> [tab 86]
+  [0181] TSETB    r8 r7 7
+  [0182] KSHORT   r8 12702
+  [0183] TSETV    r7 r6 r8
+  [0184] TDUP     r7 <table 12 entries> [tab 87]
+  [0185] TGETS    r8 r0 '_429'
+  [0186] TSETB    r8 r7 10
+  [0187] TSETB    r7 r6 141
+  [0188] TDUP     r7 <table 12 entries> [tab 88]
+  [0189] TNEW     r8 2048
+  [0190] TDUP     r9 <table 4 entries> [tab 89]
+  [0191] TSETB    r9 r8 24
+  [0192] TDUP     r9 <table 4 entries> [tab 90]
+  [0193] TSETB    r9 r8 57
+  [0194] TSETB    r8 r7 7
+  [0195] KSHORT   r8 14101
+  [0196] TSETV    r7 r6 r8
+  [0197] TDUP     r7 <table 12 entries> [tab 91]
+  [0198] TNEW     r8 2048
+  [0199] TDUP     r9 <table 4 entries> [tab 92]
+  [0200] TSETB    r9 r8 24
+  [0201] TDUP     r9 <table 4 entries> [tab 93]
+  [0202] TSETB    r9 r8 57
+  [0203] TSETB    r8 r7 7
+  [0204] KSHORT   r8 14102
+  [0205] TSETV    r7 r6 r8
+  [0206] TDUP     r7 <table 7 entries> [tab 94]
+  [0207] TNEW     r8 2048
+  [0208] TDUP     r9 <table 4 entries> [tab 95]
+  [0209] TSETB    r9 r8 24
+  [0210] TDUP     r9 <table 4 entries> [tab 96]
+  [0211] TSETB    r9 r8 57
+  [0212] TSETB    r8 r7 7
+  [0213] KSHORT   r8 14104
+  [0214] TSETV    r7 r6 r8
+  [0215] TDUP     r7 <table 12 entries> [tab 97]
+  [0216] TDUP     r8 <table 2 entries> [tab 98]
+  [0217] TSETB    r8 r7 10
+  [0218] TSETB    r7 r6 142
+  [0219] TDUP     r7 <table 12 entries> [tab 99]
+  [0220] KSHORT   r8 14201
+  [0221] TSETV    r7 r6 r8
+  [0222] TDUP     r7 <table 12 entries> [tab 100]
+  [0223] TSETB    r7 r6 143
+  [0224] TDUP     r7 <table 12 entries> [tab 101]
+  [0225] TSETB    r7 r6 144
+  [0226] TDUP     r7 <table 6 entries> [tab 102]
+  [0227] TSETB    r7 r6 145
+  [0228] TDUP     r7 <table 7 entries> [tab 103]
+  [0229] TNEW     r8 2048
+  [0230] TDUP     r9 <table 4 entries> [tab 104]
+  [0231] KSHORT   r10 1300
+  [0232] TSETV    r9 r8 r10
+  [0233] TSETB    r8 r7 7
+  [0234] TSETB    r7 r6 146
+  [0235] TDUP     r7 <table 7 entries> [tab 105]
+  [0236] TNEW     r8 2048
+  [0237] TDUP     r9 <table 4 entries> [tab 106]
+  [0238] KSHORT   r10 1300
+  [0239] TSETV    r9 r8 r10
+  [0240] TSETB    r8 r7 7
+  [0241] KSHORT   r8 14601
+  [0242] TSETV    r7 r6 r8
+  [0243] TDUP     r7 <table 7 entries> [tab 107]
+  [0244] TNEW     r8 2048
+  [0245] TDUP     r9 <table 4 entries> [tab 108]
+  [0246] KSHORT   r10 1300
+  [0247] TSETV    r9 r8 r10
+  [0248] TSETB    r8 r7 7
+  [0249] KSHORT   r8 14602
+  [0250] TSETV    r7 r6 r8
+  [0251] TDUP     r7 <table 7 entries> [tab 109]
+  [0252] TDUP     r8 <table 1 entries> [tab 110]
+  [0253] TSETB    r8 r7 8
+  [0254] KSHORT   r8 14603
+  [0255] TSETV    r7 r6 r8
+  [0256] TDUP     r7 <table 12 entries> [tab 111]
+  [0257] TNEW     r8 2048
+  [0258] TDUP     r9 <table 4 entries> [tab 112]
+  [0259] TSETB    r9 r8 15
+  [0260] TSETB    r8 r7 7
+  [0261] TSETB    r7 r6 161
+  [0262] TDUP     r7 <table 7 entries> [tab 113]
+  [0263] TDUP     r8 <table 1 entries> [tab 114]
+  [0264] TSETB    r8 r7 8
+  [0265] TSETB    r7 r6 191
+  [0266] TDUP     r7 <table 7 entries> [tab 115]
+  [0267] TDUP     r8 <table 2 entries> [tab 116]
+  [0268] TSETB    r8 r7 8
+  [0269] TSETB    r7 r6 192
+  [0270] TDUP     r7 <table 7 entries> [tab 117]
+  [0271] TDUP     r8 <table 1 entries> [tab 118]
+  [0272] TSETB    r8 r7 8
+  [0273] TSETB    r7 r6 193
+  [0274] TDUP     r7 <table 7 entries> [tab 119]
+  [0275] TDUP     r8 <table 1 entries> [tab 120]
+  [0276] TSETB    r8 r7 8
+  [0277] TSETB    r7 r6 201
+  [0278] TDUP     r7 <table 7 entries> [tab 121]
+  [0279] TDUP     r8 <table 1 entries> [tab 122]
+  [0280] TSETB    r8 r7 8
+  [0281] TSETB    r7 r6 202
+  [0282] TDUP     r7 <table 7 entries> [tab 123]
+  [0283] TDUP     r8 <table 1 entries> [tab 124]
+  [0284] TSETB    r8 r7 7
+  [0285] TSETB    r7 r6 203
+  [0286] TDUP     r7 <table 7 entries> [tab 125]
+  [0287] TDUP     r8 <table 1 entries> [tab 126]
+  [0288] TSETB    r8 r7 7
+  [0289] TSETB    r7 r6 204
+  [0290] TDUP     r7 <table 7 entries> [tab 127]
+  [0291] TDUP     r8 <table 1 entries> [tab 128]
+  [0292] TSETB    r8 r7 8
+  [0293] TSETB    r7 r6 206
+  [0294] TDUP     r7 <table 7 entries> [tab 129]
+  [0295] TSETB    r7 r6 207
+  [0296] TDUP     r7 <table 7 entries> [tab 130]
+  [0297] TDUP     r8 <table 1 entries> [tab 131]
+  [0298] TSETB    r8 r7 8
+  [0299] TSETB    r7 r6 209
+  [0300] TDUP     r7 <table 7 entries> [tab 132]
+  [0301] TSETB    r7 r6 210
+  [0302] TDUP     r7 <table 7 entries> [tab 133]
+  [0303] TDUP     r8 <table 1 entries> [tab 134]
+  [0304] TSETB    r8 r7 8
+  [0305] TSETB    r7 r6 211
+  [0306] TDUP     r7 <table 7 entries> [tab 135]
+  [0307] TDUP     r8 <table 2 entries> [tab 136]
+  [0308] TSETB    r8 r7 8
+  [0309] TSETB    r7 r6 221
+  [0310] TDUP     r7 <table 7 entries> [tab 137]
+  [0311] TSETB    r7 r6 222
+  [0312] TDUP     r7 <table 7 entries> [tab 138]
+  [0313] TDUP     r8 <table 1 entries> [tab 139]
+  [0314] TSETB    r8 r7 8
+  [0315] TSETB    r7 r6 225
+  [0316] TDUP     r7 <table 7 entries> [tab 140]
+  [0317] TDUP     r8 <table 1 entries> [tab 141]
+  [0318] TSETB    r8 r7 8
+  [0319] KSHORT   r8 22501
+  [0320] TSETV    r7 r6 r8
+  [0321] TDUP     r7 <table 7 entries> [tab 142]
+  [0322] TDUP     r8 <table 4 entries> [tab 143]
+  [0323] TSETB    r8 r7 10
+  [0324] TSETB    r7 r6 226
+  [0325] TDUP     r7 <table 7 entries> [tab 144]
+  [0326] TDUP     r8 <table 1 entries> [tab 145]
+  [0327] TSETB    r8 r7 8
+  [0328] KSHORT   r8 22601
+  [0329] TSETV    r7 r6 r8
+  [0330] TDUP     r7 <table 7 entries> [tab 146]
+  [0331] TDUP     r8 <table 1 entries> [tab 147]
+  [0332] TSETB    r8 r7 8
+  [0333] KSHORT   r8 22602
+  [0334] TSETV    r7 r6 r8
+  [0335] TDUP     r7 <table 7 entries> [tab 148]
+  [0336] TDUP     r8 <table 1 entries> [tab 149]
+  [0337] TSETB    r8 r7 8
+  [0338] KSHORT   r8 22603
+  [0339] TSETV    r7 r6 r8
+  [0340] TDUP     r7 <table 7 entries> [tab 150]
+  [0341] TDUP     r8 <table 1 entries> [tab 151]
+  [0342] TSETB    r8 r7 8
+  [0343] KSHORT   r8 22604
+  [0344] TSETV    r7 r6 r8
+  [0345] TDUP     r7 <table 7 entries> [tab 152]
+  [0346] TSETB    r7 r6 227
+  [0347] TDUP     r7 <table 7 entries> [tab 153]
+  [0348] TDUP     r8 <table 1 entries> [tab 154]
+  [0349] TSETB    r8 r7 7
+  [0350] TSETB    r7 r6 241
+  [0351] TDUP     r7 <table 7 entries> [tab 155]
+  [0352] TSETB    r7 r6 242
+  [0353] TDUP     r7 <table 7 entries> [tab 156]
+  [0354] TSETB    r7 r6 243
+  [0355] TDUP     r7 <table 5 entries> [tab 157]
+  [0356] TSETB    r7 r6 244
+  [0357] TDUP     r7 <table 7 entries> [tab 158]
+  [0358] KSHORT   r8 261
+  [0359] TSETV    r7 r6 r8
+  [0360] TDUP     r7 <table 7 entries> [tab 159]
+  [0361] TDUP     r8 <table 2 entries> [tab 160]
+  [0362] TSETB    r8 r7 10
+  [0363] KSHORT   r8 271
+  [0364] TSETV    r7 r6 r8
+  [0365] TDUP     r7 <table 7 entries> [tab 161]
+  [0366] TDUP     r8 <table 1 entries> [tab 162]
+  [0367] TSETB    r8 r7 8
+  [0368] KSHORT   r8 27101
+  [0369] TSETV    r7 r6 r8
+  [0370] TDUP     r7 <table 7 entries> [tab 163]
+  [0371] TDUP     r8 <table 1 entries> [tab 164]
+  [0372] TSETB    r8 r7 8
+  [0373] KSHORT   r8 273
+  [0374] TSETV    r7 r6 r8
+  [0375] TDUP     r7 <table 7 entries> [tab 165]
+  [0376] KSHORT   r8 301
+  [0377] TSETV    r7 r6 r8
+  [0378] TDUP     r7 <table 7 entries> [tab 166]
+  [0379] TDUP     r8 <table 2 entries> [tab 167]
+  [0380] TSETB    r8 r7 8
+  [0381] TDUP     r8 <table 2 entries> [tab 168]
+  [0382] TSETB    r8 r7 10
+  [0383] KSHORT   r8 302
+  [0384] TSETV    r7 r6 r8
+  [0385] TDUP     r7 <table 7 entries> [tab 169]
+  [0386] TDUP     r8 <table 1 entries> [tab 170]
+  [0387] TSETB    r8 r7 8
+  [0388] KSHORT   r8 30201
+  [0389] TSETV    r7 r6 r8
+  [0390] TDUP     r7 <table 7 entries> [tab 171]
+  [0391] TDUP     r8 <table 1 entries> [tab 172]
+  [0392] TSETB    r8 r7 8
+  [0393] TDUP     r8 <table 2 entries> [tab 173]
+  [0394] TSETB    r8 r7 10
+  [0395] KSHORT   r8 303
+  [0396] TSETV    r7 r6 r8
+  [0397] TDUP     r7 <table 7 entries> [tab 174]
+  [0398] TDUP     r8 <table 1 entries> [tab 175]
+  [0399] TSETB    r8 r7 8
+  [0400] KSHORT   r8 30301
+  [0401] TSETV    r7 r6 r8
+  [0402] TDUP     r7 <table 7 entries> [tab 176]
+  [0403] KSHORT   r8 305
+  [0404] TSETV    r7 r6 r8
+  [0405] TDUP     r7 <table 7 entries> [tab 177]
+  [0406] TDUP     r8 <table 1 entries> [tab 178]
+  [0407] TSETB    r8 r7 8
+  [0408] KSHORT   r8 306
+  [0409] TSETV    r7 r6 r8
+  [0410] TDUP     r7 <table 7 entries> [tab 179]
+  [0411] TDUP     r8 <table 1 entries> [tab 180]
+  [0412] TSETB    r8 r7 8
+  [0413] KSHORT   r8 307
+  [0414] TSETV    r7 r6 r8
+  [0415] TDUP     r7 <table 6 entries> [tab 181]
+  [0416] KSHORT   r8 308
+  [0417] TSETV    r7 r6 r8
+  [0418] TDUP     r7 <table 7 entries> [tab 182]
+  [0419] TDUP     r8 <table 1 entries> [tab 183]
+  [0420] TSETB    r8 r7 8
+  [0421] KSHORT   r8 30801
+  [0422] TSETV    r7 r6 r8
+  [0423] TDUP     r7 <table 7 entries> [tab 184]
+  [0424] TDUP     r8 <table 1 entries> [tab 185]
+  [0425] TSETB    r8 r7 8
+  [0426] KSHORT   r8 309
+  [0427] TSETV    r7 r6 r8
+  [0428] TDUP     r7 <table 7 entries> [tab 186]
+  [0429] KSHORT   r8 310
+  [0430] TSETV    r7 r6 r8
+  [0431] TDUP     r7 <table 7 entries> [tab 187]
+  [0432] TDUP     r8 <table 1 entries> [tab 188]
+  [0433] TSETB    r8 r7 7
+  [0434] TDUP     r8 <table 2 entries> [tab 189]
+  [0435] TSETB    r8 r7 10
+  [0436] KSHORT   r8 311
+  [0437] TSETV    r7 r6 r8
+  [0438] TDUP     r7 <table 7 entries> [tab 190]
+  [0439] TDUP     r8 <table 1 entries> [tab 191]
+  [0440] TSETB    r8 r7 7
+  [0441] KSHORT   r8 31101
+  [0442] TSETV    r7 r6 r8
+  [0443] TDUP     r7 <table 6 entries> [tab 192]
+  [0444] KSHORT   r8 312
+  [0445] TSETV    r7 r6 r8
+  [0446] TDUP     r7 <table 7 entries> [tab 193]
+  [0447] TDUP     r8 <table 1 entries> [tab 194]
+  [0448] TSETB    r8 r7 8
+  [0449] KSHORT   r8 321
+  [0450] TSETV    r7 r6 r8
+  [0451] TDUP     r7 <table 7 entries> [tab 195]
+  [0452] KSHORT   r8 323
+  [0453] TSETV    r7 r6 r8
+  [0454] TDUP     r7 <table 7 entries> [tab 196]
+  [0455] KSHORT   r8 324
+  [0456] TSETV    r7 r6 r8
+  [0457] TDUP     r7 <table 7 entries> [tab 197]
+  [0458] TDUP     r8 <table 1 entries> [tab 198]
+  [0459] TSETB    r8 r7 8
+  [0460] TDUP     r8 <table 2 entries> [tab 199]
+  [0461] TSETB    r8 r7 10
+  [0462] KSHORT   r8 325
+  [0463] TSETV    r7 r6 r8
+  [0464] TDUP     r7 <table 7 entries> [tab 200]
+  [0465] TDUP     r8 <table 1 entries> [tab 201]
+  [0466] TSETB    r8 r7 8
+  [0467] KSHORT   r8 32501
+  [0468] TSETV    r7 r6 r8
+  [0469] TDUP     r7 <table 7 entries> [tab 202]
+  [0470] KSHORT   r8 326
+  [0471] TSETV    r7 r6 r8
+  [0472] TDUP     r7 <table 6 entries> [tab 203]
+  [0473] TDUP     r8 <table 3 entries> [tab 204]
+  [0474] TSETB    r8 r7 10
+  [0475] KSHORT   r8 342
+  [0476] TSETV    r7 r6 r8
+  [0477] TDUP     r7 <table 6 entries> [tab 205]
+  [0478] KSHORT   r8 343
+  [0479] TSETV    r7 r6 r8
+  [0480] TDUP     r7 <table 7 entries> [tab 206]
+  [0481] KSHORT   r8 344
+  [0482] TSETV    r7 r6 r8
+  [0483] TDUP     r7 <table 7 entries> [tab 207]
+  [0484] TDUP     r8 <table 1 entries> [tab 208]
+  [0485] TSETB    r8 r7 7
+  [0486] KSHORT   r8 345
+  [0487] TSETV    r7 r6 r8
+  [0488] TDUP     r7 <table 7 entries> [tab 209]
+  [0489] TDUP     r8 <table 1 entries> [tab 210]
+  [0490] TSETB    r8 r7 8
+  [0491] KNUM     r8 kn[0]=34501
+  [0492] TSETV    r7 r6 r8
+  [0493] TDUP     r7 <table 7 entries> [tab 211]
+  [0494] TDUP     r8 <table 1 entries> [tab 212]
+  [0495] TSETB    r8 r7 7
+  [0496] TDUP     r8 <table 2 entries> [tab 213]
+  [0497] TSETB    r8 r7 10
+  [0498] KSHORT   r8 361
+  [0499] TSETV    r7 r6 r8
+  [0500] TDUP     r7 <table 7 entries> [tab 214]
+  [0501] TDUP     r8 <table 1 entries> [tab 215]
+  [0502] TSETB    r8 r7 7
+  [0503] KNUM     r8 kn[1]=36101
+  [0504] TSETV    r7 r6 r8
+  [0505] TDUP     r7 <table 7 entries> [tab 216]
+  [0506] TDUP     r8 <table 2 entries> [tab 217]
+  [0507] TSETB    r8 r7 10
+  [0508] KSHORT   r8 363
+  [0509] TSETV    r7 r6 r8
+  [0510] TDUP     r7 <table 7 entries> [tab 218]
+  [0511] KNUM     r8 kn[2]=36301
+  [0512] TSETV    r7 r6 r8
+  [0513] TDUP     r7 <table 7 entries> [tab 219]
+  [0514] TDUP     r8 <table 2 entries> [tab 220]
+  [0515] TSETB    r8 r7 10
+  [0516] KSHORT   r8 371
+  [0517] TSETV    r7 r6 r8
+  [0518] TDUP     r7 <table 7 entries> [tab 221]
+  [0519] TDUP     r8 <table 1 entries> [tab 222]
+  [0520] TSETB    r8 r7 8
+  [0521] KNUM     r8 kn[3]=37101
+  [0522] TSETV    r7 r6 r8
+  [0523] TDUP     r7 <table 7 entries> [tab 223]
+  [0524] TDUP     r8 <table 1 entries> [tab 224]
+  [0525] TSETB    r8 r7 8
+  [0526] KSHORT   r8 372
+  [0527] TSETV    r7 r6 r8
+  [0528] TDUP     r7 <table 7 entries> [tab 225]
+  [0529] TDUP     r8 <table 1 entries> [tab 226]
+  [0530] TSETB    r8 r7 8
+  [0531] KSHORT   r8 374
+  [0532] TSETV    r7 r6 r8
+  [0533] TDUP     r7 <table 7 entries> [tab 227]
+  [0534] TDUP     r8 <table 2 entries> [tab 228]
+  [0535] TSETB    r8 r7 8
+  [0536] KSHORT   r8 401
+  [0537] TSETV    r7 r6 r8
+  [0538] TDUP     r7 <table 7 entries> [tab 229]
+  [0539] TDUP     r8 <table 2 entries> [tab 230]
+  [0540] TSETB    r8 r7 8
+  [0541] KSHORT   r8 402
+  [0542] TSETV    r7 r6 r8
+  [0543] TDUP     r7 <table 7 entries> [tab 231]
+  [0544] TDUP     r8 <table 1 entries> [tab 232]
+  [0545] TSETB    r8 r7 8
+  [0546] KSHORT   r8 403
+  [0547] TSETV    r7 r6 r8
+  [0548] TDUP     r7 <table 7 entries> [tab 233]
+  [0549] KSHORT   r8 404
+  [0550] TSETV    r7 r6 r8
+  [0551] TDUP     r7 <table 7 entries> [tab 234]
+  [0552] TDUP     r8 <table 1 entries> [tab 235]
+  [0553] TSETB    r8 r7 8
+  [0554] KSHORT   r8 405
+  [0555] TSETV    r7 r6 r8
+  [0556] TDUP     r7 <table 7 entries> [tab 236]
+  [0557] TDUP     r8 <table 1 entries> [tab 237]
+  [0558] TSETB    r8 r7 7
+  [0559] TDUP     r8 <table 1 entries> [tab 238]
+  [0560] TSETB    r8 r7 8
+  [0561] KSHORT   r8 406
+  [0562] TSETV    r7 r6 r8
+  [0563] TDUP     r7 <table 7 entries> [tab 239]
+  [0564] TDUP     r8 <table 1 entries> [tab 240]
+  [0565] TSETB    r8 r7 7
+  [0566] KSHORT   r8 407
+  [0567] TSETV    r7 r6 r8
+  [0568] TDUP     r7 <table 7 entries> [tab 241]
+  [0569] TDUP     r8 <table 1 entries> [tab 242]
+  [0570] TSETB    r8 r7 8
+  [0571] KSHORT   r8 408
+  [0572] TSETV    r7 r6 r8
+  [0573] TDUP     r7 <table 7 entries> [tab 243]
+  [0574] KSHORT   r8 409
+  [0575] TSETV    r7 r6 r8
+  [0576] TDUP     r7 <table 6 entries> [tab 244]
+  [0577] KSHORT   r8 410
+  [0578] TSETV    r7 r6 r8
+  [0579] TDUP     r7 <table 7 entries> [tab 245]
+  [0580] KSHORT   r8 421
+  [0581] TSETV    r7 r6 r8
+  [0582] TDUP     r7 <table 7 entries> [tab 246]
+  [0583] TDUP     r8 <table 1 entries> [tab 247]
+  [0584] TSETB    r8 r7 8
+  [0585] KSHORT   r8 422
+  [0586] TSETV    r7 r6 r8
+  [0587] TDUP     r7 <table 6 entries> [tab 248]
+  [0588] KSHORT   r8 424
+  [0589] TSETV    r7 r6 r8
+  [0590] TDUP     r7 <table 7 entries> [tab 249]
+  [0591] KSHORT   r8 425
+  [0592] TSETV    r7 r6 r8
+  [0593] TDUP     r7 <table 6 entries> [tab 250]
+  [0594] KSHORT   r8 426
+  [0595] TSETV    r7 r6 r8
+  [0596] TDUP     r7 <table 7 entries> [tab 251]
+  [0597] TDUP     r8 <table 2 entries> [tab 252]
+  [0598] TSETB    r8 r7 10
+  [0599] KSHORT   r8 441
+  [0600] TSETV    r7 r6 r8
+  [0601] TDUP     r7 <table 7 entries> [tab 253]
+  [0602] KNUM     r8 kn[4]=44101
+  [0603] TSETV    r7 r6 r8
+  [0604] TDUP     r7 <table 7 entries> [tab 254]
+  [0605] TDUP     r8 <table 2 entries> [tab 255]
+  [0606] TSETB    r8 r7 10
+  [0607] KSHORT   r8 442
+  [0608] TSETV    r7 r6 r8
+  [0609] TDUP     r7 <table 7 entries> [tab 256]
+  [0610] KNUM     r8 kn[5]=44201
+  [0611] TSETV    r7 r6 r8
+  [0612] TDUP     r7 <table 7 entries> [tab 257]
+  [0613] TNEW     r8 2048
+  [0614] TDUP     r9 <table 4 entries> [tab 258]
+  [0615] TSETB    r9 r8 19
+  [0616] TSETB    r8 r7 7
+  [0617] TDUP     r8 <table 2 entries> [tab 259]
+  [0618] TSETB    r8 r7 10
+  [0619] KSHORT   r8 443
+  [0620] TSETV    r7 r6 r8
+  [0621] TDUP     r7 <table 7 entries> [tab 260]
+  [0622] TNEW     r8 2048
+  [0623] TDUP     r9 <table 4 entries> [tab 261]
+  [0624] TSETB    r9 r8 19
+  [0625] TSETB    r8 r7 7
+  [0626] KNUM     r8 kn[6]=44301
+  [0627] TSETV    r7 r6 r8
+  [0628] TDUP     r7 <table 6 entries> [tab 262]
+  [0629] KSHORT   r8 444
+  [0630] TSETV    r7 r6 r8
+  [0631] TDUP     r7 <table 6 entries> [tab 263]
+  [0632] KNUM     r8 kn[7]=44401
+  [0633] TSETV    r7 r6 r8
+  [0634] TDUP     r7 <table 7 entries> [tab 264]
+  [0635] TDUP     r8 <table 1 entries> [tab 265]
+  [0636] TSETB    r8 r7 7
+  [0637] KSHORT   r8 461
+  [0638] TSETV    r7 r6 r8
+  [0639] TDUP     r7 <table 4 entries> [tab 266]
+  [0640] KSHORT   r8 462
+  [0641] TSETV    r7 r6 r8
+  [0642] TDUP     r7 <table 7 entries> [tab 267]
+  [0643] TDUP     r8 <table 2 entries> [tab 268]
+  [0644] TSETB    r8 r7 10
+  [0645] KSHORT   r8 471
+  [0646] TSETV    r7 r6 r8
+  [0647] TDUP     r7 <table 7 entries> [tab 269]
+  [0648] TDUP     r8 <table 1 entries> [tab 270]
+  [0649] TSETB    r8 r7 8
+  [0650] KNUM     r8 kn[8]=47101
+  [0651] TSETV    r7 r6 r8
+  [0652] TDUP     r7 <table 7 entries> [tab 271]
+  [0653] TDUP     r8 <table 1 entries> [tab 272]
+  [0654] TSETB    r8 r7 8
+  [0655] KSHORT   r8 473
+  [0656] TSETV    r7 r6 r8
+  [0657] TDUP     r7 <table 7 entries> [tab 273]
+  [0658] TDUP     r8 <table 1 entries> [tab 274]
+  [0659] TSETB    r8 r7 8
+  [0660] KSHORT   r8 501
+  [0661] TSETV    r7 r6 r8
+  [0662] TDUP     r7 <table 7 entries> [tab 275]
+  [0663] TDUP     r8 <table 2 entries> [tab 276]
+  [0664] TSETB    r8 r7 8
+  [0665] KSHORT   r8 502
+  [0666] TSETV    r7 r6 r8
+  [0667] TDUP     r7 <table 7 entries> [tab 277]
+  [0668] TDUP     r8 <table 1 entries> [tab 278]
+  [0669] TSETB    r8 r7 8
+  [0670] KSHORT   r8 503
+  [0671] TSETV    r7 r6 r8
+  [0672] TDUP     r7 <table 7 entries> [tab 279]
+  [0673] TNEW     r8 2048
+  [0674] TDUP     r9 <table 4 entries> [tab 280]
+  [0675] TSETB    r9 r8 19
+  [0676] TSETB    r8 r7 7
+  [0677] KSHORT   r8 505
+  [0678] TSETV    r7 r6 r8
+  [0679] TDUP     r7 <table 7 entries> [tab 281]
+  [0680] TNEW     r8 2048
+  [0681] TDUP     r9 <table 4 entries> [tab 282]
+  [0682] TSETB    r9 r8 20
+  [0683] TSETB    r8 r7 7
+  [0684] KSHORT   r8 506
+  [0685] TSETV    r7 r6 r8
+  [0686] TDUP     r7 <table 7 entries> [tab 283]
+  [0687] TDUP     r8 <table 1 entries> [tab 284]
+  [0688] TSETB    r8 r7 8
+  [0689] KSHORT   r8 507
+  [0690] TSETV    r7 r6 r8
+  [0691] TDUP     r7 <table 7 entries> [tab 285]
+  [0692] TDUP     r8 <table 1 entries> [tab 286]
+  [0693] TSETB    r8 r7 8
+  [0694] KNUM     r8 kn[9]=50701
+  [0695] TSETV    r7 r6 r8
+  [0696] TDUP     r7 <table 7 entries> [tab 287]
+  [0697] TDUP     r8 <table 1 entries> [tab 288]
+  [0698] TSETB    r8 r7 8
+  [0699] KNUM     r8 kn[10]=50702
+  [0700] TSETV    r7 r6 r8
+  [0701] TDUP     r7 <table 7 entries> [tab 289]
+  [0702] TDUP     r8 <table 2 entries> [tab 290]
+  [0703] TSETB    r8 r7 7
+  [0704] KSHORT   r8 508
+  [0705] TSETV    r7 r6 r8
+  [0706] TDUP     r7 <table 7 entries> [tab 291]
+  [0707] KSHORT   r8 509
+  [0708] TSETV    r7 r6 r8
+  [0709] TDUP     r7 <table 7 entries> [tab 292]
+  [0710] KSHORT   r8 510
+  [0711] TSETV    r7 r6 r8
+  [0712] TDUP     r7 <table 7 entries> [tab 293]
+  [0713] KSHORT   r8 511
+  [0714] TSETV    r7 r6 r8
+  [0715] TDUP     r7 <table 5 entries> [tab 294]
+  [0716] KSHORT   r8 512
+  [0717] TSETV    r7 r6 r8
+  [0718] TDUP     r7 <table 7 entries> [tab 295]
+  [0719] TDUP     r8 <table 1 entries> [tab 296]
+  [0720] TSETB    r8 r7 8
+  [0721] KSHORT   r8 522
+  [0722] TSETV    r7 r6 r8
+  [0723] TDUP     r7 <table 7 entries> [tab 297]
+  [0724] TDUP     r8 <table 1 entries> [tab 298]
+  [0725] TSETB    r8 r7 8
+  [0726] KNUM     r8 kn[11]=52201
+  [0727] TSETV    r7 r6 r8
+  [0728] TDUP     r7 <table 7 entries> [tab 299]
+  [0729] KSHORT   r8 523
+  [0730] TSETV    r7 r6 r8
+  [0731] TDUP     r7 <table 7 entries> [tab 300]
+  [0732] KSHORT   r8 524
+  [0733] TSETV    r7 r6 r8
+  [0734] TDUP     r7 <table 7 entries> [tab 301]
+  [0735] TDUP     r8 <table 1 entries> [tab 302]
+  [0736] TSETB    r8 r7 8
+  [0737] KSHORT   r8 525
+  [0738] TSETV    r7 r6 r8
+  [0739] TDUP     r7 <table 7 entries> [tab 303]
+  [0740] TDUP     r8 <table 1 entries> [tab 304]
+  [0741] TSETB    r8 r7 7
+  [0742] TDUP     r8 <table 1 entries> [tab 305]
+  [0743] TSETB    r8 r7 8
+  [0744] KSHORT   r8 526
+  [0745] TSETV    r7 r6 r8
+  [0746] TDUP     r7 <table 7 entries> [tab 306]
+  [0747] TDUP     r8 <table 1 entries> [tab 307]
+  [0748] TSETB    r8 r7 8
+  [0749] KSHORT   r8 541
+  [0750] TSETV    r7 r6 r8
+  [0751] TDUP     r7 <table 7 entries> [tab 308]
+  [0752] KSHORT   r8 542
+  [0753] TSETV    r7 r6 r8
+  [0754] TDUP     r7 <table 7 entries> [tab 309]
+  [0755] KSHORT   r8 543
+  [0756] TSETV    r7 r6 r8
+  [0757] TDUP     r7 <table 7 entries> [tab 310]
+  [0758] TNEW     r8 2048
+  [0759] TDUP     r9 <table 4 entries> [tab 311]
+  [0760] TSETB    r9 r8 15
+  [0761] TSETB    r8 r7 7
+  [0762] KSHORT   r8 544
+  [0763] TSETV    r7 r6 r8
+  [0764] TDUP     r7 <table 7 entries> [tab 312]
+  [0765] TDUP     r8 <table 2 entries> [tab 313]
+  [0766] TSETB    r8 r7 10
+  [0767] KSHORT   r8 571
+  [0768] TSETV    r7 r6 r8
+  [0769] TDUP     r7 <table 7 entries> [tab 314]
+  [0770] TDUP     r8 <table 1 entries> [tab 315]
+  [0771] TSETB    r8 r7 8
+  [0772] KNUM     r8 kn[12]=57101
+  [0773] TSETV    r7 r6 r8
+  [0774] TDUP     r7 <table 7 entries> [tab 316]
+  [0775] TDUP     r8 <table 1 entries> [tab 317]
+  [0776] TSETB    r8 r7 8
+  [0777] KSHORT   r8 573
+  [0778] TSETV    r7 r6 r8
+  [0779] TDUP     r7 <table 7 entries> [tab 318]
+  [0780] TDUP     r8 <table 1 entries> [tab 319]
+  [0781] TSETB    r8 r7 8
+  [0782] TDUP     r8 <table 2 entries> [tab 320]
+  [0783] TSETB    r8 r7 10
+  [0784] KSHORT   r8 601
+  [0785] TSETV    r7 r6 r8
+  [0786] TDUP     r7 <table 7 entries> [tab 321]
+  [0787] TDUP     r8 <table 1 entries> [tab 322]
+  [0788] TSETB    r8 r7 8
+  [0789] KNUM     r8 kn[13]=60101
+  [0790] TSETV    r7 r6 r8
+  [0791] TDUP     r7 <table 7 entries> [tab 323]
+  [0792] TDUP     r8 <table 2 entries> [tab 324]
+  [0793] TSETB    r8 r7 8
+  [0794] TDUP     r8 <table 2 entries> [tab 325]
+  [0795] TSETB    r8 r7 10
+  [0796] KSHORT   r8 602
+  [0797] TSETV    r7 r6 r8
+  [0798] TDUP     r7 <table 7 entries> [tab 326]
+  [0799] TDUP     r8 <table 1 entries> [tab 327]
+  [0800] TSETB    r8 r7 8
+  [0801] KNUM     r8 kn[14]=60201
+  [0802] TSETV    r7 r6 r8
+  [0803] TDUP     r7 <table 7 entries> [tab 328]
+  [0804] TDUP     r8 <table 2 entries> [tab 329]
+  [0805] TSETB    r8 r7 8
+  [0806] TDUP     r8 <table 2 entries> [tab 330]
+  [0807] TSETB    r8 r7 10
+  [0808] KSHORT   r8 603
+  [0809] TSETV    r7 r6 r8
+  [0810] TDUP     r7 <table 7 entries> [tab 331]
+  [0811] TDUP     r8 <table 1 entries> [tab 332]
+  [0812] TSETB    r8 r7 8
+  [0813] KNUM     r8 kn[15]=60301
+  [0814] TSETV    r7 r6 r8
+  [0815] TDUP     r7 <table 6 entries> [tab 333]
+  [0816] TDUP     r8 <table 2 entries> [tab 334]
+  [0817] TSETB    r8 r7 10
+  [0818] KSHORT   r8 604
+  [0819] TSETV    r7 r6 r8
+  [0820] TDUP     r7 <table 6 entries> [tab 335]
+  [0821] KNUM     r8 kn[16]=60401
+  [0822] TSETV    r7 r6 r8
+  [0823] TDUP     r7 <table 7 entries> [tab 336]
+  [0824] TDUP     r8 <table 1 entries> [tab 337]
+  [0825] TSETB    r8 r7 8
+  [0826] TDUP     r8 <table 2 entries> [tab 338]
+  [0827] TSETB    r8 r7 10
+  [0828] KSHORT   r8 605
+  [0829] TSETV    r7 r6 r8
+  [0830] TDUP     r7 <table 7 entries> [tab 339]
+  [0831] TDUP     r8 <table 1 entries> [tab 340]
+  [0832] TSETB    r8 r7 8
+  [0833] KNUM     r8 kn[17]=60501
+  [0834] TSETV    r7 r6 r8
+  [0835] TDUP     r7 <table 7 entries> [tab 341]
+  [0836] TDUP     r8 <table 1 entries> [tab 342]
+  [0837] TSETB    r8 r7 8
+  [0838] TDUP     r8 <table 2 entries> [tab 343]
+  [0839] TSETB    r8 r7 10
+  [0840] KSHORT   r8 606
+  [0841] TSETV    r7 r6 r8
+  [0842] TDUP     r7 <table 7 entries> [tab 344]
+  [0843] TDUP     r8 <table 1 entries> [tab 345]
+  [0844] TSETB    r8 r7 8
+  [0845] KNUM     r8 kn[18]=60601
+  [0846] TSETV    r7 r6 r8
+  [0847] TDUP     r7 <table 6 entries> [tab 346]
+  [0848] KSHORT   r8 607
+  [0849] TSETV    r7 r6 r8
+  [0850] TDUP     r7 <table 5 entries> [tab 347]
+  [0851] KSHORT   r8 608
+  [0852] TSETV    r7 r6 r8
+  [0853] TDUP     r7 <table 7 entries> [tab 348]
+  [0854] TDUP     r8 <table 2 entries> [tab 349]
+  [0855] TSETB    r8 r7 8
+  [0856] KSHORT   r8 609
+  [0857] TSETV    r7 r6 r8
+  [0858] TDUP     r7 <table 7 entries> [tab 350]
+  [0859] TDUP     r8 <table 1 entries> [tab 351]
+  [0860] TSETB    r8 r7 8
+  [0861] KSHORT   r8 621
+  [0862] TSETV    r7 r6 r8
+  [0863] TDUP     r7 <table 6 entries> [tab 352]
+  [0864] KSHORT   r8 622
+  [0865] TSETV    r7 r6 r8
+  [0866] TDUP     r7 <table 5 entries> [tab 353]
+  [0867] KSHORT   r8 623
+  [0868] TSETV    r7 r6 r8
+  [0869] TDUP     r7 <table 6 entries> [tab 354]
+  [0870] TDUP     r8 <table 2 entries> [tab 355]
+  [0871] TSETB    r8 r7 10
+  [0872] KSHORT   r8 624
+  [0873] TSETV    r7 r6 r8
+  [0874] TDUP     r7 <table 7 entries> [tab 356]
+  [0875] TDUP     r8 <table 1 entries> [tab 357]
+  [0876] TSETB    r8 r7 7
+  [0877] KNUM     r8 kn[19]=62401
+  [0878] TSETV    r7 r6 r8
+  [0879] TDUP     r7 <table 7 entries> [tab 358]
+  [0880] TDUP     r8 <table 1 entries> [tab 359]
+  [0881] TSETB    r8 r7 8
+  [0882] KSHORT   r8 625
+  [0883] TSETV    r7 r6 r8
+  [0884] TDUP     r7 <table 7 entries> [tab 360]
+  [0885] TDUP     r8 <table 1 entries> [tab 361]
+  [0886] TSETB    r8 r7 8
+  [0887] KSHORT   r8 641
+  [0888] TSETV    r7 r6 r8
+  [0889] TDUP     r7 <table 6 entries> [tab 362]
+  [0890] KSHORT   r8 642
+  [0891] TSETV    r7 r6 r8
+  [0892] TDUP     r7 <table 7 entries> [tab 363]
+  [0893] TDUP     r8 <table 1 entries> [tab 364]
+  [0894] TSETB    r8 r7 8
+  [0895] TDUP     r8 <table 2 entries> [tab 365]
+  [0896] TSETB    r8 r7 10
+  [0897] KSHORT   r8 643
+  [0898] TSETV    r7 r6 r8
+  [0899] TDUP     r7 <table 7 entries> [tab 366]
+  [0900] TDUP     r8 <table 1 entries> [tab 367]
+  [0901] TSETB    r8 r7 8
+  [0902] KNUM     r8 kn[20]=64301
+  [0903] TSETV    r7 r6 r8
+  [0904] TDUP     r7 <table 6 entries> [tab 368]
+  [0905] KSHORT   r8 644
+  [0906] TSETV    r7 r6 r8
+  [0907] TDUP     r7 <table 6 entries> [tab 369]
+  [0908] TDUP     r8 <table 2 entries> [tab 370]
+  [0909] TSETB    r8 r7 10
+  [0910] KSHORT   r8 661
+  [0911] TSETV    r7 r6 r8
+  [0912] TDUP     r7 <table 6 entries> [tab 371]
+  [0913] KNUM     r8 kn[21]=66101
+  [0914] TSETV    r7 r6 r8
+  [0915] TDUP     r7 <table 7 entries> [tab 372]
+  [0916] TDUP     r8 <table 1 entries> [tab 373]
+  [0917] TSETB    r8 r7 7
+  [0918] TDUP     r8 <table 3 entries> [tab 374]
+  [0919] TSETB    r8 r7 10
+  [0920] KSHORT   r8 662
+  [0921] TSETV    r7 r6 r8
+  [0922] TDUP     r7 <table 7 entries> [tab 375]
+  [0923] TDUP     r8 <table 1 entries> [tab 376]
+  [0924] TSETB    r8 r7 7
+  [0925] KNUM     r8 kn[22]=66201
+  [0926] TSETV    r7 r6 r8
+  [0927] TDUP     r7 <table 7 entries> [tab 377]
+  [0928] TDUP     r8 <table 1 entries> [tab 378]
+  [0929] TSETB    r8 r7 7
+  [0930] KNUM     r8 kn[23]=66202
+  [0931] TSETV    r7 r6 r8
+  [0932] TDUP     r7 <table 7 entries> [tab 379]
+  [0933] TDUP     r8 <table 1 entries> [tab 380]
+  [0934] TSETB    r8 r7 7
+  [0935] KNUM     r8 kn[24]=66203
+  [0936] TSETV    r7 r6 r8
+  [0937] TDUP     r7 <table 7 entries> [tab 381]
+  [0938] TDUP     r8 <table 1 entries> [tab 382]
+  [0939] TSETB    r8 r7 7
+  [0940] KNUM     r8 kn[25]=66204
+  [0941] TSETV    r7 r6 r8
+  [0942] TDUP     r7 <table 7 entries> [tab 383]
+  [0943] TDUP     r8 <table 2 entries> [tab 384]
+  [0944] TSETB    r8 r7 10
+  [0945] KSHORT   r8 671
+  [0946] TSETV    r7 r6 r8
+  [0947] TDUP     r7 <table 7 entries> [tab 385]
+  [0948] TDUP     r8 <table 1 entries> [tab 386]
+  [0949] TSETB    r8 r7 8
+  [0950] KNUM     r8 kn[26]=67101
+  [0951] TSETV    r7 r6 r8
+  [0952] TDUP     r7 <table 7 entries> [tab 387]
+  [0953] TDUP     r8 <table 1 entries> [tab 388]
+  [0954] TSETB    r8 r7 8
+  [0955] KSHORT   r8 672
+  [0956] TSETV    r7 r6 r8
+  [0957] TDUP     r7 <table 7 entries> [tab 389]
+  [0958] TDUP     r8 <table 1 entries> [tab 390]
+  [0959] TSETB    r8 r7 8
+  [0960] KSHORT   r8 674
+  [0961] TSETV    r7 r6 r8
+  [0962] TDUP     r7 <table 7 entries> [tab 391]
+  [0963] TDUP     r8 <table 1 entries> [tab 392]
+  [0964] TSETB    r8 r7 8
+  [0965] KSHORT   r8 701
+  [0966] TSETV    r7 r6 r8
+  [0967] TDUP     r7 <table 6 entries> [tab 393]
+  [0968] KSHORT   r8 702
+  [0969] TSETV    r7 r6 r8
+  [0970] TDUP     r7 <table 7 entries> [tab 394]
+  [0971] TDUP     r8 <table 1 entries> [tab 395]
+  [0972] TSETB    r8 r7 8
+  [0973] KNUM     r8 kn[27]=70201
+  [0974] TSETV    r7 r6 r8
+  [0975] TDUP     r7 <table 7 entries> [tab 396]
+  [0976] TDUP     r8 <table 1 entries> [tab 397]
+  [0977] TSETB    r8 r7 8
+  [0978] KSHORT   r8 703
+  [0979] TSETV    r7 r6 r8
+  [0980] TDUP     r7 <table 7 entries> [tab 398]
+  [0981] TDUP     r8 <table 1 entries> [tab 399]
+  [0982] TSETB    r8 r7 8
+  [0983] KNUM     r8 kn[28]=70301
+  [0984] TSETV    r7 r6 r8
+  [0985] TDUP     r7 <table 7 entries> [tab 400]
+  [0986] TDUP     r8 <table 1 entries> [tab 401]
+  [0987] TSETB    r8 r7 8
+  [0988] KNUM     r8 kn[29]=70302
+  [0989] TSETV    r7 r6 r8
+  [0990] TDUP     r7 <table 7 entries> [tab 402]
+  [0991] TDUP     r8 <table 2 entries> [tab 403]
+  [0992] TSETB    r8 r7 8
+  [0993] KSHORT   r8 704
+  [0994] TSETV    r7 r6 r8
+  [0995] TDUP     r7 <table 7 entries> [tab 404]
+  [0996] KSHORT   r8 705
+  [0997] TSETV    r7 r6 r8
+  [0998] TDUP     r7 <table 7 entries> [tab 405]
+  [0999] KSHORT   r8 706
+  [1000] TSETV    r7 r6 r8
+  [1001] TDUP     r7 <table 7 entries> [tab 406]
+  [1002] TDUP     r8 <table 1 entries> [tab 407]
+  [1003] TSETB    r8 r7 8
+  [1004] KSHORT   r8 707
+  [1005] TSETV    r7 r6 r8
+  [1006] TDUP     r7 <table 7 entries> [tab 408]
+  [1007] TDUP     r8 <table 1 entries> [tab 409]
+  [1008] TSETB    r8 r7 8
+  [1009] KSHORT   r8 708
+  [1010] TSETV    r7 r6 r8
+  [1011] TDUP     r7 <table 7 entries> [tab 410]
+  [1012] TDUP     r8 <table 2 entries> [tab 411]
+  [1013] TSETB    r8 r7 8
+  [1014] KSHORT   r8 709
+  [1015] TSETV    r7 r6 r8
+  [1016] TDUP     r7 <table 7 entries> [tab 412]
+  [1017] TDUP     r8 <table 1 entries> [tab 413]
+  [1018] TSETB    r8 r7 8
+  [1019] KSHORT   r8 721
+  [1020] TSETV    r7 r6 r8
+  [1021] TDUP     r7 <table 7 entries> [tab 414]
+  [1022] KSHORT   r8 722
+  [1023] TSETV    r7 r6 r8
+  [1024] TDUP     r7 <table 7 entries> [tab 415]
+  [1025] KSHORT   r8 723
+  [1026] TSETV    r7 r6 r8
+  [1027] TDUP     r7 <table 7 entries> [tab 416]
+  [1028] TDUP     r8 <table 1 entries> [tab 417]
+  [1029] TSETB    r8 r7 7
+  [1030] TDUP     r8 <table 4 entries> [tab 418]
+  [1031] TSETB    r8 r7 10
+  [1032] KSHORT   r8 725
+  [1033] TSETV    r7 r6 r8
+  [1034] TDUP     r7 <table 7 entries> [tab 419]
+  [1035] TDUP     r8 <table 1 entries> [tab 420]
+  [1036] TSETB    r8 r7 7
+  [1037] KNUM     r8 kn[30]=72501
+  [1038] TSETV    r7 r6 r8
+  [1039] TDUP     r7 <table 7 entries> [tab 421]
+  [1040] TDUP     r8 <table 1 entries> [tab 422]
+  [1041] TSETB    r8 r7 7
+  [1042] KNUM     r8 kn[31]=72502
+  [1043] TSETV    r7 r6 r8
+  [1044] TDUP     r7 <table 7 entries> [tab 423]
+  [1045] TDUP     r8 <table 1 entries> [tab 424]
+  [1046] TSETB    r8 r7 7
+  [1047] KNUM     r8 kn[32]=72503
+  [1048] TSETV    r7 r6 r8
+  [1049] TDUP     r7 <table 7 entries> [tab 425]
+  [1050] KSHORT   r8 741
+  [1051] TSETV    r7 r6 r8
+  [1052] TDUP     r7 <table 7 entries> [tab 426]
+  [1053] KSHORT   r8 742
+  [1054] TSETV    r7 r6 r8
+  [1055] TDUP     r7 <table 7 entries> [tab 427]
+  [1056] KSHORT   r8 743
+  [1057] TSETV    r7 r6 r8
+  [1058] TDUP     r7 <table 6 entries> [tab 428]
+  [1059] KSHORT   r8 744
+  [1060] TSETV    r7 r6 r8
+  [1061] TDUP     r7 <table 7 entries> [tab 429]
+  [1062] KSHORT   r8 761
+  [1063] TSETV    r7 r6 r8
+  [1064] TDUP     r7 <table 7 entries> [tab 430]
+  [1065] KSHORT   r8 762
+  [1066] TSETV    r7 r6 r8
+  [1067] TDUP     r7 <table 7 entries> [tab 431]
+  [1068] TDUP     r8 <table 1 entries> [tab 432]
+  [1069] TSETB    r8 r7 8
+  [1070] KSHORT   r8 771
+  [1071] TSETV    r7 r6 r8
+  [1072] TDUP     r7 <table 7 entries> [tab 433]
+  [1073] TDUP     r8 <table 1 entries> [tab 434]
+  [1074] TSETB    r8 r7 8
+  [1075] KNUM     r8 kn[33]=77101
+  [1076] TSETV    r7 r6 r8
+  [1077] TDUP     r7 <table 7 entries> [tab 435]
+  [1078] TDUP     r8 <table 1 entries> [tab 436]
+  [1079] TSETB    r8 r7 8
+  [1080] KNUM     r8 kn[34]=77102
+  [1081] TSETV    r7 r6 r8
+  [1082] TDUP     r7 <table 7 entries> [tab 437]
+  [1083] TDUP     r8 <table 1 entries> [tab 438]
+  [1084] TSETB    r8 r7 8
+  [1085] KSHORT   r8 801
+  [1086] TSETV    r7 r6 r8
+  [1087] TDUP     r7 <table 7 entries> [tab 439]
+  [1088] TDUP     r8 <table 1 entries> [tab 440]
+  [1089] TSETB    r8 r7 8
+  [1090] KSHORT   r8 802
+  [1091] TSETV    r7 r6 r8
+  [1092] TDUP     r7 <table 7 entries> [tab 441]
+  [1093] TDUP     r8 <table 2 entries> [tab 442]
+  [1094] TSETB    r8 r7 8
+  [1095] KSHORT   r8 803
+  [1096] TSETV    r7 r6 r8
+  [1097] TDUP     r7 <table 7 entries> [tab 443]
+  [1098] KSHORT   r8 804
+  [1099] TSETV    r7 r6 r8
+  [1100] TDUP     r7 <table 7 entries> [tab 444]
+  [1101] KSHORT   r8 805
+  [1102] TSETV    r7 r6 r8
+  [1103] TDUP     r7 <table 7 entries> [tab 445]
+  [1104] TDUP     r8 <table 2 entries> [tab 446]
+  [1105] TSETB    r8 r7 8
+  [1106] KSHORT   r8 806
+  [1107] TSETV    r7 r6 r8
+  [1108] TDUP     r7 <table 7 entries> [tab 447]
+  [1109] TDUP     r8 <table 2 entries> [tab 448]
+  [1110] TSETB    r8 r7 8
+  [1111] KSHORT   r8 821
+  [1112] TSETV    r7 r6 r8
+  [1113] TDUP     r7 <table 7 entries> [tab 449]
+  [1114] TDUP     r8 <table 1 entries> [tab 450]
+  [1115] TSETB    r8 r7 8
+  [1116] KSHORT   r8 822
+  [1117] TSETV    r7 r6 r8
+  [1118] TDUP     r7 <table 7 entries> [tab 451]
+  [1119] TDUP     r8 <table 1 entries> [tab 452]
+  [1120] TSETB    r8 r7 8
+  [1121] KSHORT   r8 823
+  [1122] TSETV    r7 r6 r8
+  [1123] TDUP     r7 <table 7 entries> [tab 453]
+  [1124] KSHORT   r8 824
+  [1125] TSETV    r7 r6 r8
+  [1126] TDUP     r7 <table 7 entries> [tab 454]
+  [1127] KSHORT   r8 825
+  [1128] TSETV    r7 r6 r8
+  [1129] TDUP     r7 <table 7 entries> [tab 455]
+  [1130] TDUP     r8 <table 1 entries> [tab 456]
+  [1131] TSETB    r8 r7 8
+  [1132] KSHORT   r8 826
+  [1133] TSETV    r7 r6 r8
+  [1134] TDUP     r7 <table 7 entries> [tab 457]
+  [1135] TDUP     r8 <table 1 entries> [tab 458]
+  [1136] TSETB    r8 r7 8
+  [1137] KSHORT   r8 827
+  [1138] TSETV    r7 r6 r8
+  [1139] TDUP     r7 <table 7 entries> [tab 459]
+  [1140] TDUP     r8 <table 2 entries> [tab 460]
+  [1141] TSETB    r8 r7 10
+  [1142] KSHORT   r8 841
+  [1143] TSETV    r7 r6 r8
+  [1144] TDUP     r7 <table 7 entries> [tab 461]
+  [1145] TNEW     r8 2048
+  [1146] TDUP     r9 <table 4 entries> [tab 462]
+  [1147] KNUM     r10 kn[35]=81301
+  [1148] TSETV    r9 r8 r10
+  [1149] TSETB    r8 r7 7
+  [1150] KNUM     r8 kn[36]=84101
+  [1151] TSETV    r7 r6 r8
+  [1152] TDUP     r7 <table 7 entries> [tab 463]
+  [1153] KSHORT   r8 842
+  [1154] TSETV    r7 r6 r8
+  [1155] TDUP     r7 <table 7 entries> [tab 464]
+  [1156] KSHORT   r8 843
+  [1157] TSETV    r7 r6 r8
+  [1158] TDUP     r7 <table 6 entries> [tab 465]
+  [1159] KSHORT   r8 844
+  [1160] TSETV    r7 r6 r8
+  [1161] TDUP     r7 <table 7 entries> [tab 466]
+  [1162] KSHORT   r8 861
+  [1163] TSETV    r7 r6 r8
+  [1164] TDUP     r7 <table 7 entries> [tab 467]
+  [1165] TDUP     r8 <table 1 entries> [tab 468]
+  [1166] TSETB    r8 r7 8
+  [1167] KSHORT   r8 871
+  [1168] TSETV    r7 r6 r8
+  [1169] TDUP     r7 <table 7 entries> [tab 469]
+  [1170] TDUP     r8 <table 1 entries> [tab 470]
+  [1171] TSETB    r8 r7 7
+  [1172] KSHORT   r8 881
+  [1173] TSETV    r7 r6 r8
+  [1174] TDUP     r7 <table 12 entries> [tab 471]
+  [1175] TDUP     r8 <table 1 entries> [tab 472]
+  [1176] TSETB    r8 r7 8
+  [1177] KSHORT   r8 901
+  [1178] TSETV    r7 r6 r8
+  [1179] TDUP     r7 <table 12 entries> [tab 473]
+  [1180] TDUP     r8 <table 2 entries> [tab 474]
+  [1181] TSETB    r8 r7 8
+  [1182] KSHORT   r8 902
+  [1183] TSETV    r7 r6 r8
+  [1184] TDUP     r7 <table 12 entries> [tab 475]
+  [1185] TDUP     r8 <table 2 entries> [tab 476]
+  [1186] TSETB    r8 r7 8
+  [1187] KSHORT   r8 903
+  [1188] TSETV    r7 r6 r8
+  [1189] TDUP     r7 <table 12 entries> [tab 477]
+  [1190] KSHORT   r8 904
+  [1191] TSETV    r7 r6 r8
+  [1192] TDUP     r7 <table 12 entries> [tab 478]
+  [1193] KSHORT   r8 905
+  [1194] TSETV    r7 r6 r8
+  [1195] TDUP     r7 <table 12 entries> [tab 479]
+  [1196] KSHORT   r8 906
+  [1197] TSETV    r7 r6 r8
+  [1198] TDUP     r7 <table 12 entries> [tab 480]
+  [1199] KSHORT   r8 907
+  [1200] TSETV    r7 r6 r8
+  [1201] TDUP     r7 <table 12 entries> [tab 481]
+  [1202] KSHORT   r8 908
+  [1203] TSETV    r7 r6 r8
+  [1204] TDUP     r7 <table 12 entries> [tab 482]
+  [1205] TDUP     r8 <table 1 entries> [tab 483]
+  [1206] TSETB    r8 r7 8
+  [1207] KSHORT   r8 909
+  [1208] TSETV    r7 r6 r8
+  [1209] TDUP     r7 <table 12 entries> [tab 484]
+  [1210] TDUP     r8 <table 2 entries> [tab 485]
+  [1211] TSETB    r8 r7 8
+  [1212] KSHORT   r8 921
+  [1213] TSETV    r7 r6 r8
+  [1214] TDUP     r7 <table 12 entries> [tab 486]
+  [1215] TDUP     r8 <table 1 entries> [tab 487]
+  [1216] TSETB    r8 r7 8
+  [1217] KSHORT   r8 922
+  [1218] TSETV    r7 r6 r8
+  [1219] TDUP     r7 <table 12 entries> [tab 488]
+  [1220] TDUP     r8 <table 4 entries> [tab 489]
+  [1221] TSETB    r8 r7 10
+  [1222] KSHORT   r8 923
+  [1223] TSETV    r7 r6 r8
+  [1224] TDUP     r7 <table 12 entries> [tab 490]
+  [1225] TDUP     r8 <table 2 entries> [tab 491]
+  [1226] TSETB    r8 r7 8
+  [1227] KNUM     r8 kn[37]=92301
+  [1228] TSETV    r7 r6 r8
+  [1229] TDUP     r7 <table 12 entries> [tab 492]
+  [1230] TDUP     r8 <table 2 entries> [tab 493]
+  [1231] TSETB    r8 r7 8
+  [1232] KNUM     r8 kn[38]=92302
+  [1233] TSETV    r7 r6 r8
+  [1234] TDUP     r7 <table 12 entries> [tab 494]
+  [1235] TDUP     r8 <table 2 entries> [tab 495]
+  [1236] TSETB    r8 r7 8
+  [1237] KNUM     r8 kn[39]=92303
+  [1238] TSETV    r7 r6 r8
+  [1239] TDUP     r7 <table 12 entries> [tab 496]
+  [1240] TDUP     r8 <table 4 entries> [tab 497]
+  [1241] TSETB    r8 r7 10
+  [1242] KSHORT   r8 924
+  [1243] TSETV    r7 r6 r8
+  [1244] TDUP     r7 <table 12 entries> [tab 498]
+  [1245] TDUP     r8 <table 2 entries> [tab 499]
+  [1246] TSETB    r8 r7 8
+  [1247] KNUM     r8 kn[40]=92401
+  [1248] TSETV    r7 r6 r8
+  [1249] TDUP     r7 <table 12 entries> [tab 500]
+  [1250] TDUP     r8 <table 2 entries> [tab 501]
+  [1251] TSETB    r8 r7 8
+  [1252] KNUM     r8 kn[41]=92402
+  [1253] TSETV    r7 r6 r8
+  [1254] TDUP     r7 <table 12 entries> [tab 502]
+  [1255] TDUP     r8 <table 2 entries> [tab 503]
+  [1256] TSETB    r8 r7 8
+  [1257] KNUM     r8 kn[42]=92403
+  [1258] TSETV    r7 r6 r8
+  [1259] TDUP     r7 <table 12 entries> [tab 504]
+  [1260] TDUP     r8 <table 4 entries> [tab 505]
+  [1261] TSETB    r8 r7 10
+  [1262] KSHORT   r8 941
+  [1263] TSETV    r7 r6 r8
+  [1264] TDUP     r7 <table 12 entries> [tab 506]
+  [1265] TDUP     r8 <table 1 entries> [tab 507]
+  [1266] TSETB    r8 r7 7
+  [1267] KNUM     r8 kn[43]=94101
+  [1268] TSETV    r7 r6 r8
+  [1269] TDUP     r7 <table 12 entries> [tab 508]
+  [1270] TDUP     r8 <table 1 entries> [tab 509]
+  [1271] TSETB    r8 r7 7
+  [1272] KNUM     r8 kn[44]=94102
+  [1273] TSETV    r7 r6 r8
+  [1274] TDUP     r7 <table 12 entries> [tab 510]
+  [1275] TDUP     r8 <table 1 entries> [tab 511]
+  [1276] TSETB    r8 r7 7
+  [1277] KNUM     r8 kn[45]=94103
+  [1278] TSETV    r7 r6 r8
+  [1279] TDUP     r7 <table 12 entries> [tab 512]
+  [1280] TDUP     r8 <table 4 entries> [tab 513]
+  [1281] TSETB    r8 r7 10
+  [1282] KSHORT   r8 942
+  [1283] TSETV    r7 r6 r8
+  [1284] TDUP     r7 <table 12 entries> [tab 514]
+  [1285] TDUP     r8 <table 2 entries> [tab 515]
+  [1286] TSETB    r8 r7 8
+  [1287] KNUM     r8 kn[46]=94201
+  [1288] TSETV    r7 r6 r8
+  [1289] TDUP     r7 <table 12 entries> [tab 516]
+  [1290] TDUP     r8 <table 2 entries> [tab 517]
+  [1291] TSETB    r8 r7 8
+  [1292] KNUM     r8 kn[47]=94202
+  [1293] TSETV    r7 r6 r8
+  [1294] TDUP     r7 <table 12 entries> [tab 518]
+  [1295] TDUP     r8 <table 2 entries> [tab 519]
+  [1296] TSETB    r8 r7 8
+  [1297] KNUM     r8 kn[48]=94203
+  [1298] TSETV    r7 r6 r8
+  [1299] TDUP     r7 <table 12 entries> [tab 520]
+  [1300] TDUP     r8 <table 3 entries> [tab 521]
+  [1301] TSETB    r8 r7 10
+  [1302] KSHORT   r8 943
+  [1303] TSETV    r7 r6 r8
+  [1304] TDUP     r7 <table 12 entries> [tab 522]
+  [1305] KNUM     r8 kn[49]=94301
+  [1306] TSETV    r7 r6 r8
+  [1307] TDUP     r7 <table 6 entries> [tab 523]
+  [1308] KSHORT   r8 944
+  [1309] TSETV    r7 r6 r8
+  [1310] TDUP     r7 <table 12 entries> [tab 524]
+  [1311] TDUP     r8 <table 2 entries> [tab 525]
+  [1312] TSETB    r8 r7 10
+  [1313] KSHORT   r8 971
+  [1314] TSETV    r7 r6 r8
+  [1315] TDUP     r7 <table 12 entries> [tab 526]
+  [1316] TDUP     r8 <table 1 entries> [tab 527]
+  [1317] TSETB    r8 r7 8
+  [1318] KNUM     r8 kn[50]=97101
+  [1319] TSETV    r7 r6 r8
+  [1320] TDUP     r7 <table 12 entries> [tab 528]
+  [1321] TDUP     r8 <table 1 entries> [tab 529]
+  [1322] TSETB    r8 r7 8
+  [1323] KSHORT   r8 973
+  [1324] TSETV    r7 r6 r8
+  [1325] TDUP     r7 <table 7 entries> [tab 530]
+  [1326] TDUP     r8 <table 1 entries> [tab 531]
+  [1327] TSETB    r8 r7 8
+  [1328] TDUP     r8 <table 2 entries> [tab 532]
+  [1329] TSETB    r8 r7 10
+  [1330] KSHORT   r8 1001
+  [1331] TSETV    r7 r6 r8
+  [1332] TDUP     r7 <table 7 entries> [tab 533]
+  [1333] TDUP     r8 <table 1 entries> [tab 534]
+  [1334] TSETB    r8 r7 8
+  [1335] KNUM     r8 kn[51]=100101
+  [1336] TSETV    r7 r6 r8
+  [1337] TDUP     r7 <table 7 entries> [tab 535]
+  [1338] TDUP     r8 <table 2 entries> [tab 536]
+  [1339] TSETB    r8 r7 8
+  [1340] TDUP     r8 <table 2 entries> [tab 537]
+  [1341] TSETB    r8 r7 10
+  [1342] KSHORT   r8 1002
+  [1343] TSETV    r7 r6 r8
+  [1344] TDUP     r7 <table 7 entries> [tab 538]
+  [1345] TDUP     r8 <table 1 entries> [tab 539]
+  [1346] TSETB    r8 r7 8
+  [1347] KNUM     r8 kn[52]=100201
+  [1348] TSETV    r7 r6 r8
+  [1349] TDUP     r7 <table 7 entries> [tab 540]
+  [1350] TDUP     r8 <table 1 entries> [tab 541]
+  [1351] TSETB    r8 r7 8
+  [1352] KNUM     r8 kn[53]=100202
+  [1353] TSETV    r7 r6 r8
+  [1354] TDUP     r7 <table 7 entries> [tab 542]
+  [1355] TDUP     r8 <table 1 entries> [tab 543]
+  [1356] TSETB    r8 r7 8
+  [1357] KSHORT   r8 1003
+  [1358] TSETV    r7 r6 r8
+  [1359] TDUP     r7 <table 7 entries> [tab 544]
+  [1360] TDUP     r8 <table 1 entries> [tab 545]
+  [1361] TSETB    r8 r7 8
+  [1362] KNUM     r8 kn[54]=100301
+  [1363] TSETV    r7 r6 r8
+  [1364] TDUP     r7 <table 7 entries> [tab 546]
+  [1365] TDUP     r8 <table 1 entries> [tab 547]
+  [1366] TSETB    r8 r7 8
+  [1367] KSHORT   r8 1004
+  [1368] TSETV    r7 r6 r8
+  [1369] TDUP     r7 <table 7 entries> [tab 548]
+  [1370] TDUP     r8 <table 1 entries> [tab 549]
+  [1371] TSETB    r8 r7 8
+  [1372] KNUM     r8 kn[55]=100401
+  [1373] TSETV    r7 r6 r8
+  [1374] TDUP     r7 <table 7 entries> [tab 550]
+  [1375] TDUP     r8 <table 1 entries> [tab 551]
+  [1376] TSETB    r8 r7 8
+  [1377] KNUM     r8 kn[56]=100402
+  [1378] TSETV    r7 r6 r8
+  [1379] TDUP     r7 <table 5 entries> [tab 552]
+  [1380] KSHORT   r8 1005
+  [1381] TSETV    r7 r6 r8
+  [1382] TDUP     r7 <table 5 entries> [tab 553]
+  [1383] KSHORT   r8 1006
+  [1384] TSETV    r7 r6 r8
+  [1385] TDUP     r7 <table 6 entries> [tab 554]
+  [1386] KSHORT   r8 1007
+  [1387] TSETV    r7 r6 r8
+  [1388] TDUP     r7 <table 7 entries> [tab 555]
+  [1389] TDUP     r8 <table 1 entries> [tab 556]
+  [1390] TSETB    r8 r7 8
+  [1391] KSHORT   r8 1008
+  [1392] TSETV    r7 r6 r8
+  [1393] TDUP     r7 <table 7 entries> [tab 557]
+  [1394] TDUP     r8 <table 1 entries> [tab 558]
+  [1395] TSETB    r8 r7 8
+  [1396] KSHORT   r8 1009
+  [1397] TSETV    r7 r6 r8
+  [1398] TDUP     r7 <table 7 entries> [tab 559]
+  [1399] TDUP     r8 <table 1 entries> [tab 560]
+  [1400] TSETB    r8 r7 8
+  [1401] KNUM     r8 kn[57]=100901
+  [1402] TSETV    r7 r6 r8
+  [1403] TDUP     r7 <table 6 entries> [tab 561]
+  [1404] KSHORT   r8 1021
+  [1405] TSETV    r7 r6 r8
+  [1406] TDUP     r7 <table 6 entries> [tab 562]
+  [1407] TDUP     r8 <table 2 entries> [tab 563]
+  [1408] TSETB    r8 r7 10
+  [1409] KSHORT   r8 1022
+  [1410] TSETV    r7 r6 r8
+  [1411] TDUP     r7 <table 6 entries> [tab 564]
+  [1412] KNUM     r8 kn[58]=102201
+  [1413] TSETV    r7 r6 r8
+  [1414] TDUP     r7 <table 12 entries> [tab 565]
+  [1415] TDUP     r8 <table 5 entries> [tab 566]
+  [1416] TSETB    r8 r7 10
+  [1417] KSHORT   r8 1023
+  [1418] TSETV    r7 r6 r8
+  [1419] TDUP     r7 <table 12 entries> [tab 567]
+  [1420] TDUP     r8 <table 1 entries> [tab 568]
+  [1421] TSETB    r8 r7 8
+  [1422] KNUM     r8 kn[59]=102301
+  [1423] TSETV    r7 r6 r8
+  [1424] TDUP     r7 <table 12 entries> [tab 569]
+  [1425] TDUP     r8 <table 1 entries> [tab 570]
+  [1426] TSETB    r8 r7 7
+  [1427] KNUM     r8 kn[60]=102302
+  [1428] TSETV    r7 r6 r8
+  [1429] TDUP     r7 <table 12 entries> [tab 571]
+  [1430] TDUP     r8 <table 1 entries> [tab 572]
+  [1431] TSETB    r8 r7 7
+  [1432] KNUM     r8 kn[61]=102303
+  [1433] TSETV    r7 r6 r8
+  [1434] TDUP     r7 <table 12 entries> [tab 573]
+  [1435] TDUP     r8 <table 1 entries> [tab 574]
+  [1436] TSETB    r8 r7 7
+  [1437] KNUM     r8 kn[62]=102304
+  [1438] TSETV    r7 r6 r8
+  [1439] TDUP     r7 <table 7 entries> [tab 575]
+  [1440] TDUP     r8 <table 1 entries> [tab 576]
+  [1441] TSETB    r8 r7 7
+  [1442] KNUM     r8 kn[63]=120305
+  [1443] TSETV    r7 r6 r8
+  [1444] TDUP     r7 <table 6 entries> [tab 577]
+  [1445] KSHORT   r8 1024
+  [1446] TSETV    r7 r6 r8
+  [1447] TDUP     r7 <table 12 entries> [tab 578]
+  [1448] TDUP     r8 <table 1 entries> [tab 579]
+  [1449] TSETB    r8 r7 8
+  [1450] KSHORT   r8 1041
+  [1451] TSETV    r7 r6 r8
+  [1452] TDUP     r7 <table 6 entries> [tab 580]
+  [1453] KSHORT   r8 1042
+  [1454] TSETV    r7 r6 r8
+  [1455] TDUP     r7 <table 6 entries> [tab 581]
+  [1456] KSHORT   r8 1043
+  [1457] TSETV    r7 r6 r8
+  [1458] TDUP     r7 <table 5 entries> [tab 582]
+  [1459] KSHORT   r8 1044
+  [1460] TSETV    r7 r6 r8
+  [1461] TDUP     r7 <table 4 entries> [tab 583]
+  [1462] KNUM     r8 kn[64]=104401
+  [1463] TSETV    r7 r6 r8
+  [1464] TDUP     r7 <table 6 entries> [tab 584]
+  [1465] KNUM     r8 kn[65]=104402
+  [1466] TSETV    r7 r6 r8
+  [1467] TDUP     r7 <table 6 entries> [tab 585]
+  [1468] KNUM     r8 kn[66]=104403
+  [1469] TSETV    r7 r6 r8
+  [1470] TDUP     r7 <table 6 entries> [tab 586]
+  [1471] KNUM     r8 kn[67]=104404
+  [1472] TSETV    r7 r6 r8
+  [1473] TDUP     r7 <table 7 entries> [tab 587]
+  [1474] TDUP     r8 <table 2 entries> [tab 588]
+  [1475] TSETB    r8 r7 10
+  [1476] KSHORT   r8 1071
+  [1477] TSETV    r7 r6 r8
+  [1478] TDUP     r7 <table 7 entries> [tab 589]
+  [1479] TDUP     r8 <table 1 entries> [tab 590]
+  [1480] TSETB    r8 r7 8
+  [1481] KNUM     r8 kn[68]=107101
+  [1482] TSETV    r7 r6 r8
+  [1483] TDUP     r7 <table 7 entries> [tab 591]
+  [1484] TDUP     r8 <table 1 entries> [tab 592]
+  [1485] TSETB    r8 r7 8
+  [1486] KSHORT   r8 1073
+  [1487] TSETV    r7 r6 r8
+  [1488] TDUP     r7 <table 7 entries> [tab 593]
+  [1489] TDUP     r8 <table 1 entries> [tab 594]
+  [1490] TSETB    r8 r7 8
+  [1491] KSHORT   r8 1074
+  [1492] TSETV    r7 r6 r8
+  [1493] TDUP     r7 <table 7 entries> [tab 595]
+  [1494] TDUP     r8 <table 1 entries> [tab 596]
+  [1495] TSETB    r8 r7 8
+  [1496] KSHORT   r8 1101
+  [1497] TSETV    r7 r6 r8
+  [1498] TDUP     r7 <table 7 entries> [tab 597]
+  [1499] TDUP     r8 <table 1 entries> [tab 598]
+  [1500] TSETB    r8 r7 8
+  [1501] KSHORT   r8 1102
+  [1502] TSETV    r7 r6 r8
+  [1503] TDUP     r7 <table 7 entries> [tab 599]
+  [1504] TDUP     r8 <table 1 entries> [tab 600]
+  [1505] TSETB    r8 r7 8
+  [1506] KSHORT   r8 1103
+  [1507] TSETV    r7 r6 r8
+  [1508] TDUP     r7 <table 7 entries> [tab 601]
+  [1509] TDUP     r8 <table 1 entries> [tab 602]
+  [1510] TSETB    r8 r7 8
+  [1511] TDUP     r8 <table 2 entries> [tab 603]
+  [1512] TSETB    r8 r7 10
+  [1513] KSHORT   r8 1104
+  [1514] TSETV    r7 r6 r8
+  [1515] TDUP     r7 <table 7 entries> [tab 604]
+  [1516] KNUM     r8 kn[69]=110401
+  [1517] TSETV    r7 r6 r8
+  [1518] TDUP     r7 <table 7 entries> [tab 605]
+  [1519] TDUP     r8 <table 1 entries> [tab 606]
+  [1520] TSETB    r8 r7 8
+  [1521] KSHORT   r8 1105
+  [1522] TSETV    r7 r6 r8
+  [1523] TDUP     r7 <table 7 entries> [tab 607]
+  [1524] TDUP     r8 <table 1 entries> [tab 608]
+  [1525] TSETB    r8 r7 8
+  [1526] KSTR     r8 '_430'
+  [1527] TGETV    r8 r0 r8
+  [1528] TSETB    r8 r7 10
+  [1529] KSHORT   r8 1106
+  [1530] TSETV    r7 r6 r8
+  [1531] TDUP     r7 <table 7 entries> [tab 610]
+  [1532] TDUP     r8 <table 1 entries> [tab 611]
+  [1533] TSETB    r8 r7 8
+  [1534] KNUM     r8 kn[70]=110601
+  [1535] TSETV    r7 r6 r8
+  [1536] TDUP     r7 <table 7 entries> [tab 612]
+  [1537] KSHORT   r8 1107
+  [1538] TSETV    r7 r6 r8
+  [1539] TDUP     r7 <table 7 entries> [tab 613]
+  [1540] TDUP     r8 <table 2 entries> [tab 614]
+  [1541] TSETB    r8 r7 8
+  [1542] KSHORT   r8 1108
+  [1543] TSETV    r7 r6 r8
+  [1544] TDUP     r7 <table 7 entries> [tab 615]
+  [1545] TDUP     r8 <table 1 entries> [tab 616]
+  [1546] TSETB    r8 r7 8
+  [1547] KSHORT   r8 1109
+  [1548] TSETV    r7 r6 r8
+  [1549] TDUP     r7 <table 7 entries> [tab 617]
+  [1550] TDUP     r8 <table 1 entries> [tab 618]
+  [1551] TSETB    r8 r7 8
+  [1552] KSHORT   r8 1121
+  [1553] TSETV    r7 r6 r8
+  [1554] TDUP     r7 <table 7 entries> [tab 619]
+  [1555] TDUP     r8 <table 1 entries> [tab 620]
+  [1556] TSETB    r8 r7 8
+  [1557] KSHORT   r8 1122
+  [1558] TSETV    r7 r6 r8
+  [1559] TDUP     r7 <table 7 entries> [tab 621]
+  [1560] TDUP     r8 <table 2 entries> [tab 622]
+  [1561] TSETB    r8 r7 8
+  [1562] KSHORT   r8 1123
+  [1563] TSETV    r7 r6 r8
+  [1564] TDUP     r7 <table 7 entries> [tab 623]
+  [1565] TDUP     r8 <table 1 entries> [tab 624]
+  [1566] TSETB    r8 r7 8
+  [1567] KSHORT   r8 1124
+  [1568] TSETV    r7 r6 r8
+  [1569] TDUP     r7 <table 7 entries> [tab 625]
+  [1570] TDUP     r8 <table 1 entries> [tab 626]
+  [1571] TSETB    r8 r7 8
+  [1572] TDUP     r8 <table 2 entries> [tab 627]
+  [1573] TSETB    r8 r7 10
+  [1574] KSHORT   r8 1141
+  [1575] TSETV    r7 r6 r8
+  [1576] TDUP     r7 <table 7 entries> [tab 628]
+  [1577] TDUP     r8 <table 1 entries> [tab 629]
+  [1578] TSETB    r8 r7 8
+  [1579] KNUM     r8 kn[71]=114101
+  [1580] TSETV    r7 r6 r8
+  [1581] TDUP     r7 <table 7 entries> [tab 630]
+  [1582] TDUP     r8 <table 2 entries> [tab 631]
+  [1583] TSETB    r8 r7 10
+  [1584] KSHORT   r8 1142
+  [1585] TSETV    r7 r6 r8
+  [1586] TDUP     r7 <table 7 entries> [tab 632]
+  [1587] TDUP     r8 <table 2 entries> [tab 633]
+  [1588] TSETB    r8 r7 7
+  [1589] KNUM     r8 kn[72]=114201
+  [1590] TSETV    r7 r6 r8
+  [1591] TDUP     r7 <table 7 entries> [tab 634]
+  [1592] KSHORT   r8 1143
+  [1593] TSETV    r7 r6 r8
+  [1594] TDUP     r7 <table 7 entries> [tab 635]
+  [1595] KSHORT   r8 1144
+  [1596] TSETV    r7 r6 r8
+  [1597] TDUP     r7 <table 7 entries> [tab 636]
+  [1598] KSHORT   r8 1161
+  [1599] TSETV    r7 r6 r8
+  [1600] TDUP     r7 <table 7 entries> [tab 637]
+  [1601] TDUP     r8 <table 1 entries> [tab 638]
+  [1602] TSETB    r8 r7 7
+  [1603] KSHORT   r8 1162
+  [1604] TSETV    r7 r6 r8
+  [1605] TDUP     r7 <table 7 entries> [tab 639]
+  [1606] TDUP     r8 <table 2 entries> [tab 640]
+  [1607] TSETB    r8 r7 10
+  [1608] KSHORT   r8 1171
+  [1609] TSETV    r7 r6 r8
+  [1610] TDUP     r7 <table 7 entries> [tab 641]
+  [1611] TDUP     r8 <table 1 entries> [tab 642]
+  [1612] TSETB    r8 r7 8
+  [1613] KNUM     r8 kn[73]=117101
+  [1614] TSETV    r7 r6 r8
+  [1615] TDUP     r7 <table 7 entries> [tab 643]
+  [1616] TDUP     r8 <table 1 entries> [tab 644]
+  [1617] TSETB    r8 r7 8
+  [1618] KSHORT   r8 1173
+  [1619] TSETV    r7 r6 r8
+  [1620] TDUP     r7 <table 7 entries> [tab 645]
+  [1621] TDUP     r8 <table 1 entries> [tab 646]
+  [1622] TSETB    r8 r7 8
+  [1623] KSHORT   r8 1201
+  [1624] TSETV    r7 r6 r8
+  [1625] TDUP     r7 <table 7 entries> [tab 647]
+  [1626] TDUP     r8 <table 1 entries> [tab 648]
+  [1627] TSETB    r8 r7 8
+  [1628] KNUM     r8 kn[74]=120101
+  [1629] TSETV    r7 r6 r8
+  [1630] TDUP     r7 <table 7 entries> [tab 649]
+  [1631] TDUP     r8 <table 1 entries> [tab 650]
+  [1632] TSETB    r8 r7 8
+  [1633] KNUM     r8 kn[75]=120102
+  [1634] TSETV    r7 r6 r8
+  [1635] TDUP     r7 <table 7 entries> [tab 651]
+  [1636] TDUP     r8 <table 1 entries> [tab 652]
+  [1637] TSETB    r8 r7 8
+  [1638] KSHORT   r8 1202
+  [1639] TSETV    r7 r6 r8
+  [1640] TDUP     r7 <table 7 entries> [tab 653]
+  [1641] TDUP     r8 <table 1 entries> [tab 654]
+  [1642] TSETB    r8 r7 8
+  [1643] KNUM     r8 kn[76]=120201
+  [1644] TSETV    r7 r6 r8
+  [1645] TDUP     r7 <table 7 entries> [tab 655]
+  [1646] TDUP     r8 <table 1 entries> [tab 656]
+  [1647] TSETB    r8 r7 8
+  [1648] KNUM     r8 kn[77]=120202
+  [1649] TSETV    r7 r6 r8
+  [1650] TDUP     r7 <table 7 entries> [tab 657]
+  [1651] TDUP     r8 <table 1 entries> [tab 658]
+  [1652] TSETB    r8 r7 8
+  [1653] KSHORT   r8 1203
+  [1654] TSETV    r7 r6 r8
+  [1655] TDUP     r7 <table 7 entries> [tab 659]
+  [1656] TDUP     r8 <table 1 entries> [tab 660]
+  [1657] TSETB    r8 r7 8
+  [1658] KNUM     r8 kn[78]=120301
+  [1659] TSETV    r7 r6 r8
+  [1660] TDUP     r7 <table 7 entries> [tab 661]
+  [1661] TDUP     r8 <table 1 entries> [tab 662]
+  [1662] TSETB    r8 r7 8
+  [1663] KNUM     r8 kn[79]=120302
+  [1664] TSETV    r7 r6 r8
+  [1665] TDUP     r7 <table 7 entries> [tab 663]
+  [1666] TDUP     r8 <table 1 entries> [tab 664]
+  [1667] TSETB    r8 r7 8
+  [1668] KNUM     r8 kn[80]=120303
+  [1669] TSETV    r7 r6 r8
+  [1670] TDUP     r7 <table 6 entries> [tab 665]
+  [1671] KSHORT   r8 1204
+  [1672] TSETV    r7 r6 r8
+  [1673] TDUP     r7 <table 7 entries> [tab 666]
+  [1674] TDUP     r8 <table 1 entries> [tab 667]
+  [1675] TSETB    r8 r7 7
+  [1676] TDUP     r8 <table 1 entries> [tab 668]
+  [1677] TSETB    r8 r7 8
+  [1678] KSHORT   r8 1205
+  [1679] TSETV    r7 r6 r8
+  [1680] TDUP     r7 <table 5 entries> [tab 669]
+  [1681] KSHORT   r8 1206
+  [1682] TSETV    r7 r6 r8
+  [1683] TDUP     r7 <table 6 entries> [tab 670]
+  [1684] KSHORT   r8 1207
+  [1685] TSETV    r7 r6 r8
+  [1686] TDUP     r7 <table 6 entries> [tab 671]
+  [1687] KSHORT   r8 1208
+  [1688] TSETV    r7 r6 r8
+  [1689] TDUP     r7 <table 6 entries> [tab 672]
+  [1690] KSHORT   r8 1209
+  [1691] TSETV    r7 r6 r8
+  [1692] TDUP     r7 <table 7 entries> [tab 673]
+  [1693] TDUP     r8 <table 1 entries> [tab 674]
+  [1694] TSETB    r8 r7 8
+  [1695] KSHORT   r8 1221
+  [1696] TSETV    r7 r6 r8
+  [1697] TDUP     r7 <table 7 entries> [tab 675]
+  [1698] TDUP     r8 <table 1 entries> [tab 676]
+  [1699] TSETB    r8 r7 8
+  [1700] KSHORT   r8 1222
+  [1701] TSETV    r7 r6 r8
+  [1702] TDUP     r7 <table 7 entries> [tab 677]
+  [1703] TDUP     r8 <table 1 entries> [tab 678]
+  [1704] TSETB    r8 r7 8
+  [1705] KSHORT   r8 1223
+  [1706] TSETV    r7 r6 r8
+  [1707] TDUP     r7 <table 7 entries> [tab 679]
+  [1708] TDUP     r8 <table 2 entries> [tab 680]
+  [1709] TSETB    r8 r7 8
+  [1710] KSHORT   r8 1224
+  [1711] TSETV    r7 r6 r8
+  [1712] TDUP     r7 <table 7 entries> [tab 681]
+  [1713] TDUP     r8 <table 2 entries> [tab 682]
+  [1714] TSETB    r8 r7 8
+  [1715] KSHORT   r8 1225
+  [1716] TSETV    r7 r6 r8
+  [1717] TDUP     r7 <table 7 entries> [tab 683]
+  [1718] TDUP     r8 <table 1 entries> [tab 684]
+  [1719] TSETB    r8 r7 8
+  [1720] KSHORT   r8 1241
+  [1721] TSETV    r7 r6 r8
+  [1722] TDUP     r7 <table 5 entries> [tab 685]
+  [1723] KSHORT   r8 1242
+  [1724] TSETV    r7 r6 r8
+  [1725] TDUP     r7 <table 7 entries> [tab 686]
+  [1726] TDUP     r8 <table 1 entries> [tab 687]
+  [1727] TSETB    r8 r7 8
+  [1728] KSHORT   r8 1243
+  [1729] TSETV    r7 r6 r8
+  [1730] TDUP     r7 <table 10 entries> [tab 688]
+  [1731] KSHORT   r8 1244
+  [1732] TSETV    r7 r6 r8
+  [1733] TDUP     r7 <table 10 entries> [tab 689]
+  [1734] KNUM     r8 kn[81]=124401
+  [1735] TSETV    r7 r6 r8
+  [1736] TDUP     r7 <table 10 entries> [tab 690]
+  [1737] KNUM     r8 kn[82]=124402
+  [1738] TSETV    r7 r6 r8
+  [1739] TDUP     r7 <table 7 entries> [tab 691]
+  [1740] TDUP     r8 <table 1 entries> [tab 692]
+  [1741] TSETB    r8 r7 8
+  [1742] KSHORT   r8 1261
+  [1743] TSETV    r7 r6 r8
+  [1744] TDUP     r7 <table 7 entries> [tab 693]
+  [1745] TDUP     r8 <table 1 entries> [tab 694]
+  [1746] TSETB    r8 r7 8
+  [1747] KNUM     r8 kn[83]=126101
+  [1748] TSETV    r7 r6 r8
+  [1749] TDUP     r7 <table 7 entries> [tab 695]
+  [1750] TDUP     r8 <table 1 entries> [tab 696]
+  [1751] TSETB    r8 r7 8
+  [1752] KNUM     r8 kn[84]=126102
+  [1753] TSETV    r7 r6 r8
+  [1754] TDUP     r7 <table 7 entries> [tab 697]
+  [1755] TDUP     r8 <table 1 entries> [tab 698]
+  [1756] TSETB    r8 r7 8
+  [1757] KSHORT   r8 1262
+  [1758] TSETV    r7 r6 r8
+  [1759] TDUP     r7 <table 7 entries> [tab 699]
+  [1760] TDUP     r8 <table 1 entries> [tab 700]
+  [1761] TSETB    r8 r7 8
+  [1762] KNUM     r8 kn[85]=126201
+  [1763] TSETV    r7 r6 r8
+  [1764] TDUP     r7 <table 7 entries> [tab 701]
+  [1765] TDUP     r8 <table 1 entries> [tab 702]
+  [1766] TSETB    r8 r7 8
+  [1767] KNUM     r8 kn[86]=126202
+  [1768] TSETV    r7 r6 r8
+  [1769] TDUP     r7 <table 6 entries> [tab 703]
+  [1770] KSHORT   r8 1263
+  [1771] TSETV    r7 r6 r8
+  [1772] TDUP     r7 <table 7 entries> [tab 704]
+  [1773] TDUP     r8 <table 1 entries> [tab 705]
+  [1774] TSETB    r8 r7 7
+  [1775] KSHORT   r8 1264
+  [1776] TSETV    r7 r6 r8
+  [1777] TDUP     r7 <table 6 entries> [tab 706]
+  [1778] KSHORT   r8 1265
+  [1779] TSETV    r7 r6 r8
+  [1780] TDUP     r7 <table 7 entries> [tab 707]
+  [1781] KSHORT   r8 1271
+  [1782] TSETV    r7 r6 r8
+  [1783] TDUP     r7 <table 4 entries> [tab 708]
+  [1784] TDUP     r8 <table 1 entries> [tab 709]
+  [1785] TSETB    r8 r7 8
+  [1786] KNUM     r8 kn[87]=127101
+  [1787] TSETV    r7 r6 r8
+  [1788] TDUP     r7 <table 7 entries> [tab 710]
+  [1789] TDUP     r8 <table 1 entries> [tab 711]
+  [1790] TSETB    r8 r7 8
+  [1791] KSHORT   r8 1301
+  [1792] TSETV    r7 r6 r8
+  [1793] TDUP     r7 <table 7 entries> [tab 712]
+  [1794] TDUP     r8 <table 1 entries> [tab 713]
+  [1795] TSETB    r8 r7 8
+  [1796] KSHORT   r8 1302
+  [1797] TSETV    r7 r6 r8
+  [1798] TDUP     r7 <table 7 entries> [tab 714]
+  [1799] TDUP     r8 <table 1 entries> [tab 715]
+  [1800] TSETB    r8 r7 8
+  [1801] KNUM     r8 kn[88]=130201
+  [1802] TSETV    r7 r6 r8
+  [1803] TDUP     r7 <table 7 entries> [tab 716]
+  [1804] TDUP     r8 <table 1 entries> [tab 717]
+  [1805] TSETB    r8 r7 8
+  [1806] KSHORT   r8 1303
+  [1807] TSETV    r7 r6 r8
+  [1808] TDUP     r7 <table 6 entries> [tab 718]
+  [1809] KSHORT   r8 1304
+  [1810] TSETV    r7 r6 r8
+  [1811] TDUP     r7 <table 7 entries> [tab 719]
+  [1812] TNEW     r8 2048
+  [1813] TDUP     r9 <table 4 entries> [tab 720]
+  [1814] KSHORT   r10 1300
+  [1815] TSETV    r9 r8 r10
+  [1816] TSETB    r8 r7 7
+  [1817] KSHORT   r8 1305
+  [1818] TSETV    r7 r6 r8
+  [1819] TDUP     r7 <table 7 entries> [tab 721]
+  [1820] TDUP     r8 <table 1 entries> [tab 722]
+  [1821] TSETB    r8 r7 8
+  [1822] KNUM     r8 kn[89]=130501
+  [1823] TSETV    r7 r6 r8
+  [1824] TDUP     r7 <table 6 entries> [tab 723]
+  [1825] KSHORT   r8 1306
+  [1826] TSETV    r7 r6 r8
+  [1827] TDUP     r7 <table 7 entries> [tab 724]
+  [1828] TDUP     r8 <table 1 entries> [tab 725]
+  [1829] TSETB    r8 r7 8
+  [1830] KNUM     r8 kn[90]=130601
+  [1831] TSETV    r7 r6 r8
+  [1832] TDUP     r7 <table 7 entries> [tab 726]
+  [1833] TDUP     r8 <table 1 entries> [tab 727]
+  [1834] TSETB    r8 r7 8
+  [1835] KSHORT   r8 1307
+  [1836] TSETV    r7 r6 r8
+  [1837] TDUP     r7 <table 7 entries> [tab 728]
+  [1838] TDUP     r8 <table 1 entries> [tab 729]
+  [1839] TSETB    r8 r7 8
+  [1840] KNUM     r8 kn[91]=130701
+  [1841] TSETV    r7 r6 r8
+  [1842] TDUP     r7 <table 7 entries> [tab 730]
+  [1843] TDUP     r8 <table 1 entries> [tab 731]
+  [1844] TSETB    r8 r7 8
+  [1845] KNUM     r8 kn[92]=130702
+  [1846] TSETV    r7 r6 r8
+  [1847] TDUP     r7 <table 5 entries> [tab 732]
+  [1848] KSHORT   r8 1308
+  [1849] TSETV    r7 r6 r8
+  [1850] TDUP     r7 <table 6 entries> [tab 733]
+  [1851] KSHORT   r8 1309
+  [1852] TSETV    r7 r6 r8
+  [1853] TDUP     r7 <table 7 entries> [tab 734]
+  [1854] TDUP     r8 <table 1 entries> [tab 735]
+  [1855] TSETB    r8 r7 7
+  [1856] KSHORT   r8 1321
+  [1857] TSETV    r7 r6 r8
+  [1858] TDUP     r7 <table 7 entries> [tab 736]
+  [1859] TDUP     r8 <table 1 entries> [tab 737]
+  [1860] TSETB    r8 r7 7
+  [1861] KNUM     r8 kn[93]=132101
+  [1862] TSETV    r7 r6 r8
+  [1863] TDUP     r7 <table 7 entries> [tab 738]
+  [1864] TDUP     r8 <table 1 entries> [tab 739]
+  [1865] TSETB    r8 r7 8
+  [1866] KSHORT   r8 1322
+  [1867] TSETV    r7 r6 r8
+  [1868] TDUP     r7 <table 7 entries> [tab 740]
+  [1869] TDUP     r8 <table 1 entries> [tab 741]
+  [1870] TSETB    r8 r7 8
+  [1871] KNUM     r8 kn[94]=132201
+  [1872] TSETV    r7 r6 r8
+  [1873] TDUP     r7 <table 7 entries> [tab 742]
+  [1874] TDUP     r8 <table 1 entries> [tab 743]
+  [1875] TSETB    r8 r7 8
+  [1876] KSHORT   r8 1323
+  [1877] TSETV    r7 r6 r8
+  [1878] TDUP     r7 <table 5 entries> [tab 744]
+  [1879] KSHORT   r8 1324
+  [1880] TSETV    r7 r6 r8
+  [1881] TDUP     r7 <table 7 entries> [tab 745]
+  [1882] TDUP     r8 <table 4 entries> [tab 746]
+  [1883] TSETB    r8 r7 7
+  [1884] KSHORT   r8 1341
+  [1885] TSETV    r7 r6 r8
+  [1886] TDUP     r7 <table 6 entries> [tab 747]
+  [1887] KNUM     r8 kn[95]=134101
+  [1888] TSETV    r7 r6 r8
+  [1889] TDUP     r7 <table 6 entries> [tab 748]
+  [1890] KSHORT   r8 1342
+  [1891] TSETV    r7 r6 r8
+  [1892] TDUP     r7 <table 6 entries> [tab 749]
+  [1893] KSHORT   r8 1343
+  [1894] TSETV    r7 r6 r8
+  [1895] TDUP     r7 <table 5 entries> [tab 750]
+  [1896] KSHORT   r8 1344
+  [1897] TSETV    r7 r6 r8
+  [1898] TDUP     r7 <table 6 entries> [tab 751]
+  [1899] KNUM     r8 kn[96]=134401
+  [1900] TSETV    r7 r6 r8
+  [1901] TDUP     r7 <table 6 entries> [tab 752]
+  [1902] KNUM     r8 kn[97]=134402
+  [1903] TSETV    r7 r6 r8
+  [1904] TDUP     r7 <table 7 entries> [tab 753]
+  [1905] TDUP     r8 <table 1 entries> [tab 754]
+  [1906] TSETB    r8 r7 8
+  [1907] KSHORT   r8 1371
+  [1908] TSETV    r7 r6 r8
+  [1909] TDUP     r7 <table 7 entries> [tab 755]
+  [1910] TDUP     r8 <table 1 entries> [tab 756]
+  [1911] TSETB    r8 r7 8
+  [1912] KNUM     r8 kn[98]=137101
+  [1913] TSETV    r7 r6 r8
+  [1914] TDUP     r7 <table 6 entries> [tab 757]
+  [1915] TDUP     r8 <table 2 entries> [tab 758]
+  [1916] TSETB    r8 r7 10
+  [1917] KSHORT   r8 10001
+  [1918] TSETV    r7 r6 r8
+  [1919] TDUP     r7 <table 6 entries> [tab 759]
+  [1920] KNUM     r8 kn[99]=1000101
+  [1921] TSETV    r7 r6 r8
+  [1922] TDUP     r7 <table 6 entries> [tab 760]
+  [1923] KSHORT   r8 10002
+  [1924] TSETV    r7 r6 r8
+  [1925] TDUP     r7 <table 6 entries> [tab 761]
+  [1926] KSHORT   r8 10003
+  [1927] TSETV    r7 r6 r8
+  [1928] TDUP     r7 <table 6 entries> [tab 762]
+  [1929] TDUP     r8 <table 2 entries> [tab 763]
+  [1930] TSETB    r8 r7 10
+  [1931] KSHORT   r8 10004
+  [1932] TSETV    r7 r6 r8
+  [1933] TDUP     r7 <table 7 entries> [tab 764]
+  [1934] TDUP     r8 <table 1 entries> [tab 765]
+  [1935] TSETB    r8 r7 7
+  [1936] KNUM     r8 kn[100]=1000401
+  [1937] TSETV    r7 r6 r8
+  [1938] TDUP     r7 <table 4 entries> [tab 766]
+  [1939] KSHORT   r8 10005
+  [1940] TSETV    r7 r6 r8
+  [1941] TDUP     r7 <table 6 entries> [tab 767]
+  [1942] KSHORT   r8 10021
+  [1943] TSETV    r7 r6 r8
+  [1944] TDUP     r7 <table 6 entries> [tab 768]
+  [1945] KSHORT   r8 10023
+  [1946] TSETV    r7 r6 r8
+  [1947] TDUP     r7 <table 6 entries> [tab 769]
+  [1948] KSHORT   r8 10024
+  [1949] TSETV    r7 r6 r8
+  [1950] TDUP     r7 <table 6 entries> [tab 770]
+  [1951] KSHORT   r8 10025
+  [1952] TSETV    r7 r6 r8
+  [1953] TDUP     r7 <table 6 entries> [tab 771]
+  [1954] KSHORT   r8 10026
+  [1955] TSETV    r7 r6 r8
+  [1956] TDUP     r7 <table 6 entries> [tab 772]
+  [1957] KSHORT   r8 10027
+  [1958] TSETV    r7 r6 r8
+  [1959] TDUP     r7 <table 6 entries> [tab 773]
+  [1960] KSHORT   r8 10029
+  [1961] TSETV    r7 r6 r8
+  [1962] TDUP     r7 <table 6 entries> [tab 774]
+  [1963] KSHORT   r8 10031
+  [1964] TSETV    r7 r6 r8
+  [1965] TDUP     r7 <table 7 entries> [tab 775]
+  [1966] TDUP     r8 <table 1 entries> [tab 776]
+  [1967] TSETB    r8 r7 8
+  [1968] KSHORT   r8 20101
+  [1969] TSETV    r7 r6 r8
+  [1970] TDUP     r7 <table 6 entries> [tab 777]
+  [1971] KSHORT   r8 20102
+  [1972] TSETV    r7 r6 r8
+  [1973] TDUP     r7 <table 7 entries> [tab 778]
+  [1974] TDUP     r8 <table 2 entries> [tab 779]
+  [1975] TSETB    r8 r7 8
+  [1976] KSHORT   r8 20103
+  [1977] TSETV    r7 r6 r8
+  [1978] TDUP     r7 <table 6 entries> [tab 780]
+  [1979] KSHORT   r8 20104
+  [1980] TSETV    r7 r6 r8
+  [1981] TDUP     r7 <table 7 entries> [tab 781]
+  [1982] TDUP     r8 <table 1 entries> [tab 782]
+  [1983] TSETB    r8 r7 8
+  [1984] KSHORT   r8 20201
+  [1985] TSETV    r7 r6 r8
+  [1986] TDUP     r7 <table 5 entries> [tab 783]
+  [1987] KSHORT   r8 20202
+  [1988] TSETV    r7 r6 r8
+  [1989] TDUP     r7 <table 7 entries> [tab 784]
+  [1990] TDUP     r8 <table 1 entries> [tab 785]
+  [1991] TSETB    r8 r7 8
+  [1992] KSHORT   r8 20203
+  [1993] TSETV    r7 r6 r8
+  [1994] TDUP     r7 <table 7 entries> [tab 786]
+  [1995] TDUP     r8 <table 3 entries> [tab 787]
+  [1996] TSETB    r8 r7 8
+  [1997] KSHORT   r8 20204
+  [1998] TSETV    r7 r6 r8
+  [1999] TDUP     r7 <table 7 entries> [tab 788]
+  [2000] TDUP     r8 <table 2 entries> [tab 789]
+  [2001] TSETB    r8 r7 8
+  [2002] KSHORT   r8 20301
+  [2003] TSETV    r7 r6 r8
+  [2004] TDUP     r7 <table 7 entries> [tab 790]
+  [2005] TDUP     r8 <table 1 entries> [tab 791]
+  [2006] TSETB    r8 r7 7
+  [2007] KSHORT   r8 20302
+  [2008] TSETV    r7 r6 r8
+  [2009] TDUP     r7 <table 7 entries> [tab 792]
+  [2010] TDUP     r8 <table 1 entries> [tab 793]
+  [2011] TSETB    r8 r7 8
+  [2012] KSHORT   r8 20303
+  [2013] TSETV    r7 r6 r8
+  [2014] TDUP     r7 <table 7 entries> [tab 794]
+  [2015] TDUP     r8 <table 1 entries> [tab 795]
+  [2016] TSETB    r8 r7 7
+  [2017] TDUP     r8 <table 1 entries> [tab 796]
+  [2018] TSETB    r8 r7 8
+  [2019] KSHORT   r8 20304
+  [2020] TSETV    r7 r6 r8
+  [2021] TDUP     r7 <table 7 entries> [tab 797]
+  [2022] TDUP     r8 <table 1 entries> [tab 798]
+  [2023] TSETB    r8 r7 7
+  [2024] KSHORT   r8 20402
+  [2025] TSETV    r7 r6 r8
+  [2026] TDUP     r7 <table 6 entries> [tab 799]
+  [2027] TDUP     r8 <table 1 entries> [tab 800]
+  [2028] TSETB    r8 r7 8
+  [2029] KSHORT   r8 20403
+  [2030] TSETV    r7 r6 r8
+  [2031] TDUP     r7 <table 5 entries> [tab 801]
+  [2032] KSHORT   r8 20404
+  [2033] TSETV    r7 r6 r8
+  [2034] TDUP     r7 <table 5 entries> [tab 802]
+  [2035] KSHORT   r8 20405
+  [2036] TSETV    r7 r6 r8
+  [2037] TDUP     r7 <table 5 entries> [tab 803]
+  [2038] KSHORT   r8 20501
+  [2039] TSETV    r7 r6 r8
+  [2040] TDUP     r7 <table 6 entries> [tab 804]
+  [2041] KSHORT   r8 20502
+  [2042] TSETV    r7 r6 r8
+  [2043] TDUP     r7 <table 7 entries> [tab 805]
+  [2044] TDUP     r8 <table 1 entries> [tab 806]
+  [2045] TSETB    r8 r7 8
+  [2046] KSHORT   r8 20503
+  [2047] TSETV    r7 r6 r8
+  [2048] TDUP     r7 <table 6 entries> [tab 807]
+  [2049] KSHORT   r8 20504
+  [2050] TSETV    r7 r6 r8
+  [2051] TDUP     r7 <table 7 entries> [tab 808]
+  [2052] TDUP     r8 <table 1 entries> [tab 809]
+  [2053] TSETB    r8 r7 8
+  [2054] KSHORT   r8 20601
+  [2055] TSETV    r7 r6 r8
+  [2056] TDUP     r7 <table 5 entries> [tab 810]
+  [2057] KSHORT   r8 20602
+  [2058] TSETV    r7 r6 r8
+  [2059] TDUP     r7 <table 7 entries> [tab 811]
+  [2060] TDUP     r8 <table 2 entries> [tab 812]
+  [2061] TSETB    r8 r7 8
+  [2062] KSHORT   r8 20603
+  [2063] TSETV    r7 r6 r8
+  [2064] TDUP     r7 <table 7 entries> [tab 813]
+  [2065] TDUP     r8 <table 1 entries> [tab 814]
+  [2066] TSETB    r8 r7 8
+  [2067] KSHORT   r8 20604
+  [2068] TSETV    r7 r6 r8
+  [2069] TDUP     r7 <table 4 entries> [tab 815]
+  [2070] KSHORT   r8 20701
+  [2071] TSETV    r7 r6 r8
+  [2072] TDUP     r7 <table 7 entries> [tab 816]
+  [2073] KSHORT   r8 20702
+  [2074] TSETV    r7 r6 r8
+  [2075] TDUP     r7 <table 7 entries> [tab 817]
+  [2076] TDUP     r8 <table 1 entries> [tab 818]
+  [2077] TSETB    r8 r7 8
+  [2078] KSHORT   r8 20703
+  [2079] TSETV    r7 r6 r8
+  [2080] TDUP     r7 <table 7 entries> [tab 819]
+  [2081] TDUP     r8 <table 1 entries> [tab 820]
+  [2082] TSETB    r8 r7 7
+  [2083] KSHORT   r8 20704
+  [2084] TSETV    r7 r6 r8
+  [2085] TDUP     r7 <table 7 entries> [tab 821]
+  [2086] TDUP     r8 <table 1 entries> [tab 822]
+  [2087] TSETB    r8 r7 8
+  [2088] KSHORT   r8 20801
+  [2089] TSETV    r7 r6 r8
+  [2090] TDUP     r7 <table 6 entries> [tab 823]
+  [2091] KNUM     r8 kn[101]=2080101
+  [2092] TSETV    r7 r6 r8
+  [2093] TDUP     r7 <table 6 entries> [tab 824]
+  [2094] KNUM     r8 kn[102]=2080102
+  [2095] TSETV    r7 r6 r8
+  [2096] TDUP     r7 <table 7 entries> [tab 825]
+  [2097] TDUP     r8 <table 2 entries> [tab 826]
+  [2098] TSETB    r8 r7 8
+  [2099] KSHORT   r8 20802
+  [2100] TSETV    r7 r6 r8
+  [2101] TDUP     r7 <table 7 entries> [tab 827]
+  [2102] TDUP     r8 <table 2 entries> [tab 828]
+  [2103] TSETB    r8 r7 8
+  [2104] KSHORT   r8 20803
+  [2105] TSETV    r7 r6 r8
+  [2106] TDUP     r7 <table 5 entries> [tab 829]
+  [2107] KSHORT   r8 20804
+  [2108] TSETV    r7 r6 r8
+  [2109] TDUP     r7 <table 7 entries> [tab 830]
+  [2110] TDUP     r8 <table 1 entries> [tab 831]
+  [2111] TSETB    r8 r7 8
+  [2112] KSHORT   r8 20901
+  [2113] TSETV    r7 r6 r8
+  [2114] TDUP     r7 <table 7 entries> [tab 832]
+  [2115] TDUP     r8 <table 2 entries> [tab 833]
+  [2116] TSETB    r8 r7 8
+  [2117] KNUM     r8 kn[103]=2090101
+  [2118] TSETV    r7 r6 r8
+  [2119] TDUP     r7 <table 7 entries> [tab 834]
+  [2120] TDUP     r8 <table 1 entries> [tab 835]
+  [2121] TSETB    r8 r7 8
+  [2122] KSHORT   r8 20902
+  [2123] TSETV    r7 r6 r8
+  [2124] TDUP     r7 <table 7 entries> [tab 836]
+  [2125] TDUP     r8 <table 1 entries> [tab 837]
+  [2126] TSETB    r8 r7 8
+  [2127] KNUM     r8 kn[104]=2090201
+  [2128] TSETV    r7 r6 r8
+  [2129] TDUP     r7 <table 7 entries> [tab 838]
+  [2130] TDUP     r8 <table 2 entries> [tab 839]
+  [2131] TSETB    r8 r7 8
+  [2132] KSHORT   r8 20903
+  [2133] TSETV    r7 r6 r8
+  [2134] TDUP     r7 <table 7 entries> [tab 840]
+  [2135] TDUP     r8 <table 1 entries> [tab 841]
+  [2136] TSETB    r8 r7 8
+  [2137] KNUM     r8 kn[105]=2090301
+  [2138] TSETV    r7 r6 r8
+  [2139] TDUP     r7 <table 7 entries> [tab 842]
+  [2140] TDUP     r8 <table 1 entries> [tab 843]
+  [2141] TSETB    r8 r7 8
+  [2142] KSHORT   r8 20904
+  [2143] TSETV    r7 r6 r8
+  [2144] TDUP     r7 <table 7 entries> [tab 844]
+  [2145] TDUP     r8 <table 1 entries> [tab 845]
+  [2146] TSETB    r8 r7 8
+  [2147] KNUM     r8 kn[106]=2090401
+  [2148] TSETV    r7 r6 r8
+  [2149] TDUP     r7 <table 6 entries> [tab 846]
+  [2150] KSHORT   r8 21001
+  [2151] TSETV    r7 r6 r8
+  [2152] TDUP     r7 <table 7 entries> [tab 847]
+  [2153] TDUP     r8 <table 1 entries> [tab 848]
+  [2154] TSETB    r8 r7 8
+  [2155] KSHORT   r8 21002
+  [2156] TSETV    r7 r6 r8
+  [2157] TDUP     r7 <table 5 entries> [tab 849]
+  [2158] KSHORT   r8 21003
+  [2159] TSETV    r7 r6 r8
+  [2160] TDUP     r7 <table 6 entries> [tab 850]
+  [2161] KSHORT   r8 21004
+  [2162] TSETV    r7 r6 r8
+  [2163] TDUP     r7 <table 7 entries> [tab 851]
+  [2164] TDUP     r8 <table 2 entries> [tab 852]
+  [2165] TSETB    r8 r7 8
+  [2166] KSHORT   r8 21101
+  [2167] TSETV    r7 r6 r8
+  [2168] TDUP     r7 <table 7 entries> [tab 853]
+  [2169] TDUP     r8 <table 1 entries> [tab 854]
+  [2170] TSETB    r8 r7 8
+  [2171] KSHORT   r8 21102
+  [2172] TSETV    r7 r6 r8
+  [2173] TDUP     r7 <table 7 entries> [tab 855]
+  [2174] TDUP     r8 <table 1 entries> [tab 856]
+  [2175] TSETB    r8 r7 8
+  [2176] KSHORT   r8 21103
+  [2177] TSETV    r7 r6 r8
+  [2178] TDUP     r7 <table 7 entries> [tab 857]
+  [2179] KSHORT   r8 21104
+  [2180] TSETV    r7 r6 r8
+  [2181] TDUP     r7 <table 7 entries> [tab 858]
+  [2182] TDUP     r8 <table 1 entries> [tab 859]
+  [2183] TSETB    r8 r7 8
+  [2184] KSHORT   r8 21201
+  [2185] TSETV    r7 r6 r8
+  [2186] TDUP     r7 <table 7 entries> [tab 860]
+  [2187] KSHORT   r8 21202
+  [2188] TSETV    r7 r6 r8
+  [2189] TDUP     r7 <table 7 entries> [tab 861]
+  [2190] TDUP     r8 <table 1 entries> [tab 862]
+  [2191] TSETB    r8 r7 8
+  [2192] KSHORT   r8 21203
+  [2193] TSETV    r7 r6 r8
+  [2194] TDUP     r7 <table 7 entries> [tab 863]
+  [2195] KSHORT   r8 21204
+  [2196] TSETV    r7 r6 r8
+  [2197] TDUP     r7 <table 7 entries> [tab 864]
+  [2198] TDUP     r8 <table 1 entries> [tab 865]
+  [2199] TSETB    r8 r7 8
+  [2200] KSHORT   r8 21251
+  [2201] TSETV    r7 r6 r8
+  [2202] TDUP     r7 <table 7 entries> [tab 866]
+  [2203] TDUP     r8 <table 1 entries> [tab 867]
+  [2204] TSETB    r8 r7 8
+  [2205] KSHORT   r8 21301
+  [2206] TSETV    r7 r6 r8
+  [2207] TDUP     r7 <table 7 entries> [tab 868]
+  [2208] TDUP     r8 <table 3 entries> [tab 869]
+  [2209] TSETB    r8 r7 8
+  [2210] KSHORT   r8 21304
+  [2211] TSETV    r7 r6 r8
+  [2212] TDUP     r7 <table 7 entries> [tab 870]
+  [2213] TDUP     r8 <table 2 entries> [tab 871]
+  [2214] TSETB    r8 r7 8
+  [2215] KSHORT   r8 21302
+  [2216] TSETV    r7 r6 r8
+  [2217] TDUP     r7 <table 6 entries> [tab 872]
+  [2218] KSHORT   r8 21303
+  [2219] TSETV    r7 r6 r8
+  [2220] TDUP     r7 <table 11 entries> [tab 873]
+  [2221] TNEW     r8 0
+  [2222] TDUP     r9 <table 0 entries> [tab 875]
+  [2223] FNEW     r10 <child proto #0> [func 874]
+  [2224] KSTR     r11 '__index'
+  [2225] TSETV    r10 r9 r11
+  [2226] TDUP     r10 <table 0 entries> [tab 878]
+  [2227] FNEW     r11 <child proto #1> [func 877]
+  [2228] KSTR     r12 '__call'
+  [2229] TSETV    r11 r10 r12
+  [2230] FNEW     r11 <child proto #2> [func 880]
+  [2231] KSTR     r12 '__index'
+  [2232] TSETV    r11 r10 r12
+  [2233] FNEW     r11 <child proto #3> [func 881]
+  [2234] KSTR     r12 '__newindex'
+  [2235] TSETV    r11 r10 r12
+  [2236] GGET     r11 'pairs'
+  [2237] MOV      r13 r6
+  [2238] CALL     r11 r4 2   ; nargs=1 nres=3 args=r13..r13
+  [2239] ISNEXT   r14 -> 2244
+  [2240] MOV      r16 r4
+  [2241] MOV      r18 r15
+  [2242] MOV      r19 r10
+  [2243] CALL     r16 r1 3   ; nargs=2 nres=0 args=r18..r19
+  [2244] ITERN    r14 r3 3   ; nargs=2 nres=2 args=r16..r17
+  [2245] ITERL    r14 -> 2240
+  [2246] UCLO     r0 -> 2247
+  [2247] RET1     r6 2

@@ -1,0 +1,1927 @@
+== battle_effect_enum.lua flags=0x8 protos=5
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/_config/battle_effect_enum.lua
+
+===== proto #0  187B flags=0x0 params=2 frame=6 bc=23 uv=3 kgc=1 kn=1
+  kgc[0] = '_encryptOffset'
+  kn[0] = -9084
+; framesize=6 params=2 uv=3 kgc=1 kn=1 bc=23 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r1
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] MOV      r1 r2
+  [0005] ISNEP    r1 nil
+  [0006] JMP      r2 -> 9
+  [0007] KPRI     r2 nil
+  [0008] RET1     r2 2
+  [0009] UGET     r2 uv1
+  [0010] MOV      r4 r0
+  [0011] UNM      r5 r1
+  [0012] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0013] ISF      r2
+  [0014] JMP      r3 -> 22
+  [0015] UNM      r3 r1
+  [0016] TGETV    r3 r0 r3
+  [0017] UGET     r4 uv2
+  [0018] TGETS    r4 r4 '_encryptOffset'
+  [0019] ADDVV    r3 r3 r4
+  [0020] ADDVN    r3 r3 kn[0]=-9084
+  [0021] RET1     r3 2
+  [0022] RET0     r0 1
+
+===== proto #1  60B flags=0x0 params=2 frame=3 bc=5 uv=1 kgc=0 kn=0
+; framesize=3 params=2 uv=1 kgc=0 kn=0 bc=5 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETV    r2 r2 r1
+  [0003] TGETV    r2 r0 r2
+  [0004] RET1     r2 2
+
+===== proto #2  492B flags=0x0 params=2 frame=13 bc=66 uv=7 kgc=2 kn=4
+  kgc[0] = '_encryptOffset'
+  kgc[1] = 'dup'
+  kn[0] = 0
+  kn[1] = -9084
+  kn[2] = 1
+  kn[3] = 2
+; framesize=13 params=2 uv=7 kgc=2 kn=4 bc=66 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'dup'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] UGET     r3 uv1
+  [0006] TGETV    r3 r3 r2
+  [0007] ISNEP    r3 nil
+  [0008] JMP      r3 -> 11
+  [0009] KPRI     r3 nil
+  [0010] RET1     r3 2
+  [0011] UGET     r3 uv1
+  [0012] TGETV    r3 r3 r2
+  [0013] TGETV    r3 r0 r3
+  [0014] ISNEP    r3 nil
+  [0015] JMP      r4 -> 17
+  [0016] RET0     r0 1
+  [0017] UGET     r4 uv2
+  [0018] TGETV    r4 r4 r2
+  [0019] ISNEN    r4 kn[0]=0
+  [0020] JMP      r5 -> 27
+  [0021] UGET     r5 uv3
+  [0022] TGETS    r5 r5 '_encryptOffset'
+  [0023] ADDVV    r5 r3 r5
+  [0024] ADDVN    r5 r5 kn[1]=-9084
+  [0025] RET1     r5 2
+  [0026] JMP      r5 -> 65
+  [0027] ISNEN    r4 kn[2]=1
+  [0028] JMP      r5 -> 44
+  [0029] TGETB    r5 r3 0
+  [0030] ISNEP    r5 nil
+  [0031] JMP      r5 -> 65
+  [0032] UGET     r5 uv4
+  [0033] MOV      r7 r3
+  [0034] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0035] ISNEP    r5 nil
+  [0036] JMP      r5 -> 41
+  [0037] UGET     r5 uv5
+  [0038] MOV      r7 r3
+  [0039] UGET     r8 uv6
+  [0040] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0041] KPRI     r5 true
+  [0042] TSETB    r5 r3 0
+  [0043] JMP      r5 -> 65
+  [0044] ISNEN    r4 kn[3]=2
+  [0045] JMP      r5 -> 65
+  [0046] TGETB    r5 r3 0
+  [0047] ISNEP    r5 nil
+  [0048] JMP      r5 -> 65
+  [0049] KSHORT   r5 1
+  [0050] LEN      r6 r3
+  [0051] KSHORT   r7 1
+  [0052] FORI     r5 -> 63
+  [0053] UGET     r9 uv4
+  [0054] TGETV    r11 r3 r8
+  [0055] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0056] ISNEP    r9 nil
+  [0057] JMP      r9 -> 62
+  [0058] UGET     r9 uv5
+  [0059] TGETV    r11 r3 r8
+  [0060] UGET     r12 uv6
+  [0061] CALL     r9 r1 3   ; nargs=2 nres=0 args=r11..r12
+  [0062] FORL     r5 -> 53
+  [0063] KPRI     r5 true
+  [0064] TSETB    r5 r3 0
+  [0065] RET1     r3 2
+
+===== proto #3  123B flags=0x0 params=3 frame=7 bc=10 uv=0 kgc=5 kn=0
+  kgc[0] = 'assert'
+  kgc[1] = 'This is a read-only table!'
+  kgc[2] = 'ERROR'
+  kgc[3] = 'f'
+  kgc[4] = 'log'
+; framesize=7 params=3 uv=0 kgc=5 kn=0 bc=10 children=0
+  [0001] GGET     r3 'log'
+  [0002] TGETS    r3 r3 'f'
+  [0003] KSTR     r5 'ERROR'
+  [0004] KSTR     r6 'This is a read-only table!'
+  [0005] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0006] GGET     r3 'assert'
+  [0007] KPRI     r5 false
+  [0008] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0009] RET0     r0 1
+
+===== proto #4  7779B flags=0x3 params=0 frame=20 bc=880 uv=0 kgc=313 kn=0
+  kgc[0] = 'pairs'
+  kgc[1] = '__newindex'
+  kgc[2] CHILD #3
+  kgc[3] CHILD #2
+  kgc[4] = '__call'
+  kgc[5] TABLE 0 entries
+  kgc[6] CHILD #1
+  kgc[7] = '__index'
+  kgc[8] TABLE 0 entries
+  kgc[9] CHILD #0
+  kgc[10] TABLE 2 entries
+      'k6617514' -> 2
+      'k1644150' -> 1
+  kgc[11] TABLE 2 entries
+      1 -> None
+      2 -> 29006
+  kgc[12] TABLE 3 entries
+      1 -> None
+      2 -> 3
+      3 -> 12
+  kgc[13] TABLE 2 entries
+      1 -> None
+      2 -> 29005
+  kgc[14] = '_1089'
+  kgc[15] TABLE 2 entries
+      1 -> None
+      2 -> 29004
+  kgc[16] TABLE 4 entries
+      1 -> None
+      2 -> 30
+      3 -> 10
+      4 -> 60
+  kgc[17] TABLE 2 entries
+      1 -> None
+      2 -> 29003
+  kgc[18] TABLE 3 entries
+      1 -> None
+      2 -> 5
+      3 -> 1
+  kgc[19] TABLE 2 entries
+      1 -> None
+      2 -> 29002
+  kgc[20] TABLE 3 entries
+      1 -> None
+      2 -> 70
+      3 -> 20
+  kgc[21] TABLE 2 entries
+      1 -> None
+      2 -> 29001
+  kgc[22] TABLE 2 entries
+      1 -> None
+      2 -> 21304
+  kgc[23] TABLE 2 entries
+      1 -> None
+      2 -> 21303
+  kgc[24] TABLE 2 entries
+      1 -> None
+      2 -> 21302
+  kgc[25] TABLE 2 entries
+      1 -> None
+      2 -> 21301
+  kgc[26] TABLE 2 entries
+      1 -> None
+      2 -> 21204
+  kgc[27] TABLE 2 entries
+      1 -> None
+      2 -> 21202
+  kgc[28] TABLE 2 entries
+      1 -> None
+      2 -> 21101
+  kgc[29] TABLE 2 entries
+      1 -> None
+      2 -> 21004
+  kgc[30] TABLE 2 entries
+      1 -> None
+      2 -> 21003
+  kgc[31] TABLE 2 entries
+      1 -> None
+      2 -> 20905
+  kgc[32] TABLE 2 entries
+      1 -> None
+      2 -> 20904
+  kgc[33] TABLE 2 entries
+      1 -> None
+      2 -> 20902
+  kgc[34] TABLE 2 entries
+      1 -> None
+      2 -> 20804
+  kgc[35] TABLE 2 entries
+      1 -> None
+      2 -> 20803
+  kgc[36] TABLE 2 entries
+      1 -> None
+      2 -> 20801
+  kgc[37] TABLE 2 entries
+      1 -> None
+      2 -> 20704
+  kgc[38] = '_1088'
+  kgc[39] TABLE 2 entries
+      1 -> None
+      2 -> 20602
+  kgc[40] TABLE 2 entries
+      1 -> None
+      2 -> 20504
+  kgc[41] TABLE 2 entries
+      1 -> None
+      2 -> 20502
+  kgc[42] TABLE 2 entries
+      1 -> None
+      2 -> 20501
+  kgc[43] TABLE 4 entries
+      1 -> None
+      2 -> 3.5
+      3 -> 4
+      4 -> 20
+  kgc[44] TABLE 2 entries
+      1 -> None
+      2 -> 20405
+  kgc[45] TABLE 2 entries
+      1 -> None
+      2 -> 20404
+  kgc[46] TABLE 2 entries
+      1 -> None
+      2 -> 20403
+  kgc[47] TABLE 2 entries
+      1 -> None
+      2 -> 20202
+  kgc[48] TABLE 3 entries
+      1 -> None
+      2 -> 90
+      3 -> 1
+  kgc[49] TABLE 2 entries
+      1 -> None
+      2 -> 20030
+  kgc[50] = '_1087'
+  kgc[51] TABLE 2 entries
+      1 -> None
+      2 -> 20029
+  kgc[52] TABLE 2 entries
+      1 -> None
+      2 -> 20028
+  kgc[53] TABLE 2 entries
+      1 -> None
+      2 -> 20027
+  kgc[54] TABLE 2 entries
+      1 -> None
+      2 -> 20026
+  kgc[55] TABLE 2 entries
+      1 -> None
+      2 -> 20025
+  kgc[56] TABLE 2 entries
+      1 -> None
+      2 -> 20024
+  kgc[57] TABLE 2 entries
+      1 -> None
+      2 -> 20023
+  kgc[58] TABLE 2 entries
+      1 -> None
+      2 -> 20022
+  kgc[59] TABLE 2 entries
+      1 -> None
+      2 -> 20018
+  kgc[60] TABLE 6 entries
+      1 -> None
+      2 -> 60
+      3 -> 51
+      4 -> 5
+      5 -> 52
+      6 -> 5
+  kgc[61] TABLE 2 entries
+      1 -> None
+      2 -> 20017
+  kgc[62] = '_105'
+  kgc[63] TABLE 2 entries
+      1 -> None
+      2 -> 20016
+  kgc[64] TABLE 3 entries
+      1 -> None
+      2 -> 30
+      3 -> 3
+  kgc[65] TABLE 2 entries
+      1 -> None
+      2 -> 20015
+  kgc[66] TABLE 2 entries
+      1 -> None
+      2 -> 20014
+  kgc[67] TABLE 2 entries
+      1 -> None
+      2 -> 20013
+  kgc[68] TABLE 2 entries
+      1 -> None
+      2 -> 20011
+  kgc[69] TABLE 2 entries
+      1 -> None
+      2 -> 20010
+  kgc[70] TABLE 2 entries
+      1 -> None
+      2 -> 20009
+  kgc[71] TABLE 2 entries
+      1 -> None
+      2 -> 20008
+  kgc[72] TABLE 2 entries
+      1 -> None
+      2 -> 20007
+  kgc[73] TABLE 2 entries
+      1 -> None
+      2 -> 20006
+  kgc[74] TABLE 2 entries
+      1 -> None
+      2 -> 20005
+  kgc[75] TABLE 2 entries
+      1 -> None
+      2 -> 20004
+  kgc[76] TABLE 2 entries
+      1 -> None
+      2 -> 20003
+  kgc[77] TABLE 2 entries
+      1 -> None
+      2 -> 20002
+  kgc[78] TABLE 2 entries
+      1 -> None
+      2 -> 20001
+  kgc[79] TABLE 2 entries
+      1 -> None
+      2 -> 20000
+  kgc[80] TABLE 4 entries
+      1 -> None
+      2 -> 40
+      3 -> 5
+      4 -> 4
+  kgc[81] TABLE 2 entries
+      1 -> None
+      2 -> 10028
+  kgc[82] TABLE 2 entries
+      1 -> None
+      2 -> 10005
+  kgc[83] = '_273'
+  kgc[84] TABLE 2 entries
+      1 -> None
+      2 -> 10004
+  kgc[85] TABLE 2 entries
+      1 -> None
+      2 -> 10003
+  kgc[86] TABLE 2 entries
+      1 -> None
+      2 -> 10002
+  kgc[87] TABLE 3 entries
+      1 -> None
+      2 -> 5
+      3 -> 14
+  kgc[88] TABLE 2 entries
+      1 -> None
+      2 -> 10001
+  kgc[89] TABLE 2 entries
+      1 -> None
+      2 -> 10000
+  kgc[90] TABLE 2 entries
+      1 -> None
+      2 -> 3099
+  kgc[91] TABLE 2 entries
+      1 -> None
+      2 -> 3000
+  kgc[92] TABLE 2 entries
+      1 -> None
+      2 -> 1361
+  kgc[93] TABLE 2 entries
+      1 -> None
+      2 -> 1351
+  kgc[94] TABLE 2 entries
+      1 -> None
+      2 -> 1306
+  kgc[95] TABLE 3 entries
+      1 -> None
+      2 -> 30
+      3 -> 300
+  kgc[96] TABLE 2 entries
+      1 -> None
+      2 -> 1305
+  kgc[97] TABLE 2 entries
+      1 -> None
+      2 -> 1304
+  kgc[98] = '_277'
+  kgc[99] TABLE 2 entries
+      1 -> None
+      2 -> 1303
+  kgc[100] TABLE 2 entries
+      1 -> None
+      2 -> 1302
+  kgc[101] TABLE 2 entries
+      1 -> None
+      2 -> 1301
+  kgc[102] TABLE 2 entries
+      1 -> None
+      2 -> 1214
+  kgc[103] TABLE 2 entries
+      1 -> None
+      2 -> 1213
+  kgc[104] TABLE 2 entries
+      1 -> None
+      2 -> 1212
+  kgc[105] TABLE 2 entries
+      1 -> None
+      2 -> 1211
+  kgc[106] TABLE 2 entries
+      1 -> None
+      2 -> 1209
+  kgc[107] TABLE 2 entries
+      1 -> None
+      2 -> 1208
+  kgc[108] TABLE 2 entries
+      1 -> None
+      2 -> 1207
+  kgc[109] TABLE 2 entries
+      1 -> None
+      2 -> 1206
+  kgc[110] TABLE 2 entries
+      1 -> None
+      2 -> 1205
+  kgc[111] TABLE 2 entries
+      1 -> None
+      2 -> 1204
+  kgc[112] TABLE 2 entries
+      1 -> None
+      2 -> 1203
+  kgc[113] TABLE 2 entries
+      1 -> None
+      2 -> 1201
+  kgc[114] TABLE 2 entries
+      1 -> None
+      2 -> 1261
+  kgc[115] TABLE 2 entries
+      1 -> None
+      2 -> 1161
+  kgc[116] TABLE 4 entries
+      1 -> None
+      2 -> 2
+      3 -> 11
+      4 -> 5
+  kgc[117] TABLE 2 entries
+      1 -> None
+      2 -> 1153
+  kgc[118] TABLE 2 entries
+      1 -> None
+      2 -> 1152
+  kgc[119] TABLE 2 entries
+      1 -> None
+      2 -> 1151
+  kgc[120] TABLE 2 entries
+      1 -> None
+      2 -> 1061
+  kgc[121] TABLE 2 entries
+      1 -> None
+      2 -> 1052
+  kgc[122] TABLE 2 entries
+      1 -> None
+      2 -> 1051
+  kgc[123] TABLE 2 entries
+      1 -> None
+      2 -> 1006
+  kgc[124] TABLE 3 entries
+      1 -> None
+      2 -> 2
+      3 -> 1006
+  kgc[125] TABLE 2 entries
+      1 -> None
+      2 -> 1005
+  kgc[126] TABLE 4 entries
+      1 -> None
+      2 -> 4
+      3 -> 0.25
+      4 -> 20
+  kgc[127] TABLE 2 entries
+      1 -> None
+      2 -> 1004
+  kgc[128] TABLE 3 entries
+      1 -> None
+      2 -> 5
+      3 -> 5
+  kgc[129] TABLE 2 entries
+      1 -> None
+      2 -> 1003
+  kgc[130] TABLE 3 entries
+      1 -> None
+      2 -> 100
+      3 -> 20
+  kgc[131] TABLE 2 entries
+      1 -> None
+      2 -> 1002
+  kgc[132] TABLE 3 entries
+      1 -> None
+      2 -> 10
+      3 -> 30
+  kgc[133] TABLE 2 entries
+      1 -> None
+      2 -> 1001
+  kgc[134] TABLE 2 entries
+      1 -> None
+      2 -> 961
+  kgc[135] TABLE 2 entries
+      1 -> None
+      2 -> 952
+  kgc[136] TABLE 2 entries
+      1 -> None
+      2 -> 951
+  kgc[137] TABLE 2 entries
+      1 -> None
+      2 -> 903
+  kgc[138] TABLE 2 entries
+      1 -> None
+      2 -> 902
+  kgc[139] TABLE 2 entries
+      1 -> None
+      2 -> 901
+  kgc[140] TABLE 2 entries
+      1 -> None
+      2 -> 861
+  kgc[141] TABLE 2 entries
+      1 -> None
+      2 -> 853
+  kgc[142] TABLE 2 entries
+      1 -> None
+      2 -> 852
+  kgc[143] TABLE 2 entries
+      1 -> None
+      2 -> 851
+  kgc[144] = '_168'
+  kgc[145] TABLE 2 entries
+      1 -> None
+      2 -> 810
+  kgc[146] TABLE 2 entries
+      1 -> None
+      2 -> 809
+  kgc[147] TABLE 2 entries
+      1 -> None
+      2 -> 808
+  kgc[148] TABLE 4 entries
+      1 -> None
+      2 -> 15
+      3 -> 10
+      4 -> 807
+  kgc[149] TABLE 2 entries
+      1 -> None
+      2 -> 807
+  kgc[150] TABLE 4 entries
+      1 -> None
+      2 -> 20
+      3 -> 20
+      4 -> 200
+  kgc[151] TABLE 2 entries
+      1 -> None
+      2 -> 806
+  kgc[152] TABLE 4 entries
+      1 -> None
+      2 -> 2
+      3 -> 0.5
+      4 -> 5
+  kgc[153] TABLE 2 entries
+      1 -> None
+      2 -> 805
+  kgc[154] TABLE 2 entries
+      1 -> None
+      2 -> 804
+  kgc[155] TABLE 3 entries
+      1 -> None
+      2 -> 80
+      3 -> 0.5
+  kgc[156] TABLE 2 entries
+      1 -> None
+      2 -> 803
+  kgc[157] TABLE 3 entries
+      1 -> None
+      2 -> 2
+      3 -> 801
+  kgc[158] TABLE 2 entries
+      1 -> None
+      2 -> 802
+  kgc[159] = '_126'
+  kgc[160] TABLE 2 entries
+      1 -> None
+      2 -> 801
+  kgc[161] TABLE 2 entries
+      1 -> None
+      2 -> 761
+  kgc[162] TABLE 2 entries
+      1 -> None
+      2 -> 753
+  kgc[163] TABLE 2 entries
+      1 -> None
+      2 -> 752
+  kgc[164] TABLE 2 entries
+      1 -> None
+      2 -> 751
+  kgc[165] TABLE 2 entries
+      1 -> None
+      2 -> 704
+  kgc[166] TABLE 2 entries
+      1 -> None
+      2 -> 0.01
+  kgc[167] TABLE 2 entries
+      1 -> None
+      2 -> 703
+  kgc[168] TABLE 6 entries
+      1 -> None
+      2 -> 1
+      3 -> 4
+      4 -> 8
+      5 -> 0
+      6 -> 0
+  kgc[169] TABLE 2 entries
+      1 -> None
+      2 -> 702
+  kgc[170] TABLE 2 entries
+      1 -> None
+      2 -> 701
+  kgc[171] TABLE 2 entries
+      1 -> None
+      2 -> 661
+  kgc[172] TABLE 2 entries
+      1 -> None
+      2 -> 654
+  kgc[173] TABLE 2 entries
+      1 -> None
+      2 -> 653
+  kgc[174] TABLE 2 entries
+      1 -> None
+      2 -> 652
+  kgc[175] TABLE 2 entries
+      1 -> None
+      2 -> 651
+  kgc[176] TABLE 2 entries
+      1 -> None
+      2 -> 608
+  kgc[177] TABLE 3 entries
+      1 -> None
+      2 -> 0.1
+      3 -> 0.5
+  kgc[178] TABLE 2 entries
+      1 -> None
+      2 -> 607
+  kgc[179] TABLE 2 entries
+      1 -> None
+      2 -> 606
+  kgc[180] TABLE 6 entries
+      1 -> None
+      2 -> 5
+      3 -> 607
+      4 -> 3
+      5 -> 1
+      6 -> 0
+  kgc[181] TABLE 2 entries
+      1 -> None
+      2 -> 605
+  kgc[182] TABLE 2 entries
+      1 -> None
+      2 -> 604
+  kgc[183] TABLE 2 entries
+      1 -> None
+      2 -> 603
+  kgc[184] TABLE 2 entries
+      1 -> None
+      2 -> 605
+  kgc[185] TABLE 2 entries
+      1 -> None
+      2 -> 602
+  kgc[186] TABLE 3 entries
+      1 -> None
+      2 -> 20
+      3 -> 200
+  kgc[187] TABLE 2 entries
+      1 -> None
+      2 -> 601
+  kgc[188] TABLE 2 entries
+      1 -> None
+      2 -> 561
+  kgc[189] TABLE 2 entries
+      1 -> None
+      2 -> 553
+  kgc[190] TABLE 2 entries
+      1 -> None
+      2 -> 552
+  kgc[191] = '_182'
+  kgc[192] TABLE 2 entries
+      1 -> None
+      2 -> 551
+  kgc[193] TABLE 3 entries
+      1 -> None
+      2 -> 60
+      3 -> -10
+  kgc[194] TABLE 2 entries
+      1 -> None
+      2 -> 508
+  kgc[195] = '_356'
+  kgc[196] TABLE 2 entries
+      1 -> None
+      2 -> 507
+  kgc[197] = '_1086'
+  kgc[198] TABLE 2 entries
+      1 -> None
+      2 -> 506
+  kgc[199] TABLE 3 entries
+      1 -> None
+      2 -> 3
+      3 -> 60000
+  kgc[200] TABLE 2 entries
+      1 -> None
+      2 -> 505
+  kgc[201] TABLE 3 entries
+      1 -> None
+      2 -> 9
+      3 -> 100
+  kgc[202] TABLE 2 entries
+      1 -> None
+      2 -> 504
+  kgc[203] TABLE 3 entries
+      1 -> None
+      2 -> 0.5
+      3 -> 200
+  kgc[204] TABLE 2 entries
+      1 -> None
+      2 -> 503
+  kgc[205] = '_355'
+  kgc[206] TABLE 2 entries
+      1 -> None
+      2 -> 502
+  kgc[207] TABLE 4 entries
+      1 -> None
+      2 -> 500
+      3 -> 3
+      4 -> 6
+  kgc[208] TABLE 2 entries
+      1 -> None
+      2 -> 501
+  kgc[209] TABLE 2 entries
+      1 -> None
+      2 -> 461
+  kgc[210] TABLE 2 entries
+      1 -> None
+      2 -> 452
+  kgc[211] TABLE 2 entries
+      1 -> None
+      2 -> -2
+  kgc[212] TABLE 2 entries
+      1 -> None
+      2 -> 451
+  kgc[213] = '_119'
+  kgc[214] TABLE 2 entries
+      1 -> None
+      2 -> 409
+  kgc[215] TABLE 2 entries
+      1 -> None
+      2 -> 408
+  kgc[216] TABLE 3 entries
+      1 -> None
+      2 -> 1
+      3 -> 0.5
+  kgc[217] TABLE 2 entries
+      1 -> None
+      2 -> 406
+  kgc[218] TABLE 5 entries
+      1 -> None
+      2 -> 3
+      3 -> 30000
+      4 -> 1000
+      5 -> 20000
+  kgc[219] TABLE 2 entries
+      1 -> None
+      2 -> 405
+  kgc[220] TABLE 2 entries
+      1 -> None
+      2 -> 404
+  kgc[221] TABLE 2 entries
+      1 -> None
+      2 -> 403
+  kgc[222] TABLE 2 entries
+      1 -> None
+      2 -> 402
+  kgc[223] TABLE 3 entries
+      1 -> None
+      2 -> 100
+      3 -> 401
+  kgc[224] TABLE 2 entries
+      1 -> None
+      2 -> 401
+  kgc[225] TABLE 2 entries
+      1 -> None
+      2 -> 361
+  kgc[226] TABLE 2 entries
+      1 -> None
+      2 -> 353
+  kgc[227] TABLE 3 entries
+      1 -> None
+      2 -> 31303
+      3 -> 3
+  kgc[228] TABLE 2 entries
+      1 -> None
+      2 -> 352
+  kgc[229] TABLE 2 entries
+      1 -> None
+      2 -> 351
+  kgc[230] TABLE 2 entries
+      1 -> None
+      2 -> 306
+  kgc[231] TABLE 2 entries
+      1 -> None
+      2 -> 305
+  kgc[232] TABLE 2 entries
+      1 -> None
+      2 -> 309
+  kgc[233] TABLE 2 entries
+      1 -> None
+      2 -> 304
+  kgc[234] TABLE 5 entries
+      1 -> None
+      2 -> 5
+      3 -> 31304
+      4 -> 5
+      5 -> 3
+  kgc[235] TABLE 2 entries
+      1 -> None
+      2 -> 303
+  kgc[236] TABLE 2 entries
+      1 -> None
+      2 -> 302
+  kgc[237] = '_362'
+  kgc[238] TABLE 2 entries
+      1 -> None
+      2 -> 301
+  kgc[239] TABLE 2 entries
+      1 -> None
+      2 -> 261
+  kgc[240] = '_174'
+  kgc[241] TABLE 2 entries
+      1 -> None
+      2 -> 251
+  kgc[242] TABLE 2 entries
+      1 -> None
+      2 -> 206
+  kgc[243] TABLE 3 entries
+      1 -> None
+      2 -> -10
+      3 -> 10
+  kgc[244] TABLE 2 entries
+      1 -> None
+      2 -> 205
+  kgc[245] TABLE 2 entries
+      1 -> None
+      2 -> 204
+  kgc[246] TABLE 3 entries
+      1 -> None
+      2 -> 60
+      3 -> 300
+  kgc[247] TABLE 2 entries
+      1 -> None
+      2 -> 203
+  kgc[248] TABLE 2 entries
+      1 -> None
+      2 -> 202
+  kgc[249] TABLE 4 entries
+      1 -> None
+      2 -> 20
+      3 -> -20
+      4 -> 20
+  kgc[250] TABLE 2 entries
+      1 -> None
+      2 -> 201
+  kgc[251] TABLE 2 entries
+      1 -> None
+      2 -> 153
+  kgc[252] TABLE 2 entries
+      1 -> None
+      2 -> 152
+  kgc[253] TABLE 2 entries
+      1 -> None
+      2 -> 151
+  kgc[254] TABLE 4 entries
+      1 -> None
+      2 -> 40
+      3 -> 5
+      4 -> 3
+  kgc[255] TABLE 2 entries
+      1 -> None
+      2 -> 108
+  kgc[256] TABLE 2 entries
+      1 -> None
+      2 -> 106
+  kgc[257] TABLE 3 entries
+      1 -> None
+      2 -> 10
+      3 -> 105
+  kgc[258] TABLE 2 entries
+      1 -> None
+      2 -> 103
+  kgc[259] TABLE 4 entries
+      1 -> None
+      2 -> 1
+      3 -> 1
+      4 -> 50
+  kgc[260] TABLE 2 entries
+      1 -> None
+      2 -> 102
+  kgc[261] TABLE 2 entries
+      1 -> None
+      2 -> 101
+  kgc[262] = '_162'
+  kgc[263] TABLE 2 entries
+      1 -> None
+      2 -> 95
+  kgc[264] = '_38'
+  kgc[265] TABLE 2 entries
+      1 -> None
+      2 -> 94
+  kgc[266] TABLE 2 entries
+      1 -> None
+      2 -> 93
+  kgc[267] TABLE 2 entries
+      1 -> None
+      2 -> 92
+  kgc[268] = '_37'
+  kgc[269] TABLE 2 entries
+      1 -> None
+      2 -> 91
+  kgc[270] TABLE 2 entries
+      1 -> None
+      2 -> 37
+  kgc[271] = '_276'
+  kgc[272] TABLE 2 entries
+      1 -> None
+      2 -> 36
+  kgc[273] TABLE 2 entries
+      1 -> None
+      2 -> 35
+  kgc[274] = '_169'
+  kgc[275] TABLE 2 entries
+      1 -> None
+      2 -> 34
+  kgc[276] TABLE 2 entries
+      1 -> None
+      2 -> 33
+  kgc[277] TABLE 2 entries
+      1 -> None
+      2 -> 32
+  kgc[278] TABLE 2 entries
+      1 -> None
+      2 -> 31
+  kgc[279] TABLE 2 entries
+      1 -> None
+      2 -> 30
+  kgc[280] TABLE 2 entries
+      1 -> None
+      2 -> 29
+  kgc[281] TABLE 2 entries
+      1 -> None
+      2 -> 28
+  kgc[282] TABLE 2 entries
+      1 -> None
+      2 -> 27
+  kgc[283] TABLE 2 entries
+      1 -> None
+      2 -> 26
+  kgc[284] TABLE 2 entries
+      1 -> None
+      2 -> 25
+  kgc[285] TABLE 2 entries
+      1 -> None
+      2 -> 24
+  kgc[286] = '_101'
+  kgc[287] TABLE 2 entries
+      1 -> None
+      2 -> 23
+  kgc[288] TABLE 2 entries
+      1 -> None
+      2 -> 22
+  kgc[289] = '_260'
+  kgc[290] TABLE 2 entries
+      1 -> None
+      2 -> 21
+  kgc[291] TABLE 2 entries
+      1 -> None
+      2 -> 20
+  kgc[292] TABLE 2 entries
+      1 -> None
+      2 -> 19
+  kgc[293] TABLE 2 entries
+      1 -> None
+      2 -> 18
+  kgc[294] TABLE 2 entries
+      1 -> None
+      2 -> 17
+  kgc[295] = '_177'
+  kgc[296] TABLE 2 entries
+      1 -> None
+      2 -> 16
+  kgc[297] TABLE 2 entries
+      1 -> None
+      2 -> 15
+  kgc[298] = '_176'
+  kgc[299] TABLE 2 entries
+      1 -> None
+      2 -> 14
+  kgc[300] = '_166'
+  kgc[301] TABLE 2 entries
+      1 -> None
+      2 -> 13
+  kgc[302] = '_272'
+  kgc[303] TABLE 2 entries
+      1 -> None
+      2 -> 12
+  kgc[304] = '_329'
+  kgc[305] TABLE 2 entries
+      1 -> None
+      2 -> 11
+  kgc[306] = 'getmetatable'
+  kgc[307] = 'setmetatable'
+  kgc[308] = 'rawget'
+  kgc[309] = 'tonumber'
+  kgc[310] = 'lc'
+  kgc[311] = 'duplicate_define'
+  kgc[312] = 'requireLua'
+; framesize=20 params=0 uv=0 kgc=313 kn=0 bc=880 children=4
+  [0001] GGET     r0 'requireLua'
+  [0002] KSTR     r2 'duplicate_define'
+  [0003] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0004] GGET     r1 'lc'
+  [0005] GGET     r2 'tonumber'
+  [0006] GGET     r3 'rawget'
+  [0007] GGET     r4 'setmetatable'
+  [0008] GGET     r5 'getmetatable'
+  [0009] TNEW     r6 16384
+  [0010] TDUP     r7 <table 2 entries> [tab 7]
+  [0011] TGETS    r8 r0 '_329'
+  [0012] TSETB    r8 r7 2
+  [0013] TSETB    r7 r6 11
+  [0014] TDUP     r7 <table 2 entries> [tab 9]
+  [0015] TGETS    r8 r0 '_272'
+  [0016] TSETB    r8 r7 2
+  [0017] TSETB    r7 r6 12
+  [0018] TDUP     r7 <table 2 entries> [tab 11]
+  [0019] TGETS    r8 r0 '_166'
+  [0020] TSETB    r8 r7 2
+  [0021] TSETB    r7 r6 13
+  [0022] TDUP     r7 <table 2 entries> [tab 13]
+  [0023] TGETS    r8 r0 '_176'
+  [0024] TSETB    r8 r7 2
+  [0025] TSETB    r7 r6 14
+  [0026] TDUP     r7 <table 2 entries> [tab 15]
+  [0027] TSETB    r7 r6 15
+  [0028] TDUP     r7 <table 2 entries> [tab 16]
+  [0029] TGETS    r8 r0 '_177'
+  [0030] TSETB    r8 r7 2
+  [0031] TSETB    r7 r6 16
+  [0032] TDUP     r7 <table 2 entries> [tab 18]
+  [0033] TSETB    r7 r6 17
+  [0034] TDUP     r7 <table 2 entries> [tab 19]
+  [0035] TSETB    r7 r6 18
+  [0036] TDUP     r7 <table 2 entries> [tab 20]
+  [0037] TSETB    r7 r6 19
+  [0038] TDUP     r7 <table 2 entries> [tab 21]
+  [0039] TSETB    r7 r6 20
+  [0040] TDUP     r7 <table 2 entries> [tab 22]
+  [0041] TGETS    r8 r0 '_260'
+  [0042] TSETB    r8 r7 2
+  [0043] TSETB    r7 r6 21
+  [0044] TDUP     r7 <table 2 entries> [tab 24]
+  [0045] TSETB    r7 r6 22
+  [0046] TDUP     r7 <table 2 entries> [tab 25]
+  [0047] TGETS    r8 r0 '_101'
+  [0048] TSETB    r8 r7 2
+  [0049] TSETB    r7 r6 23
+  [0050] TDUP     r7 <table 2 entries> [tab 27]
+  [0051] TSETB    r7 r6 24
+  [0052] TDUP     r7 <table 2 entries> [tab 28]
+  [0053] TSETB    r7 r6 25
+  [0054] TDUP     r7 <table 2 entries> [tab 29]
+  [0055] TSETB    r7 r6 26
+  [0056] TDUP     r7 <table 2 entries> [tab 30]
+  [0057] TSETB    r7 r6 27
+  [0058] TDUP     r7 <table 2 entries> [tab 31]
+  [0059] TSETB    r7 r6 28
+  [0060] TDUP     r7 <table 2 entries> [tab 32]
+  [0061] TSETB    r7 r6 29
+  [0062] TDUP     r7 <table 2 entries> [tab 33]
+  [0063] TSETB    r7 r6 30
+  [0064] TDUP     r7 <table 2 entries> [tab 34]
+  [0065] TSETB    r7 r6 31
+  [0066] TDUP     r7 <table 2 entries> [tab 35]
+  [0067] TSETB    r7 r6 32
+  [0068] TDUP     r7 <table 2 entries> [tab 36]
+  [0069] TSETB    r7 r6 33
+  [0070] TDUP     r7 <table 2 entries> [tab 37]
+  [0071] TGETS    r8 r0 '_169'
+  [0072] TSETB    r8 r7 2
+  [0073] TSETB    r7 r6 34
+  [0074] TDUP     r7 <table 2 entries> [tab 39]
+  [0075] TSETB    r7 r6 35
+  [0076] TDUP     r7 <table 2 entries> [tab 40]
+  [0077] TGETS    r8 r0 '_276'
+  [0078] TSETB    r8 r7 2
+  [0079] TSETB    r7 r6 36
+  [0080] TDUP     r7 <table 2 entries> [tab 42]
+  [0081] TSETB    r7 r6 37
+  [0082] TDUP     r7 <table 2 entries> [tab 43]
+  [0083] TGETS    r8 r0 '_37'
+  [0084] TSETB    r8 r7 2
+  [0085] TSETB    r7 r6 91
+  [0086] TDUP     r7 <table 2 entries> [tab 45]
+  [0087] TGETS    r8 r0 '_166'
+  [0088] TSETB    r8 r7 2
+  [0089] TSETB    r7 r6 92
+  [0090] TDUP     r7 <table 2 entries> [tab 46]
+  [0091] TGETS    r8 r0 '_169'
+  [0092] TSETB    r8 r7 2
+  [0093] TSETB    r7 r6 93
+  [0094] TDUP     r7 <table 2 entries> [tab 47]
+  [0095] TGETS    r8 r0 '_38'
+  [0096] TSETB    r8 r7 2
+  [0097] TSETB    r7 r6 94
+  [0098] TDUP     r7 <table 2 entries> [tab 49]
+  [0099] TGETS    r8 r0 '_162'
+  [0100] TSETB    r8 r7 2
+  [0101] TSETB    r7 r6 95
+  [0102] TDUP     r7 <table 2 entries> [tab 51]
+  [0103] TGETS    r8 r0 '_37'
+  [0104] TSETB    r8 r7 2
+  [0105] TSETB    r7 r6 101
+  [0106] TDUP     r7 <table 2 entries> [tab 52]
+  [0107] TDUP     r8 <table 4 entries> [tab 53]
+  [0108] TSETB    r8 r7 2
+  [0109] TSETB    r7 r6 102
+  [0110] TDUP     r7 <table 2 entries> [tab 54]
+  [0111] TDUP     r8 <table 3 entries> [tab 55]
+  [0112] TSETB    r8 r7 2
+  [0113] TSETB    r7 r6 103
+  [0114] TDUP     r7 <table 2 entries> [tab 56]
+  [0115] TSETB    r7 r6 106
+  [0116] TDUP     r7 <table 2 entries> [tab 57]
+  [0117] TDUP     r8 <table 4 entries> [tab 58]
+  [0118] TSETB    r8 r7 2
+  [0119] TSETB    r7 r6 108
+  [0120] TDUP     r7 <table 2 entries> [tab 59]
+  [0121] TSETB    r7 r6 151
+  [0122] TDUP     r7 <table 2 entries> [tab 60]
+  [0123] TSETB    r7 r6 152
+  [0124] TDUP     r7 <table 2 entries> [tab 61]
+  [0125] TSETB    r7 r6 153
+  [0126] TDUP     r7 <table 2 entries> [tab 62]
+  [0127] TDUP     r8 <table 4 entries> [tab 63]
+  [0128] TSETB    r8 r7 2
+  [0129] TSETB    r7 r6 201
+  [0130] TDUP     r7 <table 2 entries> [tab 64]
+  [0131] TSETB    r7 r6 202
+  [0132] TDUP     r7 <table 2 entries> [tab 65]
+  [0133] TDUP     r8 <table 3 entries> [tab 66]
+  [0134] TSETB    r8 r7 2
+  [0135] TSETB    r7 r6 203
+  [0136] TDUP     r7 <table 2 entries> [tab 67]
+  [0137] TGETS    r8 r0 '_101'
+  [0138] TSETB    r8 r7 2
+  [0139] TSETB    r7 r6 204
+  [0140] TDUP     r7 <table 2 entries> [tab 68]
+  [0141] TDUP     r8 <table 3 entries> [tab 69]
+  [0142] TSETB    r8 r7 2
+  [0143] TSETB    r7 r6 205
+  [0144] TDUP     r7 <table 2 entries> [tab 70]
+  [0145] TGETS    r8 r0 '_38'
+  [0146] TSETB    r8 r7 2
+  [0147] TSETB    r7 r6 206
+  [0148] TDUP     r7 <table 2 entries> [tab 71]
+  [0149] TGETS    r8 r0 '_174'
+  [0150] TSETB    r8 r7 2
+  [0151] TSETB    r7 r6 251
+  [0152] TDUP     r7 <table 2 entries> [tab 73]
+  [0153] KSHORT   r8 261
+  [0154] TSETV    r7 r6 r8
+  [0155] TDUP     r7 <table 2 entries> [tab 74]
+  [0156] TGETS    r8 r0 '_362'
+  [0157] TSETB    r8 r7 2
+  [0158] KSHORT   r8 301
+  [0159] TSETV    r7 r6 r8
+  [0160] TDUP     r7 <table 2 entries> [tab 76]
+  [0161] KSHORT   r8 302
+  [0162] TSETV    r7 r6 r8
+  [0163] TDUP     r7 <table 2 entries> [tab 77]
+  [0164] TDUP     r8 <table 5 entries> [tab 78]
+  [0165] TSETB    r8 r7 2
+  [0166] KSHORT   r8 303
+  [0167] TSETV    r7 r6 r8
+  [0168] TDUP     r7 <table 2 entries> [tab 79]
+  [0169] TDUP     r8 <table 2 entries> [tab 80]
+  [0170] TSETB    r8 r7 2
+  [0171] KSHORT   r8 304
+  [0172] TSETV    r7 r6 r8
+  [0173] TDUP     r7 <table 2 entries> [tab 81]
+  [0174] KSHORT   r8 305
+  [0175] TSETV    r7 r6 r8
+  [0176] TDUP     r7 <table 2 entries> [tab 82]
+  [0177] KSHORT   r8 306
+  [0178] TSETV    r7 r6 r8
+  [0179] TDUP     r7 <table 2 entries> [tab 83]
+  [0180] KSHORT   r8 351
+  [0181] TSETV    r7 r6 r8
+  [0182] TDUP     r7 <table 2 entries> [tab 84]
+  [0183] TDUP     r8 <table 3 entries> [tab 85]
+  [0184] TSETB    r8 r7 2
+  [0185] KSHORT   r8 352
+  [0186] TSETV    r7 r6 r8
+  [0187] TDUP     r7 <table 2 entries> [tab 86]
+  [0188] TGETS    r8 r0 '_37'
+  [0189] TSETB    r8 r7 2
+  [0190] KSHORT   r8 353
+  [0191] TSETV    r7 r6 r8
+  [0192] TDUP     r7 <table 2 entries> [tab 87]
+  [0193] KSHORT   r8 361
+  [0194] TSETV    r7 r6 r8
+  [0195] TDUP     r7 <table 2 entries> [tab 88]
+  [0196] TDUP     r8 <table 3 entries> [tab 89]
+  [0197] TSETB    r8 r7 2
+  [0198] KSHORT   r8 401
+  [0199] TSETV    r7 r6 r8
+  [0200] TDUP     r7 <table 2 entries> [tab 90]
+  [0201] KSHORT   r8 402
+  [0202] TSETV    r7 r6 r8
+  [0203] TDUP     r7 <table 2 entries> [tab 91]
+  [0204] KSHORT   r8 403
+  [0205] TSETV    r7 r6 r8
+  [0206] TDUP     r7 <table 2 entries> [tab 92]
+  [0207] TGETS    r8 r0 '_272'
+  [0208] TSETB    r8 r7 2
+  [0209] KSHORT   r8 404
+  [0210] TSETV    r7 r6 r8
+  [0211] TDUP     r7 <table 2 entries> [tab 93]
+  [0212] TDUP     r8 <table 5 entries> [tab 94]
+  [0213] TSETB    r8 r7 2
+  [0214] KSHORT   r8 405
+  [0215] TSETV    r7 r6 r8
+  [0216] TDUP     r7 <table 2 entries> [tab 95]
+  [0217] TDUP     r8 <table 3 entries> [tab 96]
+  [0218] TSETB    r8 r7 2
+  [0219] KSHORT   r8 406
+  [0220] TSETV    r7 r6 r8
+  [0221] TDUP     r7 <table 2 entries> [tab 97]
+  [0222] KSHORT   r8 408
+  [0223] TSETV    r7 r6 r8
+  [0224] TDUP     r7 <table 2 entries> [tab 98]
+  [0225] TGETS    r8 r0 '_119'
+  [0226] TSETB    r8 r7 2
+  [0227] KSHORT   r8 409
+  [0228] TSETV    r7 r6 r8
+  [0229] TDUP     r7 <table 2 entries> [tab 100]
+  [0230] TDUP     r8 <table 2 entries> [tab 101]
+  [0231] TSETB    r8 r7 2
+  [0232] KSHORT   r8 451
+  [0233] TSETV    r7 r6 r8
+  [0234] TDUP     r7 <table 2 entries> [tab 102]
+  [0235] KSHORT   r8 452
+  [0236] TSETV    r7 r6 r8
+  [0237] TDUP     r7 <table 2 entries> [tab 103]
+  [0238] KSHORT   r8 461
+  [0239] TSETV    r7 r6 r8
+  [0240] TDUP     r7 <table 2 entries> [tab 104]
+  [0241] TDUP     r8 <table 4 entries> [tab 105]
+  [0242] TSETB    r8 r7 2
+  [0243] KSHORT   r8 501
+  [0244] TSETV    r7 r6 r8
+  [0245] TDUP     r7 <table 2 entries> [tab 106]
+  [0246] TGETS    r8 r0 '_355'
+  [0247] TSETB    r8 r7 2
+  [0248] KSHORT   r8 502
+  [0249] TSETV    r7 r6 r8
+  [0250] TDUP     r7 <table 2 entries> [tab 108]
+  [0251] TDUP     r8 <table 3 entries> [tab 109]
+  [0252] TSETB    r8 r7 2
+  [0253] KSHORT   r8 503
+  [0254] TSETV    r7 r6 r8
+  [0255] TDUP     r7 <table 2 entries> [tab 110]
+  [0256] TDUP     r8 <table 3 entries> [tab 111]
+  [0257] TSETB    r8 r7 2
+  [0258] KSHORT   r8 504
+  [0259] TSETV    r7 r6 r8
+  [0260] TDUP     r7 <table 2 entries> [tab 112]
+  [0261] TDUP     r8 <table 3 entries> [tab 113]
+  [0262] TSETB    r8 r7 2
+  [0263] KSHORT   r8 505
+  [0264] TSETV    r7 r6 r8
+  [0265] TDUP     r7 <table 2 entries> [tab 114]
+  [0266] TGETS    r8 r0 '_1086'
+  [0267] TSETB    r8 r7 2
+  [0268] KSHORT   r8 506
+  [0269] TSETV    r7 r6 r8
+  [0270] TDUP     r7 <table 2 entries> [tab 116]
+  [0271] TGETS    r8 r0 '_356'
+  [0272] TSETB    r8 r7 2
+  [0273] KSHORT   r8 507
+  [0274] TSETV    r7 r6 r8
+  [0275] TDUP     r7 <table 2 entries> [tab 118]
+  [0276] TDUP     r8 <table 3 entries> [tab 119]
+  [0277] TSETB    r8 r7 2
+  [0278] KSHORT   r8 508
+  [0279] TSETV    r7 r6 r8
+  [0280] TDUP     r7 <table 2 entries> [tab 120]
+  [0281] TGETS    r8 r0 '_182'
+  [0282] TSETB    r8 r7 2
+  [0283] KSHORT   r8 551
+  [0284] TSETV    r7 r6 r8
+  [0285] TDUP     r7 <table 2 entries> [tab 122]
+  [0286] KSHORT   r8 552
+  [0287] TSETV    r7 r6 r8
+  [0288] TDUP     r7 <table 2 entries> [tab 123]
+  [0289] KSHORT   r8 553
+  [0290] TSETV    r7 r6 r8
+  [0291] TDUP     r7 <table 2 entries> [tab 124]
+  [0292] KSHORT   r8 561
+  [0293] TSETV    r7 r6 r8
+  [0294] TDUP     r7 <table 2 entries> [tab 125]
+  [0295] TDUP     r8 <table 3 entries> [tab 126]
+  [0296] TSETB    r8 r7 2
+  [0297] KSHORT   r8 601
+  [0298] TSETV    r7 r6 r8
+  [0299] TDUP     r7 <table 2 entries> [tab 127]
+  [0300] TDUP     r8 <table 2 entries> [tab 128]
+  [0301] TSETB    r8 r7 2
+  [0302] KSHORT   r8 602
+  [0303] TSETV    r7 r6 r8
+  [0304] TDUP     r7 <table 2 entries> [tab 129]
+  [0305] KSHORT   r8 603
+  [0306] TSETV    r7 r6 r8
+  [0307] TDUP     r7 <table 2 entries> [tab 130]
+  [0308] TGETS    r8 r0 '_260'
+  [0309] TSETB    r8 r7 2
+  [0310] KSHORT   r8 604
+  [0311] TSETV    r7 r6 r8
+  [0312] TDUP     r7 <table 2 entries> [tab 131]
+  [0313] TDUP     r8 <table 6 entries> [tab 132]
+  [0314] TSETB    r8 r7 2
+  [0315] KSHORT   r8 605
+  [0316] TSETV    r7 r6 r8
+  [0317] TDUP     r7 <table 2 entries> [tab 133]
+  [0318] TGETS    r8 r0 '_182'
+  [0319] TSETB    r8 r7 2
+  [0320] KSHORT   r8 606
+  [0321] TSETV    r7 r6 r8
+  [0322] TDUP     r7 <table 2 entries> [tab 134]
+  [0323] TDUP     r8 <table 3 entries> [tab 135]
+  [0324] TSETB    r8 r7 2
+  [0325] KSHORT   r8 607
+  [0326] TSETV    r7 r6 r8
+  [0327] TDUP     r7 <table 2 entries> [tab 136]
+  [0328] KSHORT   r8 608
+  [0329] TSETV    r7 r6 r8
+  [0330] TDUP     r7 <table 2 entries> [tab 137]
+  [0331] KSHORT   r8 651
+  [0332] TSETV    r7 r6 r8
+  [0333] TDUP     r7 <table 2 entries> [tab 138]
+  [0334] KSHORT   r8 652
+  [0335] TSETV    r7 r6 r8
+  [0336] TDUP     r7 <table 2 entries> [tab 139]
+  [0337] TGETS    r8 r0 '_38'
+  [0338] TSETB    r8 r7 2
+  [0339] KSHORT   r8 653
+  [0340] TSETV    r7 r6 r8
+  [0341] TDUP     r7 <table 2 entries> [tab 140]
+  [0342] TGETS    r8 r0 '_162'
+  [0343] TSETB    r8 r7 2
+  [0344] KSHORT   r8 654
+  [0345] TSETV    r7 r6 r8
+  [0346] TDUP     r7 <table 2 entries> [tab 141]
+  [0347] KSHORT   r8 661
+  [0348] TSETV    r7 r6 r8
+  [0349] TDUP     r7 <table 2 entries> [tab 142]
+  [0350] KSHORT   r8 701
+  [0351] TSETV    r7 r6 r8
+  [0352] TDUP     r7 <table 2 entries> [tab 143]
+  [0353] TDUP     r8 <table 6 entries> [tab 144]
+  [0354] TSETB    r8 r7 2
+  [0355] KSHORT   r8 702
+  [0356] TSETV    r7 r6 r8
+  [0357] TDUP     r7 <table 2 entries> [tab 145]
+  [0358] TDUP     r8 <table 2 entries> [tab 146]
+  [0359] TSETB    r8 r7 2
+  [0360] KSHORT   r8 703
+  [0361] TSETV    r7 r6 r8
+  [0362] TDUP     r7 <table 2 entries> [tab 147]
+  [0363] TGETS    r8 r0 '_177'
+  [0364] TSETB    r8 r7 2
+  [0365] KSHORT   r8 704
+  [0366] TSETV    r7 r6 r8
+  [0367] TDUP     r7 <table 2 entries> [tab 148]
+  [0368] KSHORT   r8 751
+  [0369] TSETV    r7 r6 r8
+  [0370] TDUP     r7 <table 2 entries> [tab 149]
+  [0371] KSHORT   r8 752
+  [0372] TSETV    r7 r6 r8
+  [0373] TDUP     r7 <table 2 entries> [tab 150]
+  [0374] KSHORT   r8 753
+  [0375] TSETV    r7 r6 r8
+  [0376] TDUP     r7 <table 2 entries> [tab 151]
+  [0377] KSHORT   r8 761
+  [0378] TSETV    r7 r6 r8
+  [0379] TDUP     r7 <table 2 entries> [tab 152]
+  [0380] TGETS    r8 r0 '_126'
+  [0381] TSETB    r8 r7 2
+  [0382] KSHORT   r8 801
+  [0383] TSETV    r7 r6 r8
+  [0384] TDUP     r7 <table 2 entries> [tab 154]
+  [0385] TDUP     r8 <table 3 entries> [tab 155]
+  [0386] TSETB    r8 r7 2
+  [0387] KSHORT   r8 802
+  [0388] TSETV    r7 r6 r8
+  [0389] TDUP     r7 <table 2 entries> [tab 156]
+  [0390] TDUP     r8 <table 3 entries> [tab 157]
+  [0391] TSETB    r8 r7 2
+  [0392] KSHORT   r8 803
+  [0393] TSETV    r7 r6 r8
+  [0394] TDUP     r7 <table 2 entries> [tab 158]
+  [0395] TGETS    r8 r0 '_272'
+  [0396] TSETB    r8 r7 2
+  [0397] KSHORT   r8 804
+  [0398] TSETV    r7 r6 r8
+  [0399] TDUP     r7 <table 2 entries> [tab 159]
+  [0400] TDUP     r8 <table 4 entries> [tab 160]
+  [0401] TSETB    r8 r7 2
+  [0402] KSHORT   r8 805
+  [0403] TSETV    r7 r6 r8
+  [0404] TDUP     r7 <table 2 entries> [tab 161]
+  [0405] TDUP     r8 <table 4 entries> [tab 162]
+  [0406] TSETB    r8 r7 2
+  [0407] KSHORT   r8 806
+  [0408] TSETV    r7 r6 r8
+  [0409] TDUP     r7 <table 2 entries> [tab 163]
+  [0410] TDUP     r8 <table 4 entries> [tab 164]
+  [0411] TSETB    r8 r7 2
+  [0412] KSHORT   r8 807
+  [0413] TSETV    r7 r6 r8
+  [0414] TDUP     r7 <table 2 entries> [tab 165]
+  [0415] TGETS    r8 r0 '_166'
+  [0416] TSETB    r8 r7 2
+  [0417] KSHORT   r8 808
+  [0418] TSETV    r7 r6 r8
+  [0419] TDUP     r7 <table 2 entries> [tab 166]
+  [0420] KSHORT   r8 809
+  [0421] TSETV    r7 r6 r8
+  [0422] TDUP     r7 <table 2 entries> [tab 167]
+  [0423] TGETS    r8 r0 '_168'
+  [0424] TSETB    r8 r7 2
+  [0425] KSHORT   r8 810
+  [0426] TSETV    r7 r6 r8
+  [0427] TDUP     r7 <table 2 entries> [tab 169]
+  [0428] KSHORT   r8 851
+  [0429] TSETV    r7 r6 r8
+  [0430] TDUP     r7 <table 2 entries> [tab 170]
+  [0431] TGETS    r8 r0 '_276'
+  [0432] TSETB    r8 r7 2
+  [0433] KSHORT   r8 852
+  [0434] TSETV    r7 r6 r8
+  [0435] TDUP     r7 <table 2 entries> [tab 171]
+  [0436] KSHORT   r8 853
+  [0437] TSETV    r7 r6 r8
+  [0438] TDUP     r7 <table 2 entries> [tab 172]
+  [0439] KSHORT   r8 861
+  [0440] TSETV    r7 r6 r8
+  [0441] TDUP     r7 <table 2 entries> [tab 173]
+  [0442] TGETS    r8 r0 '_276'
+  [0443] TSETB    r8 r7 2
+  [0444] KSHORT   r8 901
+  [0445] TSETV    r7 r6 r8
+  [0446] TDUP     r7 <table 2 entries> [tab 174]
+  [0447] TGETS    r8 r0 '_177'
+  [0448] TSETB    r8 r7 2
+  [0449] KSHORT   r8 902
+  [0450] TSETV    r7 r6 r8
+  [0451] TDUP     r7 <table 2 entries> [tab 175]
+  [0452] KSHORT   r8 903
+  [0453] TSETV    r7 r6 r8
+  [0454] TDUP     r7 <table 2 entries> [tab 176]
+  [0455] KSHORT   r8 951
+  [0456] TSETV    r7 r6 r8
+  [0457] TDUP     r7 <table 2 entries> [tab 177]
+  [0458] KSHORT   r8 952
+  [0459] TSETV    r7 r6 r8
+  [0460] TDUP     r7 <table 2 entries> [tab 178]
+  [0461] KSHORT   r8 961
+  [0462] TSETV    r7 r6 r8
+  [0463] TDUP     r7 <table 2 entries> [tab 179]
+  [0464] TDUP     r8 <table 3 entries> [tab 180]
+  [0465] TSETB    r8 r7 2
+  [0466] KSHORT   r8 1001
+  [0467] TSETV    r7 r6 r8
+  [0468] TDUP     r7 <table 2 entries> [tab 181]
+  [0469] TDUP     r8 <table 3 entries> [tab 182]
+  [0470] TSETB    r8 r7 2
+  [0471] KSHORT   r8 1002
+  [0472] TSETV    r7 r6 r8
+  [0473] TDUP     r7 <table 2 entries> [tab 183]
+  [0474] TDUP     r8 <table 3 entries> [tab 184]
+  [0475] TSETB    r8 r7 2
+  [0476] KSHORT   r8 1003
+  [0477] TSETV    r7 r6 r8
+  [0478] TDUP     r7 <table 2 entries> [tab 185]
+  [0479] TDUP     r8 <table 4 entries> [tab 186]
+  [0480] TSETB    r8 r7 2
+  [0481] KSHORT   r8 1004
+  [0482] TSETV    r7 r6 r8
+  [0483] TDUP     r7 <table 2 entries> [tab 187]
+  [0484] TDUP     r8 <table 3 entries> [tab 188]
+  [0485] TSETB    r8 r7 2
+  [0486] KSHORT   r8 1005
+  [0487] TSETV    r7 r6 r8
+  [0488] TDUP     r7 <table 2 entries> [tab 189]
+  [0489] KSHORT   r8 1006
+  [0490] TSETV    r7 r6 r8
+  [0491] TDUP     r7 <table 2 entries> [tab 190]
+  [0492] KSHORT   r8 1051
+  [0493] TSETV    r7 r6 r8
+  [0494] TDUP     r7 <table 2 entries> [tab 191]
+  [0495] KSHORT   r8 1052
+  [0496] TSETV    r7 r6 r8
+  [0497] TDUP     r7 <table 2 entries> [tab 192]
+  [0498] KSHORT   r8 1061
+  [0499] TSETV    r7 r6 r8
+  [0500] TDUP     r7 <table 2 entries> [tab 193]
+  [0501] KSHORT   r8 1151
+  [0502] TSETV    r7 r6 r8
+  [0503] TDUP     r7 <table 2 entries> [tab 194]
+  [0504] KSHORT   r8 1152
+  [0505] TSETV    r7 r6 r8
+  [0506] TDUP     r7 <table 2 entries> [tab 195]
+  [0507] TDUP     r8 <table 4 entries> [tab 196]
+  [0508] TSETB    r8 r7 2
+  [0509] KSHORT   r8 1153
+  [0510] TSETV    r7 r6 r8
+  [0511] TDUP     r7 <table 2 entries> [tab 197]
+  [0512] KSHORT   r8 1161
+  [0513] TSETV    r7 r6 r8
+  [0514] TDUP     r7 <table 2 entries> [tab 198]
+  [0515] KSHORT   r8 1261
+  [0516] TSETV    r7 r6 r8
+  [0517] TDUP     r7 <table 2 entries> [tab 199]
+  [0518] KSHORT   r8 1201
+  [0519] TSETV    r7 r6 r8
+  [0520] TDUP     r7 <table 2 entries> [tab 200]
+  [0521] KSHORT   r8 1203
+  [0522] TSETV    r7 r6 r8
+  [0523] TDUP     r7 <table 2 entries> [tab 201]
+  [0524] KSHORT   r8 1204
+  [0525] TSETV    r7 r6 r8
+  [0526] TDUP     r7 <table 2 entries> [tab 202]
+  [0527] KSHORT   r8 1205
+  [0528] TSETV    r7 r6 r8
+  [0529] TDUP     r7 <table 2 entries> [tab 203]
+  [0530] KSHORT   r8 1206
+  [0531] TSETV    r7 r6 r8
+  [0532] TDUP     r7 <table 2 entries> [tab 204]
+  [0533] KSHORT   r8 1207
+  [0534] TSETV    r7 r6 r8
+  [0535] TDUP     r7 <table 2 entries> [tab 205]
+  [0536] KSHORT   r8 1208
+  [0537] TSETV    r7 r6 r8
+  [0538] TDUP     r7 <table 2 entries> [tab 206]
+  [0539] KSHORT   r8 1209
+  [0540] TSETV    r7 r6 r8
+  [0541] TDUP     r7 <table 2 entries> [tab 207]
+  [0542] TGETS    r8 r0 '_37'
+  [0543] TSETB    r8 r7 2
+  [0544] KSHORT   r8 1211
+  [0545] TSETV    r7 r6 r8
+  [0546] TDUP     r7 <table 2 entries> [tab 208]
+  [0547] TGETS    r8 r0 '_37'
+  [0548] TSETB    r8 r7 2
+  [0549] KSHORT   r8 1212
+  [0550] TSETV    r7 r6 r8
+  [0551] TDUP     r7 <table 2 entries> [tab 209]
+  [0552] TGETS    r8 r0 '_37'
+  [0553] TSETB    r8 r7 2
+  [0554] KSHORT   r8 1213
+  [0555] TSETV    r7 r6 r8
+  [0556] TDUP     r7 <table 2 entries> [tab 210]
+  [0557] KSHORT   r8 1214
+  [0558] TSETV    r7 r6 r8
+  [0559] TDUP     r7 <table 2 entries> [tab 211]
+  [0560] KSHORT   r8 1301
+  [0561] TSETV    r7 r6 r8
+  [0562] TDUP     r7 <table 2 entries> [tab 212]
+  [0563] KSHORT   r8 1302
+  [0564] TSETV    r7 r6 r8
+  [0565] TDUP     r7 <table 2 entries> [tab 213]
+  [0566] TGETS    r8 r0 '_277'
+  [0567] TSETB    r8 r7 2
+  [0568] KSHORT   r8 1303
+  [0569] TSETV    r7 r6 r8
+  [0570] TDUP     r7 <table 2 entries> [tab 215]
+  [0571] TGETS    r8 r0 '_174'
+  [0572] TSETB    r8 r7 2
+  [0573] KSHORT   r8 1304
+  [0574] TSETV    r7 r6 r8
+  [0575] TDUP     r7 <table 2 entries> [tab 216]
+  [0576] TDUP     r8 <table 3 entries> [tab 217]
+  [0577] TSETB    r8 r7 2
+  [0578] KSHORT   r8 1305
+  [0579] TSETV    r7 r6 r8
+  [0580] TDUP     r7 <table 2 entries> [tab 218]
+  [0581] TGETS    r8 r0 '_177'
+  [0582] TSETB    r8 r7 2
+  [0583] KSHORT   r8 1306
+  [0584] TSETV    r7 r6 r8
+  [0585] TDUP     r7 <table 2 entries> [tab 219]
+  [0586] KSHORT   r8 1351
+  [0587] TSETV    r7 r6 r8
+  [0588] TDUP     r7 <table 2 entries> [tab 220]
+  [0589] KSHORT   r8 1361
+  [0590] TSETV    r7 r6 r8
+  [0591] TDUP     r7 <table 2 entries> [tab 221]
+  [0592] KSHORT   r8 3000
+  [0593] TSETV    r7 r6 r8
+  [0594] TDUP     r7 <table 2 entries> [tab 222]
+  [0595] KSHORT   r8 3099
+  [0596] TSETV    r7 r6 r8
+  [0597] TDUP     r7 <table 2 entries> [tab 223]
+  [0598] KSHORT   r8 10000
+  [0599] TSETV    r7 r6 r8
+  [0600] TDUP     r7 <table 2 entries> [tab 224]
+  [0601] TDUP     r8 <table 3 entries> [tab 225]
+  [0602] TSETB    r8 r7 2
+  [0603] KSHORT   r8 10001
+  [0604] TSETV    r7 r6 r8
+  [0605] TDUP     r7 <table 2 entries> [tab 226]
+  [0606] KSHORT   r8 10002
+  [0607] TSETV    r7 r6 r8
+  [0608] TDUP     r7 <table 2 entries> [tab 227]
+  [0609] KSHORT   r8 10003
+  [0610] TSETV    r7 r6 r8
+  [0611] TDUP     r7 <table 2 entries> [tab 228]
+  [0612] TGETS    r8 r0 '_273'
+  [0613] TSETB    r8 r7 2
+  [0614] KSHORT   r8 10004
+  [0615] TSETV    r7 r6 r8
+  [0616] TDUP     r7 <table 2 entries> [tab 230]
+  [0617] KSHORT   r8 10005
+  [0618] TSETV    r7 r6 r8
+  [0619] TDUP     r7 <table 2 entries> [tab 231]
+  [0620] TDUP     r8 <table 4 entries> [tab 232]
+  [0621] TSETB    r8 r7 2
+  [0622] KSHORT   r8 10028
+  [0623] TSETV    r7 r6 r8
+  [0624] TDUP     r7 <table 2 entries> [tab 233]
+  [0625] TGETS    r8 r0 '_37'
+  [0626] TSETB    r8 r7 2
+  [0627] KSHORT   r8 20000
+  [0628] TSETV    r7 r6 r8
+  [0629] TDUP     r7 <table 2 entries> [tab 234]
+  [0630] TGETS    r8 r0 '_166'
+  [0631] TSETB    r8 r7 2
+  [0632] KSHORT   r8 20001
+  [0633] TSETV    r7 r6 r8
+  [0634] TDUP     r7 <table 2 entries> [tab 235]
+  [0635] TGETS    r8 r0 '_38'
+  [0636] TSETB    r8 r7 2
+  [0637] KSHORT   r8 20002
+  [0638] TSETV    r7 r6 r8
+  [0639] TDUP     r7 <table 2 entries> [tab 236]
+  [0640] TGETS    r8 r0 '_169'
+  [0641] TSETB    r8 r7 2
+  [0642] KSHORT   r8 20003
+  [0643] TSETV    r7 r6 r8
+  [0644] TDUP     r7 <table 2 entries> [tab 237]
+  [0645] TGETS    r8 r0 '_162'
+  [0646] TSETB    r8 r7 2
+  [0647] KSHORT   r8 20004
+  [0648] TSETV    r7 r6 r8
+  [0649] TDUP     r7 <table 2 entries> [tab 238]
+  [0650] KSHORT   r8 20005
+  [0651] TSETV    r7 r6 r8
+  [0652] TDUP     r7 <table 2 entries> [tab 239]
+  [0653] KSHORT   r8 20006
+  [0654] TSETV    r7 r6 r8
+  [0655] TDUP     r7 <table 2 entries> [tab 240]
+  [0656] KSHORT   r8 20007
+  [0657] TSETV    r7 r6 r8
+  [0658] TDUP     r7 <table 2 entries> [tab 241]
+  [0659] TGETS    r8 r0 '_272'
+  [0660] TSETB    r8 r7 2
+  [0661] KSHORT   r8 20008
+  [0662] TSETV    r7 r6 r8
+  [0663] TDUP     r7 <table 2 entries> [tab 242]
+  [0664] KSHORT   r8 20009
+  [0665] TSETV    r7 r6 r8
+  [0666] TDUP     r7 <table 2 entries> [tab 243]
+  [0667] TGETS    r8 r0 '_177'
+  [0668] TSETB    r8 r7 2
+  [0669] KSHORT   r8 20010
+  [0670] TSETV    r7 r6 r8
+  [0671] TDUP     r7 <table 2 entries> [tab 244]
+  [0672] TGETS    r8 r0 '_177'
+  [0673] TSETB    r8 r7 2
+  [0674] KSHORT   r8 20011
+  [0675] TSETV    r7 r6 r8
+  [0676] TDUP     r7 <table 2 entries> [tab 245]
+  [0677] TGETS    r8 r0 '_169'
+  [0678] TSETB    r8 r7 2
+  [0679] KSHORT   r8 20013
+  [0680] TSETV    r7 r6 r8
+  [0681] TDUP     r7 <table 2 entries> [tab 246]
+  [0682] KSHORT   r8 20014
+  [0683] TSETV    r7 r6 r8
+  [0684] TDUP     r7 <table 2 entries> [tab 247]
+  [0685] TDUP     r8 <table 3 entries> [tab 248]
+  [0686] TSETB    r8 r7 2
+  [0687] KSHORT   r8 20015
+  [0688] TSETV    r7 r6 r8
+  [0689] TDUP     r7 <table 2 entries> [tab 249]
+  [0690] TGETS    r8 r0 '_105'
+  [0691] TSETB    r8 r7 2
+  [0692] KSHORT   r8 20016
+  [0693] TSETV    r7 r6 r8
+  [0694] TDUP     r7 <table 2 entries> [tab 251]
+  [0695] TDUP     r8 <table 6 entries> [tab 252]
+  [0696] TSETB    r8 r7 2
+  [0697] KSHORT   r8 20017
+  [0698] TSETV    r7 r6 r8
+  [0699] TDUP     r7 <table 2 entries> [tab 253]
+  [0700] TGETS    r8 r0 '_276'
+  [0701] TSETB    r8 r7 2
+  [0702] KSHORT   r8 20018
+  [0703] TSETV    r7 r6 r8
+  [0704] TDUP     r7 <table 2 entries> [tab 254]
+  [0705] KSHORT   r8 20022
+  [0706] TSETV    r7 r6 r8
+  [0707] TDUP     r7 <table 2 entries> [tab 255]
+  [0708] KSHORT   r8 20023
+  [0709] TSETV    r7 r6 r8
+  [0710] TDUP     r7 <table 2 entries> [tab 256]
+  [0711] TGETS    r8 r0 '_177'
+  [0712] TSETB    r8 r7 2
+  [0713] KSHORT   r8 20024
+  [0714] TSETV    r7 r6 r8
+  [0715] TDUP     r7 <table 2 entries> [tab 257]
+  [0716] TGETS    r8 r0 '_105'
+  [0717] TSETB    r8 r7 2
+  [0718] KSHORT   r8 20025
+  [0719] TSETV    r7 r6 r8
+  [0720] TDUP     r7 <table 2 entries> [tab 258]
+  [0721] TGETS    r8 r0 '_182'
+  [0722] TSETB    r8 r7 2
+  [0723] KSHORT   r8 20026
+  [0724] TSETV    r7 r6 r8
+  [0725] TDUP     r7 <table 2 entries> [tab 259]
+  [0726] KSHORT   r8 20027
+  [0727] TSETV    r7 r6 r8
+  [0728] TDUP     r7 <table 2 entries> [tab 260]
+  [0729] KSHORT   r8 20028
+  [0730] TSETV    r7 r6 r8
+  [0731] TDUP     r7 <table 2 entries> [tab 261]
+  [0732] KSTR     r8 '_1087'
+  [0733] TGETV    r8 r0 r8
+  [0734] TSETB    r8 r7 2
+  [0735] KSHORT   r8 20029
+  [0736] TSETV    r7 r6 r8
+  [0737] TDUP     r7 <table 2 entries> [tab 263]
+  [0738] TDUP     r8 <table 3 entries> [tab 264]
+  [0739] TSETB    r8 r7 2
+  [0740] KSHORT   r8 20030
+  [0741] TSETV    r7 r6 r8
+  [0742] TDUP     r7 <table 2 entries> [tab 265]
+  [0743] KSHORT   r8 20202
+  [0744] TSETV    r7 r6 r8
+  [0745] TDUP     r7 <table 2 entries> [tab 266]
+  [0746] KSHORT   r8 20403
+  [0747] TSETV    r7 r6 r8
+  [0748] TDUP     r7 <table 2 entries> [tab 267]
+  [0749] KSHORT   r8 20404
+  [0750] TSETV    r7 r6 r8
+  [0751] TDUP     r7 <table 2 entries> [tab 268]
+  [0752] TDUP     r8 <table 4 entries> [tab 269]
+  [0753] TSETB    r8 r7 2
+  [0754] KSHORT   r8 20405
+  [0755] TSETV    r7 r6 r8
+  [0756] TDUP     r7 <table 2 entries> [tab 270]
+  [0757] TGETS    r8 r0 '_272'
+  [0758] TSETB    r8 r7 2
+  [0759] KSHORT   r8 20501
+  [0760] TSETV    r7 r6 r8
+  [0761] TDUP     r7 <table 2 entries> [tab 271]
+  [0762] TGETS    r8 r0 '_272'
+  [0763] TSETB    r8 r7 2
+  [0764] KSHORT   r8 20502
+  [0765] TSETV    r7 r6 r8
+  [0766] TDUP     r7 <table 2 entries> [tab 272]
+  [0767] KSHORT   r8 20504
+  [0768] TSETV    r7 r6 r8
+  [0769] TDUP     r7 <table 2 entries> [tab 273]
+  [0770] KSTR     r8 '_1088'
+  [0771] TGETV    r8 r0 r8
+  [0772] TSETB    r8 r7 2
+  [0773] KSHORT   r8 20602
+  [0774] TSETV    r7 r6 r8
+  [0775] TDUP     r7 <table 2 entries> [tab 275]
+  [0776] KSHORT   r8 20704
+  [0777] TSETV    r7 r6 r8
+  [0778] TDUP     r7 <table 2 entries> [tab 276]
+  [0779] KSHORT   r8 20801
+  [0780] TSETV    r7 r6 r8
+  [0781] TDUP     r7 <table 2 entries> [tab 277]
+  [0782] KSHORT   r8 20803
+  [0783] TSETV    r7 r6 r8
+  [0784] TDUP     r7 <table 2 entries> [tab 278]
+  [0785] KSHORT   r8 20804
+  [0786] TSETV    r7 r6 r8
+  [0787] TDUP     r7 <table 2 entries> [tab 279]
+  [0788] KSHORT   r8 20902
+  [0789] TSETV    r7 r6 r8
+  [0790] TDUP     r7 <table 2 entries> [tab 280]
+  [0791] KSHORT   r8 20904
+  [0792] TSETV    r7 r6 r8
+  [0793] TDUP     r7 <table 2 entries> [tab 281]
+  [0794] KSHORT   r8 20905
+  [0795] TSETV    r7 r6 r8
+  [0796] TDUP     r7 <table 2 entries> [tab 282]
+  [0797] KSHORT   r8 21003
+  [0798] TSETV    r7 r6 r8
+  [0799] TDUP     r7 <table 2 entries> [tab 283]
+  [0800] KSHORT   r8 21004
+  [0801] TSETV    r7 r6 r8
+  [0802] TDUP     r7 <table 2 entries> [tab 284]
+  [0803] KSHORT   r8 21101
+  [0804] TSETV    r7 r6 r8
+  [0805] TDUP     r7 <table 2 entries> [tab 285]
+  [0806] KSHORT   r8 21202
+  [0807] TSETV    r7 r6 r8
+  [0808] TDUP     r7 <table 2 entries> [tab 286]
+  [0809] KSHORT   r8 21204
+  [0810] TSETV    r7 r6 r8
+  [0811] TDUP     r7 <table 2 entries> [tab 287]
+  [0812] KSHORT   r8 21301
+  [0813] TSETV    r7 r6 r8
+  [0814] TDUP     r7 <table 2 entries> [tab 288]
+  [0815] KSHORT   r8 21302
+  [0816] TSETV    r7 r6 r8
+  [0817] TDUP     r7 <table 2 entries> [tab 289]
+  [0818] KSHORT   r8 21303
+  [0819] TSETV    r7 r6 r8
+  [0820] TDUP     r7 <table 2 entries> [tab 290]
+  [0821] KSHORT   r8 21304
+  [0822] TSETV    r7 r6 r8
+  [0823] TDUP     r7 <table 2 entries> [tab 291]
+  [0824] TDUP     r8 <table 3 entries> [tab 292]
+  [0825] TSETB    r8 r7 2
+  [0826] KSHORT   r8 29001
+  [0827] TSETV    r7 r6 r8
+  [0828] TDUP     r7 <table 2 entries> [tab 293]
+  [0829] TDUP     r8 <table 3 entries> [tab 294]
+  [0830] TSETB    r8 r7 2
+  [0831] KSHORT   r8 29002
+  [0832] TSETV    r7 r6 r8
+  [0833] TDUP     r7 <table 2 entries> [tab 295]
+  [0834] TDUP     r8 <table 4 entries> [tab 296]
+  [0835] TSETB    r8 r7 2
+  [0836] KSHORT   r8 29003
+  [0837] TSETV    r7 r6 r8
+  [0838] TDUP     r7 <table 2 entries> [tab 297]
+  [0839] KSTR     r8 '_1089'
+  [0840] TGETV    r8 r0 r8
+  [0841] TSETB    r8 r7 2
+  [0842] KSHORT   r8 29004
+  [0843] TSETV    r7 r6 r8
+  [0844] TDUP     r7 <table 2 entries> [tab 299]
+  [0845] TDUP     r8 <table 3 entries> [tab 300]
+  [0846] TSETB    r8 r7 2
+  [0847] KSHORT   r8 29005
+  [0848] TSETV    r7 r6 r8
+  [0849] TDUP     r7 <table 2 entries> [tab 301]
+  [0850] KSHORT   r8 29006
+  [0851] TSETV    r7 r6 r8
+  [0852] TDUP     r7 <table 2 entries> [tab 302]
+  [0853] TNEW     r8 0
+  [0854] TDUP     r9 <table 0 entries> [tab 304]
+  [0855] FNEW     r10 <child proto #0> [func 303]
+  [0856] KSTR     r11 '__index'
+  [0857] TSETV    r10 r9 r11
+  [0858] TDUP     r10 <table 0 entries> [tab 307]
+  [0859] FNEW     r11 <child proto #1> [func 306]
+  [0860] KSTR     r12 '__call'
+  [0861] TSETV    r11 r10 r12
+  [0862] FNEW     r11 <child proto #2> [func 309]
+  [0863] KSTR     r12 '__index'
+  [0864] TSETV    r11 r10 r12
+  [0865] FNEW     r11 <child proto #3> [func 310]
+  [0866] KSTR     r12 '__newindex'
+  [0867] TSETV    r11 r10 r12
+  [0868] GGET     r11 'pairs'
+  [0869] MOV      r13 r6
+  [0870] CALL     r11 r4 2   ; nargs=1 nres=3 args=r13..r13
+  [0871] ISNEXT   r14 -> 876
+  [0872] MOV      r16 r4
+  [0873] MOV      r18 r15
+  [0874] MOV      r19 r10
+  [0875] CALL     r16 r1 3   ; nargs=2 nres=0 args=r18..r19
+  [0876] ITERN    r14 r3 3   ; nargs=2 nres=2 args=r16..r17
+  [0877] ITERL    r14 -> 872
+  [0878] UCLO     r0 -> 879
+  [0879] RET1     r6 2

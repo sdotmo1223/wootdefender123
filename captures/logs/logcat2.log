@@ -1,0 +1,1337 @@
+--------- beginning of main
+11-24 16:39:10.805 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9641280
+11-24 16:39:10.819 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:10.822 D/SemWifiUsabilityStatsMonitor( 3091): onWifiUsabilityStats - seqNum 141611, isSameBssidAndFreq true
+11-24 16:39:10.833 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:20 syn=4, rto=0, cwnd=0
+11-24 16:39:10.833 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:21 syn=4, rto=0, cwnd=0
+11-24 16:39:10.834 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:22 syn=4, rto=0, cwnd=0
+11-24 16:39:10.835 E/SemWifiLinkQualityMonitor( 3091): Too old or invalid TMI: currentTime=1795556350835 lastDateWindow=1795529062000
+11-24 16:39:10.836 I/SemWifiLinkQualityMonitor( 3091): Link stat: -43.0 / 0 / 0 / 1.04 (330) / 1080 / 1080 || 100.0 : 1080.00 / 0.5 : 0.96 / 0.55 : 0.30 / G (G) || cf5801b15220: 0.110 / 72.553 / D / V || N NC / 2 0 0 0 / N 2.0 / N -1 0.000 0.000 / Y / X 0 / 704973911 0 0 || 1909.174 || 100 || 2026-11-24 09:04:22 / 0 0 0 4 4 4 / 0 0 0 0 0 0 / 0 0 0 0 0 0
+11-24 16:39:10.855 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9643824
+11-24 16:39:10.855 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9643680
+11-24 16:39:10.906 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9646272
+11-24 16:39:10.906 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9646128
+11-24 16:39:10.957 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9648720
+11-24 16:39:10.957 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9648576
+--------- beginning of system
+11-24 16:39:10.957 I/SDHMS:LOAD( 7839): type: LoadsFreqs, value: 120:0:11:886211:1248000:864000:852329:1171200:844800:215:220:220
+11-24 16:39:10.978 I/QC2Comp (26951): [avcD_4942] Stats: Pending(0) i/p-done(0) Works: Q: 91/Done 92|Work-Rate: Q(0.0/s Avg=0.0/s) Done(0.000/s Avg=0.050/s)| Stream: 9.14fps 81.2Kbps
+11-24 16:39:10.978 I/QC2Comp (26951): [avcD_4942] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9499: 26 bufs 0.406 MB] [2D-9500: 30 bufs 1.875 MB] | Total: 42.281 MB
+11-24 16:39:10.989 D/io_stats( 1229): !@   8,0 r 168341720 3773903169 w 33615423 874565268 d 4566381 915488348 f 1136733 3965019 iot 68206932 0 th 0 0 0 pt 0 inp 0 0 704974.074
+11-24 16:39:11.007 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9651120
+11-24 16:39:11.007 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9650976
+11-24 16:39:11.058 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9653568
+11-24 16:39:11.058 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9653424
+11-24 16:39:11.093 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799010944202
+11-24 16:39:11.093 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822860330914860 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:11.097 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:11.108 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9655968
+11-24 16:39:11.108 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9655824
+11-24 16:39:11.159 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9658416
+11-24 16:39:11.159 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9658272
+11-24 16:39:11.210 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9660864
+11-24 16:39:11.210 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9660720
+11-24 16:39:11.265 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9663504
+11-24 16:39:11.265 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9663360
+11-24 16:39:11.311 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9665712
+11-24 16:39:11.311 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9665568
+11-24 16:39:11.352 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:11.353 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:11.353 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:11.353 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:11.362 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9668160
+11-24 16:39:11.362 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9668016
+11-24 16:39:11.370 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:7D:CE, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-66, periodicAdvInt=0x0
+11-24 16:39:11.376 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-74, periodicAdvInt=0x0
+11-24 16:39:11.411 D/InputReader( 3091): Btn_touch(4): value=1 when=704974.496137
+11-24 16:39:11.411 I/InputReader( 3091): Touch event's action is 0x0 (id=6, t=0) [pCnt=1, s=0.8557 ] when=704974.496137
+11-24 16:39:11.412 W/InputDispatcher( 3091): partially obscured by cc1c4e com.sam
+11-24 16:39:11.413 I/InputDispatcher( 3091): Delivering touch to (4497): action: 0x4, ab=0x0, f=0x0, d=0, 'a103751', t=1 
+11-24 16:39:11.413 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x0, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:11.413 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 502503746 caller: com.android.server.wm.SystemGesturesPointerEventListener.onPointerEvent:16 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:11.414 D/PowerManagerService( 3091): [api] userActivityFromNative : touch displayId=0 eventTime=704974496
+11-24 16:39:11.414 D/InputReader( 3091): Btn_touch(4): value=0 when=704974.499214
+11-24 16:39:11.414 I/InputReader( 3091): Touch event's action is 0x1 (id=6, t=0) [pCnt=1, s=] when=704974.499214
+11-24 16:39:11.414 D/PowerManagerService( 3091): UserActivityStateListenerState: 1
+11-24 16:39:11.415 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 502503746 caller: com.android.server.wm.SystemPerformancePointerEventListener.onPointerEvent:12 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:11.415 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x1, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:11.415 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 57025654
+11-24 16:39:11.415 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 57025654
+11-24 16:39:11.415 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:11.415 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:11.415 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9670704
+11-24 16:39:11.416 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9670560
+11-24 16:39:11.417 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 0
+11-24 16:39:11.418 I/VRI[UnityPlayerActivity]@a9f09de(16238): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[UnityPlayerActivity]@a9f09de
+11-24 16:39:11.418 I/adbd    (18957): adbd service requested 'exec:screencap '-p''
+11-24 16:39:11.418 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 1
+11-24 16:39:11.427 I/SurfaceFlinger( 2049): [VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500] setFrameRateCategory: HighHint
+11-24 16:39:11.429 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:11.429 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:11.429 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:11.462 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9672960
+11-24 16:39:11.462 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9672816
+11-24 16:39:11.469 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-63, periodicAdvInt=0x0
+11-24 16:39:11.473 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:11.479 I/QC2Comp (26951): [av1D_4951] Stats: Pending(11) i/p-done(7) Works: Q: 1538/Done 1528|Work-Rate: Q(0.0/s Avg=1.4/s) Done(0.000/s Avg=1.427/s)| Stream: 29.97fps 383.8Kbps
+11-24 16:39:11.480 I/QC2Comp (26951): [av1D_4951] Mem-usage:  [In-1D: 8 bufs 64.000 MB] [1D-9517: 17 bufs 0.266 MB] [2D-9518: 23 bufs 73.312 MB] | Total: 137.578 MB
+11-24 16:39:11.507 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:11.507 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:11.512 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9675360
+11-24 16:39:11.512 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9675216
+11-24 16:39:11.531 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:11.532 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:11.532 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:11.563 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9677808
+11-24 16:39:11.563 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9677664
+11-24 16:39:11.572 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:11.572 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:11.573 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799020158462
+11-24 16:39:11.573 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822860810824235 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:11.575 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:11.613 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9680208
+11-24 16:39:11.613 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9680064
+11-24 16:39:11.630 W/libbinder.BackendUnifiedServiceManager(24615): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+11-24 16:39:11.630 W/libbinder.BpBinder(24615): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-24 16:39:11.631 W/libbinder.BackendUnifiedServiceManager(24615): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: edmnativehelper
+11-24 16:39:11.631 I/EDMNativeHelperService( 3091): isScreenCaptureEnabled
+11-24 16:39:11.631 D/RestrictionPolicy( 3091): isScreenCaptureEnabled : ret=true userId=0
+11-24 16:39:11.631 W/libbinder.ProcessState(24615): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-24 16:39:11.632 I/SurfaceComposerClient(24615): captureDisplay:Display-4630947093241269891
+11-24 16:39:11.635 I/SurfaceFlinger( 2049): Capture layer list: 	 Background for 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0#149504(preserveDisplayColors:0)
+11-24 16:39:11.635 I/SurfaceFlinger( 2049): Capture layer list: 	 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0(BLAST)#149503(preserveDisplayColors:0)
+11-24 16:39:11.635 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500(preserveDisplayColors:0)
+11-24 16:39:11.635 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-Bubbles!$_4497#95654(preserveDisplayColors:0)
+11-24 16:39:11.635 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-$_15436#145021(preserveDisplayColors:0)
+11-24 16:39:11.637 D/RenderEngine( 2049): Rendering layer ScreenCaptureFillLayer at index 0
+11-24 16:39:11.637 D/RenderEngine( 2049): Rendering layer 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0(BLAST)#149503 at index 1
+11-24 16:39:11.637 D/RenderEngine( 2049): Rendering layer VRI-Bubbles!$_4497#95654 at index 2
+11-24 16:39:11.638 D/RenderEngine( 2049): Rendering layer VRI-$_15436#145021 at index 3
+11-24 16:39:11.664 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9682656
+11-24 16:39:11.664 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9682512
+11-24 16:39:11.692 I/AdrenoUtils(24615): <ReadGpuID:407>: Reading chip ID through GSL
+11-24 16:39:11.714 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:11.714 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9685056
+11-24 16:39:11.714 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:11.714 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9684912
+11-24 16:39:11.723 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:11.765 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9687504
+11-24 16:39:11.765 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9687360
+11-24 16:39:11.815 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9689904
+11-24 16:39:11.815 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9689760
+11-24 16:39:11.866 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9692352
+11-24 16:39:11.866 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9692208
+11-24 16:39:11.893 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799026302434
+11-24 16:39:11.893 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822861130822776 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:11.893 I/sensors-hal( 1903): handle_sns_std_sensor_event:436, [SSC_LIGHT] P: 40(40),m:13,c:0,b:117,c0:11788,l:38,f(r):107,u(bl):155,j:26
+11-24 16:39:11.898 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:11.917 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9694800
+11-24 16:39:11.917 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9694656
+11-24 16:39:11.968 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9697248
+11-24 16:39:11.968 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9697104
+11-24 16:39:11.971 I/sensors-hal( 1903): handle_sns_client_event:689, [0][817] gyro_sample_cal(3) [-0.007,-0.005, 0.003] bias[ 0.001,-0.012, 0.014] 822861075704026
+11-24 16:39:12.018 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9699648
+11-24 16:39:12.018 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9699504
+11-24 16:39:12.069 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9702096
+11-24 16:39:12.069 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9701952
+11-24 16:39:12.083 E/Watchdog( 3091): !@Sync: 23484 heap(MB): 173 / 204 FD: 1624 Threads: 614 [2026-11-24 16:39:12.082]
+11-24 16:39:12.119 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9704496
+11-24 16:39:12.119 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9704352
+11-24 16:39:12.169 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9706896
+11-24 16:39:12.169 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9706752
+11-24 16:39:12.220 I/sensors-hal( 1903): handle_sns_client_event:190, auto_rotation_debug_2 mode,255, type,1,0 acc,1.259,6.781,7.097, ar,0, ver,15, pedo,1,e,0,i,2
+11-24 16:39:12.220 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9709344
+11-24 16:39:12.220 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9709200
+11-24 16:39:12.271 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9711792
+11-24 16:39:12.271 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9711648
+11-24 16:39:12.322 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9714240
+11-24 16:39:12.322 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9714096
+11-24 16:39:12.373 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799035520199
+11-24 16:39:12.373 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822861610914704 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:12.374 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9716736
+11-24 16:39:12.375 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9716592
+11-24 16:39:12.378 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:12.423 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9719088
+11-24 16:39:12.423 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9718944
+11-24 16:39:12.449 D/SatelliteController( 4294): isInCarrierRoamingNbIotNtn: satellite is disabled
+11-24 16:39:12.449 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:12.449 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.449 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.449 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:12.450 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:12.450 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:12.450 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.450 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.450 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:12.450 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:12.450 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.450 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.450 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:12.450 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:12.450 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:12.450 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.450 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.451 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:12.451 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:12.451 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:12.451 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.451 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.451 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:12.451 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:12.451 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:12.451 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:12.451 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:12.452 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:12.473 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9721488
+11-24 16:39:12.473 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9721344
+11-24 16:39:12.524 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9723936
+11-24 16:39:12.524 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9723792
+11-24 16:39:12.533 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799038590612
+11-24 16:39:12.533 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822861770832047 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:12.538 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:12.564 I/QC2Comp (26951): [avcD_4956] Stats: Pending(0) i/p-done(0) Works: Q: 85/Done 86|Work-Rate: Q(0.0/s Avg=0.3/s) Done(0.000/s Avg=0.343/s)| Stream: 60.00fps 158.2Kbps
+11-24 16:39:12.564 I/QC2Comp (26951): [avcD_4956] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9527: 14 bufs 0.219 MB] [2D-9528: 24 bufs 44.438 MB] | Total: 84.656 MB
+11-24 16:39:12.575 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9726384
+11-24 16:39:12.576 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9726240
+11-24 16:39:12.582 I/SemWifiServiceDetector( 3091): NSD results: [0, 1, 2, 0, 0, 1, 2, 0, 0] Traff. type 1 Thr 413
+11-24 16:39:12.613 I/sensors-hal( 1903): handle_sns_client_event:574, [0][89880] accel_sample [ 1.251,  6.760,  7.044] 822861842362256
+11-24 16:39:12.625 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9728784
+11-24 16:39:12.625 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9728640
+11-24 16:39:12.676 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9731232
+11-24 16:39:12.677 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9731088
+11-24 16:39:12.727 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9733680
+11-24 16:39:12.727 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9733536
+11-24 16:39:12.777 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9736080
+11-24 16:39:12.778 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9735936
+11-24 16:39:12.828 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9738528
+11-24 16:39:12.828 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9738384
+11-24 16:39:12.878 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9740928
+11-24 16:39:12.878 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9740784
+11-24 16:39:12.930 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9743424
+11-24 16:39:12.930 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9743280
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): Output of /proc/2354/stat/ : 2354 (shsusrd0) S 1 2354 0 0 -1 1077936384 4514927 0 106027 0 18058 92511 0 0 20 0 13 0 1931 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 0 0 0 17 4 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.958 I/shsusrd ( 2354): 
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): utime 18058 stime 92511 cpu_time_last 110569
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): user time = 18058 | system time = 92511 | total = 110569 | cpu_time_delta = 0, clk_tck 100
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): time_cur 1795556352 time_last 1795556342
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): shsusrd is using 0 pct of CPU - time_delta 10
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage(): shsusrd usage 0
+11-24 16:39:12.958 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): time_delta for combined : 10 time_cur 1795556352 time_last_combined 1795556342
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2354/stat: 2354 (shsusrd0) S 1 2354 0 0 -1 1077936384 1206 0 10 0 0 1 0 0 20 0 13 0 1931 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 17 4 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2354 utime 0 stime 1 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2373/stat: 2373 (shsusrd12) S 1 2354 0 0 -1 4194368 4153802 0 35705 0 12130 51187 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2373 utime 12130 stime 51187 time_delta 10 clk_tck 100, usage 6300
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2374/stat: 2374 (shsusrd2) S 1 2354 0 0 -1 4194368 1576 0 3560 0 27 1913 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2374 utime 27 stime 1913 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2375/stat: 2375 (shsusrd13) S 1 2354 0 0 -1 1077936192 581 0 2252 0 295 1438 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2375 utime 295 stime 1438 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2376/stat: 2376 (shsusrd42) R 1 2354 0 0 -1 4194368 11318 0 41453 0 4525 18575 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 0 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2376 utime 4525 stime 18575 time_delta 10 clk_tck 100, usage 2300
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2378/stat: 2378 (shsusrd4) S 1 2354 0 0 -1 4194368 1 0 0 0 30 1794 0 0 20 0 13 0 1935 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.959 I/shsusrd ( 2354): 
+11-24 16:39:12.959 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2378 utime 30 stime 1794 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.960 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2379/stat: 2379 (shsusrd14) S 1 2354 0 0 -1 4194368 2091 0 6050 0 24 2243 0 0 20 0 13 0 1935 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.960 I/shsusrd ( 2354): 
+11-24 16:39:12.960 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2379 utime 24 stime 2243 time_delta 10 clk_tck 100, usage 200
+11-24 16:39:12.960 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6456/stat: 6456 (shsusrd14) S 1 2354 0 0 -1 4194368 3 0 374 0 14 1946 0 0 20 0 13 0 3278 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.960 I/shsusrd ( 2354): 
+11-24 16:39:12.961 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6456 utime 14 stime 1946 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6460/stat: 6460 (shsusrd7) S 1 2354 0 0 -1 4194368 12 0 1294 0 29 1954 0 0 20 0 13 0 3278 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.962 I/shsusrd ( 2354): 
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6460 utime 29 stime 1954 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6465/stat: 6465 (shsusrd5) S 1 2354 0 0 -1 4194368 66 0 1215 0 23 1880 0 0 20 0 13 0 3279 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.962 I/shsusrd ( 2354): 
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6465 utime 23 stime 1880 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6763/stat: 6763 (HwBinder:2354_1) S 1 2354 0 0 -1 1077936192 4 0 0 0 0 0 0 0 20 0 13 0 3373 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.962 I/shsusrd ( 2354): 
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6763 utime 0 stime 0 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/28842/stat: 28842 (shsusrd5) S 1 2354 0 0 -1 4194368 2 0 4 0 0 4 0 0 20 0 13 0 81275339 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.962 I/shsusrd ( 2354): 
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 28842 utime 0 stime 4 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/28844/stat: 28844 (shsusrd5) S 1 2354 0 0 -1 4194368 5 0 4 0 0 4 0 0 20 0 13 0 81275340 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:12.962 I/shsusrd ( 2354): 
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 28844 utime 0 stime 4 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined CPU usage: total_utime 17097 total_stime 82939 total_cpu_time_seconds 0.00, clk_tck 100
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined shsusrd usage 0
+11-24 16:39:12.962 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined shsusrd usage FINAL 0
+11-24 16:39:12.980 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9745824
+11-24 16:39:12.980 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9745680
+11-24 16:39:12.990 D/io_stats( 1229): !@   8,0 r 168341793 3773903653 w 33615704 874574512 d 4566381 915488348 f 1136733 3965019 iot 68207084 0 th 0 0 0 pt 0 inp 0 0 704976.075
+11-24 16:39:12.991 D/io_stats( 1229): !@ Read_top(KB): screencap(24615) 308 com.cyberjoy.x3(16238) 176 kworker/4:0(11000) 4
+11-24 16:39:12.991 D/io_stats( 1229): !@ Write_top(KB): kworker/u16:2(21798) 9244
+11-24 16:39:13.030 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9748224
+11-24 16:39:13.030 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9748080
+11-24 16:39:13.080 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9750624
+11-24 16:39:13.080 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9750480
+11-24 16:39:13.131 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9753072
+11-24 16:39:13.132 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9752928
+11-24 16:39:13.153 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:13.153 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:13.154 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:13.154 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:13.166 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-61, periodicAdvInt=0x0
+11-24 16:39:13.173 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799050878562
+11-24 16:39:13.173 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822862410829443 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:13.179 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:13.182 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:13.185 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9755616
+11-24 16:39:13.185 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9755472
+11-24 16:39:13.203 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:13.203 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:13.230 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9757824
+11-24 16:39:13.230 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9757680
+11-24 16:39:13.241 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:13.241 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:13.241 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:13.280 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9760224
+11-24 16:39:13.280 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9760080
+11-24 16:39:13.282 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:13.282 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:13.298 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:13.298 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:13.298 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:13.305 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-62, periodicAdvInt=0x0
+11-24 16:39:13.311 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:13.331 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9762672
+11-24 16:39:13.331 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9762528
+11-24 16:39:13.333 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799053951334
+11-24 16:39:13.333 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822862570869651 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:13.336 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:13.340 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:13.341 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:13.381 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9765072
+11-24 16:39:13.382 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9764928
+11-24 16:39:13.434 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9767616
+11-24 16:39:13.434 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9767472
+11-24 16:39:13.483 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9769968
+11-24 16:39:13.483 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9769824
+11-24 16:39:13.491 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:13.513 D/InputReader( 3091): Btn_touch(4): value=1 when=704976.598410
+11-24 16:39:13.514 I/InputReader( 3091): Touch event's action is 0x0 (id=6, t=0) [pCnt=1, s=0.8558 ] when=704976.598410
+11-24 16:39:13.514 W/InputDispatcher( 3091): partially obscured by cc1c4e com.sam
+11-24 16:39:13.515 I/InputDispatcher( 3091): Delivering touch to (4497): action: 0x4, ab=0x0, f=0x0, d=0, 'a103751', t=1 
+11-24 16:39:13.515 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x0, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:13.515 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 0
+11-24 16:39:13.516 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 705678719 caller: com.android.server.wm.SystemGesturesPointerEventListener.onPointerEvent:16 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:13.516 D/PowerManagerService( 3091): [api] userActivityFromNative : touch displayId=0 eventTime=704976598
+11-24 16:39:13.516 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 705678719 caller: com.android.server.wm.SystemPerformancePointerEventListener.onPointerEvent:12 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:13.516 D/InputReader( 3091): Btn_touch(4): value=0 when=704976.601604
+11-24 16:39:13.517 I/InputReader( 3091): Touch event's action is 0x1 (id=6, t=0) [pCnt=1, s=] when=704976.601604
+11-24 16:39:13.517 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x1, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:13.520 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 1
+11-24 16:39:13.520 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 464764317
+11-24 16:39:13.521 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 464764317
+11-24 16:39:13.533 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9772368
+11-24 16:39:13.533 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9772224
+11-24 16:39:13.584 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9774816
+11-24 16:39:13.584 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9774672
+11-24 16:39:13.634 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9777216
+11-24 16:39:13.634 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9777072
+11-24 16:39:13.684 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9779616
+11-24 16:39:13.684 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9779472
+11-24 16:39:13.734 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9782016
+11-24 16:39:13.734 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9781872
+11-24 16:39:13.784 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9784416
+11-24 16:39:13.785 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9784272
+11-24 16:39:13.816 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:13.817 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:13.834 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9786816
+11-24 16:39:13.834 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:13.834 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9786672
+11-24 16:39:13.838 D/SemWifiUsabilityStatsMonitor( 3091): onWifiUsabilityStats - seqNum 141612, isSameBssidAndFreq true
+11-24 16:39:13.838 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:20 syn=4, rto=0, cwnd=0
+11-24 16:39:13.838 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:21 syn=4, rto=0, cwnd=0
+11-24 16:39:13.838 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:22 syn=4, rto=0, cwnd=0
+11-24 16:39:13.839 E/SemWifiLinkQualityMonitor( 3091): Too old or invalid TMI: currentTime=1795556353839 lastDateWindow=1795529062000
+11-24 16:39:13.840 I/SemWifiLinkQualityMonitor( 3091): Link stat: -42.0 / 0 / 0 / 1.10 (480) / 1080 / 1080 || 100.0 : 1080.00 / 0.5 : 0.91 / 0.55 : 0.30 / G (G) || cf5801b15220: 0.110 / 72.553 / D / V || N NC / 2 0 0 0 / N 2.0 / N -1 0.000 0.000 / Y / X 0 / 704976923 0 0 || 2016.135 || 100 || 2026-11-24 09:04:22 / 0 0 0 4 4 4 / 0 0 0 0 0 0 / 0 0 0 0 0 0
+11-24 16:39:13.885 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9789264
+11-24 16:39:13.885 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9789120
+11-24 16:39:13.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9791664
+11-24 16:39:13.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9791520
+11-24 16:39:13.959 I/sensors-hal( 1903): handle_sns_client_event:689, [0][825] gyro_sample_cal(3) [-0.001,-0.000,-0.000] bias[ 0.001,-0.012, 0.014] 822863064341318
+11-24 16:39:13.973 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799066238560
+11-24 16:39:13.973 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822863210829339 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:13.976 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:13.986 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9794112
+11-24 16:39:13.986 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9793968
+11-24 16:39:14.038 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9796608
+11-24 16:39:14.038 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9796464
+11-24 16:39:14.088 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9799008
+11-24 16:39:14.088 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9798864
+11-24 16:39:14.133 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799069311669
+11-24 16:39:14.133 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822863370887099 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:14.136 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:14.138 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9801408
+11-24 16:39:14.138 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9801264
+11-24 16:39:14.188 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9803808
+11-24 16:39:14.188 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9803664
+11-24 16:39:14.221 D/PowerManagerService( 3091): [api] setMasterBrightnessLimit : lowerLimit : -1  upperLimit : 612  brightnessLimitPeriod : 200 (uid: 1000 pid: 7839)
+11-24 16:39:14.221 D/BrightnessLimitController( 3091): MB_LIMIT set BrightnessLimit immediately
+11-24 16:39:14.223 D/BatteryExternalStatsWorker( 3091): update stats : update-network-download (6)
+11-24 16:39:14.223 D/BatteryExternalStatsWorker( 3091): Fetch WiFi data
+11-24 16:39:14.223 D/BatteryExternalStatsWorker( 3091): Update Rail Energy data
+11-24 16:39:14.235 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:14.235 D/BatteryExternalStatsWorker( 3091): mStats lock released
+11-24 16:39:14.236 V/BatteryExternalStatsWorker( 3091): WiFi energy data was reset, new WiFi energy data is WifiActivityEnergyInfo{ mTimeSinceBootMillis=822863474 mStackState=3 mControllerTxDurationMillis=0 mControllerRxDurationMillis=0 mControllerScanDurationMillis=0 mControllerIdleDurationMillis=0 mControllerEnergyUsedMicroJoules=0 }
+11-24 16:39:14.238 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9806208
+11-24 16:39:14.238 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9806064
+11-24 16:39:14.263 D/BatteryExternalStatsWorker( 3091): Update wifi state
+11-24 16:39:14.264 D/BatteryExternalStatsWorker( 3091): done updateExternalStatsLocked
+11-24 16:39:14.288 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9808608
+11-24 16:39:14.289 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9808464
+11-24 16:39:14.339 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9811056
+11-24 16:39:14.339 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9810912
+11-24 16:39:14.389 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9813456
+11-24 16:39:14.389 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9813312
+11-24 16:39:14.439 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9815856
+11-24 16:39:14.440 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9815712
+11-24 16:39:14.490 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9818304
+11-24 16:39:14.490 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9818160
+11-24 16:39:14.540 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9820704
+11-24 16:39:14.540 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9820560
+11-24 16:39:14.542 I/wpa_supplicant(12413): Heartbeat 24672
+11-24 16:39:14.591 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9823152
+11-24 16:39:14.591 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9823008
+11-24 16:39:14.598 I/SemWifiServiceDetector( 3091): NSD results: [0, 0, 2, 0, 0, 1, 2, 0, 1] Traff. type 1 Thr 18
+11-24 16:39:14.639 I/sensors-hal( 1903): handle_sns_client_event:574, [0][90090] accel_sample [ 1.335,  6.724,  7.100] 822863850121526
+11-24 16:39:14.641 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9825552
+11-24 16:39:14.641 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9825408
+11-24 16:39:14.692 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9828000
+11-24 16:39:14.692 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9827856
+11-24 16:39:14.746 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9830592
+11-24 16:39:14.746 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9830448
+11-24 16:39:14.773 I/sensors-hal( 1903): handle_sns_std_sensor_event:436, [SSC_LIGHT] P: 39(39),m:13,c:0,b:117,c0:11849,l:39,f(r):107,u(bl):155,j:26
+11-24 16:39:14.773 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799081599685
+11-24 16:39:14.773 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822864010887933 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:14.778 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:14.794 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9832896
+11-24 16:39:14.794 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9832752
+11-24 16:39:14.845 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9835344
+11-24 16:39:14.845 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9835200
+11-24 16:39:14.853 D/SatelliteController( 4294): isInCarrierRoamingNbIotNtn: satellite is disabled
+11-24 16:39:14.853 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:14.853 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.853 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.853 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:14.855 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:14.855 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:14.855 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.855 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.855 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:14.856 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:14.856 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.856 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.856 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:14.858 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:14.858 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:14.858 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.858 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.858 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:14.860 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:14.860 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:14.860 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.860 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.860 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:14.861 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:14.862 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:14.863 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:14.863 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:14.865 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:14.895 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9837744
+11-24 16:39:14.895 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9837600
+11-24 16:39:14.933 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799084670432
+11-24 16:39:14.933 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822864170822672 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:14.936 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:14.946 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9840192
+11-24 16:39:14.946 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9840048
+11-24 16:39:14.991 D/io_stats( 1229): !@   8,0 r 168341799 3773903685 w 33615704 874574512 d 4566381 915488348 f 1136733 3965019 iot 68207092 0 th 0 0 0 pt 0 inp 0 0 704978.076
+11-24 16:39:14.996 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9842592
+11-24 16:39:14.996 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9842448
+11-24 16:39:15.046 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9844992
+11-24 16:39:15.046 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9844848
+11-24 16:39:15.096 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9847392
+11-24 16:39:15.096 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9847248
+11-24 16:39:15.146 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9849792
+11-24 16:39:15.147 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9849648
+11-24 16:39:15.196 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:15.196 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:15.197 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9852240
+11-24 16:39:15.197 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9852096
+11-24 16:39:15.197 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:15.197 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:15.213 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-77, periodicAdvInt=0x0
+11-24 16:39:15.247 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9854640
+11-24 16:39:15.247 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9854496
+11-24 16:39:15.251 I/BtScan.ScanController( 4640): onScanResult to scannerId: 2- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-62, periodicAdvInt=0x0
+11-24 16:39:15.252 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-62, periodicAdvInt=0x0
+11-24 16:39:15.253 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799090816058
+11-24 16:39:15.253 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822864490907360 ns, 38,40,2147483647, M:0,0, S:0,0
+11-24 16:39:15.257 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=38.0
+11-24 16:39:15.258 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:($)-[(26)|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_ON[TvStatus]1[TvService]110[TvMirrorChannel]1[TvRegisteredDB][0, 0, 0, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:15.268 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:15.269 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:15.270 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:15.270 I/[-0500]oneconnect[1.8.54.23_01][BEACON_MANAGER_CONTROL_SERVICE](23865): TvOcfParser.onReceive - TV Popup Onboarding is skipped - ($)
+11-24 16:39:15.278 D/InputReader( 3091): Btn_touch(4): value=1 when=704978.362999
+11-24 16:39:15.278 I/InputReader( 3091): Touch event's action is 0x0 (id=6, t=0) [pCnt=1, s=0.8559 ] when=704978.362999
+11-24 16:39:15.279 W/InputDispatcher( 3091): partially obscured by cc1c4e com.sam
+11-24 16:39:15.279 I/InputDispatcher( 3091): Delivering touch to (4497): action: 0x4, ab=0x0, f=0x0, d=0, 'a103751', t=1 
+11-24 16:39:15.279 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x0, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:15.280 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 839201332 caller: com.android.server.wm.SystemGesturesPointerEventListener.onPointerEvent:16 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:15.280 D/PowerManagerService( 3091): [api] userActivityFromNative : touch displayId=0 eventTime=704978362
+11-24 16:39:15.280 D/InputReader( 3091): Btn_touch(4): value=0 when=704978.365416
+11-24 16:39:15.280 I/InputReader( 3091): Touch event's action is 0x1 (id=6, t=0) [pCnt=1, s=] when=704978.365416
+11-24 16:39:15.280 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 839201332 caller: com.android.server.wm.SystemPerformancePointerEventListener.onPointerEvent:12 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:15.281 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x1, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:15.281 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 1040723846
+11-24 16:39:15.282 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 1 id: 1040723846
+11-24 16:39:15.283 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 0
+11-24 16:39:15.283 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 1
+11-24 16:39:15.284 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:15.285 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:15.287 I/NSLocationMonitor( 3091): getGPSUsingApps() called
+11-24 16:39:15.287 W/NSLocationMonitor( 3091): NSMonitorService is not connected, return null
+11-24 16:39:15.296 D/MARs:ActiveTrafficFilter( 3091): filter : com.whatnot_mobile(0)
+11-24 16:39:15.296 D/FreecessHandler( 3091): skipping freeze com.whatnot_mobile(10378) result : 8
+11-24 16:39:15.297 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9857040
+11-24 16:39:15.297 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9856896
+11-24 16:39:15.340 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:15.340 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:15.340 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:15.346 I/BtScan.ScanController( 4640): onScanResult to scannerId: 2- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-61, periodicAdvInt=0x0
+11-24 16:39:15.346 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-61, periodicAdvInt=0x0
+11-24 16:39:15.347 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:($)-[(26)|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_ON[TvStatus]1[TvService]110[TvMirrorChannel]1[TvRegisteredDB][0, 0, 0, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:15.348 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9859488
+11-24 16:39:15.348 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9859344
+11-24 16:39:15.375 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:00:DE, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-71, periodicAdvInt=0x0
+11-24 16:39:15.398 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9861888
+11-24 16:39:15.398 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9861744
+11-24 16:39:15.415 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:15.415 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:15.431 I/GameAnalytics(16238): Info/GameAnalytics: Event queue: Sending 40 events.
+11-24 16:39:15.449 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9864336
+11-24 16:39:15.449 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9864192
+11-24 16:39:15.460 D/TrafficStateDatabaseController( 3091): onDnsEvent(): Max List Size= 0, mInsertList= falsemInsertDb= false
+11-24 16:39:15.461 D/NetdEventListenerService( 3091): DNS Requested by 357, 10267, SUCCESS, 2ms
+11-24 16:39:15.461 D/NetdEventListenerService( 3091): DNS Requested by 357, 10267, SUCCESS, 0ms
+11-24 16:39:15.461 D/TrafficStateDatabaseController( 3091): onDnsEvent(): Max List Size= 0, mInsertList= falsemInsertDb= false
+11-24 16:39:15.465 W/GameAnalytics(16238): Warning/GameAnalytics: Event queue: Failed to send events to collector - Retrying next time
+11-24 16:39:15.499 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9866736
+11-24 16:39:15.500 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9866592
+11-24 16:39:15.551 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9869232
+11-24 16:39:15.551 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9869088
+11-24 16:39:15.566 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:15.581 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:15.581 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:15.598 I/SemWifiServiceDetector( 3091): NSD results: [0, 1, 2, 0, 0, 1, 2, 1, 1] Traff. type 1 Thr 41
+11-24 16:39:15.601 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9871632
+11-24 16:39:15.601 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9871488
+11-24 16:39:15.651 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9874032
+11-24 16:39:15.652 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9873888
+11-24 16:39:15.702 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9876480
+11-24 16:39:15.702 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9876336
+11-24 16:39:15.703 I/NSLocationMonitor( 3091): getGPSUsingApps() called
+11-24 16:39:15.704 W/NSLocationMonitor( 3091): NSMonitorService is not connected, return null
+11-24 16:39:15.710 D/FreecessHandler( 3091): skipping freeze com.cyberjoy.x3(10267) result : 12
+11-24 16:39:15.753 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9878928
+11-24 16:39:15.753 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9878784
+11-24 16:39:15.804 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9881376
+11-24 16:39:15.804 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9881232
+11-24 16:39:15.855 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9883824
+11-24 16:39:15.855 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9883680
+11-24 16:39:15.905 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9886224
+11-24 16:39:15.905 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9886080
+11-24 16:39:15.948 I/sensors-hal( 1903): handle_sns_client_event:689, [0][833] gyro_sample_cal(3) [-0.067, 0.052,-0.109] bias[ 0.001,-0.012, 0.014] 822865052980068
+11-24 16:39:15.956 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9888672
+11-24 16:39:15.956 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9888528
+11-24 16:39:15.978 I/QC2Comp (26951): [avcD_4942] Stats: Pending(0) i/p-done(0) Works: Q: 91/Done 92|Work-Rate: Q(0.0/s Avg=0.0/s) Done(0.000/s Avg=0.050/s)| Stream: 9.14fps 81.2Kbps
+11-24 16:39:15.979 I/QC2Comp (26951): [avcD_4942] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9499: 26 bufs 0.406 MB] [2D-9500: 30 bufs 1.875 MB] | Total: 42.281 MB
+11-24 16:39:16.007 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9891120
+11-24 16:39:16.007 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9890976
+11-24 16:39:16.056 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9893472
+11-24 16:39:16.056 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9893328
+11-24 16:39:16.107 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9895920
+11-24 16:39:16.107 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9895776
+11-24 16:39:16.157 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9898320
+11-24 16:39:16.158 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9898176
+11-24 16:39:16.208 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9900768
+11-24 16:39:16.208 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9900624
+11-24 16:39:16.258 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9903168
+11-24 16:39:16.258 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9903024
+11-24 16:39:16.309 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9905616
+11-24 16:39:16.309 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9905472
+11-24 16:39:16.359 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9908016
+11-24 16:39:16.360 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9907872
+11-24 16:39:16.410 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9910464
+11-24 16:39:16.410 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9910320
+11-24 16:39:16.460 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9912864
+11-24 16:39:16.460 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9912720
+11-24 16:39:16.480 I/QC2Comp (26951): [av1D_4951] Stats: Pending(11) i/p-done(7) Works: Q: 1538/Done 1528|Work-Rate: Q(0.0/s Avg=1.4/s) Done(0.000/s Avg=1.421/s)| Stream: 29.97fps 383.8Kbps
+11-24 16:39:16.480 I/QC2Comp (26951): [av1D_4951] Mem-usage:  [In-1D: 8 bufs 64.000 MB] [1D-9517: 17 bufs 0.266 MB] [2D-9518: 23 bufs 73.312 MB] | Total: 137.578 MB
+11-24 16:39:16.511 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9915312
+11-24 16:39:16.511 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9915168
+11-24 16:39:16.563 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9917760
+11-24 16:39:16.563 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9917616
+11-24 16:39:16.614 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9920256
+11-24 16:39:16.614 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9920112
+11-24 16:39:16.637 I/sensors-hal( 1903): handle_sns_client_event:574, [0][90300] accel_sample [ 1.496,  6.712,  7.080] 822865857882360
+11-24 16:39:16.663 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9922608
+11-24 16:39:16.663 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9922464
+11-24 16:39:16.693 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799118463471
+11-24 16:39:16.693 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822865930876787 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:16.698 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:16.713 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9925008
+11-24 16:39:16.714 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9924864
+11-24 16:39:16.765 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9927504
+11-24 16:39:16.765 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9927360
+11-24 16:39:16.814 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9929856
+11-24 16:39:16.814 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9929712
+11-24 16:39:16.855 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:16.865 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9932304
+11-24 16:39:16.865 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9932160
+11-24 16:39:16.868 D/SemWifiUsabilityStatsMonitor( 3091): onWifiUsabilityStats - seqNum 141613, isSameBssidAndFreq true
+11-24 16:39:16.869 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:20 syn=4, rto=0, cwnd=0
+11-24 16:39:16.869 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:21 syn=4, rto=0, cwnd=0
+11-24 16:39:16.869 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:22 syn=4, rto=0, cwnd=0
+11-24 16:39:16.869 E/SemWifiLinkQualityMonitor( 3091): Too old or invalid TMI: currentTime=1795556356869 lastDateWindow=1795529062000
+11-24 16:39:16.870 I/SemWifiLinkQualityMonitor( 3091): Link stat: -41.0 / 0 / 0 / 1.27 (205) / 1080 / 1080 || 100.0 : 1080.00 / 0.5 : 0.79 / 0.55 : 0.30 / G (G) || cf5801b15220: 0.110 / 72.553 / D / V || N NC / 2 0 0 0 / N 2.0 / N -1 0.000 0.000 / Y / X 0 / 704979953 0 0 || 141.883 || 100 || 2026-11-24 09:04:22 / 0 0 0 4 4 4 / 0 0 0 0 0 0 / 0 0 0 0 0 0
+11-24 16:39:16.916 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9934752
+11-24 16:39:16.916 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9934608
+11-24 16:39:16.966 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9937152
+11-24 16:39:16.966 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9937008
+11-24 16:39:16.992 D/io_stats( 1229): !@   8,0 r 168341806 3773903809 w 33615810 874575040 d 4566381 915488348 f 1136735 3965027 iot 68207136 0 th 0 0 0 pt 0 inp 0 0 704980.077
+11-24 16:39:16.993 D/io_stats( 1229): !@ Read_top(KB): martsuggestions(22741) 124 kworker/u16:4(23898) 16 system_server(3091) 8
+11-24 16:39:16.993 D/io_stats( 1229): !@ Write_top(KB): com.cyberjoy.x3(16238) 208 f2fs_ckpt-254:7(1449) 80
+11-24 16:39:17.013 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799124608385
+11-24 16:39:17.013 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822866250924391 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:17.017 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:17.018 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9939648
+11-24 16:39:17.018 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9939504
+11-24 16:39:17.062 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:17.062 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:17.063 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:17.063 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:17.067 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9942000
+11-24 16:39:17.067 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9941856
+11-24 16:39:17.074 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:7D:CE, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-70, periodicAdvInt=0x0
+11-24 16:39:17.087 I/BtScan.ScanController( 4640): onScanResult to scannerId: 2- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-70, periodicAdvInt=0x0
+11-24 16:39:17.087 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-70, periodicAdvInt=0x0
+11-24 16:39:17.088 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:00:DE, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-71, periodicAdvInt=0x0
+11-24 16:39:17.090 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:($)-[(26)|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_ON[TvStatus]1[TvService]110[TvMirrorChannel]1[TvRegisteredDB][0, 0, 0, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:17.095 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-75, periodicAdvInt=0x0
+11-24 16:39:17.118 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9944448
+11-24 16:39:17.118 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9944304
+11-24 16:39:17.133 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:17.133 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:17.143 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:17.143 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:17.143 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:17.146 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-66, periodicAdvInt=0x0
+11-24 16:39:17.151 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:17.168 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9946848
+11-24 16:39:17.169 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9946704
+11-24 16:39:17.173 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799127679133
+11-24 16:39:17.173 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822866410859183 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:17.176 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:17.193 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-77, periodicAdvInt=0x0
+11-24 16:39:17.219 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9949296
+11-24 16:39:17.219 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9949152
+11-24 16:39:17.231 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:17.231 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:17.270 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9951744
+11-24 16:39:17.270 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9951600
+11-24 16:39:17.320 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9954144
+11-24 16:39:17.320 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9954000
+11-24 16:39:17.370 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9956544
+11-24 16:39:17.370 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9956400
+11-24 16:39:17.382 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:17.421 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9958992
+11-24 16:39:17.421 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9958848
+11-24 16:39:17.472 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9961440
+11-24 16:39:17.472 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9961296
+11-24 16:39:17.522 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9963840
+11-24 16:39:17.522 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9963696
+11-24 16:39:17.564 I/QC2Comp (26951): [avcD_4956] Stats: Pending(0) i/p-done(0) Works: Q: 85/Done 86|Work-Rate: Q(0.0/s Avg=0.3/s) Done(0.000/s Avg=0.336/s)| Stream: 60.00fps 158.2Kbps
+11-24 16:39:17.564 I/QC2Comp (26951): [avcD_4956] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9527: 14 bufs 0.219 MB] [2D-9528: 24 bufs 44.438 MB] | Total: 84.656 MB
+11-24 16:39:17.574 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9966336
+11-24 16:39:17.574 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9966192
+11-24 16:39:17.584 I/SDHMS:y ( 7839): SIOP:: AP:379 BAT:345 USB:344 CHG:367 DC:364 PA:364 CP:365 WIFI:369 CF:351 BLK:0 SUBBAT:0 SKIN:351 SKINF:351 SKINB:339 LRP:351 LRP2:351 LRF2:351 LRB2:339 AP2:351 CHG2:351 WIFI2:347 RCV2:346 SPK2:348 FCAM:344 UPSPK:352 DNSPK:344 VAP02:376 VWIFI:365 AMB:340 AMB2:302 AVGCUR:-415 POWER:-1726
+11-24 16:39:17.623 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9968688
+11-24 16:39:17.623 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9968544
+11-24 16:39:17.674 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9971088
+11-24 16:39:17.674 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9970944
+11-24 16:39:17.725 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9973584
+11-24 16:39:17.725 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9973440
+11-24 16:39:17.776 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9976032
+11-24 16:39:17.777 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9975888
+11-24 16:39:17.813 I/sensors-hal( 1903): handle_sns_std_sensor_event:436, [SSC_LIGHT] P: 39(39),m:13,c:0,b:117,c0:12067,l:39,f(r):107,u(bl):155,j:26
+11-24 16:39:17.813 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799139966947
+11-24 16:39:17.813 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822867050849495 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:17.817 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:17.827 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9978480
+11-24 16:39:17.827 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9978336
+11-24 16:39:17.880 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9981024
+11-24 16:39:17.881 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9980880
+11-24 16:39:17.927 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9983280
+11-24 16:39:17.927 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9983136
+11-24 16:39:17.937 I/sensors-hal( 1903): handle_sns_client_event:689, [0][841] gyro_sample_cal(3) [-0.032, 0.036,-0.018] bias[ 0.001,-0.012, 0.014] 822867041620433
+11-24 16:39:17.973 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799143039505
+11-24 16:39:17.973 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822867210878558 ns, 41,40,2147483647, M:0,0, S:0,0
+11-24 16:39:17.977 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=41.0
+11-24 16:39:17.982 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9985920
+11-24 16:39:17.982 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9985776
+11-24 16:39:17.999 D/InputReader( 3091): Btn_touch(4): value=1 when=704981.084345
+11-24 16:39:18.000 I/InputReader( 3091): Touch event's action is 0x0 (id=6, t=0) [pCnt=1, s=0.8560 ] when=704981.084345
+11-24 16:39:18.000 W/InputDispatcher( 3091): partially obscured by cc1c4e com.sam
+11-24 16:39:18.001 I/InputDispatcher( 3091): Delivering touch to (4497): action: 0x4, ab=0x0, f=0x0, d=0, 'a103751', t=1 
+11-24 16:39:18.001 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x0, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:18.001 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 0
+11-24 16:39:18.001 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 765996075 caller: com.android.server.wm.SystemGesturesPointerEventListener.onPointerEvent:16 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:18.002 D/PowerManagerService( 3091): [api] userActivityFromNative : touch displayId=0 eventTime=704981084
+11-24 16:39:18.002 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 765996075 caller: com.android.server.wm.SystemPerformancePointerEventListener.onPointerEvent:12 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:18.027 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9988080
+11-24 16:39:18.027 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9987936
+11-24 16:39:18.033 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 2 id: 369071297
+11-24 16:39:18.033 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 2 id: 369071297
+11-24 16:39:18.077 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9990480
+11-24 16:39:18.078 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9990336
+11-24 16:39:18.128 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9992928
+11-24 16:39:18.128 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9992784
+11-24 16:39:18.179 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9995376
+11-24 16:39:18.179 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9995232
+11-24 16:39:18.229 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 9997776
+11-24 16:39:18.229 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 9997632
+11-24 16:39:18.279 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10000176
+11-24 16:39:18.279 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10000032
+11-24 16:39:18.283 I/VRI[UnityPlayerActivity]@a9f09de(16238): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[UnityPlayerActivity]@a9f09de
+11-24 16:39:18.293 I/SurfaceFlinger( 2049): [VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500] setFrameRateCategory: NoPreference
+11-24 16:39:18.293 I/VRI[UnityPlayerActivity]@a9f09de(16238): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[UnityPlayerActivity]@a9f09de
+11-24 16:39:18.309 I/SurfaceFlinger( 2049): [VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500] setFrameRateCategory: HighHint
+11-24 16:39:18.329 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10002576
+11-24 16:39:18.329 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10002432
+11-24 16:39:18.380 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10005024
+11-24 16:39:18.380 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10004880
+11-24 16:39:18.425 D/SatelliteController( 4294): isInCarrierRoamingNbIotNtn: satellite is disabled
+11-24 16:39:18.425 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:18.425 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.425 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.425 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:18.425 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:18.426 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:18.426 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.426 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.426 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:18.426 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:18.426 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.426 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.426 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:18.427 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:18.427 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:18.427 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.427 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.427 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:18.427 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:18.427 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:18.427 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.427 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.427 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:18.428 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:18.428 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:18.428 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:18.428 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:18.429 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:18.431 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10007472
+11-24 16:39:18.431 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10007328
+11-24 16:39:18.481 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10009872
+11-24 16:39:18.481 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10009728
+11-24 16:39:18.532 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10012320
+11-24 16:39:18.532 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10012176
+11-24 16:39:18.582 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10014720
+11-24 16:39:18.582 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10014576
+11-24 16:39:18.613 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799155326458
+11-24 16:39:18.613 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822867850824026 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:18.615 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:18.632 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10017120
+11-24 16:39:18.632 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10016976
+11-24 16:39:18.635 I/sensors-hal( 1903): handle_sns_client_event:574, [0][90510] accel_sample [ 1.311,  6.525,  7.322] 822867865644860
+11-24 16:39:18.683 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10019520
+11-24 16:39:18.683 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10019376
+11-24 16:39:18.733 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10021968
+11-24 16:39:18.733 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10021824
+11-24 16:39:18.773 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799158397241
+11-24 16:39:18.773 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822868010760641 ns, 41,40,2147483647, M:0,0, S:0,0
+11-24 16:39:18.779 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=41.0
+11-24 16:39:18.783 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10024368
+11-24 16:39:18.783 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10024224
+11-24 16:39:18.787 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:18.787 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:18.787 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:18.787 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:18.803 I/BtScan.ScanController( 4640): onScanResult to scannerId: 2- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-63, periodicAdvInt=0x0
+11-24 16:39:18.803 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x1b, addressType=0, address=XX:XX:XX:XX:0B:3B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-63, periodicAdvInt=0x0
+11-24 16:39:18.805 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:($)-[(26)|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_ON[TvStatus]1[TvService]110[TvMirrorChannel]1[TvRegisteredDB][0, 0, 0, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:18.807 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091): getWifiDisplayStatusLocked: result=WifiDisplayStatus{featureState=2, scanState=0, activeDisplayState=0, activeDisplay=null, displays=[], sessionInfo=WifiDisplaySessionInfo:
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     Client/Owner: Client
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     GroupId: 
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     Passphrase: 
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     SessionId: 0
+11-24 16:39:18.808 D/WifiDisplayAdapter( 3091):     IP Address: }
+11-24 16:39:18.808 I/[-0500]oneconnect[1.8.54.23_01][BEACON_MANAGER_CONTROL_SERVICE](23865): TvOcfParser.onReceive - TV Popup Onboarding is skipped - ($)
+11-24 16:39:18.817 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-78, periodicAdvInt=0x0
+11-24 16:39:18.834 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10026816
+11-24 16:39:18.834 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10026672
+11-24 16:39:18.855 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:18.855 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:18.857 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:18.857 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:18.857 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:18.859 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-62, periodicAdvInt=0x0
+11-24 16:39:18.863 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:18.884 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10029216
+11-24 16:39:18.884 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10029072
+11-24 16:39:18.903 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-78, periodicAdvInt=0x0
+11-24 16:39:18.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10031664
+11-24 16:39:18.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10031520
+11-24 16:39:18.941 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:18.941 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:18.985 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10034064
+11-24 16:39:18.985 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10033920
+11-24 16:39:18.995 D/io_stats( 1229): !@   8,0 r 168341814 3773903841 w 33616018 874575976 d 4566381 915488348 f 1136736 3965032 iot 68207176 0 th 0 0 0 pt 0 inp 0 0 704982.079
+11-24 16:39:19.007 D/InputReader( 3091): Btn_touch(4): value=0 when=704982.091696
+11-24 16:39:19.007 I/InputReader( 3091): Touch event's action is 0x1 (id=6, t=0) [pCnt=1, s=] when=704982.091696
+11-24 16:39:19.007 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x1, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:19.008 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 1
+11-24 16:39:19.008 I/SemDvfsHyPerManager( 3091): acquire hyper - SMOOTH_SCROLL/3091@26, type = -999
+11-24 16:39:19.036 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10036512
+11-24 16:39:19.036 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10036368
+11-24 16:39:19.086 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10038912
+11-24 16:39:19.086 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10038768
+11-24 16:39:19.091 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:19.136 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10041312
+11-24 16:39:19.137 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10041168
+11-24 16:39:19.187 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10043760
+11-24 16:39:19.187 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10043616
+11-24 16:39:19.237 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10046160
+11-24 16:39:19.237 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10046016
+11-24 16:39:19.253 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799167614602
+11-24 16:39:19.253 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822868490831526 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:19.256 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:19.287 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10048560
+11-24 16:39:19.287 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10048416
+11-24 16:39:19.337 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10050960
+11-24 16:39:19.337 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10050816
+11-24 16:39:19.387 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10053360
+11-24 16:39:19.387 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10053216
+11-24 16:39:19.413 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799170687529
+11-24 16:39:19.413 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822868650879808 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:19.417 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:19.438 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10055808
+11-24 16:39:19.438 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10055664
+11-24 16:39:19.489 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10058256
+11-24 16:39:19.490 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10058112
+11-24 16:39:19.540 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10060704
+11-24 16:39:19.540 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10060560
+11-24 16:39:19.590 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10063104
+11-24 16:39:19.590 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10062960
+11-24 16:39:19.640 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10065504
+11-24 16:39:19.640 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10065360
+11-24 16:39:19.690 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10067904
+11-24 16:39:19.690 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10067760
+11-24 16:39:19.741 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10070352
+11-24 16:39:19.741 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10070208
+11-24 16:39:19.790 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10072704
+11-24 16:39:19.791 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10072560
+11-24 16:39:19.841 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10075152
+11-24 16:39:19.841 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10075008
+11-24 16:39:19.884 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:19.888 D/SemWifiUsabilityStatsMonitor( 3091): onWifiUsabilityStats - seqNum 141614, isSameBssidAndFreq true
+11-24 16:39:19.888 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:20 syn=4, rto=0, cwnd=0
+11-24 16:39:19.888 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:21 syn=4, rto=0, cwnd=0
+11-24 16:39:19.888 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:22 syn=4, rto=0, cwnd=0
+11-24 16:39:19.889 E/SemWifiLinkQualityMonitor( 3091): Too old or invalid TMI: currentTime=1795556359889 lastDateWindow=1795529062000
+11-24 16:39:19.889 I/SemWifiLinkQualityMonitor( 3091): Link stat: -41.0 / 0 / 0 / 1.20 (198) / 1080 / 1080 || 100.0 : 1080.00 / 0.5 : 0.83 / 0.55 : 0.30 / G (G) || cf5801b15220: 0.110 / 72.553 / D / V || N NC / 2 0 0 0 / N 2.0 / N -1 0.000 0.000 / Y / X 0 / 704982973 0 0 || 143.785 || 100 || 2026-11-24 09:04:22 / 0 0 0 4 4 4 / 0 0 0 0 0 0 / 0 0 0 0 0 0
+11-24 16:39:19.892 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10077600
+11-24 16:39:19.892 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10077456
+11-24 16:39:19.925 I/sensors-hal( 1903): handle_sns_client_event:689, [0][849] gyro_sample_cal(3) [-0.017,-0.011,-0.001] bias[ 0.001,-0.012, 0.014] 822869030262724
+11-24 16:39:19.943 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10080048
+11-24 16:39:19.943 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10079904
+11-24 16:39:19.994 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10082496
+11-24 16:39:19.994 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10082352
+11-24 16:39:20.044 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10084896
+11-24 16:39:20.044 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10084752
+11-24 16:39:20.053 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799182975455
+11-24 16:39:20.053 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822869290875954 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:20.057 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:20.094 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10087296
+11-24 16:39:20.095 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10087152
+11-24 16:39:20.145 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10089744
+11-24 16:39:20.145 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10089600
+11-24 16:39:20.197 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10092240
+11-24 16:39:20.197 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10092096
+11-24 16:39:20.213 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799186050366
+11-24 16:39:20.213 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822869451027568 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:20.216 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:20.246 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10094592
+11-24 16:39:20.246 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10094448
+11-24 16:39:20.296 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10096992
+11-24 16:39:20.296 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10096848
+11-24 16:39:20.347 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10099440
+11-24 16:39:20.347 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10099296
+11-24 16:39:20.397 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10101840
+11-24 16:39:20.397 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10101696
+11-24 16:39:20.449 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10104336
+11-24 16:39:20.449 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10104192
+11-24 16:39:20.498 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10106688
+11-24 16:39:20.498 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10106544
+11-24 16:39:20.549 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10109136
+11-24 16:39:20.549 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10108992
+11-24 16:39:20.600 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10111584
+11-24 16:39:20.600 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10111440
+11-24 16:39:20.650 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10113984
+11-24 16:39:20.650 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10113840
+11-24 16:39:20.653 I/sensors-hal( 1903): handle_sns_client_event:574, [0][90720] accel_sample [ 0.761,  6.238,  7.659] 822869873409443
+11-24 16:39:20.700 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10116384
+11-24 16:39:20.701 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10116240
+11-24 16:39:20.722 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:20.723 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:20.723 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:20.723 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:20.733 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-71, periodicAdvInt=0x0
+11-24 16:39:20.740 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:20.751 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10118832
+11-24 16:39:20.751 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10118688
+11-24 16:39:20.764 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:7D:CE, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-70, periodicAdvInt=0x0
+11-24 16:39:20.802 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10121280
+11-24 16:39:20.802 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10121136
+11-24 16:39:20.802 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:20.803 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:20.826 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:20.826 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:20.826 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:20.832 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-79, periodicAdvInt=0x0
+11-24 16:39:20.834 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:00:DE, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-70, periodicAdvInt=0x0
+11-24 16:39:20.852 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10123680
+11-24 16:39:20.852 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10123536
+11-24 16:39:20.853 I/sensors-hal( 1903): handle_sns_std_sensor_event:436, [SSC_LIGHT] P: 40(40),m:13,c:0,b:117,c0:12402,l:40,f(r):107,u(bl):155,j:26
+11-24 16:39:20.868 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-73, periodicAdvInt=0x0
+11-24 16:39:20.886 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:20.888 I/oneconnect:Core(15130): Background young concurrent mark compact GC freed 23MB AllocSpace bytes, 0(0B) LOS objects, 68% free, 11MB/34MB, paused 168us,1.021ms total 144.871ms
+11-24 16:39:20.903 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10126128
+11-24 16:39:20.903 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10125984
+11-24 16:39:20.906 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-76, periodicAdvInt=0x0
+11-24 16:39:20.953 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10128528
+11-24 16:39:20.954 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10128384
+11-24 16:39:20.965 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:20.965 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:20.979 I/QC2Comp (26951): [avcD_4942] Stats: Pending(0) i/p-done(0) Works: Q: 91/Done 92|Work-Rate: Q(0.0/s Avg=0.0/s) Done(0.000/s Avg=0.050/s)| Stream: 9.14fps 81.2Kbps
+11-24 16:39:20.979 I/QC2Comp (26951): [avcD_4942] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9499: 26 bufs 0.406 MB] [2D-9500: 30 bufs 1.875 MB] | Total: 42.281 MB
+11-24 16:39:20.996 D/io_stats( 1229): !@   8,0 r 168341848 3773904505 w 33616018 874575976 d 4566405 915525336 f 1136736 3965032 iot 68207240 0 th 0 0 0 pt 0 inp 0 0 704984.081
+11-24 16:39:20.997 D/io_stats( 1229): !@ Read_top(KB): oneconnect:Core(15130) 656 ndroid.game.gos(21757) 32 com.cyberjoy.x3(16238) 8
+11-24 16:39:20.997 D/io_stats( 1229): !@ Write_top(KB): kworker/u16:4(23898) 736 f2fs_ckpt-254:7(1449) 60 init(1) 20
+11-24 16:39:21.004 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10130976
+11-24 16:39:21.004 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10130832
+11-24 16:39:21.035 D/InputReader( 3091): Btn_touch(4): value=1 when=704984.119687
+11-24 16:39:21.035 I/InputReader( 3091): Touch event's action is 0x0 (id=6, t=0) [pCnt=1, s=0.8561 ] when=704984.119687
+11-24 16:39:21.035 W/InputDispatcher( 3091): partially obscured by cc1c4e com.sam
+11-24 16:39:21.036 I/InputDispatcher( 3091): Delivering touch to (4497): action: 0x4, ab=0x0, f=0x0, d=0, 'a103751', t=1 
+11-24 16:39:21.036 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x0, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:21.036 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 0
+11-24 16:39:21.037 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 642697566 caller: com.android.server.wm.SystemGesturesPointerEventListener.onPointerEvent:16 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:21.037 D/PowerManagerService( 3091): [api] userActivityFromNative : touch displayId=0 eventTime=704984119
+11-24 16:39:21.037 I/GestureDetector( 3091): obtain mCurrentDownEvent. id: 642697566 caller: com.android.server.wm.SystemPerformancePointerEventListener.onPointerEvent:12 com.android.server.wm.PointerEventDispatcher.onInputEvent:50 android.view.InputEventReceiver.dispatchInputEvent:366 
+11-24 16:39:21.044 I/SDHMS:LOAD( 7839): type: LoadsFreqs, value: 121:1:10:915576:1132800:864000:869647:940800:844800:215:220:220
+11-24 16:39:21.055 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10133424
+11-24 16:39:21.055 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10133280
+11-24 16:39:21.061 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 2 id: 670041248
+11-24 16:39:21.061 I/GestureDetector( 3091): obtain mCurrentMotionEventRaw. action: 2 id: 670041248
+11-24 16:39:21.099 D/InputReader( 3091): Btn_touch(4): value=0 when=704984.184140
+11-24 16:39:21.099 I/InputReader( 3091): Touch event's action is 0x1 (id=6, t=0) [pCnt=1, s=] when=704984.184140
+11-24 16:39:21.100 I/InputDispatcher( 3091): Delivering touch to (16238): action: 0x1, ab=0x0, f=0x2, d=0, '35f4e8d', t=1 
+11-24 16:39:21.100 I/VRI[UnityPlayerActivity]@a9f09de(16238): ViewPostIme pointer 1
+11-24 16:39:21.105 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10135824
+11-24 16:39:21.105 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10135680
+11-24 16:39:21.115 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:21.155 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10138224
+11-24 16:39:21.155 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10138080
+11-24 16:39:21.185 I/SemDvfsHyPerManager(21757): acquire hyper - com.samsung.android.game.gos/21757@8, type = -999
+11-24 16:39:21.186 I/HYPER-HAL( 1915): [RequestManager.cpp]acquire(): Acquired ID : 236868503  [21757 / 8]    HINT :      list : [CPUMaxFreq / 1708800] 
+11-24 16:39:21.199 E/ANDR-PERF-MPCTL( 1967): ANDR-PERF-MPCTL: internal_perf_lock_acq_verification() 385: Perflock Submit request limit reached.
+11-24 16:39:21.205 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10140624
+11-24 16:39:21.205 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10140480
+11-24 16:39:21.256 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10143072
+11-24 16:39:21.256 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10142928
+11-24 16:39:21.299 I/NSLocationMonitor( 3091): getGPSUsingApps() called
+11-24 16:39:21.299 W/NSLocationMonitor( 3091): NSMonitorService is not connected, return null
+11-24 16:39:21.306 D/MARs:ActiveTrafficFilter( 3091): filter : com.whatnot_mobile(0)
+11-24 16:39:21.306 D/FreecessHandler( 3091): skipping freeze com.whatnot_mobile(10378) result : 8
+11-24 16:39:21.306 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10145472
+11-24 16:39:21.306 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10145328
+11-24 16:39:21.336 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:21.338 I/GestureDetector( 3091): handleMessage TAP
+11-24 16:39:21.357 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10147920
+11-24 16:39:21.357 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10147776
+11-24 16:39:21.408 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10150368
+11-24 16:39:21.408 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10150224
+11-24 16:39:21.458 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10152768
+11-24 16:39:21.458 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10152624
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [                 contacts = {contacts=614, raw_contacts=1129, data=5664, account={secphone(1)=14, sim(2)=2, sim2(3)=0, agg(4)=0, google(5)=592, samsung(6)=12, com.facebook.messenger(9)=0, com.facebook.auth.login(10)=0, duo(12)=140, com.facebook.auth.login(13)=0, mobileservice(15)=0, www.instagram.com(18)=0, whatsapp(20)=248, com.microsoft.msa.ltw(21)=0, org.thoughtcrime.securesms(23)=121, com.twitter.android.auth.login(24)=0, telegram(25)=0, com.github.android(26)=0, ai.x.grok(28)=0}, trash=0, trash_acc={}, trash_sync=0, database=contacts2.db} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [               aggregated = {[1,12]=1, [1,20,12]=1, [1,20,23,12]=1, [1,20,23]=1, [1,20]=1, [1,23,12]=1, [1]=5, [5,12,20,23]=11, [5,12,20]=22, [5,12,23]=4, [5,12]=48, [5,1]=3, [5,20,12,23]=1, [5,20,12]=25, [5,20,20,20]=1, [5,20,23,12]=19, [5,20,23]=41, [5,20]=111, [5,23,12,20]=1, [5,23,12]=4, [5,23,20,12]=1, [5,23,20]=3, [5,23]=29, [5,2]=2, [5]=265, [6,20]=2, [6,23,20]=3, [6,5,20,23]=1, [6]=6} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [                  request = {} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [                    calls = {types={[100]=14, [200]=89, [300]=411, [900]=4, [1000]=1540, [1150]=442}, database=calllog.db} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [                  profile = {contacts=0, raw_contacts=0, data=0, account={secphone(1)=0, sim(2)=0, sim2(3)=0, agg(4)=0, google(5)=0, samsung(6)=0, com.facebook.messenger(9)=0, com.facebook.auth.login(10)=0, duo(12)=0, com.facebook.auth.login(13)=0, mobileservice(15)=0, www.instagram.com(18)=0, whatsapp(20)=0, com.microsoft.msa.ltw(21)=0, org.thoughtcrime.securesms(23)=0, com.twitter.android.auth.login(24)=0, telegram(25)=0, com.github.android(26)=0, ai.x.grok(28)=0}, trash=0, trash_acc={}, trash_sync=0, database=profile.db} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [               sa_profile = {contacts=1, raw_contacts=1, data=3, account={secphone(1)=1, sim(2)=0, sim2(3)=0, agg(4)=0, google(5)=0, samsung(6)=0, com.facebook.messenger(9)=0, com.facebook.auth.login(10)=0, duo(12)=0, com.facebook.auth.login(13)=0, mobileservice(15)=0, www.instagram.com(18)=0, whatsapp(20)=0, com.microsoft.msa.ltw(21)=0, org.thoughtcrime.securesms(23)=0, com.twitter.android.auth.login(24)=0, telegram(25)=0, com.github.android(26)=0, ai.x.grok(28)=0}, trash=0, trash_acc={}, trash_sync=0, database=profile_sa.db} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: [                      etc = {binders=0, country_iso=US, version=16.0.29, db_version=2103, db_size=4, db_wal_size=0, csc=TMB/TMB, sec_enabled=false, is_roaming=false} ]
+11-24 16:39:21.463 V/CpEventLog(u0)(21923): [P] cp_state: ------------------------------------------------------------------------------
+11-24 16:39:21.481 I/QC2Comp (26951): [av1D_4951] Stats: Pending(11) i/p-done(7) Works: Q: 1538/Done 1528|Work-Rate: Q(0.0/s Avg=1.4/s) Done(0.000/s Avg=1.414/s)| Stream: 29.97fps 383.8Kbps
+11-24 16:39:21.481 I/QC2Comp (26951): [av1D_4951] Mem-usage:  [In-1D: 8 bufs 64.000 MB] [1D-9517: 17 bufs 0.266 MB] [2D-9518: 23 bufs 73.312 MB] | Total: 137.578 MB
+11-24 16:39:21.509 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10155216
+11-24 16:39:21.509 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10155072
+11-24 16:39:21.560 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10157664
+11-24 16:39:21.560 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10157520
+11-24 16:39:21.612 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10160160
+11-24 16:39:21.612 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10160016
+11-24 16:39:21.637 I/SemDvfsHyPerManager(21757): acquire hyper - com.samsung.android.game.gos/21757@8, type = -999
+11-24 16:39:21.639 I/HYPER-HAL( 1915): [RequestManager.cpp]acquire(): Acquired ID : 236868503  [21757 / 8]    HINT :      list : [CPUMaxFreq / 1478400] 
+11-24 16:39:21.661 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10162512
+11-24 16:39:21.661 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10162368
+11-24 16:39:21.711 I/NSLocationMonitor( 3091): getGPSUsingApps() called
+11-24 16:39:21.711 W/NSLocationMonitor( 3091): NSMonitorService is not connected, return null
+11-24 16:39:21.714 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10165056
+11-24 16:39:21.714 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10164912
+11-24 16:39:21.730 D/FreecessHandler( 3091): skipping freeze com.cyberjoy.x3(10267) result : 12
+11-24 16:39:21.762 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10167360
+11-24 16:39:21.762 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10167216
+11-24 16:39:21.781 I/sensors-hal( 1903): handle_sns_client_event:190, auto_rotation_debug_2 mode,255, type,1,0 acc,1.440,6.748,6.982, ar,0, ver,15, pedo,1,e,0,i,2
+11-24 16:39:21.813 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10169808
+11-24 16:39:21.813 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10169664
+11-24 16:39:21.863 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10172208
+11-24 16:39:21.863 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10172064
+11-24 16:39:21.913 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10174608
+11-24 16:39:21.914 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10174464
+11-24 16:39:21.915 I/sensors-hal( 1903): handle_sns_client_event:689, [0][857] gyro_sample_cal(3) [ 0.115, 0.039, 0.023] bias[ 0.001,-0.012, 0.014] 822871018906787
+11-24 16:39:21.963 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10177008
+11-24 16:39:21.963 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10176864
+11-24 16:39:22.014 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10179456
+11-24 16:39:22.015 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10179312
+11-24 16:39:22.065 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10181904
+11-24 16:39:22.065 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10181760
+11-24 16:39:22.085 D/HeatmapThread( 2042): Updated plugType via uevent: 0
+11-24 16:39:22.089 E/BatteryDump( 1977): !@new_battery_dump : 4156,-404,100,100,94,345,344,367,345,0,351,364,0,Discharging,NO_CHARGING,None,Good,NONE,0,Normal,0,0,9300,0x40000000,0x10000,0x0,0,0,0000,0000,00000000,0,0,0,0,822,4172,9203,972,0,
+11-24 16:39:22.089 I/sehhealth-service( 1977): updateLrpSysfs: write: 351
+11-24 16:39:22.114 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10184256
+11-24 16:39:22.115 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10184112
+11-24 16:39:22.165 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10186704
+11-24 16:39:22.166 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10186560
+11-24 16:39:22.216 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10189152
+11-24 16:39:22.216 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10189008
+11-24 16:39:22.257 D/SatelliteController( 4294): isInCarrierRoamingNbIotNtn: satellite is disabled
+11-24 16:39:22.257 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:22.257 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.257 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.257 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:22.258 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:22.258 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:22.258 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.258 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.258 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:22.259 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:22.259 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.259 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.259 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:22.259 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:22.259 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-24 16:39:22.259 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.259 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.259 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:22.259 D/SatelliteController( 4294): getSatellitePerPlmnConfiguration: subId=1 return null
+11-24 16:39:22.259 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: config: null
+11-24 16:39:22.259 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.259 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.259 D/SatelliteController( 4294): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-24 16:39:22.259 D/SatelliteController( 4294): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-24 16:39:22.259 D/TelephonyConfigUpdateInstallReceiver( 4294): getConfigParser: domain=satellite
+11-24 16:39:22.259 V/SatelliteController( 4294): satelliteConfigParser is not ready
+11-24 16:39:22.259 D/SatelliteController( 4294): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-24 16:39:22.260 V/SatelliteController( 4294): getWwanIsInService: return true
+11-24 16:39:22.266 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10191552
+11-24 16:39:22.266 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10191408
+11-24 16:39:22.317 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10194000
+11-24 16:39:22.318 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10193856
+11-24 16:39:22.368 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10196448
+11-24 16:39:22.368 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10196304
+11-24 16:39:22.418 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10198848
+11-24 16:39:22.418 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10198704
+11-24 16:39:22.453 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799229055629
+11-24 16:39:22.453 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822871690885016 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:22.461 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:22.469 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10201296
+11-24 16:39:22.469 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10201152
+11-24 16:39:22.520 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10203744
+11-24 16:39:22.520 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10203600
+11-24 16:39:22.540 I/MdnsReplySender( 3091): Sending {MdnsReplyInfo: /[fe80::f2c5:5a8:3da0:4909%wlan0]:5353 to /[ff02::fb]:5353, answers: 1, additionalAnswers: 8, knownAnswers: 0, sendDelayMs 74}
+11-24 16:39:22.546 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:22.546 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:22.547 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:22.547 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:22.557 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-74, periodicAdvInt=0x0
+11-24 16:39:22.565 I/QC2Comp (26951): [avcD_4956] Stats: Pending(0) i/p-done(0) Works: Q: 85/Done 86|Work-Rate: Q(0.0/s Avg=0.3/s) Done(0.000/s Avg=0.330/s)| Stream: 60.00fps 158.2Kbps
+11-24 16:39:22.565 I/QC2Comp (26951): [avcD_4956] Mem-usage:  [In-1D: 5 bufs 40.000 MB] [1D-9527: 14 bufs 0.219 MB] [2D-9528: 24 bufs 44.438 MB] | Total: 84.656 MB
+11-24 16:39:22.570 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-63, periodicAdvInt=0x0
+11-24 16:39:22.570 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10206144
+11-24 16:39:22.570 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10206000
+11-24 16:39:22.575 I/MdnsReplySender( 3091): Sending {MdnsReplyInfo: /192.168.1.83:5353 to /224.0.0.251:5353, answers: 1, additionalAnswers: 8, knownAnswers: 0, sendDelayMs 108}
+11-24 16:39:22.575 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:22.608 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:22.608 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:22.613 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799232127034
+11-24 16:39:22.613 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822871850854026 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:22.617 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:22.621 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10208592
+11-24 16:39:22.621 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10208448
+11-24 16:39:22.626 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:22.626 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:22.627 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:22.646 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-75, periodicAdvInt=0x0
+11-24 16:39:22.653 I/sensors-hal( 1903): handle_sns_client_event:574, [0][90930] accel_sample [ 1.086,  6.896,  7.076] 822871881175693
+11-24 16:39:22.671 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10210992
+11-24 16:39:22.671 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10210848
+11-24 16:39:22.683 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:22.683 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:22.722 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10213440
+11-24 16:39:22.723 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10213296
+11-24 16:39:22.724 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:22.724 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:22.724 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:22.733 I/BtScan.ScanController( 4640): onScanResult to scannerId: 5- eventType=0x10, addressType=0, address=XX:XX:XX:XX:AA:E7, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-63, periodicAdvInt=0x0
+11-24 16:39:22.738 I/[-0500]oneconnect[1.8.54.23_01][CORE](15130): DataConvert.parseBleVd - deviceBle : |name:|deviceType:TV|discoverType:_BLE|services:None|connected:false[TvStatusString]POWER_OFF[TvStatus]-128[TvService]102[TvMirrorChannel]1[TvRegisteredDB][121, 104, 49, 0, 0, 0][TvYear]2016[TvOcfInfo]0[TvAcmStatus]0[ExTvStatus]0[ExtendedStatus]-1[ModuloSn]-1
+11-24 16:39:22.766 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:22.766 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:22.772 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10215840
+11-24 16:39:22.773 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10215696
+11-24 16:39:22.823 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10218288
+11-24 16:39:22.823 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10218144
+11-24 16:39:22.874 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10220736
+11-24 16:39:22.874 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10220592
+11-24 16:39:22.904 D/WifiStaIfaceHidlImpl( 3091): getCachedScanData is not implemented by HIDL
+11-24 16:39:22.910 D/SemWifiUsabilityStatsMonitor( 3091): onWifiUsabilityStats - seqNum 141615, isSameBssidAndFreq true
+11-24 16:39:22.910 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:20 syn=4, rto=0, cwnd=0
+11-24 16:39:22.910 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:21 syn=4, rto=0, cwnd=0
+11-24 16:39:22.910 D/SemWifiSwitchForIndividualAppsService( 3091): TMI window: 2026-11-24 09:04:22 syn=4, rto=0, cwnd=0
+11-24 16:39:22.910 E/SemWifiLinkQualityMonitor( 3091): Too old or invalid TMI: currentTime=1795556362910 lastDateWindow=1795529062000
+11-24 16:39:22.911 I/SemWifiLinkQualityMonitor( 3091): Link stat: -42.0 / 0 / 0 / 1.22 (242) / 1080 / 1080 || 100.0 : 1080.00 / 0.5 : 0.82 / 0.55 : 0.30 / G (G) || cf5801b15220: 0.110 / 72.553 / D / V || N NC / 2 0 0 0 / N 2.0 / N -1 0.000 0.000 / Y / X 0 / 704985994 0 0 || 130.293 || 100 || 2026-11-24 09:04:22 / 0 0 0 4 4 4 / 0 0 0 0 0 0 / 0 0 0 0 0 0
+11-24 16:39:22.917 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:22.924 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10223136
+11-24 16:39:22.924 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10222992
+11-24 16:39:22.963 I/shsusrd ( 2354): shsusr_check_cpu_usage(): Output of /proc/2354/stat/ : 2354 (shsusrd0) S 1 2354 0 0 -1 1077936384 4514927 0 106027 0 18058 92511 0 0 20 0 13 0 1931 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 0 0 0 17 4 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.963 I/shsusrd ( 2354): 
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage(): utime 18058 stime 92511 cpu_time_last 110569
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage(): user time = 18058 | system time = 92511 | total = 110569 | cpu_time_delta = 0, clk_tck 100
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage(): time_cur 1795556362 time_last 1795556352
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage(): shsusrd is using 0 pct of CPU - time_delta 10
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage(): shsusrd usage 0
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): time_delta for combined : 10 time_cur 1795556362 time_last_combined 1795556352
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2354/stat: 2354 (shsusrd0) S 1 2354 0 0 -1 1077936384 1206 0 10 0 0 1 0 0 20 0 13 0 1931 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 17 4 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.964 I/shsusrd ( 2354): 
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2354 utime 0 stime 1 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2373/stat: 2373 (shsusrd12) S 1 2354 0 0 -1 4194368 4153802 0 35705 0 12130 51187 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.964 I/shsusrd ( 2354): 
+11-24 16:39:22.964 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2373 utime 12130 stime 51187 time_delta 10 clk_tck 100, usage 6300
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2374/stat: 2374 (shsusrd2) S 1 2354 0 0 -1 4194368 1576 0 3560 0 27 1913 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.965 I/shsusrd ( 2354): 
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2374 utime 27 stime 1913 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2375/stat: 2375 (shsusrd13) S 1 2354 0 0 -1 1077936192 581 0 2252 0 295 1438 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.965 I/shsusrd ( 2354): 
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2375 utime 295 stime 1438 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2376/stat: 2376 (shsusrd42) R 1 2354 0 0 -1 4194368 11318 0 41453 0 4526 18575 0 0 20 0 13 0 1934 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 0 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.965 I/shsusrd ( 2354): 
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2376 utime 4526 stime 18575 time_delta 10 clk_tck 100, usage 2300
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2378/stat: 2378 (shsusrd4) S 1 2354 0 0 -1 4194368 1 0 0 0 30 1794 0 0 20 0 13 0 1935 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.965 I/shsusrd ( 2354): 
+11-24 16:39:22.965 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2378 utime 30 stime 1794 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/2379/stat: 2379 (shsusrd14) S 1 2354 0 0 -1 4194368 2091 0 6050 0 24 2243 0 0 20 0 13 0 1935 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 2379 utime 24 stime 2243 time_delta 10 clk_tck 100, usage 200
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6456/stat: 6456 (shsusrd14) S 1 2354 0 0 -1 4194368 3 0 374 0 14 1946 0 0 20 0 13 0 3278 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6456 utime 14 stime 1946 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6460/stat: 6460 (shsusrd7) S 1 2354 0 0 -1 4194368 12 0 1294 0 29 1954 0 0 20 0 13 0 3278 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 2 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6460 utime 29 stime 1954 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6465/stat: 6465 (shsusrd5) S 1 2354 0 0 -1 4194368 66 0 1215 0 23 1880 0 0 20 0 13 0 3279 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6465 utime 23 stime 1880 time_delta 10 clk_tck 100, usage 100
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/6763/stat: 6763 (HwBinder:2354_1) S 1 2354 0 0 -1 1077936192 4 0 0 0 0 0 0 0 20 0 13 0 3373 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 6763 utime 0 stime 0 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:22.966 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/28842/stat: 28842 (shsusrd5) S 1 2354 0 0 -1 4194368 2 0 4 0 0 4 0 0 20 0 13 0 81275339 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 0 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.966 I/shsusrd ( 2354): 
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 28842 utime 0 stime 4 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Output of /proc/2354/task/28844/stat: 28844 (shsusrd5) S 1 2354 0 0 -1 4194368 5 0 4 0 0 4 0 0 20 0 13 0 81275340 2526203904 425 18446744073709551615 415677075456 415677333912 549458653568 0 0 0 0 0 1073794810 1 0 0 -1 1 0 0 0 0 0 415677356992 415677357928 415913783296 549458654650 549458654693 549458654693 549458661341 0
+11-24 16:39:22.967 I/shsusrd ( 2354): 
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): tid 28844 utime 0 stime 4 time_delta 10 clk_tck 100, usage 0
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined CPU usage: total_utime 17098 total_stime 82939 total_cpu_time_seconds 0.00, clk_tck 100
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined shsusrd usage 0
+11-24 16:39:22.967 I/shsusrd ( 2354): shsusr_check_cpu_usage_combined(): Combined shsusrd usage FINAL 0
+11-24 16:39:22.975 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10225584
+11-24 16:39:22.975 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10225440
+11-24 16:39:22.998 D/io_stats( 1229): !@   8,0 r 168341857 3773904609 w 33616194 874584904 d 4566405 915525336 f 1136737 3965033 iot 68207352 0 th 0 0 0 pt 0 inp 0 0 704986.082
+11-24 16:39:23.026 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10228032
+11-24 16:39:23.026 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10227888
+11-24 16:39:23.077 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10230480
+11-24 16:39:23.077 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10230336
+11-24 16:39:23.127 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10232880
+11-24 16:39:23.127 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10232736
+11-24 16:39:23.178 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10235328
+11-24 16:39:23.178 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10235184
+11-24 16:39:23.230 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10237824
+11-24 16:39:23.230 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10237680
+11-24 16:39:23.278 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10240128
+11-24 16:39:23.278 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10239984
+11-24 16:39:23.329 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10242576
+11-24 16:39:23.329 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10242432
+11-24 16:39:23.379 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10244976
+11-24 16:39:23.379 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10244832
+11-24 16:39:23.431 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10247472
+11-24 16:39:23.432 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10247328
+11-24 16:39:23.479 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10249776
+11-24 16:39:23.480 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10249632
+11-24 16:39:23.531 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10252272
+11-24 16:39:23.531 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10252128
+11-24 16:39:23.580 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10254624
+11-24 16:39:23.581 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10254480
+11-24 16:39:23.631 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10257072
+11-24 16:39:23.631 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10256928
+11-24 16:39:23.682 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10259520
+11-24 16:39:23.682 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10259376
+11-24 16:39:23.732 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10261920
+11-24 16:39:23.732 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10261776
+11-24 16:39:23.783 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10264320
+11-24 16:39:23.783 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10264176
+11-24 16:39:23.833 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10266768
+11-24 16:39:23.834 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10266624
+11-24 16:39:23.884 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10269216
+11-24 16:39:23.884 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10269072
+11-24 16:39:23.893 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799256702567
+11-24 16:39:23.893 I/sensors-hal( 1903): handle_sns_std_sensor_event:436, [SSC_LIGHT] P: 39(39),m:13,c:0,b:117,c0:12399,l:40,f(r):107,u(bl):155,j:26
+11-24 16:39:23.893 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822873130829704 ns, 39,40,2147483647, M:0,0, S:0,0
+11-24 16:39:23.897 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=39.0
+11-24 16:39:23.903 I/sensors-hal( 1903): handle_sns_client_event:689, [0][865] gyro_sample_cal(3) [ 0.020,-0.020,-0.007] bias[ 0.001,-0.012, 0.014] 822873007552620
+11-24 16:39:23.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10271664
+11-24 16:39:23.935 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10271520
+11-24 16:39:23.986 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10274112
+11-24 16:39:23.986 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10273968
+11-24 16:39:24.036 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10276512
+11-24 16:39:24.036 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10276368
+11-24 16:39:24.038 D/PowerManagerService( 3091): UserActivityStateListenerState: 0
+11-24 16:39:24.053 I/sensors-hal( 1903): ssc_conn_event_cb:907, event[0] sensor:Light seamless  Wakeup, msg_id=1025, ts=15799259775260
+11-24 16:39:24.053 I/sensors-hal( 1903): handle_sns_client_event:46, light_seamless ts=822873290865797 ns, 40,40,2147483647, M:0,0, S:0,0
+11-24 16:39:24.056 D/RefreshRateModeManager( 3091): updateFlickerRefreshRateVotes: brt=118, lux=40.0
+11-24 16:39:24.086 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10278912
+11-24 16:39:24.086 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10278768
+11-24 16:39:24.101 I/VRI[UnityPlayerActivity]@a9f09de(16238): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[UnityPlayerActivity]@a9f09de
+11-24 16:39:24.109 I/SurfaceFlinger( 2049): [VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500] setFrameRateCategory: NoPreference
+11-24 16:39:24.136 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10281312
+11-24 16:39:24.136 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10281168
+11-24 16:39:24.186 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10283712
+11-24 16:39:24.186 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10283568
+11-24 16:39:24.210 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:24.210 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:24.210 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Acquire wakelock is acquired 
+11-24 16:39:24.210 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:24.221 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:7D:CE, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-68, periodicAdvInt=0x0
+11-24 16:39:24.237 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10286160
+11-24 16:39:24.237 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10286016
+11-24 16:39:24.263 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x10, addressType=1, address=XX:XX:XX:XX:2B:17, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-78, periodicAdvInt=0x0
+11-24 16:39:24.268 D/PowerManagerService( 3091): [api] setMasterBrightnessLimit : lowerLimit : -1  upperLimit : 612  brightnessLimitPeriod : 200 (uid: 1000 pid: 7839)
+11-24 16:39:24.269 D/BrightnessLimitController( 3091): MB_LIMIT set BrightnessLimit immediately
+11-24 16:39:24.288 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10288608
+11-24 16:39:24.288 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10288464
+11-24 16:39:24.302 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:24.302 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:24.338 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 16:39:24.338 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK ON
+11-24 16:39:24.338 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 16:39:24.339 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10291056
+11-24 16:39:24.339 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10290912
+11-24 16:39:24.342 I/BtScan.ScanController( 4640): onScanResult to scannerId: 9- eventType=0x0, addressType=1, address=XX:XX:XX:XX:F8:A0, primaryPhy=1, secondaryPhy=1, advertisingSid=0x2, txPower=127, rssi=-82, periodicAdvInt=0x0
+11-24 16:39:24.379 I/vendor.qti.bluetooth@1.1-ibs_handler( 1885): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 16:39:24.379 D/vendor.qti.bluetooth@1.1-ibs_handler( 1885): SerialClockVote: vote for UART CLK OFF
+11-24 16:39:24.390 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10293504
+11-24 16:39:24.390 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10293360
+11-24 16:39:24.430 I/AfterimageCompensationService( 3091): AfcThread mLuminance : 182 , AfpcPeriodCount : 2661 , rotation : 0 , AOD : false
+11-24 16:39:24.430 D/mAFPC_ABC( 3091): [READ] Start nativeDataRead : size : 1
+11-24 16:39:24.431 I/GameAnalytics(16238): Info/GameAnalytics: Event queue: Sending 40 events.
+11-24 16:39:24.431 I/SurfaceComposerClient( 3091): captureDisplay:Display-4630947093241269891
+11-24 16:39:24.436 I/SurfaceFlinger( 2049): Capture layer list: 	 Background for 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0#149504(preserveDisplayColors:0)
+11-24 16:39:24.436 I/SurfaceFlinger( 2049): Capture layer list: 	 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0(BLAST)#149503(preserveDisplayColors:0)
+11-24 16:39:24.436 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity$_16238#149500(preserveDisplayColors:0)
+11-24 16:39:24.436 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-Bubbles!$_4497#95654(preserveDisplayColors:0)
+11-24 16:39:24.436 I/SurfaceFlinger( 2049): Capture layer list: 	 VRI-$_15436#145021(preserveDisplayColors:0)
+11-24 16:39:24.438 D/RenderEngine( 2049): Rendering layer ScreenCaptureFillLayer at index 0
+11-24 16:39:24.438 D/RenderEngine( 2049): Rendering layer 60fc0a3 SurfaceView[com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity]@0(BLAST)#149503 at index 1
+11-24 16:39:24.438 D/RenderEngine( 2049): Rendering layer VRI-Bubbles!$_4497#95654 at index 2
+11-24 16:39:24.438 D/RenderEngine( 2049): Rendering layer VRI-$_15436#145021 at index 3
+11-24 16:39:24.445 D/mAFPC_ABC( 3091): [READ] luminance = 182
+11-24 16:39:24.445 D/mAFPC_ABC( 3091): [READ] w = 1080, h = 2316, s = 8, f = 4, s_size = 10079232, luminance = 182, count = 2661, captureOrientation = 0
+11-24 16:39:24.446 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10296192
+11-24 16:39:24.447 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10296048
+11-24 16:39:24.464 D/TrafficStateDatabaseController( 3091): onDnsEvent(): Max List Size= 0, mInsertList= falsemInsertDb= false
+11-24 16:39:24.464 D/NetdEventListenerService( 3091): DNS Requested by 357, 10267, SUCCESS, 3ms
+11-24 16:39:24.465 D/TrafficStateDatabaseController( 3091): onDnsEvent(): Max List Size= 0, mInsertList= falsemInsertDb= false
+11-24 16:39:24.465 D/NetdEventListenerService( 3091): DNS Requested by 357, 10267, SUCCESS, 0ms
+11-24 16:39:24.467 W/GameAnalytics(16238): Warning/GameAnalytics: Event queue: Failed to send events to collector - Retrying next time
+11-24 16:39:24.490 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10298304
+11-24 16:39:24.490 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10298160
+11-24 16:39:24.525 E/mAFPC_ABC( 3091): [READ] [TYPE : 0] saProcess : 0
+11-24 16:39:24.525 E/mAFPC_ABC( 3091): [READ] END nativeDataRead
+11-24 16:39:24.525 E/mAFPC_ABC( 3091): [READ] TOTAL TIME = 129232
+11-24 16:39:24.529 D/vendor.qti.bluetooth@1.1-wake_lock( 1885): Release wakelock is released 
+11-24 16:39:24.541 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10300752
+11-24 16:39:24.541 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10300608
+11-24 16:39:24.550 I/wpa_supplicant(12413): Heartbeat 24673
+11-24 16:39:24.591 I/AHAL: AudioStream( 1880): GetFramesWritten: 3152: mmap position is 10303152
+11-24 16:39:24.591 I/AHAL: AudioStream( 1880): GetFramesWritten: 3155: mmap signed frames 10303008

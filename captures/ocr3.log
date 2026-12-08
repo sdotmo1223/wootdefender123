@@ -1,0 +1,71 @@
+75 gear panels, 131 chip panels
+  g00 gear
+  g02 gear
+  boot gear
+  g04 gear
+  g03 gear
+  g01 gear
+  g05 gear
+  g06 gear
+  g07 gear
+Traceback (most recent call last):
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\ImageFile.py", line 405, in load
+    s = read(read_bytes)
+        ^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1022, in load_read
+    cid, pos, length = self.png.read()
+                       ^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 188, in read
+    length = i32(s)
+             ^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\_binary.py", line 98, in i32be
+    return unpack_from(">I", c, o)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\extract_panels.py", line 161, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\extract_panels.py", line 142, in main
+    gear_rows = [r for r in pool.map(work, gear_frames) if r]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\sdotm\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\extract_panels.py", line 128, in work
+    result, _ = engine(str(cpath))
+                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\rapidocr_onnxruntime\main.py", line 87, in __call__
+    img = self.load_img(img_content)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\rapidocr_onnxruntime\utils\load_image.py", line 27, in __call__
+    img = self.load_img(img)
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\rapidocr_onnxruntime\utils\load_image.py", line 35, in load_img
+    img = self.img_to_ndarray(Image.open(img))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\rapidocr_onnxruntime\utils\load_image.py", line 56, in img_to_ndarray
+    return np.array(img)
+           ^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\Image.py", line 818, in __array_interface__
+    new["data"] = self.tobytes()
+                  ^^^^^^^^^^^^^^
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\Image.py", line 879, in tobytes
+    self.load()
+  File "C:\Users\sdotm\.config\freebuff-desktop\local-projects\3ece5af4-3164-4472-98c1-72582f33aed3\DotMP\analysis\.venv\Lib\site-packages\PIL\ImageFile.py", line 412, in load
+    raise OSError(msg) from e
+OSError: image file is truncated

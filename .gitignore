@@ -1,0 +1,23 @@
+# Game binaries are NOT redistributed in this repo.
+# The 5 APK splits (422.5 MB) stay outside version control; re-pull them from your
+# own paid install of com.cyberjoy.x3 v8.1.1 and drop them in apk/.
+apk/
+*.apk
+*.apks
+*.xapk
+*.obb
+
+# Python scratch
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Screen-capture corpus (294 MB) — kept on disk, never in git.
+# kb/session/*.png and kb/session/stills/ were moved here for the initial public-shape commit.
+local-only/
+
+# Local machine state
+.env
+.DS_Store
+Thumbs.db

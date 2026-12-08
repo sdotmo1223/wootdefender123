@@ -1,0 +1,2268 @@
+== BattlePlayer.lua flags=0x8 protos=44
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/Battle/Lua/battle/Data/BattlePlayer.lua
+
+===== proto #0  491B flags=0x0 params=3 frame=7 bc=51 uv=0 kgc=16 kn=0
+  kgc[0] = 'create'
+  kgc[1] = 'BattleRouge'
+  kgc[2] = 'requireLua'
+  kgc[3] = '_battleRouge'
+  kgc[4] = '_skillRecordDmgs'
+  kgc[5] = '_dmgTypeWeaponMap'
+  kgc[6] = '_weaponCount'
+  kgc[7] = '_slotWeapons'
+  kgc[8] = '_rangersMap'
+  kgc[9] = '_battleRangers'
+  kgc[10] = '_battleWeapons'
+  kgc[11] = 'new'
+  kgc[12] = 'table'
+  kgc[13] = '_battleBullets'
+  kgc[14] = '_playerIndex'
+  kgc[15] = '_battleCore'
+; framesize=7 params=3 uv=0 kgc=16 kn=0 bc=51 children=0
+  [0001] TSETS    r1 r0 '_battleCore'
+  [0002] TSETS    r2 r0 '_playerIndex'
+  [0003] GGET     r3 'table'
+  [0004] TGETS    r3 r3 'new'
+  [0005] KSHORT   r5 64
+  [0006] KSHORT   r6 0
+  [0007] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0008] TSETS    r3 r0 '_battleBullets'
+  [0009] GGET     r3 'table'
+  [0010] TGETS    r3 r3 'new'
+  [0011] KSHORT   r5 0
+  [0012] KSHORT   r6 8
+  [0013] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0014] TSETS    r3 r0 '_battleWeapons'
+  [0015] GGET     r3 'table'
+  [0016] TGETS    r3 r3 'new'
+  [0017] KSHORT   r5 4
+  [0018] KSHORT   r6 0
+  [0019] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0020] TSETS    r3 r0 '_battleRangers'
+  [0021] GGET     r3 'table'
+  [0022] TGETS    r3 r3 'new'
+  [0023] KSHORT   r5 0
+  [0024] KSHORT   r6 4
+  [0025] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0026] TSETS    r3 r0 '_rangersMap'
+  [0027] GGET     r3 'table'
+  [0028] TGETS    r3 r3 'new'
+  [0029] KSHORT   r5 8
+  [0030] KSHORT   r6 0
+  [0031] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0032] TSETS    r3 r0 '_slotWeapons'
+  [0033] KSHORT   r3 0
+  [0034] TSETS    r3 r0 '_weaponCount'
+  [0035] TNEW     r3 0
+  [0036] TSETS    r3 r0 '_dmgTypeWeaponMap'
+  [0037] GGET     r3 'table'
+  [0038] TGETS    r3 r3 'new'
+  [0039] KSHORT   r5 0
+  [0040] KSHORT   r6 8
+  [0041] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0042] TSETS    r3 r0 '_skillRecordDmgs'
+  [0043] GGET     r3 'requireLua'
+  [0044] KSTR     r5 'BattleRouge'
+  [0045] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0046] TGETS    r3 r3 'create'
+  [0047] MOV      r5 r0
+  [0048] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0049] TSETS    r3 r0 '_battleRouge'
+  [0050] RET0     r0 1
+
+===== proto #1  107B flags=0x0 params=1 frame=3 bc=10 uv=0 kgc=3 kn=0
+  kgc[0] = 'PLAYER_INDEX_SELF'
+  kgc[1] = 'BattleDefine'
+  kgc[2] = '_playerIndex'
+; framesize=3 params=1 uv=0 kgc=3 kn=0 bc=10 children=0
+  [0001] TGETS    r1 r0 '_playerIndex'
+  [0002] GGET     r2 'BattleDefine'
+  [0003] TGETS    r2 r2 'PLAYER_INDEX_SELF'
+  [0004] ISEQV    r1 r2
+  [0005] JMP      r1 -> 8
+  [0006] KPRI     r1 false
+  [0007] JMP      r2 -> 9
+  [0008] KPRI     r1 true
+  [0009] RET1     r1 2
+
+===== proto #2  1487B flags=0x0 params=2 frame=16 bc=168 uv=0 kgc=50 kn=1
+  kgc[0] = '_inInitRegister'
+  kgc[1] = '_pool'
+  kgc[2] = 'stashRouge'
+  kgc[3] = 'getWeapon'
+  kgc[4] = '_activeRouge'
+  kgc[5] = 'WeaponEnum'
+  kgc[6] = 'find'
+  kgc[7] = '_weaponId'
+  kgc[8] = '_whenRouge'
+  kgc[9] = '_effect'
+  kgc[10] = '_skinEffectConfig'
+  kgc[11] = '_hidden'
+  kgc[12] = '_skinWeaponConfig'
+  kgc[13] = 'skills'
+  kgc[14] = '_skinDatas'
+  kgc[15] = 'doSelectRouge'
+  kgc[16] = 'rogues'
+  kgc[17] = 'tryPopRouge'
+  kgc[18] = 'initRangers'
+  kgc[19] = 'initWeaponDome'
+  kgc[20] = 'initBattleTurret'
+  kgc[21] = 'msId'
+  kgc[22] = 'msType'
+  kgc[23] = 'InputBattleData'
+  kgc[24] = '_isGuideBattle'
+  kgc[25] = '_battleCore'
+  kgc[26] = 'init'
+  kgc[27] = '_battleRouge'
+  kgc[28] = 'ranger'
+  kgc[29] = 'loadRanger'
+  kgc[30] = '_arkRebuildModuleConfig'
+  kgc[31] = 'modules'
+  kgc[32] = 'skins'
+  kgc[33] = 'loadSkins'
+  kgc[34] = 'weapons'
+  kgc[35] = 'loadWeapons'
+  kgc[36] = 'equips'
+  kgc[37] = 'loadEquips'
+  kgc[38] = '_gemEffectConfig'
+  kgc[39] = 'D'
+  kgc[40] = 'effects'
+  kgc[41] = 'loadOutEffects'
+  kgc[42] = 'gems'
+  kgc[43] = '_skinEffectLevelMap'
+  kgc[44] = '_stashProps'
+  kgc[45] = '_effectsMap'
+  kgc[46] = 'new'
+  kgc[47] = 'table'
+  kgc[48] = '_propsMap'
+  kgc[49] = '_input'
+  kn[0] = 1
+; framesize=16 params=2 uv=0 kgc=50 kn=1 bc=168 children=0
+  [0001] TSETS    r1 r0 '_input'
+  [0002] GGET     r2 'table'
+  [0003] TGETS    r2 r2 'new'
+  [0004] KSHORT   r4 0
+  [0005] KSHORT   r5 16
+  [0006] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0007] TSETS    r2 r0 '_propsMap'
+  [0008] GGET     r2 'table'
+  [0009] TGETS    r2 r2 'new'
+  [0010] KSHORT   r4 0
+  [0011] KSHORT   r5 16
+  [0012] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0013] TSETS    r2 r0 '_effectsMap'
+  [0014] GGET     r2 'table'
+  [0015] TGETS    r2 r2 'new'
+  [0016] KSHORT   r4 0
+  [0017] KSHORT   r5 16
+  [0018] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0019] TSETS    r2 r0 '_stashProps'
+  [0020] TNEW     r2 0
+  [0021] TSETS    r2 r0 '_skinEffectLevelMap'
+  [0022] TGETS    r2 r1 'gems'
+  [0023] ISF      r2
+  [0024] JMP      r3 -> 32
+  [0025] MOV      r4 r0
+  [0026] TGETS    r2 r0 'loadOutEffects'
+  [0027] TGETS    r5 r1 'gems'
+  [0028] TGETS    r5 r5 'effects'
+  [0029] GGET     r6 'D'
+  [0030] TGETS    r6 r6 '_gemEffectConfig'
+  [0031] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0032] MOV      r4 r0
+  [0033] TGETS    r2 r0 'loadEquips'
+  [0034] TGETS    r5 r1 'equips'
+  [0035] IST      r5
+  [0036] JMP      r6 -> 38
+  [0037] TNEW     r5 0
+  [0038] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0039] MOV      r4 r0
+  [0040] TGETS    r2 r0 'loadWeapons'
+  [0041] TGETS    r5 r1 'weapons'
+  [0042] IST      r5
+  [0043] JMP      r6 -> 45
+  [0044] TNEW     r5 0
+  [0045] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0046] MOV      r4 r0
+  [0047] TGETS    r2 r0 'loadSkins'
+  [0048] TGETS    r5 r1 'skins'
+  [0049] IST      r5
+  [0050] JMP      r6 -> 52
+  [0051] TNEW     r5 0
+  [0052] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0053] TGETS    r2 r1 'modules'
+  [0054] ISF      r2
+  [0055] JMP      r3 -> 63
+  [0056] MOV      r4 r0
+  [0057] TGETS    r2 r0 'loadOutEffects'
+  [0058] TGETS    r5 r1 'modules'
+  [0059] TGETS    r5 r5 'effects'
+  [0060] GGET     r6 'D'
+  [0061] TGETS    r6 r6 '_arkRebuildModuleConfig'
+  [0062] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0063] MOV      r4 r0
+  [0064] TGETS    r2 r0 'loadRanger'
+  [0065] TGETS    r5 r1 'ranger'
+  [0066] IST      r5
+  [0067] JMP      r6 -> 69
+  [0068] TNEW     r5 0
+  [0069] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0070] TGETS    r2 r0 '_battleRouge'
+  [0071] MOV      r4 r2
+  [0072] TGETS    r2 r2 'init'
+  [0073] TGETS    r5 r0 '_battleCore'
+  [0074] TGETS    r5 r5 '_isGuideBattle'
+  [0075] GGET     r6 'InputBattleData'
+  [0076] TGETS    r6 r6 'msType'
+  [0077] GGET     r7 'InputBattleData'
+  [0078] TGETS    r7 r7 'msId'
+  [0079] CALL     r2 r1 5   ; nargs=4 nres=0 args=r4..r7
+  [0080] MOV      r4 r0
+  [0081] TGETS    r2 r0 'initBattleTurret'
+  [0082] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0083] MOV      r4 r0
+  [0084] TGETS    r2 r0 'initWeaponDome'
+  [0085] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0086] MOV      r4 r0
+  [0087] TGETS    r2 r0 'initRangers'
+  [0088] TGETS    r5 r1 'ranger'
+  [0089] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0090] TGETS    r2 r0 '_battleRouge'
+  [0091] MOV      r4 r2
+  [0092] TGETS    r2 r2 'tryPopRouge'
+  [0093] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0094] TGETS    r2 r1 'rogues'
+  [0095] ISF      r2
+  [0096] JMP      r3 -> 108
+  [0097] KSHORT   r2 1
+  [0098] TGETS    r3 r1 'rogues'
+  [0099] LEN      r3 r3
+  [0100] KSHORT   r4 1
+  [0101] FORI     r2 -> 108
+  [0102] MOV      r8 r0
+  [0103] TGETS    r6 r0 'doSelectRouge'
+  [0104] TGETS    r9 r1 'rogues'
+  [0105] TGETV    r9 r9 r5
+  [0106] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0107] FORL     r2 -> 102
+  [0108] TGETS    r2 r0 '_skinDatas'
+  [0109] TGETS    r2 r2 'skills'
+  [0110] KSHORT   r3 1
+  [0111] LEN      r4 r2
+  [0112] KSHORT   r5 1
+  [0113] FORI     r3 -> 163
+  [0114] TGETV    r7 r2 r6
+  [0115] TGETB    r8 r7 1
+  [0116] GGET     r9 'D'
+  [0117] TGETS    r9 r9 '_skinWeaponConfig'
+  [0118] TGETV    r9 r9 r8
+  [0119] ISF      r9
+  [0120] JMP      r10 -> 162
+  [0121] TGETS    r10 r9 '_hidden'
+  [0122] ISEQN    r10 kn[0]=1
+  [0123] JMP      r10 -> 162
+  [0124] GGET     r10 'D'
+  [0125] TGETS    r10 r10 '_skinEffectConfig'
+  [0126] TGETS    r11 r9 '_effect'
+  [0127] TGETV    r10 r10 r11
+  [0128] ISF      r10
+  [0129] JMP      r11 -> 162
+  [0130] TGETS    r11 r10 '_whenRouge'
+  [0131] ISNEN    r11 kn[0]=1
+  [0132] JMP      r11 -> 162
+  [0133] TGETS    r11 r10 '_weaponId'
+  [0134] GGET     r12 'table'
+  [0135] TGETS    r12 r12 'find'
+  [0136] GGET     r14 'WeaponEnum'
+  [0137] TGETS    r15 r10 '_activeRouge'
+  [0138] CALL     r12 r2 3   ; nargs=2 nres=1 args=r14..r15
+  [0139] ISF      r12
+  [0140] JMP      r13 -> 146
+  [0141] MOV      r14 r0
+  [0142] TGETS    r12 r0 'doSelectRouge'
+  [0143] TGETS    r15 r10 '_activeRouge'
+  [0144] CALL     r12 r1 3   ; nargs=2 nres=0 args=r14..r15
+  [0145] JMP      r12 -> 162
+  [0146] MOV      r14 r0
+  [0147] TGETS    r12 r0 'getWeapon'
+  [0148] MOV      r15 r11
+  [0149] CALL     r12 r2 3   ; nargs=2 nres=1 args=r14..r15
+  [0150] ISF      r12
+  [0151] JMP      r13 -> 157
+  [0152] MOV      r14 r0
+  [0153] TGETS    r12 r0 'doSelectRouge'
+  [0154] TGETS    r15 r10 '_activeRouge'
+  [0155] CALL     r12 r1 3   ; nargs=2 nres=0 args=r14..r15
+  [0156] JMP      r12 -> 162
+  [0157] TGETS    r12 r0 '_battleRouge'
+  [0158] MOV      r14 r12
+  [0159] TGETS    r12 r12 'stashRouge'
+  [0160] TGETS    r15 r10 '_activeRouge'
+  [0161] CALL     r12 r1 3   ; nargs=2 nres=0 args=r14..r15
+  [0162] FORL     r3 -> 114
+  [0163] TGETS    r3 r0 '_battleRouge'
+  [0164] TGETS    r3 r3 '_pool'
+  [0165] KPRI     r4 nil
+  [0166] TSETS    r4 r3 '_inInitRegister'
+  [0167] RET0     r0 1
+
+===== proto #3  676B flags=0x0 params=3 frame=19 bc=89 uv=0 kgc=13 kn=3
+  kgc[0] = 'addEffect'
+  kgc[1] = '_effect'
+  kgc[2] = '_stashProps'
+  kgc[3] = 'number'
+  kgc[4] = 'type'
+  kgc[5] = '_propsMap'
+  kgc[6] = '_weaponId'
+  kgc[7] = '_props'
+  kgc[8] = 'stashRouge'
+  kgc[9] = '_battleRouge'
+  kgc[10] = '_rougeNum'
+  kgc[11] = '_activeRouge'
+  kgc[12] = 'pairs'
+  kn[0] = 1
+  kn[1] = 0
+  kn[2] = 227
+; framesize=19 params=3 uv=0 kgc=13 kn=3 bc=89 children=0
+  [0001] IST      r1
+  [0002] JMP      r3 -> 4
+  [0003] TNEW     r1 0
+  [0004] GGET     r3 'pairs'
+  [0005] MOV      r5 r1
+  [0006] CALL     r3 r4 2   ; nargs=1 nres=3 args=r5..r5
+  [0007] ISNEXT   r6 -> 86
+  [0008] TGETV    r8 r2 r6
+  [0009] ISF      r8
+  [0010] JMP      r9 -> 78
+  [0011] TGETS    r9 r8 '_activeRouge'
+  [0012] ISF      r9
+  [0013] JMP      r10 -> 29
+  [0014] TGETS    r9 r8 '_rougeNum'
+  [0015] MOV      r10 r7
+  [0016] ISNEN    r9 kn[0]=1
+  [0017] JMP      r11 -> 19
+  [0018] KSHORT   r10 1
+  [0019] KSHORT   r11 1
+  [0020] MOV      r12 r10
+  [0021] KSHORT   r13 1
+  [0022] FORI     r11 -> 29
+  [0023] TGETS    r15 r0 '_battleRouge'
+  [0024] MOV      r17 r15
+  [0025] TGETS    r15 r15 'stashRouge'
+  [0026] TGETS    r18 r8 '_activeRouge'
+  [0027] CALL     r15 r1 3   ; nargs=2 nres=0 args=r17..r18
+  [0028] FORL     r11 -> 23
+  [0029] TGETS    r9 r8 '_props'
+  [0030] ISF      r9
+  [0031] JMP      r10 -> 78
+  [0032] TGETS    r9 r8 '_weaponId'
+  [0033] ISEQP    r9 nil
+  [0034] JMP      r9 -> 38
+  [0035] TGETS    r9 r8 '_weaponId'
+  [0036] ISNEN    r9 kn[1]=0
+  [0037] JMP      r9 -> 76
+  [0038] KSHORT   r9 1
+  [0039] TGETS    r10 r8 '_props'
+  [0040] LEN      r10 r10
+  [0041] KSHORT   r11 1
+  [0042] FORI     r9 -> 75
+  [0043] TGETS    r13 r8 '_props'
+  [0044] TGETV    r13 r13 r12
+  [0045] ISNEN    r13 kn[2]=227
+  [0046] JMP      r14 -> 64
+  [0047] TGETS    r14 r0 '_propsMap'
+  [0048] TGETS    r15 r0 '_propsMap'
+  [0049] TGETV    r15 r15 r13
+  [0050] IST      r15
+  [0051] JMP      r16 -> 53
+  [0052] KSHORT   r15 0
+  [0053] GGET     r16 'type'
+  [0054] MOV      r18 r7
+  [0055] CALL     r16 r2 2   ; nargs=1 nres=1 args=r18..r18
+  [0056] ISNES    r16 'number'
+  [0057] JMP      r16 -> 60
+  [0058] ISTC     r16 r7
+  [0059] JMP      r16 -> 61
+  [0060] TGETV    r16 r7 r12
+  [0061] ADDVV    r15 r15 r16
+  [0062] TSETV    r15 r14 r13
+  [0063] JMP      r14 -> 74
+  [0064] TGETS    r14 r0 '_propsMap'
+  [0065] GGET     r15 'type'
+  [0066] MOV      r17 r7
+  [0067] CALL     r15 r2 2   ; nargs=1 nres=1 args=r17..r17
+  [0068] ISNES    r15 'number'
+  [0069] JMP      r15 -> 72
+  [0070] ISTC     r15 r7
+  [0071] JMP      r15 -> 73
+  [0072] TGETV    r15 r7 r12
+  [0073] TSETV    r15 r14 r13
+  [0074] FORL     r9 -> 43
+  [0075] JMP      r9 -> 78
+  [0076] TGETS    r9 r0 '_stashProps'
+  [0077] TSETV    r7 r9 r6
+  [0078] TGETS    r9 r8 '_effect'
+  [0079] ISF      r9
+  [0080] JMP      r10 -> 86
+  [0081] MOV      r11 r0
+  [0082] TGETS    r9 r0 'addEffect'
+  [0083] TGETS    r12 r8 '_effect'
+  [0084] MOV      r13 r7
+  [0085] CALL     r9 r1 4   ; nargs=3 nres=0 args=r11..r13
+  [0086] ITERN    r6 r3 3   ; nargs=2 nres=2 args=r8..r9
+  [0087] ITERL    r6 -> 8
+  [0088] RET0     r0 1
+
+===== proto #4  145B flags=0x0 params=2 frame=12 bc=15 uv=0 kgc=4 kn=0
+  kgc[0] = 'addProp'
+  kgc[1] = 'props'
+  kgc[2] = 'pairs'
+  kgc[3] = '_skinDatas'
+; framesize=12 params=2 uv=0 kgc=4 kn=0 bc=15 children=0
+  [0001] TSETS    r1 r0 '_skinDatas'
+  [0002] GGET     r2 'pairs'
+  [0003] TGETS    r4 r1 'props'
+  [0004] TGETB    r4 r4 0
+  [0005] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0006] ISNEXT   r5 -> 12
+  [0007] MOV      r9 r0
+  [0008] TGETS    r7 r0 'addProp'
+  [0009] MOV      r10 r5
+  [0010] MOV      r11 r6
+  [0011] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0012] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0013] ITERL    r5 -> 7
+  [0014] RET0     r0 1
+
+===== proto #5  50B flags=0x0 params=2 frame=3 bc=4 uv=0 kgc=1 kn=0
+  kgc[0] = '_effectsMap'
+; framesize=3 params=2 uv=0 kgc=1 kn=0 bc=4 children=0
+  [0001] TGETS    r2 r0 '_effectsMap'
+  [0002] TGETV    r2 r2 r1
+  [0003] RET1     r2 2
+
+===== proto #6  136B flags=0x0 params=3 frame=6 bc=18 uv=0 kgc=3 kn=0
+  kgc[0] = '_effectsMap'
+  kgc[1] = 'number'
+  kgc[2] = 'type'
+; framesize=6 params=3 uv=0 kgc=3 kn=0 bc=18 children=0
+  [0001] GGET     r3 'type'
+  [0002] MOV      r5 r2
+  [0003] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0004] ISNES    r3 'number'
+  [0005] JMP      r3 -> 15
+  [0006] TGETS    r3 r0 '_effectsMap'
+  [0007] TGETS    r4 r0 '_effectsMap'
+  [0008] TGETV    r4 r4 r1
+  [0009] IST      r4
+  [0010] JMP      r5 -> 12
+  [0011] KSHORT   r4 0
+  [0012] ADDVV    r4 r4 r2
+  [0013] TSETV    r4 r3 r1
+  [0014] JMP      r3 -> 17
+  [0015] TGETS    r3 r0 '_effectsMap'
+  [0016] TSETV    r2 r3 r1
+  [0017] RET0     r0 1
+
+===== proto #7  144B flags=0x0 params=2 frame=12 bc=16 uv=0 kgc=3 kn=0
+  kgc[0] = 'addEffect'
+  kgc[1] = 'pairs'
+  kgc[2] = 'effects'
+; framesize=12 params=2 uv=0 kgc=3 kn=0 bc=16 children=0
+  [0001] TGETS    r2 r1 'effects'
+  [0002] ISF      r2
+  [0003] JMP      r3 -> 15
+  [0004] GGET     r2 'pairs'
+  [0005] TGETS    r4 r1 'effects'
+  [0006] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0007] ISNEXT   r5 -> 13
+  [0008] MOV      r9 r0
+  [0009] TGETS    r7 r0 'addEffect'
+  [0010] MOV      r10 r5
+  [0011] MOV      r11 r6
+  [0012] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0013] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0014] ITERL    r5 -> 8
+  [0015] RET0     r0 1
+
+===== proto #8  96B flags=0x0 params=3 frame=4 bc=11 uv=0 kgc=1 kn=0
+  kgc[0] = '_propsMap'
+; framesize=4 params=3 uv=0 kgc=1 kn=0 bc=11 children=0
+  [0001] TGETS    r3 r0 '_propsMap'
+  [0002] ISF      r3
+  [0003] JMP      r4 -> 10
+  [0004] TGETS    r3 r0 '_propsMap'
+  [0005] TGETV    r3 r3 r1
+  [0006] IST      r3
+  [0007] JMP      r4 -> 9
+  [0008] MOV      r3 r2
+  [0009] RET1     r3 2
+  [0010] RET1     r2 2
+
+===== proto #9  102B flags=0x0 params=3 frame=5 bc=14 uv=0 kgc=1 kn=0
+  kgc[0] = '_propsMap'
+; framesize=5 params=3 uv=0 kgc=1 kn=0 bc=14 children=0
+  [0001] TGETS    r3 r0 '_propsMap'
+  [0002] TGETV    r3 r3 r1
+  [0003] ISNEP    r3 nil
+  [0004] JMP      r3 -> 8
+  [0005] TGETS    r3 r0 '_propsMap'
+  [0006] TSETV    r2 r3 r1
+  [0007] JMP      r3 -> 13
+  [0008] TGETS    r3 r0 '_propsMap'
+  [0009] TGETS    r4 r0 '_propsMap'
+  [0010] TGETV    r4 r4 r1
+  [0011] ADDVV    r4 r4 r2
+  [0012] TSETV    r4 r3 r1
+  [0013] RET0     r0 1
+
+===== proto #10  427B flags=0x0 params=2 frame=9 bc=49 uv=0 kgc=13 kn=0
+  kgc[0] = 'skills'
+  kgc[1] = '_equipCondSkills'
+  kgc[2] = 'WeaponAtkBegin'
+  kgc[3] = 'MAX_WEAPON_ID'
+  kgc[4] = 'D'
+  kgc[5] = 'Turret'
+  kgc[6] = 'WeaponEnum'
+  kgc[7] = 'AtkNature5'
+  kgc[8] = 'AtkNatureGuard'
+  kgc[9] = 'atks'
+  kgc[10] = 'Atk'
+  kgc[11] = 'BattlePropEnum'
+  kgc[12] = '_propsMap'
+; framesize=9 params=2 uv=0 kgc=13 kn=0 bc=49 children=0
+  [0001] TGETS    r2 r0 '_propsMap'
+  [0002] GGET     r3 'BattlePropEnum'
+  [0003] TGETS    r3 r3 'Atk'
+  [0004] TGETS    r4 r1 'atks'
+  [0005] TGETB    r4 r4 0
+  [0006] IST      r4
+  [0007] JMP      r5 -> 9
+  [0008] KSHORT   r4 0
+  [0009] TSETV    r4 r2 r3
+  [0010] GGET     r2 'BattlePropEnum'
+  [0011] TGETS    r2 r2 'AtkNatureGuard'
+  [0012] GGET     r3 'BattlePropEnum'
+  [0013] TGETS    r3 r3 'AtkNature5'
+  [0014] KSHORT   r4 1
+  [0015] FORI     r2 -> 25
+  [0016] TGETS    r6 r1 'atks'
+  [0017] TGETV    r6 r6 r5
+  [0018] ISF      r6
+  [0019] JMP      r7 -> 24
+  [0020] TGETS    r6 r0 '_propsMap'
+  [0021] TGETS    r7 r1 'atks'
+  [0022] TGETV    r7 r7 r5
+  [0023] TSETV    r7 r6 r5
+  [0024] FORL     r2 -> 16
+  [0025] GGET     r2 'WeaponEnum'
+  [0026] TGETS    r2 r2 'Turret'
+  [0027] GGET     r3 'D'
+  [0028] TGETS    r3 r3 'MAX_WEAPON_ID'
+  [0029] KSHORT   r4 1
+  [0030] FORI     r2 -> 43
+  [0031] TGETS    r6 r1 'atks'
+  [0032] TGETV    r6 r6 r5
+  [0033] ISF      r6
+  [0034] JMP      r7 -> 42
+  [0035] TGETS    r6 r0 '_propsMap'
+  [0036] GGET     r7 'BattlePropEnum'
+  [0037] TGETS    r7 r7 'WeaponAtkBegin'
+  [0038] ADDVV    r7 r7 r5
+  [0039] TGETS    r8 r1 'atks'
+  [0040] TGETV    r8 r8 r5
+  [0041] TSETV    r8 r6 r7
+  [0042] FORL     r2 -> 31
+  [0043] TGETS    r2 r1 'skills'
+  [0044] IST      r2
+  [0045] JMP      r3 -> 47
+  [0046] TNEW     r2 0
+  [0047] TSETS    r2 r0 '_equipCondSkills'
+  [0048] RET0     r0 1
+
+===== proto #11  605B flags=0x0 params=2 frame=12 bc=85 uv=0 kgc=14 kn=0
+  kgc[0] = 'stashRouge'
+  kgc[1] = '_battleRouge'
+  kgc[2] = 'addEffect'
+  kgc[3] = 'ipairs'
+  kgc[4] = 'effects'
+  kgc[5] = 'HpDmgReduce'
+  kgc[6] = 'MaxHpAddPer'
+  kgc[7] = 'Dome'
+  kgc[8] = 'WeaponEnum'
+  kgc[9] = 'MaxHp'
+  kgc[10] = 'BattlePropEnum'
+  kgc[11] = '_propsMap'
+  kgc[12] = 'props'
+  kgc[13] = '_weaponDatas'
+; framesize=12 params=2 uv=0 kgc=14 kn=0 bc=85 children=0
+  [0001] TSETS    r1 r0 '_weaponDatas'
+  [0002] TGETS    r2 r1 'props'
+  [0003] ISF      r2
+  [0004] JMP      r3 -> 63
+  [0005] TGETS    r2 r0 '_propsMap'
+  [0006] GGET     r3 'BattlePropEnum'
+  [0007] TGETS    r3 r3 'MaxHp'
+  [0008] TGETS    r4 r0 '_propsMap'
+  [0009] GGET     r5 'BattlePropEnum'
+  [0010] TGETS    r5 r5 'MaxHp'
+  [0011] TGETV    r4 r4 r5
+  [0012] IST      r4
+  [0013] JMP      r5 -> 15
+  [0014] KSHORT   r4 0
+  [0015] TGETS    r5 r1 'props'
+  [0016] GGET     r6 'WeaponEnum'
+  [0017] TGETS    r6 r6 'Dome'
+  [0018] TGETV    r5 r5 r6
+  [0019] GGET     r6 'BattlePropEnum'
+  [0020] TGETS    r6 r6 'MaxHp'
+  [0021] TGETV    r5 r5 r6
+  [0022] ADDVV    r4 r4 r5
+  [0023] TSETV    r4 r2 r3
+  [0024] TGETS    r2 r0 '_propsMap'
+  [0025] GGET     r3 'BattlePropEnum'
+  [0026] TGETS    r3 r3 'MaxHpAddPer'
+  [0027] TGETS    r4 r0 '_propsMap'
+  [0028] GGET     r5 'BattlePropEnum'
+  [0029] TGETS    r5 r5 'MaxHpAddPer'
+  [0030] TGETV    r4 r4 r5
+  [0031] IST      r4
+  [0032] JMP      r5 -> 34
+  [0033] KSHORT   r4 0
+  [0034] TGETS    r5 r1 'props'
+  [0035] GGET     r6 'WeaponEnum'
+  [0036] TGETS    r6 r6 'Dome'
+  [0037] TGETV    r5 r5 r6
+  [0038] GGET     r6 'BattlePropEnum'
+  [0039] TGETS    r6 r6 'MaxHpAddPer'
+  [0040] TGETV    r5 r5 r6
+  [0041] ADDVV    r4 r4 r5
+  [0042] TSETV    r4 r2 r3
+  [0043] TGETS    r2 r0 '_propsMap'
+  [0044] GGET     r3 'BattlePropEnum'
+  [0045] TGETS    r3 r3 'HpDmgReduce'
+  [0046] TGETS    r4 r0 '_propsMap'
+  [0047] GGET     r5 'BattlePropEnum'
+  [0048] TGETS    r5 r5 'HpDmgReduce'
+  [0049] TGETV    r4 r4 r5
+  [0050] IST      r4
+  [0051] JMP      r5 -> 53
+  [0052] KSHORT   r4 0
+  [0053] TGETS    r5 r1 'props'
+  [0054] GGET     r6 'WeaponEnum'
+  [0055] TGETS    r6 r6 'Dome'
+  [0056] TGETV    r5 r5 r6
+  [0057] GGET     r6 'BattlePropEnum'
+  [0058] TGETS    r6 r6 'HpDmgReduce'
+  [0059] TGETV    r5 r5 r6
+  [0060] ADDVV    r4 r4 r5
+  [0061] TSETV    r4 r2 r3
+  [0062] JMP      r2 -> 65
+  [0063] TNEW     r2 0
+  [0064] TSETS    r2 r1 'props'
+  [0065] TGETS    r2 r1 'effects'
+  [0066] ISF      r2
+  [0067] JMP      r3 -> 84
+  [0068] GGET     r2 'ipairs'
+  [0069] TGETS    r4 r1 'effects'
+  [0070] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0071] JMP      r5 -> 82
+  [0072] MOV      r9 r0
+  [0073] TGETS    r7 r0 'addEffect'
+  [0074] TGETB    r10 r6 1
+  [0075] TGETB    r11 r6 2
+  [0076] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0077] TGETS    r7 r0 '_battleRouge'
+  [0078] MOV      r9 r7
+  [0079] TGETS    r7 r7 'stashRouge'
+  [0080] TGETB    r10 r6 1
+  [0081] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0082] ITERC    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0083] ITERL    r5 -> 72
+  [0084] RET0     r0 1
+
+===== proto #12  139B flags=0x0 params=1 frame=4 bc=14 uv=0 kgc=5 kn=0
+  kgc[0] = '_battleWeapons'
+  kgc[1] = '_battleBullets'
+  kgc[2] = '_slotWeapons'
+  kgc[3] = 'clear'
+  kgc[4] = 'table'
+; framesize=4 params=1 uv=0 kgc=5 kn=0 bc=14 children=0
+  [0001] GGET     r1 'table'
+  [0002] TGETS    r1 r1 'clear'
+  [0003] TGETS    r3 r0 '_slotWeapons'
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] GGET     r1 'table'
+  [0006] TGETS    r1 r1 'clear'
+  [0007] TGETS    r3 r0 '_battleBullets'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] GGET     r1 'table'
+  [0010] TGETS    r1 r1 'clear'
+  [0011] TGETS    r3 r0 '_battleWeapons'
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] RET0     r0 1
+
+===== proto #13  216B flags=0x0 params=2 frame=12 bc=19 uv=0 kgc=4 kn=0
+  kgc[0] = 'resetCdByBeatStepTime'
+  kgc[1] = '_slotWeapons'
+  kgc[2] = '_stepEffectBeatTime'
+  kgc[3] = 'BattleView'
+; framesize=12 params=2 uv=0 kgc=4 kn=0 bc=19 children=0
+  [0001] ISF      r1
+  [0002] JMP      r2 -> 4
+  [0003] JMP      r2 -> 18
+  [0004] GGET     r2 'BattleView'
+  [0005] TGETS    r2 r2 '_stepEffectBeatTime'
+  [0006] KSHORT   r3 1
+  [0007] TGETS    r4 r0 '_slotWeapons'
+  [0008] LEN      r4 r4
+  [0009] KSHORT   r5 1
+  [0010] FORI     r3 -> 18
+  [0011] TGETS    r7 r0 '_slotWeapons'
+  [0012] TGETV    r7 r7 r6
+  [0013] MOV      r10 r7
+  [0014] TGETS    r8 r7 'resetCdByBeatStepTime'
+  [0015] MOV      r11 r2
+  [0016] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0017] FORL     r3 -> 11
+  [0018] RET0     r0 1
+
+===== proto #14  199B flags=0x0 params=2 frame=6 bc=19 uv=0 kgc=6 kn=0
+  kgc[0] = '_battleBullets'
+  kgc[1] = 'clearDestroyMarkToEntity'
+  kgc[2] = '_battleCore'
+  kgc[3] = 'stepBullet'
+  kgc[4] = 'stepRanger'
+  kgc[5] = 'stepWeapon'
+; framesize=6 params=2 uv=0 kgc=6 kn=0 bc=19 children=0
+  [0001] MOV      r4 r0
+  [0002] TGETS    r2 r0 'stepWeapon'
+  [0003] MOV      r5 r1
+  [0004] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0005] MOV      r4 r0
+  [0006] TGETS    r2 r0 'stepRanger'
+  [0007] MOV      r5 r1
+  [0008] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0009] MOV      r4 r0
+  [0010] TGETS    r2 r0 'stepBullet'
+  [0011] MOV      r5 r1
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] TGETS    r2 r0 '_battleCore'
+  [0014] MOV      r4 r2
+  [0015] TGETS    r2 r2 'clearDestroyMarkToEntity'
+  [0016] TGETS    r5 r0 '_battleBullets'
+  [0017] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0018] RET0     r0 1
+
+===== proto #15  131B flags=0x0 params=1 frame=5 bc=12 uv=0 kgc=5 kn=0
+  kgc[0] = '_battleWeapons'
+  kgc[1] = '_battleTurret'
+  kgc[2] = 'Turret'
+  kgc[3] = 'WeaponEnum'
+  kgc[4] = 'addWeapon'
+; framesize=5 params=1 uv=0 kgc=5 kn=0 bc=12 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'addWeapon'
+  [0003] GGET     r4 'WeaponEnum'
+  [0004] TGETS    r4 r4 'Turret'
+  [0005] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0006] TGETS    r1 r0 '_battleWeapons'
+  [0007] GGET     r2 'WeaponEnum'
+  [0008] TGETS    r2 r2 'Turret'
+  [0009] TGETV    r1 r1 r2
+  [0010] TSETS    r1 r0 '_battleTurret'
+  [0011] RET0     r0 1
+
+===== proto #16  412B flags=0x0 params=1 frame=8 bc=42 uv=0 kgc=15 kn=0
+  kgc[0] = 'loadEffects'
+  kgc[1] = 'loadSkinSkills'
+  kgc[2] = 'tryAddGemProps'
+  kgc[3] = '_domeWeapon'
+  kgc[4] = 'tryPopRouge'
+  kgc[5] = '_battleRouge'
+  kgc[6] = '_skinDatas'
+  kgc[7] = 'loadSkinProps'
+  kgc[8] = 'props'
+  kgc[9] = '_weaponDatas'
+  kgc[10] = 'loadProps'
+  kgc[11] = 'init'
+  kgc[12] = 'createWeapon'
+  kgc[13] = 'Dome'
+  kgc[14] = 'WeaponEnum'
+; framesize=8 params=1 uv=0 kgc=15 kn=0 bc=42 children=0
+  [0001] GGET     r1 'WeaponEnum'
+  [0002] TGETS    r1 r1 'Dome'
+  [0003] MOV      r4 r0
+  [0004] TGETS    r2 r0 'createWeapon'
+  [0005] MOV      r5 r1
+  [0006] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0007] MOV      r5 r2
+  [0008] TGETS    r3 r2 'init'
+  [0009] MOV      r6 r1
+  [0010] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0011] MOV      r5 r2
+  [0012] TGETS    r3 r2 'loadProps'
+  [0013] TGETS    r6 r0 '_weaponDatas'
+  [0014] TGETS    r6 r6 'props'
+  [0015] TGETV    r6 r6 r1
+  [0016] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0017] MOV      r5 r2
+  [0018] TGETS    r3 r2 'loadSkinProps'
+  [0019] TGETS    r6 r0 '_skinDatas'
+  [0020] TGETS    r6 r6 'props'
+  [0021] TGETV    r6 r6 r1
+  [0022] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0023] TGETS    r3 r0 '_battleRouge'
+  [0024] MOV      r5 r3
+  [0025] TGETS    r3 r3 'tryPopRouge'
+  [0026] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0027] TSETS    r2 r0 '_domeWeapon'
+  [0028] MOV      r5 r0
+  [0029] TGETS    r3 r0 'tryAddGemProps'
+  [0030] MOV      r6 r2
+  [0031] MOV      r7 r1
+  [0032] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0033] MOV      r5 r0
+  [0034] TGETS    r3 r0 'loadSkinSkills'
+  [0035] MOV      r6 r2
+  [0036] MOV      r7 r1
+  [0037] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0038] MOV      r5 r2
+  [0039] TGETS    r3 r2 'loadEffects'
+  [0040] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0041] RET0     r0 1
+
+===== proto #17  259B flags=0x0 params=2 frame=17 bc=26 uv=0 kgc=8 kn=0
+  kgc[0] = 'setEffects'
+  kgc[1] = 'props'
+  kgc[2] = 'starSkills'
+  kgc[3] = 'atk'
+  kgc[4] = 'id'
+  kgc[5] = 'addRanger'
+  kgc[6] = 'rangers'
+  kgc[7] = '_rangerTargetPosX'
+; framesize=17 params=2 uv=0 kgc=8 kn=0 bc=26 children=0
+  [0001] KSHORT   r2 0
+  [0002] TSETS    r2 r0 '_rangerTargetPosX'
+  [0003] ISNEP    r1 nil
+  [0004] JMP      r2 -> 6
+  [0005] RET0     r0 1
+  [0006] TGETS    r2 r1 'rangers'
+  [0007] KSHORT   r3 1
+  [0008] KSHORT   r4 2
+  [0009] KSHORT   r5 1
+  [0010] FORI     r3 -> 25
+  [0011] TGETV    r7 r2 r6
+  [0012] ISF      r7
+  [0013] JMP      r8 -> 24
+  [0014] TGETV    r7 r2 r6
+  [0015] MOV      r10 r0
+  [0016] TGETS    r8 r0 'addRanger'
+  [0017] MOV      r11 r6
+  [0018] TGETS    r12 r7 'id'
+  [0019] TGETS    r13 r7 'atk'
+  [0020] TGETS    r14 r7 'starSkills'
+  [0021] TGETS    r15 r7 'props'
+  [0022] TGETS    r16 r7 'setEffects'
+  [0023] CALL     r8 r1 8   ; nargs=7 nres=0 args=r10..r16
+  [0024] FORL     r3 -> 11
+  [0025] RET0     r0 1
+
+===== proto #18  570B flags=0x0 params=7 frame=21 bc=54 uv=0 kgc=15 kn=1
+  kgc[0] = 'addOutProp'
+  kgc[1] = 'pairs'
+  kgc[2] = '_battleWeapons'
+  kgc[3] = '_rangersMap'
+  kgc[4] = '_battleRangers'
+  kgc[5] = 'init'
+  kgc[6] = 'create'
+  kgc[7] = 'requireLua'
+  kgc[8] = 'BattleRanger'
+  kgc[9] = 'BattleRangerClass'
+  kgc[10] = 'BattleDefine'
+  kgc[11] = '_battleId'
+  kgc[12] = '_hidden'
+  kgc[13] = '_rangerConfig'
+  kgc[14] = 'D'
+  kn[0] = 1
+; framesize=21 params=7 uv=0 kgc=15 kn=1 bc=54 children=0
+  [0001] GGET     r7 'D'
+  [0002] TGETS    r7 r7 '_rangerConfig'
+  [0003] TGETV    r7 r7 r2
+  [0004] ISF      r7
+  [0005] JMP      r8 -> 9
+  [0006] TGETS    r8 r7 '_hidden'
+  [0007] ISNEN    r8 kn[0]=1
+  [0008] JMP      r8 -> 10
+  [0009] RET0     r0 1
+  [0010] TGETS    r8 r7 '_battleId'
+  [0011] GGET     r9 'BattleDefine'
+  [0012] TGETS    r9 r9 'BattleRangerClass'
+  [0013] TGETV    r9 r9 r8
+  [0014] IST      r9
+  [0015] JMP      r10 -> 17
+  [0016] KSTR     r9 'BattleRanger'
+  [0017] GGET     r10 'requireLua'
+  [0018] MOV      r12 r9
+  [0019] CALL     r10 r2 2   ; nargs=1 nres=1 args=r12..r12
+  [0020] TGETS    r10 r10 'create'
+  [0021] MOV      r12 r0
+  [0022] CALL     r10 r2 2   ; nargs=1 nres=1 args=r12..r12
+  [0023] MOV      r13 r10
+  [0024] TGETS    r11 r10 'init'
+  [0025] MOV      r14 r2
+  [0026] MOV      r15 r1
+  [0027] MOV      r16 r3
+  [0028] MOV      r17 r4
+  [0029] MOV      r18 r6
+  [0030] CALL     r11 r1 7   ; nargs=6 nres=0 args=r13..r18
+  [0031] TGETS    r11 r0 '_battleRangers'
+  [0032] TGETS    r12 r0 '_battleRangers'
+  [0033] LEN      r12 r12
+  [0034] ADDVN    r12 r12 kn[0]=1
+  [0035] TSETV    r10 r11 r12
+  [0036] TGETS    r11 r0 '_rangersMap'
+  [0037] TSETV    r10 r11 r8
+  [0038] TGETS    r11 r0 '_battleWeapons'
+  [0039] TSETV    r10 r11 r8
+  [0040] ISF      r5
+  [0041] JMP      r11 -> 53
+  [0042] GGET     r11 'pairs'
+  [0043] MOV      r13 r5
+  [0044] CALL     r11 r4 2   ; nargs=1 nres=3 args=r13..r13
+  [0045] ISNEXT   r14 -> 51
+  [0046] MOV      r18 r10
+  [0047] TGETS    r16 r10 'addOutProp'
+  [0048] MOV      r19 r14
+  [0049] MOV      r20 r15
+  [0050] CALL     r16 r1 4   ; nargs=3 nres=0 args=r18..r20
+  [0051] ITERN    r14 r3 3   ; nargs=2 nres=2 args=r16..r17
+  [0052] ITERL    r14 -> 46
+  [0053] RET0     r0 1
+
+===== proto #19  130B flags=0x0 params=2 frame=6 bc=10 uv=0 kgc=5 kn=0
+  kgc[0] = '_battleCore'
+  kgc[1] = 'create'
+  kgc[2] = 'BattleWeaponClass'
+  kgc[3] = 'BattleDefine'
+  kgc[4] = 'requireLua'
+; framesize=6 params=2 uv=0 kgc=5 kn=0 bc=10 children=0
+  [0001] GGET     r2 'requireLua'
+  [0002] GGET     r4 'BattleDefine'
+  [0003] TGETS    r4 r4 'BattleWeaponClass'
+  [0004] TGETV    r4 r4 r1
+  [0005] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0006] TGETS    r2 r2 'create'
+  [0007] MOV      r4 r0
+  [0008] TGETS    r5 r0 '_battleCore'
+  [0009] CALLT    r2 3   ; nargs=2 nres=-1 args=r4..r5
+
+===== proto #20  588B flags=0x0 params=2 frame=9 bc=62 uv=0 kgc=19 kn=1
+  kgc[0] = '_dmgType'
+  kgc[1] = '_dmgTypeWeaponMap'
+  kgc[2] = '_weaponConfig'
+  kgc[3] = 'D'
+  kgc[4] = 'refreshMaxWeapon'
+  kgc[5] = 'loadSkinSkills'
+  kgc[6] = 'tryAddGemProps'
+  kgc[7] = 'tryPopRouge'
+  kgc[8] = '_battleRouge'
+  kgc[9] = '_weaponCount'
+  kgc[10] = '_battleWeapons'
+  kgc[11] = '_skinDatas'
+  kgc[12] = 'loadSkinProps'
+  kgc[13] = 'props'
+  kgc[14] = '_weaponDatas'
+  kgc[15] = 'loadProps'
+  kgc[16] = 'init'
+  kgc[17] = 'createWeapon'
+  kgc[18] = '_slotWeapons'
+  kn[0] = 1
+; framesize=9 params=2 uv=0 kgc=19 kn=1 bc=62 children=0
+  [0001] TGETS    r2 r0 '_slotWeapons'
+  [0002] LEN      r2 r2
+  [0003] ADDVN    r2 r2 kn[0]=1
+  [0004] MOV      r5 r0
+  [0005] TGETS    r3 r0 'createWeapon'
+  [0006] MOV      r6 r1
+  [0007] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0008] MOV      r6 r3
+  [0009] TGETS    r4 r3 'init'
+  [0010] MOV      r7 r1
+  [0011] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0012] MOV      r6 r3
+  [0013] TGETS    r4 r3 'loadProps'
+  [0014] TGETS    r7 r0 '_weaponDatas'
+  [0015] TGETS    r7 r7 'props'
+  [0016] TGETV    r7 r7 r1
+  [0017] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0018] MOV      r6 r3
+  [0019] TGETS    r4 r3 'loadSkinProps'
+  [0020] TGETS    r7 r0 '_skinDatas'
+  [0021] TGETS    r7 r7 'props'
+  [0022] TGETV    r7 r7 r1
+  [0023] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0024] TGETS    r4 r0 '_battleWeapons'
+  [0025] TSETV    r3 r4 r1
+  [0026] TGETS    r4 r0 '_slotWeapons'
+  [0027] TSETV    r3 r4 r2
+  [0028] TGETS    r4 r0 '_weaponCount'
+  [0029] ADDVN    r4 r4 kn[0]=1
+  [0030] TSETS    r4 r0 '_weaponCount'
+  [0031] TGETS    r4 r0 '_battleRouge'
+  [0032] MOV      r6 r4
+  [0033] TGETS    r4 r4 'tryPopRouge'
+  [0034] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0035] MOV      r6 r0
+  [0036] TGETS    r4 r0 'tryAddGemProps'
+  [0037] MOV      r7 r3
+  [0038] MOV      r8 r1
+  [0039] CALL     r4 r1 4   ; nargs=3 nres=0 args=r6..r8
+  [0040] MOV      r6 r0
+  [0041] TGETS    r4 r0 'loadSkinSkills'
+  [0042] MOV      r7 r3
+  [0043] MOV      r8 r1
+  [0044] CALL     r4 r1 4   ; nargs=3 nres=0 args=r6..r8
+  [0045] MOV      r6 r0
+  [0046] TGETS    r4 r0 'refreshMaxWeapon'
+  [0047] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0048] GGET     r4 'D'
+  [0049] TGETS    r4 r4 '_weaponConfig'
+  [0050] TGETV    r4 r4 r1
+  [0051] TGETS    r5 r0 '_dmgTypeWeaponMap'
+  [0052] TGETS    r6 r4 '_dmgType'
+  [0053] TGETS    r7 r0 '_dmgTypeWeaponMap'
+  [0054] TGETS    r8 r4 '_dmgType'
+  [0055] TGETV    r7 r7 r8
+  [0056] IST      r7
+  [0057] JMP      r8 -> 59
+  [0058] KSHORT   r7 0
+  [0059] ADDVN    r7 r7 kn[0]=1
+  [0060] TSETV    r7 r5 r6
+  [0061] RET0     r0 1
+
+===== proto #21  476B flags=0x0 params=3 frame=20 bc=43 uv=0 kgc=12 kn=2
+  kgc[0] = '_skillLevelParam2'
+  kgc[1] = '_skillLevelParam'
+  kgc[2] = 'loadSkinSkill'
+  kgc[3] = '_skinEffectLevelMap'
+  kgc[4] = '_effect'
+  kgc[5] = '_weapon'
+  kgc[6] = '_hidden'
+  kgc[7] = '_skinRoleConfig'
+  kgc[8] = '_skinDomeConfig'
+  kgc[9] = 'D'
+  kgc[10] = 'skills'
+  kgc[11] = '_skinDatas'
+  kn[0] = 100
+  kn[1] = 1
+; framesize=20 params=3 uv=0 kgc=12 kn=2 bc=43 children=0
+  [0001] TGETS    r3 r0 '_skinDatas'
+  [0002] TGETS    r3 r3 'skills'
+  [0003] ISNEN    r2 kn[0]=100
+  [0004] JMP      r4 -> 9
+  [0005] GGET     r4 'D'
+  [0006] TGETS    r4 r4 '_skinDomeConfig'
+  [0007] IST      r4
+  [0008] JMP      r5 -> 11
+  [0009] GGET     r4 'D'
+  [0010] TGETS    r4 r4 '_skinRoleConfig'
+  [0011] KSHORT   r5 1
+  [0012] LEN      r6 r3
+  [0013] KSHORT   r7 1
+  [0014] FORI     r5 -> 42
+  [0015] TGETV    r9 r3 r8
+  [0016] TGETB    r10 r9 1
+  [0017] TGETB    r11 r9 2
+  [0018] TGETV    r12 r4 r10
+  [0019] ISF      r12
+  [0020] JMP      r13 -> 41
+  [0021] TGETS    r13 r12 '_hidden'
+  [0022] ISEQN    r13 kn[1]=1
+  [0023] JMP      r13 -> 41
+  [0024] TGETS    r13 r12 '_weapon'
+  [0025] ISNEV    r13 r2
+  [0026] JMP      r13 -> 41
+  [0027] TGETS    r13 r12 '_effect'
+  [0028] TGETS    r14 r0 '_skinEffectLevelMap'
+  [0029] TSETV    r11 r14 r13
+  [0030] MOV      r16 r1
+  [0031] TGETS    r14 r1 'loadSkinSkill'
+  [0032] MOV      r17 r13
+  [0033] TGETS    r18 r12 '_skillLevelParam'
+  [0034] TGETV    r18 r18 r11
+  [0035] TGETS    r19 r12 '_skillLevelParam2'
+  [0036] ISF      r19
+  [0037] JMP      r20 -> 40
+  [0038] TGETS    r19 r12 '_skillLevelParam2'
+  [0039] TGETV    r19 r19 r11
+  [0040] CALL     r14 r1 5   ; nargs=4 nres=0 args=r16..r19
+  [0041] FORL     r5 -> 15
+  [0042] RET0     r0 1
+
+===== proto #22  686B flags=0x0 params=3 frame=18 bc=90 uv=0 kgc=13 kn=3
+  kgc[0] = 'getSkill'
+  kgc[1] = 'addProp'
+  kgc[2] = 'addGemProps'
+  kgc[3] = '_skillId'
+  kgc[4] = '_weaponId'
+  kgc[5] = '_props'
+  kgc[6] = '_gemEffectConfig'
+  kgc[7] = 'D'
+  kgc[8] = '_stashProps'
+  kgc[9] = 'pairs'
+  kgc[10] = 'clear'
+  kgc[11] = 'array_arg8'
+  kgc[12] = 'opt'
+  kn[0] = 0
+  kn[1] = 1
+  kn[2] = -1
+; framesize=18 params=3 uv=0 kgc=13 kn=3 bc=90 children=0
+  [0001] GGET     r3 'opt'
+  [0002] TGETS    r4 r3 'array_arg8'
+  [0003] MOV      r6 r4
+  [0004] TGETS    r4 r4 'clear'
+  [0005] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0006] GGET     r4 'pairs'
+  [0007] TGETS    r6 r0 '_stashProps'
+  [0008] CALL     r4 r4 2   ; nargs=1 nres=3 args=r6..r6
+  [0009] ISNEXT   r7 -> 77
+  [0010] GGET     r9 'D'
+  [0011] TGETS    r9 r9 '_gemEffectConfig'
+  [0012] TGETV    r9 r9 r7
+  [0013] ISF      r9
+  [0014] JMP      r10 -> 77
+  [0015] TGETS    r10 r9 '_props'
+  [0016] ISF      r10
+  [0017] JMP      r11 -> 77
+  [0018] TGETS    r10 r9 '_weaponId'
+  [0019] ISNEV    r10 r2
+  [0020] JMP      r10 -> 77
+  [0021] TGETS    r10 r9 '_skillId'
+  [0022] ISF      r10
+  [0023] JMP      r11 -> 77
+  [0024] TGETS    r10 r9 '_skillId'
+  [0025] ISNEN    r10 kn[0]=0
+  [0026] JMP      r10 -> 39
+  [0027] MOV      r12 r0
+  [0028] TGETS    r10 r0 'addGemProps'
+  [0029] MOV      r13 r1
+  [0030] TGETS    r14 r9 '_props'
+  [0031] MOV      r15 r8
+  [0032] CALL     r10 r1 5   ; nargs=4 nres=0 args=r12..r15
+  [0033] TGETS    r10 r3 'array_arg8'
+  [0034] TGETS    r11 r3 'array_arg8'
+  [0035] LEN      r11 r11
+  [0036] ADDVN    r11 r11 kn[1]=1
+  [0037] TSETV    r7 r10 r11
+  [0038] JMP      r10 -> 77
+  [0039] TGETS    r10 r9 '_skillId'
+  [0040] ISNEN    r10 kn[2]=-1
+  [0041] JMP      r10 -> 49
+  [0042] MOV      r12 r0
+  [0043] TGETS    r10 r0 'addProp'
+  [0044] TGETS    r13 r9 '_props'
+  [0045] TGETB    r13 r13 1
+  [0046] MOV      r14 r8
+  [0047] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0048] JMP      r10 -> 77
+  [0049] MOV      r12 r1
+  [0050] TGETS    r10 r1 'getSkill'
+  [0051] TGETS    r13 r9 '_skillId'
+  [0052] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0053] MOV      r13 r0
+  [0054] TGETS    r11 r0 'addGemProps'
+  [0055] MOV      r14 r10
+  [0056] TGETS    r15 r9 '_props'
+  [0057] MOV      r16 r8
+  [0058] CALL     r11 r1 5   ; nargs=4 nres=0 args=r13..r16
+  [0059] TGETS    r11 r9 '_skillId'
+  [0060] ISNEN    r11 kn[1]=1
+  [0061] JMP      r11 -> 72
+  [0062] MOV      r13 r1
+  [0063] TGETS    r11 r1 'getSkill'
+  [0064] KSHORT   r14 101
+  [0065] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0066] MOV      r14 r0
+  [0067] TGETS    r12 r0 'addGemProps'
+  [0068] MOV      r15 r11
+  [0069] TGETS    r16 r9 '_props'
+  [0070] MOV      r17 r8
+  [0071] CALL     r12 r1 5   ; nargs=4 nres=0 args=r14..r17
+  [0072] TGETS    r11 r3 'array_arg8'
+  [0073] TGETS    r12 r3 'array_arg8'
+  [0074] LEN      r12 r12
+  [0075] ADDVN    r12 r12 kn[1]=1
+  [0076] TSETV    r7 r11 r12
+  [0077] ITERN    r7 r3 3   ; nargs=2 nres=2 args=r9..r10
+  [0078] ITERL    r7 -> 10
+  [0079] KSHORT   r4 1
+  [0080] TGETS    r5 r3 'array_arg8'
+  [0081] LEN      r5 r5
+  [0082] KSHORT   r6 1
+  [0083] FORI     r4 -> 89
+  [0084] TGETS    r8 r3 'array_arg8'
+  [0085] TGETS    r9 r0 '_stashProps'
+  [0086] KPRI     r10 nil
+  [0087] TSETV    r10 r9 r8
+  [0088] FORL     r4 -> 84
+  [0089] RET0     r0 1
+
+===== proto #23  235B flags=0x0 params=4 frame=15 bc=27 uv=0 kgc=3 kn=0
+  kgc[0] = 'addOutProp'
+  kgc[1] = 'table'
+  kgc[2] = 'type'
+; framesize=15 params=4 uv=0 kgc=3 kn=0 bc=27 children=0
+  [0001] GGET     r4 'type'
+  [0002] MOV      r6 r3
+  [0003] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0004] ISNES    r4 'table'
+  [0005] JMP      r4 -> 19
+  [0006] KSHORT   r4 1
+  [0007] LEN      r5 r2
+  [0008] KSHORT   r6 1
+  [0009] FORI     r4 -> 18
+  [0010] TGETV    r8 r2 r7
+  [0011] TGETV    r9 r3 r7
+  [0012] MOV      r12 r1
+  [0013] TGETS    r10 r1 'addOutProp'
+  [0014] MOV      r13 r8
+  [0015] MOV      r14 r9
+  [0016] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0017] FORL     r4 -> 10
+  [0018] JMP      r4 -> 26
+  [0019] TGETB    r4 r2 1
+  [0020] MOV      r5 r3
+  [0021] MOV      r8 r1
+  [0022] TGETS    r6 r1 'addOutProp'
+  [0023] MOV      r9 r4
+  [0024] MOV      r10 r5
+  [0025] CALL     r6 r1 4   ; nargs=3 nres=0 args=r8..r10
+  [0026] RET0     r0 1
+
+===== proto #24  55B flags=0x0 params=2 frame=3 bc=4 uv=0 kgc=1 kn=0
+  kgc[0] = '_battleWeapons'
+; framesize=3 params=2 uv=0 kgc=1 kn=0 bc=4 children=0
+  [0001] TGETS    r2 r0 '_battleWeapons'
+  [0002] TGETV    r2 r2 r1
+  [0003] RET1     r2 2
+
+===== proto #25  316B flags=0x0 params=1 frame=11 bc=37 uv=0 kgc=7 kn=0
+  kgc[0] = 'Turret'
+  kgc[1] = 'WeaponEnum'
+  kgc[2] = '_slotWeapons'
+  kgc[3] = '_id'
+  kgc[4] = 'getWeaponTotalStar'
+  kgc[5] = '_battleRouge'
+  kgc[6] = '_maxStarWeapon'
+; framesize=11 params=1 uv=0 kgc=7 kn=0 bc=37 children=0
+  [0001] KSHORT   r1 -1
+  [0002] TGETS    r2 r0 '_maxStarWeapon'
+  [0003] ISF      r2
+  [0004] JMP      r3 -> 12
+  [0005] TGETS    r2 r0 '_battleRouge'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'getWeaponTotalStar'
+  [0008] TGETS    r5 r0 '_maxStarWeapon'
+  [0009] TGETS    r5 r5 '_id'
+  [0010] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0011] MOV      r1 r2
+  [0012] KSHORT   r2 1
+  [0013] TGETS    r3 r0 '_slotWeapons'
+  [0014] LEN      r3 r3
+  [0015] KSHORT   r4 1
+  [0016] FORI     r2 -> 36
+  [0017] TGETS    r6 r0 '_slotWeapons'
+  [0018] TGETV    r6 r6 r5
+  [0019] ISF      r6
+  [0020] JMP      r7 -> 35
+  [0021] TGETS    r7 r6 '_id'
+  [0022] GGET     r8 'WeaponEnum'
+  [0023] TGETS    r8 r8 'Turret'
+  [0024] ISEQV    r7 r8
+  [0025] JMP      r7 -> 35
+  [0026] TGETS    r7 r0 '_battleRouge'
+  [0027] MOV      r9 r7
+  [0028] TGETS    r7 r7 'getWeaponTotalStar'
+  [0029] TGETS    r10 r6 '_id'
+  [0030] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0031] ISGE     r1 r7
+  [0032] JMP      r8 -> 35
+  [0033] MOV      r1 r7
+  [0034] TSETS    r6 r0 '_maxStarWeapon'
+  [0035] FORL     r2 -> 17
+  [0036] RET0     r0 1
+
+===== proto #26  52B flags=0x0 params=4 frame=4 bc=2 uv=0 kgc=0 kn=0
+; framesize=4 params=4 uv=0 kgc=0 kn=0 bc=2 children=0
+  [0001] RET0     r0 1
+
+===== proto #27  1157B flags=0x0 params=3 frame=17 bc=133 uv=0 kgc=32 kn=1
+  kgc[0] = 'playCloseAnim'
+  kgc[1] = 'playStarAnim'
+  kgc[2] = 'BattlePanel'
+  kgc[3] = 'refreshMaxWeapon'
+  kgc[4] = 'randomCardsInPool'
+  kgc[5] = 'Elite'
+  kgc[6] = 'RougeType'
+  kgc[7] = '_lastRougeSelectType'
+  kgc[8] = '_rougeUnlock'
+  kgc[9] = 'D'
+  kgc[10] = 'getSuperCardId'
+  kgc[11] = 'levels'
+  kgc[12] = 'weapons'
+  kgc[13] = '_input'
+  kgc[14] = '-'
+  kgc[15] = 'concat'
+  kgc[16] = 'table'
+  kgc[17] = '_lv'
+  kgc[18] = 'AF_traceStageChoice'
+  kgc[19] = 'Trace'
+  kgc[20] = ':'
+  kgc[21] = '_selectedRougesMap'
+  kgc[22] = 'pairs'
+  kgc[23] = '_msId'
+  kgc[24] = '_battleCore'
+  kgc[25] = '_isSuper'
+  kgc[26] = '_battleWeapons'
+  kgc[27] = 'isMaxStar'
+  kgc[28] = '_pool'
+  kgc[29] = 'getWeaponIdByRogueId'
+  kgc[30] = '_battleRouge'
+  kgc[31] = 'doSelectRouge'
+  kn[0] = 1
+; framesize=17 params=3 uv=0 kgc=32 kn=1 bc=133 children=0
+  [0001] MOV      r5 r0
+  [0002] TGETS    r3 r0 'doSelectRouge'
+  [0003] MOV      r6 r1
+  [0004] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0005] TGETS    r3 r0 '_battleRouge'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'getWeaponIdByRogueId'
+  [0008] MOV      r6 r1
+  [0009] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0010] TGETS    r4 r0 '_battleRouge'
+  [0011] TGETS    r4 r4 '_pool'
+  [0012] MOV      r6 r4
+  [0013] TGETS    r4 r4 'isMaxStar'
+  [0014] MOV      r7 r3
+  [0015] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0016] TGETS    r5 r0 '_battleWeapons'
+  [0017] TGETV    r5 r5 r3
+  [0018] TGETS    r5 r5 '_isSuper'
+  [0019] TGETS    r6 r0 '_battleCore'
+  [0020] TGETS    r6 r6 '_msId'
+  [0021] KSHORT   r7 10005
+  [0022] ISLE     r6 r7
+  [0023] JMP      r6 -> 34
+  [0024] TGETS    r6 r0 '_battleCore'
+  [0025] TGETS    r6 r6 '_msId'
+  [0026] KSHORT   r7 10020
+  [0027] ISGT     r7 r6
+  [0028] JMP      r6 -> 65
+  [0029] TGETS    r6 r0 '_battleCore'
+  [0030] TGETS    r6 r6 '_msId'
+  [0031] KSHORT   r7 10030
+  [0032] ISGT     r6 r7
+  [0033] JMP      r6 -> 65
+  [0034] TNEW     r6 0
+  [0035] GGET     r7 'pairs'
+  [0036] TGETS    r9 r0 '_battleRouge'
+  [0037] TGETS    r9 r9 '_pool'
+  [0038] TGETS    r9 r9 '_selectedRougesMap'
+  [0039] CALL     r7 r4 2   ; nargs=1 nres=3 args=r9..r9
+  [0040] ISNEXT   r10 -> 48
+  [0041] LEN      r12 r6
+  [0042] ADDVN    r12 r12 kn[0]=1
+  [0043] MOV      r13 r10
+  [0044] KSTR     r14 ':'
+  [0045] MOV      r15 r11
+  [0046] CAT      r13 r13 r15
+  [0047] TSETV    r13 r6 r12
+  [0048] ITERN    r10 r3 3   ; nargs=2 nres=2 args=r12..r13
+  [0049] ITERL    r10 -> 41
+  [0050] GGET     r7 'Trace'
+  [0051] TGETS    r7 r7 'AF_traceStageChoice'
+  [0052] TGETS    r9 r0 '_battleCore'
+  [0053] TGETS    r9 r9 '_msId'
+  [0054] MOV      r10 r3
+  [0055] MOV      r11 r1
+  [0056] TGETS    r12 r0 '_battleCore'
+  [0057] TGETS    r12 r12 '_lv'
+  [0058] CALL     r12 r2 1   ; nargs=0 nres=1
+  [0059] GGET     r13 'table'
+  [0060] TGETS    r13 r13 'concat'
+  [0061] MOV      r15 r6
+  [0062] KSTR     r16 '-'
+  [0063] CALL     r13 r0 3   ; nargs=2 nres=-1 args=r15..r16
+  [0064] CALLM    r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0065] ISF      r4
+  [0066] JMP      r6 -> 100
+  [0067] IST      r5
+  [0068] JMP      r6 -> 100
+  [0069] TGETS    r6 r0 '_input'
+  [0070] TGETS    r6 r6 'weapons'
+  [0071] TGETS    r6 r6 'levels'
+  [0072] TGETV    r6 r6 r3
+  [0073] TGETS    r7 r0 '_battleRouge'
+  [0074] TGETS    r7 r7 '_pool'
+  [0075] MOV      r9 r7
+  [0076] TGETS    r7 r7 'getSuperCardId'
+  [0077] MOV      r10 r3
+  [0078] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0079] ISFC     r8 r7
+  [0080] JMP      r8 -> 94
+  [0081] GGET     r8 'D'
+  [0082] TGETS    r8 r8 '_rougeUnlock'
+  [0083] TGETV    r8 r8 r7
+  [0084] ISF      r8
+  [0085] JMP      r9 -> 94
+  [0086] GGET     r8 'D'
+  [0087] TGETS    r8 r8 '_rougeUnlock'
+  [0088] TGETV    r8 r8 r7
+  [0089] ISLE     r8 r6
+  [0090] JMP      r8 -> 93
+  [0091] KPRI     r8 false
+  [0092] JMP      r9 -> 94
+  [0093] KPRI     r8 true
+  [0094] ISF      r8
+  [0095] JMP      r9 -> 100
+  [0096] MOV      r11 r0
+  [0097] TGETS    r9 r0 'doSelectRouge'
+  [0098] MOV      r12 r7
+  [0099] CALL     r9 r1 3   ; nargs=2 nres=0 args=r11..r12
+  [0100] TGETS    r6 r0 '_battleCore'
+  [0101] TGETS    r6 r6 '_lastRougeSelectType'
+  [0102] GGET     r7 'D'
+  [0103] TGETS    r7 r7 'RougeType'
+  [0104] TGETS    r7 r7 'Elite'
+  [0105] ISNEV    r6 r7
+  [0106] JMP      r6 -> 114
+  [0107] TGETS    r6 r0 '_battleRouge'
+  [0108] MOV      r8 r6
+  [0109] TGETS    r6 r6 'randomCardsInPool'
+  [0110] KSHORT   r9 1
+  [0111] KSHORT   r10 1
+  [0112] KPRI     r11 true
+  [0113] CALL     r6 r1 5   ; nargs=4 nres=0 args=r8..r11
+  [0114] MOV      r8 r0
+  [0115] TGETS    r6 r0 'refreshMaxWeapon'
+  [0116] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0117] GGET     r6 'BattlePanel'
+  [0118] ISF      r6
+  [0119] JMP      r7 -> 131
+  [0120] ISF      r2
+  [0121] JMP      r6 -> 131
+  [0122] MOV      r8 r2
+  [0123] TGETS    r6 r2 'playStarAnim'
+  [0124] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0125] MOV      r9 r2
+  [0126] TGETS    r7 r2 'playCloseAnim'
+  [0127] MOV      r10 r6
+  [0128] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0129] ADDVV    r7 r6 r7
+  [0130] RET1     r7 2
+  [0131] KSHORT   r6 0
+  [0132] RET1     r6 2
+
+===== proto #28  384B flags=0x0 params=1 frame=3 bc=43 uv=0 kgc=13 kn=1
+  kgc[0] = '_extraRefreshChoice'
+  kgc[1] = '_msId'
+  kgc[2] = '_missionConfigs'
+  kgc[3] = 'Level'
+  kgc[4] = 'RougeType'
+  kgc[5] = '_lastRougeSelectType'
+  kgc[6] = '_lastRougeSelectCardNum'
+  kgc[7] = 'Elite'
+  kgc[8] = 'Common'
+  kgc[9] = 'MissionType'
+  kgc[10] = 'D'
+  kgc[11] = '_msType'
+  kgc[12] = '_battleCore'
+  kn[0] = 4
+; framesize=3 params=1 uv=0 kgc=13 kn=1 bc=43 children=0
+  [0001] TGETS    r1 r0 '_battleCore'
+  [0002] TGETS    r1 r1 '_msType'
+  [0003] GGET     r2 'D'
+  [0004] TGETS    r2 r2 'MissionType'
+  [0005] TGETS    r2 r2 'Common'
+  [0006] ISEQV    r1 r2
+  [0007] JMP      r1 -> 15
+  [0008] TGETS    r1 r0 '_battleCore'
+  [0009] TGETS    r1 r1 '_msType'
+  [0010] GGET     r2 'D'
+  [0011] TGETS    r2 r2 'MissionType'
+  [0012] TGETS    r2 r2 'Elite'
+  [0013] ISNEV    r1 r2
+  [0014] JMP      r1 -> 41
+  [0015] TGETS    r1 r0 '_battleCore'
+  [0016] TGETS    r1 r1 '_lastRougeSelectCardNum'
+  [0017] ISEQN    r1 kn[0]=4
+  [0018] JMP      r1 -> 41
+  [0019] TGETS    r1 r0 '_battleCore'
+  [0020] TGETS    r1 r1 '_lastRougeSelectType'
+  [0021] GGET     r2 'D'
+  [0022] TGETS    r2 r2 'RougeType'
+  [0023] TGETS    r2 r2 'Level'
+  [0024] ISNEV    r1 r2
+  [0025] JMP      r1 -> 41
+  [0026] GGET     r1 'D'
+  [0027] TGETS    r1 r1 '_missionConfigs'
+  [0028] TGETS    r2 r0 '_battleCore'
+  [0029] TGETS    r2 r2 '_msType'
+  [0030] TGETV    r1 r1 r2
+  [0031] TGETS    r2 r0 '_battleCore'
+  [0032] TGETS    r2 r2 '_msId'
+  [0033] TGETV    r1 r1 r2
+  [0034] TGETS    r1 r1 '_extraRefreshChoice'
+  [0035] ISF      r1
+  [0036] JMP      r2 -> 39
+  [0037] KPRI     r2 true
+  [0038] RET1     r2 2
+  [0039] KPRI     r2 true
+  [0040] RET1     r2 2
+  [0041] KPRI     r1 false
+  [0042] RET1     r1 2
+
+===== proto #29  488B flags=0x0 params=1 frame=10 bc=48 uv=0 kgc=16 kn=0
+  kgc[0] = 'Level_Chip'
+  kgc[1] = 'RougeType'
+  kgc[2] = '_lastRougeSelectType'
+  kgc[3] = '_lastRougeChooseNum'
+  kgc[4] = 'randomCardsInPool'
+  kgc[5] = '_battleRouge'
+  kgc[6] = '_lastRougeSelectCardNum'
+  kgc[7] = 'randomTrue'
+  kgc[8] = 'BattleRandomLib'
+  kgc[9] = '_extraRefreshChoice'
+  kgc[10] = '_msId'
+  kgc[11] = '_msType'
+  kgc[12] = '_battleCore'
+  kgc[13] = '_missionConfigs'
+  kgc[14] = 'D'
+  kgc[15] = 'checkNeedExtraRefresh'
+; framesize=10 params=1 uv=0 kgc=16 kn=0 bc=48 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'checkNeedExtraRefresh'
+  [0003] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 27
+  [0006] GGET     r1 'D'
+  [0007] TGETS    r1 r1 '_missionConfigs'
+  [0008] TGETS    r2 r0 '_battleCore'
+  [0009] TGETS    r2 r2 '_msType'
+  [0010] TGETV    r1 r1 r2
+  [0011] TGETS    r2 r0 '_battleCore'
+  [0012] TGETS    r2 r2 '_msId'
+  [0013] TGETV    r1 r1 r2
+  [0014] TGETS    r1 r1 '_extraRefreshChoice'
+  [0015] ISF      r1
+  [0016] JMP      r2 -> 27
+  [0017] GGET     r2 'BattleRandomLib'
+  [0018] MOV      r4 r2
+  [0019] TGETS    r2 r2 'randomTrue'
+  [0020] MOV      r5 r1
+  [0021] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0022] ISF      r2
+  [0023] JMP      r3 -> 27
+  [0024] TGETS    r2 r0 '_battleCore'
+  [0025] KSHORT   r3 4
+  [0026] TSETS    r3 r2 '_lastRougeSelectCardNum'
+  [0027] TGETS    r1 r0 '_battleRouge'
+  [0028] MOV      r3 r1
+  [0029] TGETS    r1 r1 'randomCardsInPool'
+  [0030] TGETS    r4 r0 '_battleCore'
+  [0031] TGETS    r4 r4 '_lastRougeSelectCardNum'
+  [0032] TGETS    r5 r0 '_battleCore'
+  [0033] TGETS    r5 r5 '_lastRougeChooseNum'
+  [0034] KPRI     r6 false
+  [0035] KPRI     r7 true
+  [0036] TGETS    r8 r0 '_battleCore'
+  [0037] TGETS    r8 r8 '_lastRougeSelectType'
+  [0038] GGET     r9 'D'
+  [0039] TGETS    r9 r9 'RougeType'
+  [0040] TGETS    r9 r9 'Level_Chip'
+  [0041] ISEQV    r8 r9
+  [0042] JMP      r8 -> 45
+  [0043] KPRI     r8 false
+  [0044] JMP      r9 -> 46
+  [0045] KPRI     r8 true
+  [0046] CALL     r1 r1 7   ; nargs=6 nres=0 args=r3..r8
+  [0047] RET0     r0 1
+
+===== proto #30  189B flags=0x0 params=2 frame=6 bc=21 uv=0 kgc=6 kn=0
+  kgc[0] = 'clear'
+  kgc[1] = 'table'
+  kgc[2] = '_rogueChoices'
+  kgc[3] = 'recordRouge'
+  kgc[4] = 'addRouge'
+  kgc[5] = '_battleRouge'
+; framesize=6 params=2 uv=0 kgc=6 kn=0 bc=21 children=0
+  [0001] TGETS    r2 r0 '_battleRouge'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'addRouge'
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] TGETS    r2 r0 '_battleRouge'
+  [0007] MOV      r4 r2
+  [0008] TGETS    r2 r2 'recordRouge'
+  [0009] MOV      r5 r1
+  [0010] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0011] TGETS    r2 r0 '_battleRouge'
+  [0012] TGETS    r2 r2 '_rogueChoices'
+  [0013] ISF      r2
+  [0014] JMP      r3 -> 20
+  [0015] GGET     r2 'table'
+  [0016] TGETS    r2 r2 'clear'
+  [0017] TGETS    r4 r0 '_battleRouge'
+  [0018] TGETS    r4 r4 '_rogueChoices'
+  [0019] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0020] RET0     r0 1
+
+===== proto #31  183B flags=0x0 params=2 frame=12 bc=20 uv=0 kgc=3 kn=0
+  kgc[0] = '_domeWeapon'
+  kgc[1] = 'step'
+  kgc[2] = '_slotWeapons'
+; framesize=12 params=2 uv=0 kgc=3 kn=0 bc=20 children=0
+  [0001] TGETS    r2 r0 '_slotWeapons'
+  [0002] LEN      r2 r2
+  [0003] KSHORT   r3 1
+  [0004] MOV      r4 r2
+  [0005] KSHORT   r5 1
+  [0006] FORI     r3 -> 14
+  [0007] TGETS    r7 r0 '_slotWeapons'
+  [0008] TGETV    r7 r7 r6
+  [0009] MOV      r10 r7
+  [0010] TGETS    r8 r7 'step'
+  [0011] MOV      r11 r1
+  [0012] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0013] FORL     r3 -> 7
+  [0014] TGETS    r3 r0 '_domeWeapon'
+  [0015] MOV      r5 r3
+  [0016] TGETS    r3 r3 'step'
+  [0017] MOV      r6 r1
+  [0018] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0019] RET0     r0 1
+
+===== proto #32  147B flags=0x0 params=2 frame=11 bc=16 uv=0 kgc=2 kn=0
+  kgc[0] = 'step'
+  kgc[1] = '_battleRangers'
+; framesize=11 params=2 uv=0 kgc=2 kn=0 bc=16 children=0
+  [0001] KSHORT   r2 1
+  [0002] TGETS    r3 r0 '_battleRangers'
+  [0003] LEN      r3 r3
+  [0004] KSHORT   r4 1
+  [0005] FORI     r2 -> 15
+  [0006] TGETS    r6 r0 '_battleRangers'
+  [0007] TGETV    r6 r6 r5
+  [0008] ISF      r6
+  [0009] JMP      r7 -> 14
+  [0010] MOV      r9 r6
+  [0011] TGETS    r7 r6 'step'
+  [0012] MOV      r10 r1
+  [0013] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0014] FORL     r2 -> 6
+  [0015] RET0     r0 1
+
+===== proto #33  148B flags=0x0 params=2 frame=12 bc=15 uv=0 kgc=2 kn=0
+  kgc[0] = 'step'
+  kgc[1] = '_battleBullets'
+; framesize=12 params=2 uv=0 kgc=2 kn=0 bc=15 children=0
+  [0001] TGETS    r2 r0 '_battleBullets'
+  [0002] LEN      r2 r2
+  [0003] KSHORT   r3 1
+  [0004] MOV      r4 r2
+  [0005] KSHORT   r5 1
+  [0006] FORI     r3 -> 14
+  [0007] TGETS    r7 r0 '_battleBullets'
+  [0008] TGETV    r7 r7 r6
+  [0009] MOV      r10 r7
+  [0010] TGETS    r8 r7 'step'
+  [0011] MOV      r11 r1
+  [0012] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0013] FORL     r3 -> 7
+  [0014] RET0     r0 1
+
+===== proto #34  74B flags=0x0 params=2 frame=4 bc=7 uv=0 kgc=1 kn=1
+  kgc[0] = '_battleBullets'
+  kn[0] = 1
+; framesize=4 params=2 uv=0 kgc=1 kn=1 bc=7 children=0
+  [0001] TGETS    r2 r0 '_battleBullets'
+  [0002] TGETS    r3 r0 '_battleBullets'
+  [0003] LEN      r3 r3
+  [0004] ADDVN    r3 r3 kn[0]=1
+  [0005] TSETV    r1 r2 r3
+  [0006] RET0     r0 1
+
+===== proto #35  207B flags=0x0 params=2 frame=8 bc=32 uv=0 kgc=0 kn=0
+; framesize=8 params=2 uv=0 kgc=0 kn=0 bc=32 children=0
+  [0001] TGETB    r2 r0 3
+  [0002] TGETB    r3 r1 3
+  [0003] ISNEV    r2 r3
+  [0004] JMP      r4 -> 25
+  [0005] TGETB    r4 r0 2
+  [0006] TGETB    r5 r1 2
+  [0007] ISNEV    r4 r5
+  [0008] JMP      r6 -> 18
+  [0009] TGETB    r6 r0 1
+  [0010] TGETB    r7 r1 1
+  [0011] ISLT     r6 r7
+  [0012] JMP      r6 -> 15
+  [0013] KPRI     r6 false
+  [0014] JMP      r7 -> 16
+  [0015] KPRI     r6 true
+  [0016] RET1     r6 2
+  [0017] JMP      r6 -> 31
+  [0018] ISLT     r5 r4
+  [0019] JMP      r6 -> 22
+  [0020] KPRI     r6 false
+  [0021] JMP      r7 -> 23
+  [0022] KPRI     r6 true
+  [0023] RET1     r6 2
+  [0024] JMP      r4 -> 31
+  [0025] ISLT     r3 r2
+  [0026] JMP      r4 -> 29
+  [0027] KPRI     r4 false
+  [0028] JMP      r5 -> 30
+  [0029] KPRI     r4 true
+  [0030] RET1     r4 2
+  [0031] RET0     r0 1
+
+===== proto #36  497B flags=0x1 params=1 frame=15 bc=60 uv=0 kgc=14 kn=1
+  kgc[0] CHILD #35
+  kgc[1] = 'sort'
+  kgc[2] TABLE 3 entries
+      1 -> None
+      2 -> None
+      3 -> 0
+  kgc[3] = 'Dome'
+  kgc[4] = 'WeaponEnum'
+  kgc[5] = '_domeWeapon'
+  kgc[6] = 'getRecordDps'
+  kgc[7] = 'getRecordDamage'
+  kgc[8] = 'insert'
+  kgc[9] = 'table'
+  kgc[10] = 'getWeaponTotalStar'
+  kgc[11] = '_battleRouge'
+  kgc[12] = '_battleWeapons'
+  kgc[13] = 'pairs'
+  kn[0] = 4503599627370500.0
+; framesize=15 params=1 uv=0 kgc=14 kn=1 bc=60 children=1
+  [0001] TNEW     r1 0
+  [0002] GGET     r2 'pairs'
+  [0003] TGETS    r4 r0 '_battleWeapons'
+  [0004] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0005] ISNEXT   r5 -> 26
+  [0006] TGETS    r7 r0 '_battleRouge'
+  [0007] MOV      r9 r7
+  [0008] TGETS    r7 r7 'getWeaponTotalStar'
+  [0009] MOV      r10 r5
+  [0010] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0011] GGET     r8 'table'
+  [0012] TGETS    r8 r8 'insert'
+  [0013] MOV      r10 r1
+  [0014] TNEW     r11 5
+  [0015] TSETB    r5 r11 1
+  [0016] TSETB    r7 r11 2
+  [0017] MOV      r14 r6
+  [0018] TGETS    r12 r6 'getRecordDamage'
+  [0019] CALL     r12 r2 2   ; nargs=1 nres=1 args=r14..r14
+  [0020] TSETB    r12 r11 3
+  [0021] MOV      r14 r6
+  [0022] TGETS    r12 r6 'getRecordDps'
+  [0023] CALL     r12 r0 2   ; nargs=1 nres=-1 args=r14..r14
+  [0024] TSETM    r12 kn[0]=4503599627370500.0
+  [0025] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0026] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0027] ITERL    r5 -> 6
+  [0028] TGETS    r2 r0 '_domeWeapon'
+  [0029] MOV      r4 r2
+  [0030] TGETS    r2 r2 'getRecordDamage'
+  [0031] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0032] KSHORT   r3 0
+  [0033] ISGE     r3 r2
+  [0034] JMP      r2 -> 53
+  [0035] GGET     r2 'table'
+  [0036] TGETS    r2 r2 'insert'
+  [0037] MOV      r4 r1
+  [0038] TDUP     r5 <table 3 entries> [tab 11]
+  [0039] GGET     r6 'WeaponEnum'
+  [0040] TGETS    r6 r6 'Dome'
+  [0041] TSETB    r6 r5 1
+  [0042] TGETS    r6 r0 '_domeWeapon'
+  [0043] MOV      r8 r6
+  [0044] TGETS    r6 r6 'getRecordDamage'
+  [0045] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0046] TSETB    r6 r5 3
+  [0047] TGETS    r6 r0 '_domeWeapon'
+  [0048] MOV      r8 r6
+  [0049] TGETS    r6 r6 'getRecordDps'
+  [0050] CALL     r6 r0 2   ; nargs=1 nres=-1 args=r8..r8
+  [0051] TSETM    r6 kn[0]=4503599627370500.0
+  [0052] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0053] GGET     r2 'table'
+  [0054] TGETS    r2 r2 'sort'
+  [0055] MOV      r4 r1
+  [0056] FNEW     r5 <child proto #35> [func 13]
+  [0057] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0058] UCLO     r0 -> 59
+  [0059] RET1     r1 2
+
+===== proto #37  135B flags=0x0 params=2 frame=4 bc=24 uv=0 kgc=0 kn=0
+; framesize=4 params=2 uv=0 kgc=0 kn=0 bc=24 children=0
+  [0001] TGETB    r2 r1 2
+  [0002] TGETB    r3 r0 2
+  [0003] ISGE     r3 r2
+  [0004] JMP      r2 -> 8
+  [0005] KPRI     r2 true
+  [0006] RET1     r2 2
+  [0007] JMP      r2 -> 23
+  [0008] TGETB    r2 r1 2
+  [0009] TGETB    r3 r0 2
+  [0010] ISGE     r2 r3
+  [0011] JMP      r2 -> 15
+  [0012] KPRI     r2 false
+  [0013] RET1     r2 2
+  [0014] JMP      r2 -> 23
+  [0015] TGETB    r2 r0 1
+  [0016] TGETB    r3 r1 1
+  [0017] ISLT     r2 r3
+  [0018] JMP      r2 -> 21
+  [0019] KPRI     r2 false
+  [0020] JMP      r3 -> 22
+  [0021] KPRI     r2 true
+  [0022] RET1     r2 2
+  [0023] RET0     r0 1
+
+===== proto #38  219B flags=0x1 params=1 frame=9 bc=25 uv=0 kgc=5 kn=1
+  kgc[0] CHILD #37
+  kgc[1] = 'sort'
+  kgc[2] = 'table'
+  kgc[3] = '_skillDamages'
+  kgc[4] = 'pairs'
+  kn[0] = 1
+; framesize=9 params=1 uv=0 kgc=5 kn=1 bc=25 children=1
+  [0001] TNEW     r1 0
+  [0002] GGET     r2 'pairs'
+  [0003] TGETS    r4 r0 '_skillDamages'
+  [0004] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0005] ISNEXT   r5 -> 12
+  [0006] LEN      r7 r1
+  [0007] ADDVN    r7 r7 kn[0]=1
+  [0008] TNEW     r8 3
+  [0009] TSETB    r5 r8 1
+  [0010] TSETB    r6 r8 2
+  [0011] TSETV    r8 r1 r7
+  [0012] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0013] ITERL    r5 -> 6
+  [0014] GGET     r2 'table'
+  [0015] TGETS    r2 r2 'sort'
+  [0016] MOV      r4 r1
+  [0017] FNEW     r5 <child proto #37> [func 4]
+  [0018] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0019] KSHORT   r2 1
+  [0020] LEN      r3 r1
+  [0021] KSHORT   r4 1
+  [0022] FORI     r2 -> 24
+  [0023] FORL     r2 -> 23
+  [0024] RET0     r0 1
+
+===== proto #39  475B flags=0x0 params=5 frame=16 bc=51 uv=0 kgc=11 kn=2
+  kgc[0] = 'randomDeathDraw'
+  kgc[1] = '_battleRouge'
+  kgc[2] = '_playerSelf'
+  kgc[3] = 'BattleCore'
+  kgc[4] = 'randomOne'
+  kgc[5] = 'BattleRandomLib'
+  kgc[6] = 'Elite'
+  kgc[7] = 'RougeType'
+  kgc[8] = 'D'
+  kgc[9] = 'doSelectRougeTeam'
+  kgc[10] = 'isSelfPlayer'
+  kn[0] = 2
+  kn[1] = 3
+; framesize=16 params=5 uv=0 kgc=11 kn=2 bc=51 children=0
+  [0001] MOV      r7 r0
+  [0002] TGETS    r5 r0 'isSelfPlayer'
+  [0003] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0004] IST      r5
+  [0005] JMP      r5 -> 50
+  [0006] MOV      r7 r0
+  [0007] TGETS    r5 r0 'doSelectRougeTeam'
+  [0008] MOV      r8 r2
+  [0009] MOV      r9 r3
+  [0010] MOV      r10 r4
+  [0011] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0012] GGET     r5 'D'
+  [0013] TGETS    r5 r5 'RougeType'
+  [0014] TGETS    r5 r5 'Elite'
+  [0015] ISNEV    r1 r5
+  [0016] JMP      r5 -> 50
+  [0017] GGET     r5 'BattleRandomLib'
+  [0018] MOV      r7 r5
+  [0019] TGETS    r5 r5 'randomOne'
+  [0020] GGET     r8 'BattleCore'
+  [0021] TGETS    r8 r8 '_playerSelf'
+  [0022] TGETS    r8 r8 '_battleRouge'
+  [0023] MOV      r10 r8
+  [0024] TGETS    r8 r8 'randomDeathDraw'
+  [0025] CALL     r8 r0 2   ; nargs=1 nres=-1 args=r10..r10
+  [0026] CALLM    r5 r2 1   ; nargs=0 nres=1
+  [0027] ISNEN    r5 kn[0]=2
+  [0028] JMP      r6 -> 36
+  [0029] MOV      r8 r0
+  [0030] TGETS    r6 r0 'doSelectRougeTeam'
+  [0031] MOV      r9 r2
+  [0032] MOV      r10 r3
+  [0033] MOV      r11 r4
+  [0034] CALL     r6 r1 5   ; nargs=4 nres=0 args=r8..r11
+  [0035] JMP      r6 -> 50
+  [0036] ISNEN    r5 kn[1]=3
+  [0037] JMP      r6 -> 50
+  [0038] KSHORT   r6 1
+  [0039] KSHORT   r7 4
+  [0040] KSHORT   r8 1
+  [0041] FORI     r6 -> 49
+  [0042] MOV      r12 r0
+  [0043] TGETS    r10 r0 'doSelectRougeTeam'
+  [0044] MOV      r13 r2
+  [0045] MOV      r14 r3
+  [0046] MOV      r15 r4
+  [0047] CALL     r10 r1 5   ; nargs=4 nres=0 args=r12..r15
+  [0048] FORL     r6 -> 42
+  [0049] JMP      r5 -> 50
+  [0050] RET0     r0 1
+
+===== proto #40  815B flags=0x0 params=2 frame=20 bc=95 uv=0 kgc=12 kn=1
+  kgc[0] = 'getWeaponTotalStar'
+  kgc[1] = 'isGodWeapon'
+  kgc[2] = '_pool'
+  kgc[3] = '_battleRouge'
+  kgc[4] = '_belongWeapon'
+  kgc[5] = '_battleRougeCardConfig'
+  kgc[6] = '_skinWeaponConfig'
+  kgc[7] = '_weapon'
+  kgc[8] = '_skinRoleConfig'
+  kgc[9] = 'D'
+  kgc[10] = 'skills'
+  kgc[11] = '_skinDatas'
+  kn[0] = 100
+; framesize=20 params=2 uv=0 kgc=12 kn=1 bc=95 children=0
+  [0001] KSHORT   r2 300
+  [0002] KSHORT   r3 200
+  [0003] KSHORT   r4 100
+  [0004] KSHORT   r5 0
+  [0005] TNEW     r6 0
+  [0006] TNEW     r7 0
+  [0007] KSHORT   r8 1
+  [0008] TGETS    r9 r0 '_skinDatas'
+  [0009] TGETS    r9 r9 'skills'
+  [0010] LEN      r9 r9
+  [0011] KSHORT   r10 1
+  [0012] FORI     r8 -> 43
+  [0013] TGETS    r12 r0 '_skinDatas'
+  [0014] TGETS    r12 r12 'skills'
+  [0015] TGETV    r12 r12 r11
+  [0016] TGETB    r13 r12 1
+  [0017] TGETB    r14 r12 2
+  [0018] GGET     r15 'D'
+  [0019] TGETS    r15 r15 '_skinRoleConfig'
+  [0020] TGETV    r15 r15 r13
+  [0021] ISF      r15
+  [0022] JMP      r16 -> 30
+  [0023] TGETS    r16 r15 '_weapon'
+  [0024] TGETV    r17 r7 r16
+  [0025] IST      r17
+  [0026] JMP      r18 -> 28
+  [0027] KSHORT   r17 0
+  [0028] ADDVV    r17 r17 r14
+  [0029] TSETV    r17 r7 r16
+  [0030] GGET     r16 'D'
+  [0031] TGETS    r16 r16 '_skinWeaponConfig'
+  [0032] TGETV    r16 r16 r13
+  [0033] ISF      r16
+  [0034] JMP      r17 -> 42
+  [0035] TGETS    r17 r16 '_weapon'
+  [0036] TGETV    r18 r7 r17
+  [0037] IST      r18
+  [0038] JMP      r19 -> 40
+  [0039] KSHORT   r18 0
+  [0040] ADDVV    r18 r18 r14
+  [0041] TSETV    r18 r7 r17
+  [0042] FORL     r8 -> 13
+  [0043] KSHORT   r8 1
+  [0044] LEN      r9 r1
+  [0045] KSHORT   r10 1
+  [0046] FORI     r8 -> 94
+  [0047] TGETV    r12 r1 r11
+  [0048] GGET     r13 'D'
+  [0049] TGETS    r13 r13 '_battleRougeCardConfig'
+  [0050] TGETV    r13 r13 r12
+  [0051] TGETS    r14 r13 '_belongWeapon'
+  [0052] TGETS    r15 r0 '_battleRouge'
+  [0053] TGETS    r15 r15 '_pool'
+  [0054] MOV      r17 r15
+  [0055] TGETS    r15 r15 'isGodWeapon'
+  [0056] MOV      r18 r14
+  [0057] CALL     r15 r2 3   ; nargs=2 nres=1 args=r17..r18
+  [0058] ISF      r15
+  [0059] JMP      r16 -> 65
+  [0060] TGETV    r15 r7 r14
+  [0061] ISF      r15
+  [0062] JMP      r16 -> 65
+  [0063] TSETV    r2 r6 r12
+  [0064] JMP      r15 -> 83
+  [0065] TGETV    r15 r7 r14
+  [0066] ISF      r15
+  [0067] JMP      r16 -> 72
+  [0068] TGETV    r15 r7 r14
+  [0069] ADDVV    r15 r3 r15
+  [0070] TSETV    r15 r6 r12
+  [0071] JMP      r15 -> 83
+  [0072] TGETS    r15 r0 '_battleRouge'
+  [0073] TGETS    r15 r15 '_pool'
+  [0074] MOV      r17 r15
+  [0075] TGETS    r15 r15 'isGodWeapon'
+  [0076] MOV      r18 r14
+  [0077] CALL     r15 r2 3   ; nargs=2 nres=1 args=r17..r18
+  [0078] ISF      r15
+  [0079] JMP      r16 -> 82
+  [0080] TSETV    r4 r6 r12
+  [0081] JMP      r15 -> 83
+  [0082] TSETV    r5 r6 r12
+  [0083] TGETV    r15 r6 r12
+  [0084] MULVN    r15 r15 kn[0]=100
+  [0085] TGETS    r16 r0 '_battleRouge'
+  [0086] TGETS    r16 r16 '_pool'
+  [0087] MOV      r18 r16
+  [0088] TGETS    r16 r16 'getWeaponTotalStar'
+  [0089] MOV      r19 r14
+  [0090] CALL     r16 r2 3   ; nargs=2 nres=1 args=r18..r19
+  [0091] ADDVV    r15 r15 r16
+  [0092] TSETV    r15 r6 r12
+  [0093] FORL     r8 -> 47
+  [0094] RET1     r6 2
+
+===== proto #41  81B flags=0x0 params=2 frame=4 bc=11 uv=1 kgc=0 kn=0
+; framesize=4 params=2 uv=1 kgc=0 kn=0 bc=11 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETV    r2 r2 r0
+  [0003] UGET     r3 uv0
+  [0004] TGETV    r3 r3 r1
+  [0005] ISLT     r3 r2
+  [0006] JMP      r2 -> 9
+  [0007] KPRI     r2 false
+  [0008] JMP      r3 -> 10
+  [0009] KPRI     r2 true
+  [0010] RET1     r2 2
+
+===== proto #42  331B flags=0x1 params=4 frame=10 bc=30 uv=0 kgc=9 kn=0
+  kgc[0] = 'doSelectRouge'
+  kgc[1] CHILD #41
+  kgc[2] = 'sort'
+  kgc[3] = 'table'
+  kgc[4] = 'getChoicePriority'
+  kgc[5] = '_rogueChoices'
+  kgc[6] = 'randomCardsInPool'
+  kgc[7] = '_battleRouge'
+  kgc[8] = 'isSelfPlayer'
+; framesize=10 params=4 uv=0 kgc=9 kn=0 bc=30 children=1
+  [0001] MOV      r6 r0
+  [0002] TGETS    r4 r0 'isSelfPlayer'
+  [0003] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0004] IST      r4
+  [0005] JMP      r4 -> 29
+  [0006] TGETS    r4 r0 '_battleRouge'
+  [0007] MOV      r6 r4
+  [0008] TGETS    r4 r4 'randomCardsInPool'
+  [0009] MOV      r7 r1
+  [0010] MOV      r8 r2
+  [0011] MOV      r9 r3
+  [0012] CALL     r4 r1 5   ; nargs=4 nres=0 args=r6..r9
+  [0013] TGETS    r4 r0 '_battleRouge'
+  [0014] TGETS    r4 r4 '_rogueChoices'
+  [0015] MOV      r7 r0
+  [0016] TGETS    r5 r0 'getChoicePriority'
+  [0017] MOV      r8 r4
+  [0018] CALL     r5 r2 3   ; nargs=2 nres=1 args=r7..r8
+  [0019] GGET     r6 'table'
+  [0020] TGETS    r6 r6 'sort'
+  [0021] MOV      r8 r4
+  [0022] FNEW     r9 <child proto #41> [func 7]
+  [0023] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0024] MOV      r8 r0
+  [0025] TGETS    r6 r0 'doSelectRouge'
+  [0026] TGETB    r9 r4 1
+  [0027] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0028] UCLO     r4 -> 29
+  [0029] RET0     r0 1
+
+===== proto #43  1097B flags=0x3 params=0 frame=3 bc=86 uv=0 kgc=82 kn=0
+  kgc[0] CHILD #42
+  kgc[1] = 'doSelectRougeTeam'
+  kgc[2] CHILD #40
+  kgc[3] = 'getChoicePriority'
+  kgc[4] CHILD #39
+  kgc[5] = 'selectRogueByRandom'
+  kgc[6] CHILD #38
+  kgc[7] = 'dumpSkillDamages'
+  kgc[8] CHILD #36
+  kgc[9] = 'getBattleStats'
+  kgc[10] CHILD #34
+  kgc[11] = 'pushBullet'
+  kgc[12] CHILD #33
+  kgc[13] = 'stepBullet'
+  kgc[14] CHILD #32
+  kgc[15] = 'stepRanger'
+  kgc[16] CHILD #31
+  kgc[17] = 'stepWeapon'
+  kgc[18] CHILD #30
+  kgc[19] = 'doSelectRouge'
+  kgc[20] CHILD #29
+  kgc[21] = 'refreshRogue'
+  kgc[22] CHILD #28
+  kgc[23] = 'checkNeedExtraRefresh'
+  kgc[24] CHILD #27
+  kgc[25] = 'selectRogueCard'
+  kgc[26] CHILD #26
+  kgc[27] = 'recordChoice'
+  kgc[28] CHILD #25
+  kgc[29] = 'refreshMaxWeapon'
+  kgc[30] CHILD #24
+  kgc[31] = 'getWeapon'
+  kgc[32] CHILD #23
+  kgc[33] = 'addGemProps'
+  kgc[34] CHILD #22
+  kgc[35] = 'tryAddGemProps'
+  kgc[36] CHILD #21
+  kgc[37] = 'loadSkinSkills'
+  kgc[38] CHILD #20
+  kgc[39] = 'addWeapon'
+  kgc[40] CHILD #19
+  kgc[41] = 'createWeapon'
+  kgc[42] CHILD #18
+  kgc[43] = 'addRanger'
+  kgc[44] CHILD #17
+  kgc[45] = 'initRangers'
+  kgc[46] CHILD #16
+  kgc[47] = 'initWeaponDome'
+  kgc[48] CHILD #15
+  kgc[49] = 'initBattleTurret'
+  kgc[50] CHILD #14
+  kgc[51] = 'step'
+  kgc[52] CHILD #13
+  kgc[53] = 'onPauseBattle'
+  kgc[54] CHILD #12
+  kgc[55] = 'leaveBattle'
+  kgc[56] CHILD #11
+  kgc[57] = 'loadWeapons'
+  kgc[58] CHILD #10
+  kgc[59] = 'loadEquips'
+  kgc[60] CHILD #9
+  kgc[61] = 'addProp'
+  kgc[62] CHILD #8
+  kgc[63] = 'getProp'
+  kgc[64] CHILD #7
+  kgc[65] = 'loadRanger'
+  kgc[66] CHILD #6
+  kgc[67] = 'addEffect'
+  kgc[68] CHILD #5
+  kgc[69] = 'getEffect'
+  kgc[70] CHILD #4
+  kgc[71] = 'loadSkins'
+  kgc[72] CHILD #3
+  kgc[73] = 'loadOutEffects'
+  kgc[74] CHILD #2
+  kgc[75] = 'initBattle'
+  kgc[76] CHILD #1
+  kgc[77] = 'isSelfPlayer'
+  kgc[78] CHILD #0
+  kgc[79] = 'ctor'
+  kgc[80] = 'BattlePlayer'
+  kgc[81] = 'class'
+; framesize=3 params=0 uv=0 kgc=82 kn=0 bc=86 children=40
+  [0001] GGET     r0 'class'
+  [0002] KSTR     r2 'BattlePlayer'
+  [0003] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0004] FNEW     r1 <child proto #0> [func 3]
+  [0005] TSETS    r1 r0 'ctor'
+  [0006] FNEW     r1 <child proto #1> [func 5]
+  [0007] TSETS    r1 r0 'isSelfPlayer'
+  [0008] FNEW     r1 <child proto #2> [func 7]
+  [0009] TSETS    r1 r0 'initBattle'
+  [0010] FNEW     r1 <child proto #3> [func 9]
+  [0011] TSETS    r1 r0 'loadOutEffects'
+  [0012] FNEW     r1 <child proto #4> [func 11]
+  [0013] TSETS    r1 r0 'loadSkins'
+  [0014] FNEW     r1 <child proto #5> [func 13]
+  [0015] TSETS    r1 r0 'getEffect'
+  [0016] FNEW     r1 <child proto #6> [func 15]
+  [0017] TSETS    r1 r0 'addEffect'
+  [0018] FNEW     r1 <child proto #7> [func 17]
+  [0019] TSETS    r1 r0 'loadRanger'
+  [0020] FNEW     r1 <child proto #8> [func 19]
+  [0021] TSETS    r1 r0 'getProp'
+  [0022] FNEW     r1 <child proto #9> [func 21]
+  [0023] TSETS    r1 r0 'addProp'
+  [0024] FNEW     r1 <child proto #10> [func 23]
+  [0025] TSETS    r1 r0 'loadEquips'
+  [0026] FNEW     r1 <child proto #11> [func 25]
+  [0027] TSETS    r1 r0 'loadWeapons'
+  [0028] FNEW     r1 <child proto #12> [func 27]
+  [0029] TSETS    r1 r0 'leaveBattle'
+  [0030] FNEW     r1 <child proto #13> [func 29]
+  [0031] TSETS    r1 r0 'onPauseBattle'
+  [0032] FNEW     r1 <child proto #14> [func 31]
+  [0033] TSETS    r1 r0 'step'
+  [0034] FNEW     r1 <child proto #15> [func 33]
+  [0035] TSETS    r1 r0 'initBattleTurret'
+  [0036] FNEW     r1 <child proto #16> [func 35]
+  [0037] TSETS    r1 r0 'initWeaponDome'
+  [0038] FNEW     r1 <child proto #17> [func 37]
+  [0039] TSETS    r1 r0 'initRangers'
+  [0040] FNEW     r1 <child proto #18> [func 39]
+  [0041] TSETS    r1 r0 'addRanger'
+  [0042] FNEW     r1 <child proto #19> [func 41]
+  [0043] TSETS    r1 r0 'createWeapon'
+  [0044] FNEW     r1 <child proto #20> [func 43]
+  [0045] TSETS    r1 r0 'addWeapon'
+  [0046] FNEW     r1 <child proto #21> [func 45]
+  [0047] TSETS    r1 r0 'loadSkinSkills'
+  [0048] FNEW     r1 <child proto #22> [func 47]
+  [0049] TSETS    r1 r0 'tryAddGemProps'
+  [0050] FNEW     r1 <child proto #23> [func 49]
+  [0051] TSETS    r1 r0 'addGemProps'
+  [0052] FNEW     r1 <child proto #24> [func 51]
+  [0053] TSETS    r1 r0 'getWeapon'
+  [0054] FNEW     r1 <child proto #25> [func 53]
+  [0055] TSETS    r1 r0 'refreshMaxWeapon'
+  [0056] FNEW     r1 <child proto #26> [func 55]
+  [0057] TSETS    r1 r0 'recordChoice'
+  [0058] FNEW     r1 <child proto #27> [func 57]
+  [0059] TSETS    r1 r0 'selectRogueCard'
+  [0060] FNEW     r1 <child proto #28> [func 59]
+  [0061] TSETS    r1 r0 'checkNeedExtraRefresh'
+  [0062] FNEW     r1 <child proto #29> [func 61]
+  [0063] TSETS    r1 r0 'refreshRogue'
+  [0064] FNEW     r1 <child proto #30> [func 63]
+  [0065] TSETS    r1 r0 'doSelectRouge'
+  [0066] FNEW     r1 <child proto #31> [func 65]
+  [0067] TSETS    r1 r0 'stepWeapon'
+  [0068] FNEW     r1 <child proto #32> [func 67]
+  [0069] TSETS    r1 r0 'stepRanger'
+  [0070] FNEW     r1 <child proto #33> [func 69]
+  [0071] TSETS    r1 r0 'stepBullet'
+  [0072] FNEW     r1 <child proto #34> [func 71]
+  [0073] TSETS    r1 r0 'pushBullet'
+  [0074] FNEW     r1 <child proto #36> [func 73]
+  [0075] TSETS    r1 r0 'getBattleStats'
+  [0076] FNEW     r1 <child proto #38> [func 75]
+  [0077] TSETS    r1 r0 'dumpSkillDamages'
+  [0078] FNEW     r1 <child proto #39> [func 77]
+  [0079] TSETS    r1 r0 'selectRogueByRandom'
+  [0080] FNEW     r1 <child proto #40> [func 79]
+  [0081] TSETS    r1 r0 'getChoicePriority'
+  [0082] FNEW     r1 <child proto #42> [func 81]
+  [0083] TSETS    r1 r0 'doSelectRougeTeam'
+  [0084] UCLO     r0 -> 85
+  [0085] RET1     r0 2

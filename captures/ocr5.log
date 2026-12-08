@@ -1,0 +1,267 @@
+75 gear panels, 185 chip panels
+  boot gear (cached)
+  g00 gear (cached)
+  g03 gear (cached)
+  g05 gear (cached)
+  g00 gear (cached)
+  g07 gear (cached)
+  g02 gear (cached)
+  g04 gear (cached)
+  g09 gear (cached)
+  g10 gear (cached)
+  g01 gear (cached)
+  g06 gear (cached)
+  g08 gear (cached)
+  g13 gear (cached)
+  g17 gear (cached)
+  g11 gear (cached)
+  g18 gear (cached)
+  g19 gear (cached)
+  g12 gear (cached)
+  g14 gear (cached)
+  g15 gear (cached)
+  g16 gear (cached)
+  g24 gear (cached)
+  g20 gear (cached)
+  g26 gear (cached)
+  g27 gear (cached)
+  g21 gear (cached)
+  g23 gear (cached)
+  g22 gear (cached)
+  g25 gear (cached)
+  g28 gear (cached)
+  g29 gear (cached)
+  g101 gear (cached)
+  g100 gear (cached)
+  g102 gear (cached)
+  g104 gear (cached)
+  g103 gear (cached)
+  g105 gear (cached)
+  g106 gear (cached)
+  g107 gear (cached)
+  g108 gear (cached)
+  g110 gear (cached)
+  g111 gear (cached)
+  g109 gear (cached)
+  g112 gear (cached)
+  g113 gear (cached)
+  g114 gear (cached)
+  g116 gear (cached)
+  g115 gear (cached)
+  g117 gear (cached)
+  g118 gear (cached)
+  g119 gear (cached)
+  g120 gear (cached)
+  g121 gear (cached)
+  g122 gear (cached)
+  g123 gear (cached)
+  g124 gear (cached)
+  g125 gear (cached)
+  g127 gear (cached)
+  g126 gear (cached)
+  g128 gear (cached)
+  g129 gear (cached)
+  b0 gear (cached)
+  b1 gear (cached)
+  b2 gear (cached)
+  c0 gear (cached)
+  c2 gear (cached)
+  c1 gear (cached)
+  q0 gear (cached)
+  g1 gear (cached)
+  q1 gear (cached)
+  q2 gear (cached)
+  q3 gear (cached)
+  q4 gear (cached)
+  q5 gear (cached)
+  ch0 chip (cached)
+  ch2 chip (cached)
+  ch3 chip (cached)
+  ch7 chip (cached)
+  ch8 chip (cached)
+  ch10 chip (cached)
+  ch9 chip (cached)
+  ch11 chip (cached)
+  ch13 chip (cached)
+  ch14 chip (cached)
+  ch5 chip (cached)
+  ch4 chip (cached)
+  ch16 chip (cached)
+  ch6 chip (cached)
+  cm1 chip (cached)
+  cm2 chip (cached)
+  ch12 chip (cached)
+  cm4 chip (cached)
+  ch15 chip (cached)
+  cm6 chip (cached)
+  cm0 chip (cached)
+  cm3 chip (cached)
+  ch17 chip (cached)
+  cm8 chip (cached)
+  cm12 chip (cached)
+  cm13 chip (cached)
+  cm5 chip (cached)
+  cm14 chip (cached)
+  cm7 chip (cached)
+  cm11 chip (cached)
+  cm10 chip (cached)
+  cm9 chip (cached)
+  cp0 chip (cached)
+  cm16 chip (cached)
+  cp3 chip (cached)
+  cp5 chip (cached)
+  cm17 chip (cached)
+  cm15 chip (cached)
+  cp1 chip (cached)
+  cp2 chip (cached)
+  cp4 chip (cached)
+  cp6 chip (cached)
+  cp9 chip (cached)
+  cp8 chip (cached)
+  cp10 chip (cached)
+  cp11 chip (cached)
+  cp7 chip (cached)
+  cp12 chip (cached)
+  cp13 chip (cached)
+  cp14 chip (cached)
+  cp15 chip (cached)
+  cp16 chip (cached)
+  cp17 chip (cached)
+  cp21 chip (cached)
+  cp22 chip (cached)
+  cp24 chip (cached)
+  cp25 chip (cached)
+  cp18 chip (cached)
+  cp19 chip (cached)
+  cp20 chip (cached)
+  cp26 chip (cached)
+  cp27 chip (cached)
+  cp23 chip (cached)
+  cp32 chip (cached)
+  cp33 chip (cached)
+  cp34 chip (cached)
+  cp28 chip (cached)
+  cp29 chip (cached)
+  cp30 chip (cached)
+  cp35 chip (cached)
+  cp31 chip (cached)
+  cp36 chip (cached)
+  cp37 chip (cached)
+  cp38 chip (cached)
+  cp39 chip (cached)
+  cp40 chip (cached)
+  cp41 chip (cached)
+  cp43 chip (cached)
+  cp44 chip (cached)
+  cp42 chip (cached)
+  cp45 chip (cached)
+  cp46 chip (cached)
+  cp47 chip (cached)
+  cp48 chip (cached)
+  cp53 chip (cached)
+  cp49 chip (cached)
+  cp51 chip (cached)
+  cp50 chip (cached)
+  cp54 chip (cached)
+  cp52 chip (cached)
+  cp55 chip (cached)
+  cp56 chip (cached)
+  cp57 chip (cached)
+  cp58 chip (cached)
+  cp59 chip (cached)
+  cp62 chip (cached)
+  cp61 chip (cached)
+  cp60 chip (cached)
+  cp63 chip (cached)
+  cp64 chip (cached)
+  cp65 chip (cached)
+  cp69 chip (cached)
+  cp70 chip (cached)
+  cp72 chip (cached)
+  cp73 chip (cached)
+  cp68 chip (cached)
+  cp75 chip (cached)
+  cp74 chip (cached)
+  cp66 chip (cached)
+  cp78 chip (cached)
+  cp77 chip (cached)
+  cp80 chip (cached)
+  cp79 chip (cached)
+  cp81 chip (cached)
+  cp84 chip (cached)
+  cp83 chip (cached)
+  cp67 chip (cached)
+  cp71 chip (cached)
+  cp76 chip (cached)
+  cp82 chip (cached)
+  cp86 chip (cached)
+  cp85 chip (cached)
+  cp87 chip (cached)
+  cp88 chip (cached)
+  cp89 chip (cached)
+  cp90 chip (cached)
+  cp92 chip (cached)
+  cp91 chip (cached)
+  cp94 chip (cached)
+  cp93 chip (cached)
+  cp95 chip (cached)
+  u4 chip
+  u0 chip
+  u1 chip
+  u3 chip
+  u5 chip
+  u2 chip
+  u6 chip
+  u7 chip
+  u10 chip
+  u9 chip
+  u8 chip
+  u11 chip
+  u12 chip
+  u13 chip
+  u16 chip
+  u14 chip
+  u15 chip
+  u17 chip
+  u18 chip
+  u19 chip
+  u20 chip
+  u22 chip
+  u21 chip
+  u24 chip
+  u23 chip
+  u26 chip
+  u25 chip
+  u27 chip
+  u28 chip
+  u29 chip
+  u30 chip
+  u32 chip
+  u33 chip
+  u31 chip
+  u34 chip
+  u35 chip
+  u36 chip
+  u39 chip
+  u37 chip
+  u40 chip
+  u38 chip
+  u41 chip
+  u43 chip
+  u44 chip
+  u45 chip
+  u42 chip
+  u46 chip
+  u48 chip
+  u47 chip
+  u49 chip
+  u50 chip
+  u51 chip
+  u52 chip
+  u53 chip
+
+gear rows 75  chip rows 185
+  gear with slot+level+atk: 58
+  gear with Extra Stats:    5
+  chips with slot+quality+effect: 95
+  distinct chip effects: 54

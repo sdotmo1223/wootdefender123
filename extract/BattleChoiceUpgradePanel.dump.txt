@@ -1,0 +1,1643 @@
+== BattleChoiceUpgradePanel.lua flags=0x8 protos=33
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/common/BattleChoiceUpgradePanel.lua
+
+===== proto #0  1004B flags=0x0 params=1 frame=11 bc=90 uv=8 kgc=32 kn=1
+  kgc[0] = '_goCountdown'
+  kgc[1] = 'prefabVarPeer'
+  kgc[2] = 'getLeftAdRefreshNum'
+  kgc[3] = '_battleRouge'
+  kgc[4] = '_playerSelf'
+  kgc[5] = 'setShowBtn'
+  kgc[6] = '_goRemoveAd'
+  kgc[7] = '_removeAdWidget'
+  kgc[8] = 'STR_REFRESH'
+  kgc[9] = 'STR'
+  kgc[10] = '_goAdButtonWidget'
+  kgc[11] = 'AdButtonWidget'
+  kgc[12] = '_adButtonWidget'
+  kgc[13] = 'Refresh_Rogue'
+  kgc[14] = 'ArkRebuild_Refresh'
+  kgc[15] = 'AdType'
+  kgc[16] = 'ArkRebuild'
+  kgc[17] = 'MissionType'
+  kgc[18] = '_msType'
+  kgc[19] = '_refreshAdType'
+  kgc[20] = 'attachWidget'
+  kgc[21] = 'gameObject'
+  kgc[22] = 'GetChild'
+  kgc[23] = '_tfChoices'
+  kgc[24] = '_choiceWidgets'
+  kgc[25] = '_isSelectingSkill'
+  kgc[26] = 'BattleCore'
+  kgc[27] = 'ui_Open_Gift_1'
+  kgc[28] = '_openSound'
+  kgc[29] = '_ignoreTracePanel'
+  kgc[30] = 'Awake'
+  kgc[31] = 'super'
+  kn[0] = 1
+; framesize=11 params=1 uv=8 kgc=32 kn=1 bc=90 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] KPRI     r1 true
+  [0007] TSETS    r1 r0 '_ignoreTracePanel'
+  [0008] KSTR     r1 'ui_Open_Gift_1'
+  [0009] TSETS    r1 r0 '_openSound'
+  [0010] GGET     r1 'BattleCore'
+  [0011] KPRI     r2 true
+  [0012] TSETS    r2 r1 '_isSelectingSkill'
+  [0013] TNEW     r1 0
+  [0014] TSETS    r1 r0 '_choiceWidgets'
+  [0015] KSHORT   r1 1
+  [0016] UGET     r2 uv1
+  [0017] KSHORT   r3 1
+  [0018] FORI     r1 -> 34
+  [0019] TGETS    r5 r0 '_tfChoices'
+  [0020] MOV      r7 r5
+  [0021] TGETS    r5 r5 'GetChild'
+  [0022] SUBVN    r8 r4 kn[0]=1
+  [0023] CALL     r5 r2 3   ; nargs=2 nres=1 args=r7..r8
+  [0024] TGETS    r5 r5 'gameObject'
+  [0025] UGET     r6 uv2
+  [0026] TGETS    r6 r6 'attachWidget'
+  [0027] UGET     r8 uv3
+  [0028] MOV      r9 r0
+  [0029] MOV      r10 r5
+  [0030] CALL     r6 r2 4   ; nargs=3 nres=1 args=r8..r10
+  [0031] TGETS    r7 r0 '_choiceWidgets'
+  [0032] TSETV    r6 r7 r4
+  [0033] FORL     r1 -> 19
+  [0034] GGET     r1 'BattleCore'
+  [0035] TGETS    r1 r1 '_msType'
+  [0036] UGET     r2 uv4
+  [0037] TGETS    r2 r2 'MissionType'
+  [0038] TGETS    r2 r2 'ArkRebuild'
+  [0039] ISNEV    r1 r2
+  [0040] JMP      r1 -> 46
+  [0041] UGET     r1 uv4
+  [0042] TGETS    r1 r1 'AdType'
+  [0043] TGETS    r1 r1 'ArkRebuild_Refresh'
+  [0044] IST      r1
+  [0045] JMP      r2 -> 49
+  [0046] UGET     r1 uv4
+  [0047] TGETS    r1 r1 'AdType'
+  [0048] TGETS    r1 r1 'Refresh_Rogue'
+  [0049] TSETS    r1 r0 '_refreshAdType'
+  [0050] UGET     r1 uv2
+  [0051] TGETS    r1 r1 'attachWidget'
+  [0052] UGET     r3 uv5
+  [0053] KSTR     r5 'AdButtonWidget'
+  [0054] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0055] MOV      r4 r0
+  [0056] TGETS    r5 r0 '_goAdButtonWidget'
+  [0057] TGETS    r6 r0 '_refreshAdType'
+  [0058] GGET     r7 'STR'
+  [0059] TGETS    r7 r7 'STR_REFRESH'
+  [0060] CALL     r1 r2 6   ; nargs=5 nres=1 args=r3..r7
+  [0061] TSETS    r1 r0 '_adButtonWidget'
+  [0062] UGET     r1 uv2
+  [0063] TGETS    r1 r1 'attachWidget'
+  [0064] UGET     r3 uv6
+  [0065] MOV      r4 r0
+  [0066] TGETS    r5 r0 '_goRemoveAd'
+  [0067] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0068] TSETS    r1 r0 '_removeAdWidget'
+  [0069] TGETS    r1 r0 '_removeAdWidget'
+  [0070] MOV      r3 r1
+  [0071] TGETS    r1 r1 'setShowBtn'
+  [0072] GGET     r4 'BattleCore'
+  [0073] TGETS    r4 r4 '_playerSelf'
+  [0074] TGETS    r4 r4 '_battleRouge'
+  [0075] MOV      r6 r4
+  [0076] TGETS    r4 r4 'getLeftAdRefreshNum'
+  [0077] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0078] KSHORT   r5 0
+  [0079] ISLT     r5 r4
+  [0080] JMP      r4 -> 83
+  [0081] KPRI     r4 false
+  [0082] JMP      r5 -> 84
+  [0083] KPRI     r4 true
+  [0084] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0085] UGET     r1 uv7
+  [0086] TGETS    r1 r1 'prefabVarPeer'
+  [0087] TGETS    r3 r0 '_goCountdown'
+  [0088] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0089] RET0     r0 1
+
+===== proto #1  69B flags=0x0 params=0 frame=4 bc=7 uv=0 kgc=2 kn=0
+  kgc[0] = 'stepWaitingRouge'
+  kgc[1] = 'BattleCore'
+; framesize=4 params=0 uv=0 kgc=2 kn=0 bc=7 children=0
+  [0001] GGET     r0 'BattleCore'
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'stepWaitingRouge'
+  [0004] KSHORT   r3 0
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] RET0     r0 1
+
+===== proto #2  230B flags=0x1 params=1 frame=5 bc=23 uv=2 kgc=9 kn=0
+  kgc[0] = 'OnDestroy'
+  kgc[1] = 'super'
+  kgc[2] = '_isSelectingSkill'
+  kgc[3] = 'BattleCore'
+  kgc[4] = '_autoChooseTimer'
+  kgc[5] = 'stopTimer'
+  kgc[6] = 'SetUpdate'
+  kgc[7] CHILD #1
+  kgc[8] = 'delayFunc'
+; framesize=5 params=1 uv=2 kgc=9 kn=0 bc=23 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'delayFunc'
+  [0003] KSHORT   r3 0
+  [0004] FNEW     r4 <child proto #1> [func 1]
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'SetUpdate'
+  [0008] KPRI     r4 true
+  [0009] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0010] UGET     r1 uv0
+  [0011] TGETS    r1 r1 'stopTimer'
+  [0012] TGETS    r3 r0 '_autoChooseTimer'
+  [0013] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0014] GGET     r1 'BattleCore'
+  [0015] KPRI     r2 false
+  [0016] TSETS    r2 r1 '_isSelectingSkill'
+  [0017] UGET     r1 uv1
+  [0018] TGETS    r1 r1 'super'
+  [0019] TGETS    r1 r1 'OnDestroy'
+  [0020] MOV      r3 r0
+  [0021] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0022] RET0     r0 1
+
+===== proto #3  1701B flags=0x0 params=4 frame=12 bc=187 uv=1 kgc=54 kn=3
+  kgc[0] = 'Custom'
+  kgc[1] = 'GuideTriggerType'
+  kgc[2] = 'guide.trigger'
+  kgc[3] = 'emit'
+  kgc[4] = 'SimpleEvent'
+  kgc[5] = 'BattleChoice'
+  kgc[6] = 'GuideGroupId'
+  kgc[7] = '_msId'
+  kgc[8] = 'dealRefreshRogue'
+  kgc[9] = 'checkNeedExtraRefresh'
+  kgc[10] = '_goRefreshTip'
+  kgc[11] = '_goCloseTip'
+  kgc[12] = '_goButtonArea'
+  kgc[13] = 'isGroupFinished'
+  kgc[14] = '_playerGuide'
+  kgc[15] = 'P'
+  kgc[16] = 'updateGetBtnText'
+  kgc[17] = 'gameObject'
+  kgc[18] = '_btnGet'
+  kgc[19] = 'refreshAdNum'
+  kgc[20] = 'SetActive'
+  kgc[21] = '_goAdButtonWidget'
+  kgc[22] = 'getLeftAdRefreshNum'
+  kgc[23] = 'interactable'
+  kgc[24] = '_btnMask'
+  kgc[25] = '_chooseCardIdx'
+  kgc[26] = '_rogueChoices'
+  kgc[27] = '_battleRouge'
+  kgc[28] = '_playerSelf'
+  kgc[29] = 'clone'
+  kgc[30] = '_rougeIds'
+  kgc[31] = '_rogueCardsNum'
+  kgc[32] = '_selectNum'
+  kgc[33] = '_cardNum'
+  kgc[34] = '_selectCardIdxs'
+  kgc[35] = 'ROGUE_UPGRADE_TITLE'
+  kgc[36] = 'ROGUE_ELITE_MS_TITLE'
+  kgc[37] = 'Level'
+  kgc[38] = 'ROGUE_CHALLENGE_TITLE'
+  kgc[39] = '_lv'
+  kgc[40] = 'FourSelect2'
+  kgc[41] = 'ROGUE_CHIP_TITLE'
+  kgc[42] = 'Level_Chip'
+  kgc[43] = 'RougeType'
+  kgc[44] = '_lastRougeSelectType'
+  kgc[45] = 'ROGUE_ARK_TITLE'
+  kgc[46] = 'SID'
+  kgc[47] = 'SetLocalize'
+  kgc[48] = '_tmpTitle'
+  kgc[49] = 'ArkRebuild'
+  kgc[50] = 'MissionType'
+  kgc[51] = '_msType'
+  kgc[52] = 'BattleCore'
+  kgc[53] = '_index'
+  kn[0] = 2
+  kn[1] = 1
+  kn[2] = 10002
+; framesize=12 params=4 uv=1 kgc=54 kn=3 bc=187 children=0
+  [0001] TSETS    r3 r0 '_index'
+  [0002] GGET     r4 'BattleCore'
+  [0003] TGETS    r4 r4 '_msType'
+  [0004] UGET     r5 uv0
+  [0005] TGETS    r5 r5 'MissionType'
+  [0006] TGETS    r5 r5 'ArkRebuild'
+  [0007] ISNEV    r4 r5
+  [0008] JMP      r4 -> 16
+  [0009] TGETS    r4 r0 '_tmpTitle'
+  [0010] MOV      r6 r4
+  [0011] TGETS    r4 r4 'SetLocalize'
+  [0012] GGET     r7 'SID'
+  [0013] TGETS    r7 r7 'ROGUE_ARK_TITLE'
+  [0014] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0015] JMP      r4 -> 74
+  [0016] GGET     r4 'BattleCore'
+  [0017] TGETS    r4 r4 '_lastRougeSelectType'
+  [0018] UGET     r5 uv0
+  [0019] TGETS    r5 r5 'RougeType'
+  [0020] TGETS    r5 r5 'Level_Chip'
+  [0021] ISNEV    r4 r5
+  [0022] JMP      r4 -> 30
+  [0023] TGETS    r4 r0 '_tmpTitle'
+  [0024] MOV      r6 r4
+  [0025] TGETS    r4 r4 'SetLocalize'
+  [0026] GGET     r7 'SID'
+  [0027] TGETS    r7 r7 'ROGUE_CHIP_TITLE'
+  [0028] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0029] JMP      r4 -> 74
+  [0030] GGET     r4 'BattleCore'
+  [0031] TGETS    r4 r4 '_lastRougeSelectType'
+  [0032] UGET     r5 uv0
+  [0033] TGETS    r5 r5 'RougeType'
+  [0034] TGETS    r5 r5 'FourSelect2'
+  [0035] ISNEV    r4 r5
+  [0036] JMP      r4 -> 49
+  [0037] GGET     r4 'BattleCore'
+  [0038] TGETS    r4 r4 '_lv'
+  [0039] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0040] ISNEN    r4 kn[0]=2
+  [0041] JMP      r4 -> 49
+  [0042] TGETS    r4 r0 '_tmpTitle'
+  [0043] MOV      r6 r4
+  [0044] TGETS    r4 r4 'SetLocalize'
+  [0045] GGET     r7 'SID'
+  [0046] TGETS    r7 r7 'ROGUE_CHALLENGE_TITLE'
+  [0047] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0048] JMP      r4 -> 74
+  [0049] GGET     r4 'BattleCore'
+  [0050] TGETS    r4 r4 '_lastRougeSelectType'
+  [0051] UGET     r5 uv0
+  [0052] TGETS    r5 r5 'RougeType'
+  [0053] TGETS    r5 r5 'Level'
+  [0054] ISNEV    r4 r5
+  [0055] JMP      r4 -> 68
+  [0056] GGET     r4 'BattleCore'
+  [0057] TGETS    r4 r4 '_lv'
+  [0058] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0059] ISNEN    r4 kn[1]=1
+  [0060] JMP      r4 -> 68
+  [0061] TGETS    r4 r0 '_tmpTitle'
+  [0062] MOV      r6 r4
+  [0063] TGETS    r4 r4 'SetLocalize'
+  [0064] GGET     r7 'SID'
+  [0065] TGETS    r7 r7 'ROGUE_ELITE_MS_TITLE'
+  [0066] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0067] JMP      r4 -> 74
+  [0068] TGETS    r4 r0 '_tmpTitle'
+  [0069] MOV      r6 r4
+  [0070] TGETS    r4 r4 'SetLocalize'
+  [0071] GGET     r7 'SID'
+  [0072] TGETS    r7 r7 'ROGUE_UPGRADE_TITLE'
+  [0073] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0074] TNEW     r4 0
+  [0075] TSETS    r4 r0 '_selectCardIdxs'
+  [0076] IST      r1
+  [0077] JMP      r4 -> 79
+  [0078] KSHORT   r1 3
+  [0079] TSETS    r1 r0 '_cardNum'
+  [0080] ISTC     r4 r2
+  [0081] JMP      r4 -> 83
+  [0082] KSHORT   r4 1
+  [0083] TSETS    r4 r0 '_selectNum'
+  [0084] TSETS    r1 r0 '_rogueCardsNum'
+  [0085] GGET     r4 'clone'
+  [0086] GGET     r6 'BattleCore'
+  [0087] TGETS    r6 r6 '_playerSelf'
+  [0088] TGETS    r6 r6 '_battleRouge'
+  [0089] TGETS    r6 r6 '_rogueChoices'
+  [0090] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0091] TSETS    r4 r0 '_rougeIds'
+  [0092] KSHORT   r4 0
+  [0093] TSETS    r4 r0 '_chooseCardIdx'
+  [0094] TGETS    r4 r0 '_btnMask'
+  [0095] KPRI     r5 false
+  [0096] TSETS    r5 r4 'interactable'
+  [0097] GGET     r4 'BattleCore'
+  [0098] TGETS    r4 r4 '_playerSelf'
+  [0099] TGETS    r4 r4 '_battleRouge'
+  [0100] MOV      r6 r4
+  [0101] TGETS    r4 r4 'getLeftAdRefreshNum'
+  [0102] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0103] KSHORT   r5 0
+  [0104] ISLT     r5 r4
+  [0105] JMP      r4 -> 108
+  [0106] KPRI     r4 false
+  [0107] JMP      r5 -> 109
+  [0108] KPRI     r4 true
+  [0109] TGETS    r5 r0 '_goAdButtonWidget'
+  [0110] MOV      r7 r5
+  [0111] TGETS    r5 r5 'SetActive'
+  [0112] MOV      r8 r4
+  [0113] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0114] MOV      r7 r0
+  [0115] TGETS    r5 r0 'refreshAdNum'
+  [0116] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0117] TGETS    r5 r0 '_btnGet'
+  [0118] TGETS    r5 r5 'gameObject'
+  [0119] MOV      r7 r5
+  [0120] TGETS    r5 r5 'SetActive'
+  [0121] KPRI     r8 false
+  [0122] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0123] MOV      r7 r0
+  [0124] TGETS    r5 r0 'updateGetBtnText'
+  [0125] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0126] GGET     r5 'P'
+  [0127] TGETS    r5 r5 '_playerGuide'
+  [0128] MOV      r7 r5
+  [0129] TGETS    r5 r5 'isGroupFinished'
+  [0130] KSHORT   r8 1
+  [0131] CALL     r5 r2 3   ; nargs=2 nres=1 args=r7..r8
+  [0132] TGETS    r6 r0 '_goButtonArea'
+  [0133] MOV      r8 r6
+  [0134] TGETS    r6 r6 'SetActive'
+  [0135] MOV      r9 r5
+  [0136] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0137] TGETS    r6 r0 '_goCloseTip'
+  [0138] MOV      r8 r6
+  [0139] TGETS    r6 r6 'SetActive'
+  [0140] NOT      r9 r5
+  [0141] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0142] TGETS    r6 r0 '_goRefreshTip'
+  [0143] MOV      r8 r6
+  [0144] TGETS    r6 r6 'SetActive'
+  [0145] GGET     r9 'BattleCore'
+  [0146] TGETS    r9 r9 '_playerSelf'
+  [0147] MOV      r11 r9
+  [0148] TGETS    r9 r9 'checkNeedExtraRefresh'
+  [0149] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0150] ISF      r9
+  [0151] JMP      r10 -> 153
+  [0152] MOV      r9 r4
+  [0153] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0154] MOV      r8 r0
+  [0155] TGETS    r6 r0 'dealRefreshRogue'
+  [0156] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0157] GGET     r6 'BattleCore'
+  [0158] TGETS    r6 r6 '_msId'
+  [0159] ISNEN    r6 kn[2]=10002
+  [0160] JMP      r6 -> 186
+  [0161] GGET     r6 'P'
+  [0162] TGETS    r6 r6 '_playerGuide'
+  [0163] MOV      r8 r6
+  [0164] TGETS    r6 r6 'isGroupFinished'
+  [0165] UGET     r9 uv0
+  [0166] TGETS    r9 r9 'GuideGroupId'
+  [0167] TGETS    r9 r9 'BattleChoice'
+  [0168] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0169] IST      r6
+  [0170] JMP      r6 -> 186
+  [0171] TGETS    r6 r0 '_goButtonArea'
+  [0172] MOV      r8 r6
+  [0173] TGETS    r6 r6 'SetActive'
+  [0174] KPRI     r9 false
+  [0175] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0176] GGET     r6 'SimpleEvent'
+  [0177] TGETS    r6 r6 'emit'
+  [0178] KSTR     r8 'guide.trigger'
+  [0179] UGET     r9 uv0
+  [0180] TGETS    r9 r9 'GuideTriggerType'
+  [0181] TGETS    r9 r9 'Custom'
+  [0182] UGET     r10 uv0
+  [0183] TGETS    r10 r10 'GuideGroupId'
+  [0184] TGETS    r10 r10 'BattleChoice'
+  [0185] CALL     r6 r1 4   ; nargs=3 nres=0 args=r8..r10
+  [0186] RET0     r0 1
+
+===== proto #4  69B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'startAutoChooseCountdown'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'startAutoChooseCountdown'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #5  181B flags=0x1 params=1 frame=6 bc=17 uv=2 kgc=6 kn=0
+  kgc[0] = 'startAutoChooseCountdown'
+  kgc[1] CHILD #4
+  kgc[2] = '_goCountdown'
+  kgc[3] = 'loadBattleAutoSelect'
+  kgc[4] = 'onEnter'
+  kgc[5] = 'super'
+; framesize=6 params=1 uv=2 kgc=6 kn=0 bc=17 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onEnter'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 'loadBattleAutoSelect'
+  [0008] TGETS    r3 r0 '_goCountdown'
+  [0009] MOV      r4 r0
+  [0010] FNEW     r5 <child proto #4> [func 4]
+  [0011] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0012] MOV      r3 r0
+  [0013] TGETS    r1 r0 'startAutoChooseCountdown'
+  [0014] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0015] UCLO     r0 -> 16
+  [0016] RET0     r0 1
+
+===== proto #6  72B flags=0x0 params=0 frame=4 bc=7 uv=2 kgc=1 kn=0
+  kgc[0] = 'dealClickRogueCard'
+; framesize=4 params=0 uv=2 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'dealClickRogueCard'
+  [0004] UGET     r3 uv1
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] RET0     r0 1
+
+===== proto #7  235B flags=0x0 params=0 frame=3 bc=21 uv=2 kgc=8 kn=0
+  kgc[0] = 'AD_NUM_MAX'
+  kgc[1] = 'ResultCode'
+  kgc[2] = 'showResultCode'
+  kgc[3] = 'dealClickRefreshAd'
+  kgc[4] = 'getLeftAdRefreshNum'
+  kgc[5] = '_battleRouge'
+  kgc[6] = '_playerSelf'
+  kgc[7] = 'BattleCore'
+; framesize=3 params=0 uv=2 kgc=8 kn=0 bc=21 children=0
+  [0001] GGET     r0 'BattleCore'
+  [0002] TGETS    r0 r0 '_playerSelf'
+  [0003] TGETS    r0 r0 '_battleRouge'
+  [0004] MOV      r2 r0
+  [0005] TGETS    r0 r0 'getLeftAdRefreshNum'
+  [0006] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0007] KSHORT   r1 0
+  [0008] ISGE     r1 r0
+  [0009] JMP      r0 -> 15
+  [0010] UGET     r0 uv0
+  [0011] MOV      r2 r0
+  [0012] TGETS    r0 r0 'dealClickRefreshAd'
+  [0013] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0014] JMP      r0 -> 20
+  [0015] UGET     r0 uv1
+  [0016] TGETS    r0 r0 'showResultCode'
+  [0017] GGET     r2 'ResultCode'
+  [0018] TGETS    r2 r2 'AD_NUM_MAX'
+  [0019] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0020] RET0     r0 1
+
+===== proto #8  217B flags=0x0 params=0 frame=5 bc=19 uv=2 kgc=7 kn=0
+  kgc[0] = 'stopAutoChoose'
+  kgc[1] = 'BattleCardsBrowsePanel'
+  kgc[2] = 'PrefabDefine'
+  kgc[3] = 'openPanel'
+  kgc[4] = 'pauseBattle'
+  kgc[5] = '_battleCore'
+  kgc[6] = 'BattleView'
+; framesize=5 params=0 uv=2 kgc=7 kn=0 bc=19 children=0
+  [0001] GGET     r0 'BattleView'
+  [0002] TGETS    r0 r0 '_battleCore'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'pauseBattle'
+  [0005] KPRI     r3 true
+  [0006] KPRI     r4 true
+  [0007] CALL     r0 r1 4   ; nargs=3 nres=0 args=r2..r4
+  [0008] UGET     r0 uv0
+  [0009] TGETS    r0 r0 'openPanel'
+  [0010] GGET     r2 'PrefabDefine'
+  [0011] TGETS    r2 r2 'BattleCardsBrowsePanel'
+  [0012] KPRI     r3 true
+  [0013] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0014] UGET     r0 uv1
+  [0015] MOV      r2 r0
+  [0016] TGETS    r0 r0 'stopAutoChoose'
+  [0017] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0018] RET0     r0 1
+
+===== proto #9  60B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'dealGetBtnLogic'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'dealGetBtnLogic'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #10  17B flags=0x0 params=0 frame=1 bc=2 uv=0 kgc=0 kn=0
+; framesize=1 params=0 uv=0 kgc=0 kn=0 bc=2 children=0
+  [0001] RET0     r0 1
+
+===== proto #11  361B flags=0x1 params=1 frame=12 bc=37 uv=2 kgc=13 kn=0
+  kgc[0] CHILD #10
+  kgc[1] = '_btnMask'
+  kgc[2] = 'setClickWithoutAction'
+  kgc[3] CHILD #9
+  kgc[4] = '_btnGet'
+  kgc[5] CHILD #8
+  kgc[6] = '_btnRogueInfo'
+  kgc[7] CHILD #7
+  kgc[8] = '_adButtonWidget'
+  kgc[9] CHILD #6
+  kgc[10] = '_btnClick'
+  kgc[11] = 'setClick'
+  kgc[12] = '_choiceWidgets'
+; framesize=12 params=1 uv=2 kgc=13 kn=0 bc=37 children=5
+  [0001] TGETS    r1 r0 '_choiceWidgets'
+  [0002] KSHORT   r2 1
+  [0003] LEN      r3 r1
+  [0004] KSHORT   r4 1
+  [0005] FORI     r2 -> 14
+  [0006] TGETV    r6 r1 r5
+  [0007] MOV      r9 r0
+  [0008] TGETS    r7 r0 'setClick'
+  [0009] TGETS    r10 r6 '_btnClick'
+  [0010] FNEW     r11 <child proto #6> [func 3]
+  [0011] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0012] UCLO     r5 -> 13
+  [0013] FORL     r2 -> 6
+  [0014] MOV      r4 r0
+  [0015] TGETS    r2 r0 'setClick'
+  [0016] TGETS    r5 r0 '_adButtonWidget'
+  [0017] TGETS    r5 r5 '_btnClick'
+  [0018] FNEW     r6 <child proto #7> [func 5]
+  [0019] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0020] MOV      r4 r0
+  [0021] TGETS    r2 r0 'setClick'
+  [0022] TGETS    r5 r0 '_btnRogueInfo'
+  [0023] FNEW     r6 <child proto #8> [func 7]
+  [0024] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0025] MOV      r4 r0
+  [0026] TGETS    r2 r0 'setClick'
+  [0027] TGETS    r5 r0 '_btnGet'
+  [0028] FNEW     r6 <child proto #9> [func 9]
+  [0029] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0030] MOV      r4 r0
+  [0031] TGETS    r2 r0 'setClickWithoutAction'
+  [0032] TGETS    r5 r0 '_btnMask'
+  [0033] FNEW     r6 <child proto #10> [func 12]
+  [0034] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0035] UCLO     r0 -> 36
+  [0036] RET0     r0 1
+
+===== proto #12  145B flags=0x0 params=1 frame=4 bc=14 uv=1 kgc=3 kn=0
+  kgc[0] = 'startAutoChooseCountdown'
+  kgc[1] = 'dealWatchAd'
+  kgc[2] = '_refreshAdType'
+; framesize=4 params=1 uv=1 kgc=3 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_refreshAdType'
+  [0003] ISNEV    r0 r1
+  [0004] JMP      r1 -> 13
+  [0005] UGET     r1 uv0
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'dealWatchAd'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] UGET     r1 uv0
+  [0010] MOV      r3 r1
+  [0011] TGETS    r1 r1 'startAutoChooseCountdown'
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] RET0     r0 1
+
+===== proto #13  363B flags=0x0 params=1 frame=8 bc=37 uv=2 kgc=12 kn=0
+  kgc[0] = '_refreshAdType'
+  kgc[1] = 'isSkipAd'
+  kgc[2] = 'P'
+  kgc[3] = 'getLeftAdRefreshNum'
+  kgc[4] = '_battleRouge'
+  kgc[5] = '_playerSelf'
+  kgc[6] = 'BattleCore'
+  kgc[7] = 'setShowBtn'
+  kgc[8] = '_removeAdWidget'
+  kgc[9] = 'ArkRebuild_VIP1'
+  kgc[10] = 'SVIP'
+  kgc[11] = 'RightCardType'
+; framesize=8 params=1 uv=2 kgc=12 kn=0 bc=37 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'RightCardType'
+  [0003] TGETS    r1 r1 'SVIP'
+  [0004] ISEQV    r0 r1
+  [0005] JMP      r1 -> 11
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 'RightCardType'
+  [0008] TGETS    r1 r1 'ArkRebuild_VIP1'
+  [0009] ISNEV    r0 r1
+  [0010] JMP      r1 -> 36
+  [0011] UGET     r1 uv1
+  [0012] TGETS    r1 r1 '_removeAdWidget'
+  [0013] MOV      r3 r1
+  [0014] TGETS    r1 r1 'setShowBtn'
+  [0015] GGET     r4 'BattleCore'
+  [0016] TGETS    r4 r4 '_playerSelf'
+  [0017] TGETS    r4 r4 '_battleRouge'
+  [0018] MOV      r6 r4
+  [0019] TGETS    r4 r4 'getLeftAdRefreshNum'
+  [0020] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0021] KSHORT   r5 0
+  [0022] ISGE     r5 r4
+  [0023] JMP      r4 -> 32
+  [0024] GGET     r4 'P'
+  [0025] MOV      r6 r4
+  [0026] TGETS    r4 r4 'isSkipAd'
+  [0027] UGET     r7 uv1
+  [0028] TGETS    r7 r7 '_refreshAdType'
+  [0029] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0030] NOT      r4 r4
+  [0031] JMP      r5 -> 35
+  [0032] KPRI     r4 false
+  [0033] JMP      r5 -> 35
+  [0034] KPRI     r4 true
+  [0035] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0036] RET0     r0 1
+
+===== proto #14  117B flags=0x1 params=1 frame=6 bc=13 uv=1 kgc=5 kn=0
+  kgc[0] CHILD #13
+  kgc[1] = 'rightcard.update'
+  kgc[2] CHILD #12
+  kgc[3] = 'finished.ad'
+  kgc[4] = 'on'
+; framesize=6 params=1 uv=1 kgc=5 kn=0 bc=13 children=2
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'on'
+  [0003] KSTR     r4 'finished.ad'
+  [0004] FNEW     r5 <child proto #12> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'on'
+  [0008] KSTR     r4 'rightcard.update'
+  [0009] FNEW     r5 <child proto #13> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] UCLO     r0 -> 12
+  [0012] RET0     r0 1
+
+===== proto #15  69B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'startAutoChooseCountdown'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'startAutoChooseCountdown'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #16  293B flags=0x1 params=1 frame=6 bc=33 uv=2 kgc=11 kn=0
+  kgc[0] CHILD #15
+  kgc[1] = 'tryStartAd'
+  kgc[2] = '_autoChooseTimer'
+  kgc[3] = 'stopTimer'
+  kgc[4] = 'ad.notready'
+  kgc[5] = 'emit'
+  kgc[6] = 'SimpleEvent'
+  kgc[7] = '_isAdReady'
+  kgc[8] = '_refreshAdType'
+  kgc[9] = 'isSkipAd'
+  kgc[10] = 'P'
+; framesize=6 params=1 uv=2 kgc=11 kn=0 bc=33 children=1
+  [0001] GGET     r1 'P'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'isSkipAd'
+  [0004] TGETS    r4 r0 '_refreshAdType'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] IST      r1
+  [0007] JMP      r1 -> 18
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 '_isAdReady'
+  [0010] IST      r1
+  [0011] JMP      r1 -> 18
+  [0012] GGET     r1 'SimpleEvent'
+  [0013] TGETS    r1 r1 'emit'
+  [0014] KSTR     r3 'ad.notready'
+  [0015] TGETS    r4 r0 '_refreshAdType'
+  [0016] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0017] UCLO     r0 -> 32
+  [0018] UGET     r1 uv1
+  [0019] TGETS    r1 r1 'stopTimer'
+  [0020] TGETS    r3 r0 '_autoChooseTimer'
+  [0021] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0022] KPRI     r1 nil
+  [0023] TSETS    r1 r0 '_autoChooseTimer'
+  [0024] UGET     r1 uv0
+  [0025] TGETS    r1 r1 'tryStartAd'
+  [0026] TGETS    r3 r0 '_refreshAdType'
+  [0027] KPRI     r4 nil
+  [0028] FNEW     r5 <child proto #15> [func 10]
+  [0029] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0030] UCLO     r0 -> 31
+  [0031] RET0     r0 1
+  [0032] RET0     r0 1
+
+===== proto #17  434B flags=0x0 params=1 frame=7 bc=47 uv=0 kgc=14 kn=0
+  kgc[0] = 'refreshAdNum'
+  kgc[1] = 'dealRefreshRogue'
+  kgc[2] = '_rogueChoices'
+  kgc[3] = 'clone'
+  kgc[4] = '_rougeIds'
+  kgc[5] = 'getLeftAdRefreshNum'
+  kgc[6] = '_goAdButtonWidget'
+  kgc[7] = 'SetActive'
+  kgc[8] = '_goRefreshTip'
+  kgc[9] = 'dealAdRefresh'
+  kgc[10] = '_battleRouge'
+  kgc[11] = 'refreshRogue'
+  kgc[12] = '_playerSelf'
+  kgc[13] = 'BattleCore'
+; framesize=7 params=1 uv=0 kgc=14 kn=0 bc=47 children=0
+  [0001] GGET     r1 'BattleCore'
+  [0002] TGETS    r1 r1 '_playerSelf'
+  [0003] MOV      r3 r1
+  [0004] TGETS    r1 r1 'refreshRogue'
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] GGET     r1 'BattleCore'
+  [0007] TGETS    r1 r1 '_playerSelf'
+  [0008] TGETS    r1 r1 '_battleRouge'
+  [0009] MOV      r3 r1
+  [0010] TGETS    r1 r1 'dealAdRefresh'
+  [0011] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0012] TGETS    r1 r0 '_goRefreshTip'
+  [0013] MOV      r3 r1
+  [0014] TGETS    r1 r1 'SetActive'
+  [0015] KPRI     r4 false
+  [0016] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0017] TGETS    r1 r0 '_goAdButtonWidget'
+  [0018] MOV      r3 r1
+  [0019] TGETS    r1 r1 'SetActive'
+  [0020] GGET     r4 'BattleCore'
+  [0021] TGETS    r4 r4 '_playerSelf'
+  [0022] TGETS    r4 r4 '_battleRouge'
+  [0023] MOV      r6 r4
+  [0024] TGETS    r4 r4 'getLeftAdRefreshNum'
+  [0025] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0026] KSHORT   r5 0
+  [0027] ISLT     r5 r4
+  [0028] JMP      r4 -> 31
+  [0029] KPRI     r4 false
+  [0030] JMP      r5 -> 32
+  [0031] KPRI     r4 true
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] GGET     r1 'clone'
+  [0034] GGET     r3 'BattleCore'
+  [0035] TGETS    r3 r3 '_playerSelf'
+  [0036] TGETS    r3 r3 '_battleRouge'
+  [0037] TGETS    r3 r3 '_rogueChoices'
+  [0038] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0039] TSETS    r1 r0 '_rougeIds'
+  [0040] MOV      r3 r0
+  [0041] TGETS    r1 r0 'dealRefreshRogue'
+  [0042] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0043] MOV      r3 r0
+  [0044] TGETS    r1 r0 'refreshAdNum'
+  [0045] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0046] RET0     r0 1
+
+===== proto #18  330B flags=0x0 params=1 frame=8 bc=26 uv=1 kgc=12 kn=0
+  kgc[0] = 'TIP_TODAY_LEFT_AD'
+  kgc[1] = 'SID'
+  kgc[2] = 'SetLocalizeS'
+  kgc[3] = '_tmpRefreshTimes'
+  kgc[4] = '_adButtonWidget'
+  kgc[5] = 'getAdRefreshNum'
+  kgc[6] = 'getLeftAdRefreshNum'
+  kgc[7] = '_battleRouge'
+  kgc[8] = '_playerSelf'
+  kgc[9] = 'BattleCore'
+  kgc[10] = '%d/%d'
+  kgc[11] = 'format'
+; framesize=8 params=1 uv=1 kgc=12 kn=0 bc=26 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'format'
+  [0003] KSTR     r3 '%d/%d'
+  [0004] GGET     r4 'BattleCore'
+  [0005] TGETS    r4 r4 '_playerSelf'
+  [0006] TGETS    r4 r4 '_battleRouge'
+  [0007] MOV      r6 r4
+  [0008] TGETS    r4 r4 'getLeftAdRefreshNum'
+  [0009] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0010] GGET     r5 'BattleCore'
+  [0011] TGETS    r5 r5 '_playerSelf'
+  [0012] TGETS    r5 r5 '_battleRouge'
+  [0013] MOV      r7 r5
+  [0014] TGETS    r5 r5 'getAdRefreshNum'
+  [0015] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0016] CALLM    r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0017] TGETS    r2 r0 '_adButtonWidget'
+  [0018] TGETS    r2 r2 '_tmpRefreshTimes'
+  [0019] MOV      r5 r2
+  [0020] TGETS    r3 r2 'SetLocalizeS'
+  [0021] GGET     r6 'SID'
+  [0022] TGETS    r6 r6 'TIP_TODAY_LEFT_AD'
+  [0023] MOV      r7 r1
+  [0024] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0025] RET0     r0 1
+
+===== proto #19  72B flags=0x0 params=1 frame=5 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = '_rougeIds'
+  kgc[1] = 'refreshRogueCards'
+; framesize=5 params=1 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'refreshRogueCards'
+  [0003] TGETS    r4 r0 '_rougeIds'
+  [0004] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0005] RET0     r0 1
+
+===== proto #20  62B flags=0x0 params=0 frame=4 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'showDetail'
+; framesize=4 params=0 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'showDetail'
+  [0004] KPRI     r3 true
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] RET0     r0 1
+
+===== proto #21  72B flags=0x0 params=0 frame=4 bc=7 uv=2 kgc=1 kn=0
+  kgc[0] = 'blockTouch'
+; framesize=4 params=0 uv=2 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'blockTouch'
+  [0003] UGET     r2 uv1
+  [0004] KPRI     r3 false
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] RET0     r0 1
+
+===== proto #22  598B flags=0x1 params=3 frame=14 bc=68 uv=2 kgc=15 kn=3
+  kgc[0] CHILD #21
+  kgc[1] = 'delayFunc'
+  kgc[2] CHILD #20
+  kgc[3] = 'AppendCallback'
+  kgc[4] = 'AppendInterval'
+  kgc[5] = 'showDetail'
+  kgc[6] = 'updateUI'
+  kgc[7] = 'resetDraw'
+  kgc[8] = 'SetActive'
+  kgc[9] = '_choiceWidgets'
+  kgc[10] = 'blockTouch'
+  kgc[11] = 'gameObject'
+  kgc[12] = 'SetLink'
+  kgc[13] = 'SetUpdate'
+  kgc[14] = 'sequence'
+  kn[0] = 1
+  kn[1] = 0.05
+  kn[2] = 0.4
+; framesize=14 params=3 uv=2 kgc=15 kn=3 bc=68 children=2
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'sequence'
+  [0003] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0004] MOV      r6 r3
+  [0005] TGETS    r4 r3 'SetUpdate'
+  [0006] KPRI     r7 true
+  [0007] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0008] MOV      r6 r3
+  [0009] TGETS    r4 r3 'SetLink'
+  [0010] TGETS    r7 r0 'gameObject'
+  [0011] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0012] UGET     r4 uv1
+  [0013] TGETS    r4 r4 'blockTouch'
+  [0014] MOV      r6 r0
+  [0015] KPRI     r7 true
+  [0016] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0017] TGETS    r4 r0 '_choiceWidgets'
+  [0018] KSHORT   r5 1
+  [0019] LEN      r6 r4
+  [0020] KSHORT   r7 1
+  [0021] FORI     r5 -> 59
+  [0022] TGETV    r9 r4 r8
+  [0023] LEN      r10 r1
+  [0024] ISGT     r8 r10
+  [0025] JMP      r10 -> 52
+  [0026] TGETS    r10 r9 'gameObject'
+  [0027] MOV      r12 r10
+  [0028] TGETS    r10 r10 'SetActive'
+  [0029] KPRI     r13 true
+  [0030] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0031] MOV      r12 r9
+  [0032] TGETS    r10 r9 'resetDraw'
+  [0033] CALL     r10 r1 2   ; nargs=1 nres=0 args=r12..r12
+  [0034] MOV      r12 r9
+  [0035] TGETS    r10 r9 'updateUI'
+  [0036] TGETV    r13 r1 r8
+  [0037] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0038] MOV      r12 r9
+  [0039] TGETS    r10 r9 'showDetail'
+  [0040] KPRI     r13 false
+  [0041] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0042] MOV      r12 r3
+  [0043] TGETS    r10 r3 'AppendInterval'
+  [0044] SUBVN    r13 r8 kn[0]=1
+  [0045] MULVN    r13 r13 kn[1]=0.05
+  [0046] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0047] MOV      r12 r3
+  [0048] TGETS    r10 r3 'AppendCallback'
+  [0049] FNEW     r13 <child proto #20> [func 12]
+  [0050] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0051] JMP      r10 -> 57
+  [0052] TGETS    r10 r9 'gameObject'
+  [0053] MOV      r12 r10
+  [0054] TGETS    r10 r10 'SetActive'
+  [0055] KPRI     r13 false
+  [0056] CALL     r10 r1 3   ; nargs=2 nres=0 args=r12..r13
+  [0057] UCLO     r9 -> 58
+  [0058] FORL     r5 -> 22
+  [0059] UGET     r5 uv0
+  [0060] TGETS    r5 r5 'delayFunc'
+  [0061] KNUM     r7 kn[2]=0.4
+  [0062] FNEW     r8 <child proto #21> [func 14]
+  [0063] KPRI     r9 nil
+  [0064] KPRI     r10 true
+  [0065] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0066] UCLO     r0 -> 67
+  [0067] RET0     r0 1
+
+===== proto #23  626B flags=0x0 params=2 frame=10 bc=69 uv=1 kgc=16 kn=1
+  kgc[0] = 'delayClosePanel'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_goButtonArea'
+  kgc[3] = 'selectRogueCard'
+  kgc[4] = '_playerSelf'
+  kgc[5] = 'BattleCore'
+  kgc[6] = '_rougeIds'
+  kgc[7] = '_chooseCardIdx'
+  kgc[8] = 'insert'
+  kgc[9] = '_selectNum'
+  kgc[10] = 'updateGetBtnText'
+  kgc[11] = 'showSelectedOutline'
+  kgc[12] = 'remove'
+  kgc[13] = '_selectCardIdxs'
+  kgc[14] = 'findArray'
+  kgc[15] = '_choiceWidgets'
+  kn[0] = 1
+; framesize=10 params=2 uv=1 kgc=16 kn=1 bc=69 children=0
+  [0001] TGETS    r2 r0 '_choiceWidgets'
+  [0002] TGETV    r2 r2 r1
+  [0003] UGET     r3 uv0
+  [0004] TGETS    r3 r3 'findArray'
+  [0005] TGETS    r5 r0 '_selectCardIdxs'
+  [0006] MOV      r6 r1
+  [0007] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0008] ISF      r3
+  [0009] JMP      r4 -> 23
+  [0010] UGET     r4 uv0
+  [0011] TGETS    r4 r4 'remove'
+  [0012] TGETS    r6 r0 '_selectCardIdxs'
+  [0013] MOV      r7 r3
+  [0014] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0015] MOV      r6 r2
+  [0016] TGETS    r4 r2 'showSelectedOutline'
+  [0017] KPRI     r7 false
+  [0018] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0019] MOV      r6 r0
+  [0020] TGETS    r4 r0 'updateGetBtnText'
+  [0021] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0022] RET0     r0 1
+  [0023] TGETS    r4 r0 '_selectCardIdxs'
+  [0024] LEN      r4 r4
+  [0025] TGETS    r5 r0 '_selectNum'
+  [0026] ISNEV    r4 r5
+  [0027] JMP      r4 -> 29
+  [0028] RET0     r0 1
+  [0029] UGET     r4 uv0
+  [0030] TGETS    r4 r4 'insert'
+  [0031] TGETS    r6 r0 '_selectCardIdxs'
+  [0032] MOV      r7 r1
+  [0033] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0034] TGETS    r4 r0 '_selectNum'
+  [0035] KSHORT   r5 1
+  [0036] ISGE     r5 r4
+  [0037] JMP      r4 -> 42
+  [0038] MOV      r6 r2
+  [0039] TGETS    r4 r2 'showSelectedOutline'
+  [0040] KPRI     r7 true
+  [0041] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0042] MOV      r6 r0
+  [0043] TGETS    r4 r0 'updateGetBtnText'
+  [0044] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0045] TSETS    r1 r0 '_chooseCardIdx'
+  [0046] TGETS    r4 r0 '_rougeIds'
+  [0047] TGETV    r4 r4 r1
+  [0048] TGETS    r5 r0 '_selectNum'
+  [0049] ISNEN    r5 kn[0]=1
+  [0050] JMP      r5 -> 68
+  [0051] GGET     r5 'BattleCore'
+  [0052] TGETS    r5 r5 '_playerSelf'
+  [0053] MOV      r7 r5
+  [0054] TGETS    r5 r5 'selectRogueCard'
+  [0055] MOV      r8 r4
+  [0056] MOV      r9 r2
+  [0057] CALL     r5 r2 4   ; nargs=3 nres=1 args=r7..r9
+  [0058] TGETS    r6 r0 '_goButtonArea'
+  [0059] MOV      r8 r6
+  [0060] TGETS    r6 r6 'SetActive'
+  [0061] KPRI     r9 false
+  [0062] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0063] MOV      r8 r0
+  [0064] TGETS    r6 r0 'delayClosePanel'
+  [0065] MOV      r9 r5
+  [0066] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0067] JMP      r5 -> 68
+  [0068] RET0     r0 1
+
+===== proto #24  472B flags=0x0 params=1 frame=14 bc=42 uv=2 kgc=14 kn=0
+  kgc[0] = 'delayClosePanel'
+  kgc[1] = 'SetActive'
+  kgc[2] = 'gameObject'
+  kgc[3] = '_btnGet'
+  kgc[4] = 'selectRogueCard'
+  kgc[5] = '_playerSelf'
+  kgc[6] = 'BattleCore'
+  kgc[7] = '_choiceWidgets'
+  kgc[8] = '_rougeIds'
+  kgc[9] = 'ROGUE_PLEASE_SELECT'
+  kgc[10] = 'SID'
+  kgc[11] = 'showToast'
+  kgc[12] = '_selectNum'
+  kgc[13] = '_selectCardIdxs'
+; framesize=14 params=1 uv=2 kgc=14 kn=0 bc=42 children=0
+  [0001] TGETS    r1 r0 '_selectCardIdxs'
+  [0002] LEN      r1 r1
+  [0003] TGETS    r2 r0 '_selectNum'
+  [0004] ISGE     r1 r2
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 'showToast'
+  [0008] GGET     r3 'SID'
+  [0009] TGETS    r3 r3 'ROGUE_PLEASE_SELECT'
+  [0010] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0011] RET0     r0 1
+  [0012] KPRI     r1 nil
+  [0013] UGET     r2 uv1
+  [0014] TGETS    r4 r0 '_selectCardIdxs'
+  [0015] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0016] JMP      r5 -> 29
+  [0017] TGETS    r7 r0 '_rougeIds'
+  [0018] TGETV    r7 r7 r6
+  [0019] TGETS    r8 r0 '_choiceWidgets'
+  [0020] TGETV    r8 r8 r6
+  [0021] GGET     r9 'BattleCore'
+  [0022] TGETS    r9 r9 '_playerSelf'
+  [0023] MOV      r11 r9
+  [0024] TGETS    r9 r9 'selectRogueCard'
+  [0025] MOV      r12 r7
+  [0026] MOV      r13 r8
+  [0027] CALL     r9 r2 4   ; nargs=3 nres=1 args=r11..r13
+  [0028] MOV      r1 r9
+  [0029] ITERC    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0030] ITERL    r5 -> 17
+  [0031] TGETS    r2 r0 '_btnGet'
+  [0032] TGETS    r2 r2 'gameObject'
+  [0033] MOV      r4 r2
+  [0034] TGETS    r2 r2 'SetActive'
+  [0035] KPRI     r5 false
+  [0036] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0037] MOV      r4 r0
+  [0038] TGETS    r2 r0 'delayClosePanel'
+  [0039] MOV      r5 r1
+  [0040] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0041] RET0     r0 1
+
+===== proto #25  542B flags=0x0 params=1 frame=8 bc=63 uv=1 kgc=15 kn=0
+  kgc[0] = '(%d/%d)'
+  kgc[1] = '(<color=#DD6261>%d</color>/%d)'
+  kgc[2] = 'format'
+  kgc[3] = 'text'
+  kgc[4] = '_tmpGetCount'
+  kgc[5] = 'getLeftAdRefreshNum'
+  kgc[6] = '_battleRouge'
+  kgc[7] = '_playerSelf'
+  kgc[8] = 'BattleCore'
+  kgc[9] = '_adButtonWidget'
+  kgc[10] = 'SetActive'
+  kgc[11] = 'transform'
+  kgc[12] = '_btnGet'
+  kgc[13] = '_selectCardIdxs'
+  kgc[14] = '_selectNum'
+; framesize=8 params=1 uv=1 kgc=15 kn=0 bc=63 children=0
+  [0001] TGETS    r1 r0 '_selectNum'
+  [0002] KSHORT   r2 1
+  [0003] ISGE     r2 r1
+  [0004] JMP      r1 -> 10
+  [0005] TGETS    r1 r0 '_selectCardIdxs'
+  [0006] LEN      r1 r1
+  [0007] KSHORT   r2 0
+  [0008] ISLT     r2 r1
+  [0009] JMP      r1 -> 12
+  [0010] KPRI     r1 false
+  [0011] JMP      r2 -> 13
+  [0012] KPRI     r1 true
+  [0013] TGETS    r2 r0 '_btnGet'
+  [0014] TGETS    r2 r2 'transform'
+  [0015] MOV      r4 r2
+  [0016] TGETS    r2 r2 'SetActive'
+  [0017] MOV      r5 r1
+  [0018] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0019] TGETS    r2 r0 '_adButtonWidget'
+  [0020] TGETS    r2 r2 'transform'
+  [0021] MOV      r4 r2
+  [0022] TGETS    r2 r2 'SetActive'
+  [0023] IST      r1
+  [0024] JMP      r5 -> 34
+  [0025] GGET     r5 'BattleCore'
+  [0026] TGETS    r5 r5 '_playerSelf'
+  [0027] TGETS    r5 r5 '_battleRouge'
+  [0028] MOV      r7 r5
+  [0029] TGETS    r5 r5 'getLeftAdRefreshNum'
+  [0030] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0031] KSHORT   r6 0
+  [0032] ISLT     r6 r5
+  [0033] JMP      r5 -> 36
+  [0034] KPRI     r5 false
+  [0035] JMP      r6 -> 37
+  [0036] KPRI     r5 true
+  [0037] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0038] TGETS    r2 r0 '_selectCardIdxs'
+  [0039] LEN      r2 r2
+  [0040] TGETS    r3 r0 '_selectNum'
+  [0041] ISGE     r2 r3
+  [0042] JMP      r2 -> 53
+  [0043] TGETS    r2 r0 '_tmpGetCount'
+  [0044] UGET     r3 uv0
+  [0045] TGETS    r3 r3 'format'
+  [0046] KSTR     r5 '(<color=#DD6261>%d</color>/%d)'
+  [0047] TGETS    r6 r0 '_selectCardIdxs'
+  [0048] LEN      r6 r6
+  [0049] TGETS    r7 r0 '_selectNum'
+  [0050] CALL     r3 r2 4   ; nargs=3 nres=1 args=r5..r7
+  [0051] TSETS    r3 r2 'text'
+  [0052] JMP      r2 -> 62
+  [0053] TGETS    r2 r0 '_tmpGetCount'
+  [0054] UGET     r3 uv0
+  [0055] TGETS    r3 r3 'format'
+  [0056] KSTR     r5 '(%d/%d)'
+  [0057] TGETS    r6 r0 '_selectCardIdxs'
+  [0058] LEN      r6 r6
+  [0059] TGETS    r7 r0 '_selectNum'
+  [0060] CALL     r3 r2 4   ; nargs=3 nres=1 args=r5..r7
+  [0061] TSETS    r3 r2 'text'
+  [0062] RET0     r0 1
+
+===== proto #26  55B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'closePanel'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'closePanel'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #27  252B flags=0x1 params=2 frame=8 bc=26 uv=2 kgc=8 kn=0
+  kgc[0] = 'gameObject'
+  kgc[1] CHILD #26
+  kgc[2] = 'delayFunc'
+  kgc[3] = 'SetActive'
+  kgc[4] = '_goCountdown'
+  kgc[5] = '_autoChooseTimer'
+  kgc[6] = 'stopTimer'
+  kgc[7] = 'blockTouch'
+; framesize=8 params=2 uv=2 kgc=8 kn=0 bc=26 children=1
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'blockTouch'
+  [0003] MOV      r4 r0
+  [0004] KPRI     r5 true
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] UGET     r2 uv1
+  [0007] TGETS    r2 r2 'stopTimer'
+  [0008] TGETS    r4 r0 '_autoChooseTimer'
+  [0009] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0010] KPRI     r2 nil
+  [0011] TSETS    r2 r0 '_autoChooseTimer'
+  [0012] TGETS    r2 r0 '_goCountdown'
+  [0013] MOV      r4 r2
+  [0014] TGETS    r2 r2 'SetActive'
+  [0015] KPRI     r5 false
+  [0016] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0017] UGET     r2 uv1
+  [0018] TGETS    r2 r2 'delayFunc'
+  [0019] MOV      r4 r1
+  [0020] FNEW     r5 <child proto #26> [func 6]
+  [0021] TGETS    r6 r0 'gameObject'
+  [0022] KPRI     r7 true
+  [0023] CALL     r2 r1 5   ; nargs=4 nres=0 args=r4..r7
+  [0024] UCLO     r0 -> 25
+  [0025] RET0     r0 1
+
+===== proto #28  402B flags=0x0 params=2 frame=10 bc=40 uv=3 kgc=11 kn=1
+  kgc[0] = 'closePanel'
+  kgc[1] = 'super'
+  kgc[2] = '_autoChooseTimer'
+  kgc[3] = 'stopTimer'
+  kgc[4] = 'releaseBlockTouch'
+  kgc[5] = '_index'
+  kgc[6] = 'recordChoice'
+  kgc[7] = '_playerSelf'
+  kgc[8] = 'BattleCore'
+  kgc[9] = '_rougeIds'
+  kgc[10] = '_selectCardIdxs'
+  kn[0] = 1
+; framesize=10 params=2 uv=3 kgc=11 kn=1 bc=40 children=0
+  [0001] TNEW     r2 0
+  [0002] KSHORT   r3 1
+  [0003] TGETS    r4 r0 '_selectCardIdxs'
+  [0004] LEN      r4 r4
+  [0005] KSHORT   r5 1
+  [0006] FORI     r3 -> 15
+  [0007] LEN      r7 r2
+  [0008] ADDVN    r7 r7 kn[0]=1
+  [0009] TGETS    r8 r0 '_rougeIds'
+  [0010] TGETS    r9 r0 '_selectCardIdxs'
+  [0011] TGETV    r9 r9 r6
+  [0012] TGETV    r8 r8 r9
+  [0013] TSETV    r8 r2 r7
+  [0014] FORL     r3 -> 7
+  [0015] GGET     r3 'BattleCore'
+  [0016] TGETS    r3 r3 '_playerSelf'
+  [0017] MOV      r5 r3
+  [0018] TGETS    r3 r3 'recordChoice'
+  [0019] KPRI     r6 false
+  [0020] TGETS    r7 r0 '_index'
+  [0021] MOV      r8 r2
+  [0022] CALL     r3 r1 5   ; nargs=4 nres=0 args=r5..r8
+  [0023] UGET     r3 uv0
+  [0024] TGETS    r3 r3 'releaseBlockTouch'
+  [0025] MOV      r5 r0
+  [0026] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0027] UGET     r3 uv1
+  [0028] TGETS    r3 r3 'stopTimer'
+  [0029] TGETS    r5 r0 '_autoChooseTimer'
+  [0030] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0031] KPRI     r3 nil
+  [0032] TSETS    r3 r0 '_autoChooseTimer'
+  [0033] UGET     r3 uv2
+  [0034] TGETS    r3 r3 'super'
+  [0035] TGETS    r3 r3 'closePanel'
+  [0036] MOV      r5 r0
+  [0037] MOV      r6 r1
+  [0038] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0039] RET0     r0 1
+
+===== proto #29  742B flags=0x0 params=0 frame=11 bc=83 uv=4 kgc=19 kn=1
+  kgc[0] = 'dealGetBtnLogic'
+  kgc[1] = 'dealClickRogueCard'
+  kgc[2] = 'remove'
+  kgc[3] = 'random'
+  kgc[4] = '_selectNum'
+  kgc[5] = '_ark_rebuild_auto_not_choose'
+  kgc[6] = '_battleGlobalConfig'
+  kgc[7] = 'find'
+  kgc[8] = '_rougeIds'
+  kgc[9] = 'ArkRebuild'
+  kgc[10] = 'MissionType'
+  kgc[11] = '_msType'
+  kgc[12] = 'BattleCore'
+  kgc[13] = '_cardNum'
+  kgc[14] = 'tostring'
+  kgc[15] = 'text'
+  kgc[16] = '_tmpCountdown'
+  kgc[17] = '_goCountdown'
+  kgc[18] = '_countdown'
+  kn[0] = 1
+; framesize=11 params=0 uv=4 kgc=19 kn=1 bc=83 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r1 uv0
+  [0003] TGETS    r1 r1 '_countdown'
+  [0004] SUBVN    r1 r1 kn[0]=1
+  [0005] TSETS    r1 r0 '_countdown'
+  [0006] UGET     r0 uv0
+  [0007] TGETS    r0 r0 '_goCountdown'
+  [0008] TGETS    r0 r0 '_tmpCountdown'
+  [0009] GGET     r1 'tostring'
+  [0010] UGET     r3 uv0
+  [0011] TGETS    r3 r3 '_countdown'
+  [0012] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0013] TSETS    r1 r0 'text'
+  [0014] UGET     r0 uv0
+  [0015] TGETS    r0 r0 '_countdown'
+  [0016] KSHORT   r1 0
+  [0017] ISGT     r0 r1
+  [0018] JMP      r0 -> 82
+  [0019] TNEW     r0 0
+  [0020] KSHORT   r1 1
+  [0021] UGET     r2 uv0
+  [0022] TGETS    r2 r2 '_cardNum'
+  [0023] KSHORT   r3 1
+  [0024] FORI     r1 -> 52
+  [0025] GGET     r5 'BattleCore'
+  [0026] TGETS    r5 r5 '_msType'
+  [0027] UGET     r6 uv1
+  [0028] TGETS    r6 r6 'MissionType'
+  [0029] TGETS    r6 r6 'ArkRebuild'
+  [0030] ISNEV    r5 r6
+  [0031] JMP      r5 -> 48
+  [0032] UGET     r5 uv0
+  [0033] TGETS    r5 r5 '_rougeIds'
+  [0034] TGETV    r5 r5 r4
+  [0035] UGET     r6 uv2
+  [0036] TGETS    r6 r6 'find'
+  [0037] UGET     r8 uv1
+  [0038] TGETS    r8 r8 '_battleGlobalConfig'
+  [0039] TGETS    r8 r8 '_ark_rebuild_auto_not_choose'
+  [0040] MOV      r9 r5
+  [0041] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0042] IST      r6
+  [0043] JMP      r6 -> 51
+  [0044] LEN      r6 r0
+  [0045] ADDVN    r6 r6 kn[0]=1
+  [0046] TSETV    r4 r0 r6
+  [0047] JMP      r5 -> 51
+  [0048] LEN      r5 r0
+  [0049] ADDVN    r5 r5 kn[0]=1
+  [0050] TSETV    r4 r0 r5
+  [0051] FORL     r1 -> 25
+  [0052] KSHORT   r1 1
+  [0053] UGET     r2 uv0
+  [0054] TGETS    r2 r2 '_selectNum'
+  [0055] KSHORT   r3 1
+  [0056] FORI     r1 -> 73
+  [0057] UGET     r5 uv3
+  [0058] TGETS    r5 r5 'random'
+  [0059] LEN      r7 r0
+  [0060] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0061] TGETV    r6 r0 r5
+  [0062] UGET     r7 uv2
+  [0063] TGETS    r7 r7 'remove'
+  [0064] MOV      r9 r0
+  [0065] MOV      r10 r5
+  [0066] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0067] UGET     r7 uv0
+  [0068] MOV      r9 r7
+  [0069] TGETS    r7 r7 'dealClickRogueCard'
+  [0070] MOV      r10 r6
+  [0071] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0072] FORL     r1 -> 57
+  [0073] UGET     r1 uv0
+  [0074] TGETS    r1 r1 '_selectNum'
+  [0075] KSHORT   r2 1
+  [0076] ISGE     r2 r1
+  [0077] JMP      r1 -> 82
+  [0078] UGET     r1 uv0
+  [0079] MOV      r3 r1
+  [0080] TGETS    r1 r1 'dealGetBtnLogic'
+  [0081] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0082] RET0     r0 1
+
+===== proto #30  891B flags=0x1 params=1 frame=8 bc=98 uv=4 kgc=24 kn=1
+  kgc[0] = '_global_defense_pause'
+  kgc[1] = 'setInterval'
+  kgc[2] CHILD #29
+  kgc[3] = 'isChecked'
+  kgc[4] = '_checkboxWidget'
+  kgc[5] = 'Stop'
+  kgc[6] = '_autoChooseTimer'
+  kgc[7] = '_params'
+  kgc[8] = 'AUTO_SKIP'
+  kgc[9] = 'ModuleType'
+  kgc[10] = '_arkRebuildModuleConfig'
+  kgc[11] = '_global_defense_auto_choose_countdown'
+  kgc[12] = '_battleGlobalConfig'
+  kgc[13] = '_countdown'
+  kgc[14] = 'hasAutoBattlePrivilege'
+  kgc[15] = '_playerActivityArkRebuild'
+  kgc[16] = 'P'
+  kgc[17] = 'SetActive'
+  kgc[18] = '_goCountdown'
+  kgc[19] = 'ArkRebuild'
+  kgc[20] = 'MissionType'
+  kgc[21] = '_msType'
+  kgc[22] = '_msIsGlobalDefense'
+  kgc[23] = 'BattleCore'
+  kn[0] = 1
+; framesize=8 params=1 uv=4 kgc=24 kn=1 bc=98 children=1
+  [0001] GGET     r1 'BattleCore'
+  [0002] TGETS    r1 r1 '_msIsGlobalDefense'
+  [0003] IST      r1
+  [0004] JMP      r1 -> 18
+  [0005] GGET     r1 'BattleCore'
+  [0006] TGETS    r1 r1 '_msType'
+  [0007] UGET     r2 uv0
+  [0008] TGETS    r2 r2 'MissionType'
+  [0009] TGETS    r2 r2 'ArkRebuild'
+  [0010] ISEQV    r1 r2
+  [0011] JMP      r1 -> 18
+  [0012] TGETS    r1 r0 '_goCountdown'
+  [0013] MOV      r3 r1
+  [0014] TGETS    r1 r1 'SetActive'
+  [0015] KPRI     r4 false
+  [0016] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0017] UCLO     r0 -> 96
+  [0018] GGET     r1 'BattleCore'
+  [0019] TGETS    r1 r1 '_msType'
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 'MissionType'
+  [0022] TGETS    r2 r2 'ArkRebuild'
+  [0023] ISNEV    r1 r2
+  [0024] JMP      r1 -> 38
+  [0025] GGET     r1 'P'
+  [0026] TGETS    r1 r1 '_playerActivityArkRebuild'
+  [0027] MOV      r3 r1
+  [0028] TGETS    r1 r1 'hasAutoBattlePrivilege'
+  [0029] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0030] IST      r1
+  [0031] JMP      r1 -> 38
+  [0032] TGETS    r1 r0 '_goCountdown'
+  [0033] MOV      r3 r1
+  [0034] TGETS    r1 r1 'SetActive'
+  [0035] KPRI     r4 false
+  [0036] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0037] UCLO     r0 -> 97
+  [0038] TGETS    r1 r0 '_goCountdown'
+  [0039] MOV      r3 r1
+  [0040] TGETS    r1 r1 'SetActive'
+  [0041] KPRI     r4 true
+  [0042] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0043] GGET     r1 'BattleCore'
+  [0044] TGETS    r1 r1 '_msIsGlobalDefense'
+  [0045] ISF      r1
+  [0046] JMP      r2 -> 52
+  [0047] UGET     r1 uv0
+  [0048] TGETS    r1 r1 '_battleGlobalConfig'
+  [0049] TGETS    r1 r1 '_global_defense_auto_choose_countdown'
+  [0050] IST      r1
+  [0051] JMP      r2 -> 60
+  [0052] UGET     r1 uv0
+  [0053] TGETS    r1 r1 '_arkRebuildModuleConfig'
+  [0054] UGET     r2 uv0
+  [0055] TGETS    r2 r2 'ModuleType'
+  [0056] TGETS    r2 r2 'AUTO_SKIP'
+  [0057] TGETV    r1 r1 r2
+  [0058] TGETS    r1 r1 '_params'
+  [0059] TGETB    r1 r1 2
+  [0060] TSETS    r1 r0 '_countdown'
+  [0061] TGETS    r1 r0 '_autoChooseTimer'
+  [0062] ISF      r1
+  [0063] JMP      r2 -> 70
+  [0064] TGETS    r1 r0 '_autoChooseTimer'
+  [0065] MOV      r3 r1
+  [0066] TGETS    r1 r1 'Stop'
+  [0067] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0068] KPRI     r1 nil
+  [0069] TSETS    r1 r0 '_autoChooseTimer'
+  [0070] TGETS    r1 r0 '_goCountdown'
+  [0071] TGETS    r1 r1 '_checkboxWidget'
+  [0072] MOV      r3 r1
+  [0073] TGETS    r1 r1 'isChecked'
+  [0074] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0075] ISF      r1
+  [0076] JMP      r2 -> 94
+  [0077] FNEW     r2 <child proto #29> [func 21]
+  [0078] UGET     r3 uv3
+  [0079] TGETS    r3 r3 'setInterval'
+  [0080] MOV      r5 r2
+  [0081] KSHORT   r6 1
+  [0082] UGET     r7 uv0
+  [0083] TGETS    r7 r7 '_battleGlobalConfig'
+  [0084] TGETS    r7 r7 '_global_defense_pause'
+  [0085] ISEQN    r7 kn[0]=1
+  [0086] JMP      r7 -> 89
+  [0087] KPRI     r7 false
+  [0088] JMP      r8 -> 90
+  [0089] KPRI     r7 true
+  [0090] CALL     r3 r2 4   ; nargs=3 nres=1 args=r5..r7
+  [0091] TSETS    r3 r0 '_autoChooseTimer'
+  [0092] MOV      r3 r2
+  [0093] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0094] UCLO     r0 -> 95
+  [0095] RET0     r0 1
+  [0096] RET0     r0 1
+  [0097] RET0     r0 1
+
+===== proto #31  134B flags=0x0 params=1 frame=5 bc=13 uv=1 kgc=4 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_goCountdown'
+  kgc[2] = '_autoChooseTimer'
+  kgc[3] = 'stopTimer'
+; framesize=5 params=1 uv=1 kgc=4 kn=0 bc=13 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'stopTimer'
+  [0003] TGETS    r3 r0 '_autoChooseTimer'
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] KPRI     r1 nil
+  [0006] TSETS    r1 r0 '_autoChooseTimer'
+  [0007] TGETS    r1 r0 '_goCountdown'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'SetActive'
+  [0010] KPRI     r4 false
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] RET0     r0 1
+
+===== proto #32  962B flags=0x3 params=0 frame=16 bc=63 uv=0 kgc=52 kn=0
+  kgc[0] CHILD #31
+  kgc[1] = 'stopAutoChoose'
+  kgc[2] CHILD #30
+  kgc[3] = 'startAutoChooseCountdown'
+  kgc[4] CHILD #28
+  kgc[5] = 'closePanel'
+  kgc[6] CHILD #27
+  kgc[7] = 'delayClosePanel'
+  kgc[8] CHILD #25
+  kgc[9] = 'updateGetBtnText'
+  kgc[10] CHILD #24
+  kgc[11] = 'dealGetBtnLogic'
+  kgc[12] CHILD #23
+  kgc[13] = 'dealClickRogueCard'
+  kgc[14] CHILD #22
+  kgc[15] = 'refreshRogueCards'
+  kgc[16] CHILD #19
+  kgc[17] = 'dealRefreshRogue'
+  kgc[18] CHILD #18
+  kgc[19] = 'refreshAdNum'
+  kgc[20] CHILD #17
+  kgc[21] = 'dealWatchAd'
+  kgc[22] CHILD #16
+  kgc[23] = 'dealClickRefreshAd'
+  kgc[24] CHILD #14
+  kgc[25] = 'addEvents'
+  kgc[26] CHILD #11
+  kgc[27] = 'addClicks'
+  kgc[28] CHILD #5
+  kgc[29] = 'onEnter'
+  kgc[30] CHILD #3
+  kgc[31] = 'initUI'
+  kgc[32] CHILD #2
+  kgc[33] = 'OnDestroy'
+  kgc[34] CHILD #0
+  kgc[35] = 'Awake'
+  kgc[36] = 'RightCardEntranceBtnWidget'
+  kgc[37] = 'RogueCardInfoWidget'
+  kgc[38] = 'V'
+  kgc[39] = 'D'
+  kgc[40] = 'C'
+  kgc[41] = 'BasePanel'
+  kgc[42] = 'BattleChoiceUpgradePanel'
+  kgc[43] = 'class'
+  kgc[44] = 'requireLua'
+  kgc[45] = 'lc'
+  kgc[46] = 'LuaUnity'
+  kgc[47] = 'UIManager'
+  kgc[48] = 'ipairs'
+  kgc[49] = 'math'
+  kgc[50] = 'table'
+  kgc[51] = 'string'
+; framesize=16 params=0 uv=0 kgc=52 kn=0 bc=63 children=18
+  [0001] GGET     r0 'string'
+  [0002] GGET     r1 'table'
+  [0003] GGET     r2 'math'
+  [0004] GGET     r3 'ipairs'
+  [0005] GGET     r4 'UIManager'
+  [0006] GGET     r5 'LuaUnity'
+  [0007] GGET     r6 'lc'
+  [0008] GGET     r7 'requireLua'
+  [0009] GGET     r8 'class'
+  [0010] KSTR     r10 'BattleChoiceUpgradePanel'
+  [0011] MOV      r11 r7
+  [0012] KSTR     r13 'BasePanel'
+  [0013] CALL     r11 r0 2   ; nargs=1 nres=-1 args=r13..r13
+  [0014] CALLM    r8 r2 1   ; nargs=0 nres=1
+  [0015] GGET     r9 'C'
+  [0016] GGET     r10 'D'
+  [0017] GGET     r11 'V'
+  [0018] MOV      r12 r7
+  [0019] KSTR     r14 'RogueCardInfoWidget'
+  [0020] CALL     r12 r2 2   ; nargs=1 nres=1 args=r14..r14
+  [0021] MOV      r13 r7
+  [0022] KSTR     r15 'RightCardEntranceBtnWidget'
+  [0023] CALL     r13 r2 2   ; nargs=1 nres=1 args=r15..r15
+  [0024] KSHORT   r14 4
+  [0025] FNEW     r15 <child proto #0> [func 17]
+  [0026] TSETS    r15 r8 'Awake'
+  [0027] FNEW     r15 <child proto #2> [func 19]
+  [0028] TSETS    r15 r8 'OnDestroy'
+  [0029] FNEW     r15 <child proto #3> [func 21]
+  [0030] TSETS    r15 r8 'initUI'
+  [0031] FNEW     r15 <child proto #5> [func 23]
+  [0032] TSETS    r15 r8 'onEnter'
+  [0033] FNEW     r15 <child proto #11> [func 25]
+  [0034] TSETS    r15 r8 'addClicks'
+  [0035] FNEW     r15 <child proto #14> [func 27]
+  [0036] TSETS    r15 r8 'addEvents'
+  [0037] FNEW     r15 <child proto #16> [func 29]
+  [0038] TSETS    r15 r8 'dealClickRefreshAd'
+  [0039] FNEW     r15 <child proto #17> [func 31]
+  [0040] TSETS    r15 r8 'dealWatchAd'
+  [0041] FNEW     r15 <child proto #18> [func 33]
+  [0042] TSETS    r15 r8 'refreshAdNum'
+  [0043] FNEW     r15 <child proto #19> [func 35]
+  [0044] TSETS    r15 r8 'dealRefreshRogue'
+  [0045] FNEW     r15 <child proto #22> [func 37]
+  [0046] TSETS    r15 r8 'refreshRogueCards'
+  [0047] FNEW     r15 <child proto #23> [func 39]
+  [0048] TSETS    r15 r8 'dealClickRogueCard'
+  [0049] FNEW     r15 <child proto #24> [func 41]
+  [0050] TSETS    r15 r8 'dealGetBtnLogic'
+  [0051] FNEW     r15 <child proto #25> [func 43]
+  [0052] TSETS    r15 r8 'updateGetBtnText'
+  [0053] FNEW     r15 <child proto #27> [func 45]
+  [0054] TSETS    r15 r8 'delayClosePanel'
+  [0055] FNEW     r15 <child proto #28> [func 47]
+  [0056] TSETS    r15 r8 'closePanel'
+  [0057] FNEW     r15 <child proto #30> [func 49]
+  [0058] TSETS    r15 r8 'startAutoChooseCountdown'
+  [0059] FNEW     r15 <child proto #31> [func 51]
+  [0060] TSETS    r15 r8 'stopAutoChoose'
+  [0061] UCLO     r0 -> 62
+  [0062] RET1     r8 2
