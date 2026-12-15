@@ -14,13 +14,15 @@ proto #4 of battle_rouge_card.lua is a straight-line builder:
 Every table constant referenced by a TDUP must be consumed exactly once.
 """
 import json
+import os
 import sys
 
-sys.path.insert(0, r"D:\rogue-advisor\recon")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ljparse as L
 
-BUF = open(r"D:\rogue-advisor\extract\script.payload.bin", "rb").read()
-RECS = json.load(open(r"D:\rogue-advisor\extract\lua\manifest.json"))["records"]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BUF = open(os.path.join(ROOT, "extract", "script.payload.bin"), "rb").read()
+RECS = json.load(open(os.path.join(ROOT, "extract", "lua", "manifest.json")))["records"]
 
 FIELDS = {
     1: "_id", 2: "_nameSid", 3: "_descSid", 4: "_shortDescSid",

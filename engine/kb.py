@@ -3,10 +3,11 @@
 Two deliberate behaviours:
 
 * `ops` comes from the KB, and the KB only carries the properties that
-  `kb/statmap.json` maps onto one of the model's eight stats. Properties the
-  model cannot represent (extra projectiles, radius, penetration, cooldown) are
-  published on the row as `props` and deliberately left out of `ops`, so a card
-  whose effect is not priceable scores exactly 0 instead of a made-up number.
+  `kb/statmap.json` maps onto one of the model's eleven stats. Properties the
+  model cannot represent (cooldown, duration, proc chance, element damage, the
+  per-weapon escape hatches) are published on the row as `props` and
+  deliberately left out of `ops`, so a card whose effect is not priceable scores
+  exactly 0 instead of a made-up number.
 * `max_stacks` is None. The config never sets `_selectMax`, so the advisor must
   treat the cap as *unknown*, not as unlimited.
 

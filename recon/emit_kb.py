@@ -17,19 +17,39 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, r"D:\rogue-advisor\recon")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from enums import prop_enum  # noqa: E402
 from kbextract import CARD_FIELDS, ROUGE_FIELDS, slot_view, walk  # noqa: E402
 from l10n import Strings  # noqa: E402
 
-ROOT = Path(r"D:\rogue-advisor")
-PAYLOAD = ROOT / "extract" / "script.payload.bin"
-BUNDLE = ROOT / "extract" / "en_us.ab"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _arg(name: str, default: str) -> Path:
+    return Path(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else Path(default)
+
+
+PAYLOAD = _arg("--payload", ROOT / "extract" / "script.payload.bin")
+BUNDLE = _arg("--bundle", ROOT / "extract" / "en_us.ab")
+MANIFEST = _arg("--manifest", ROOT / "extract" / "lua" / "manifest.json")
+OUT = _arg("--out", ROOT / "kb" / "upgrades.json")
+VERSION = str(_arg("--version", "8.1.1"))
+VERSION_CODE = int(str(_arg("--version-code", "126")))
+APK = ROOT / "apk" / "base.apk"
+
+
+def source_path(p: Path) -> str:
+    """Name a source by where it really is: repo-relative when inside the repo."""
+    try:
+        return p.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
 
 SRC_CARD = "script.payload.bin:battle_rouge_card.lua proto#4"
 SRC_ROUGE = "script.payload.bin:battle_rouge.lua proto#4"
@@ -121,6 +141,9 @@ def resolve_buffs(buffs, buff_cfg: dict, buff_types: dict[int, str]) -> list:
 
 
 def main() -> int:
+    import cardextract
+    cardextract.BUF = PAYLOAD.read_bytes()
+    cardextract.RECS = json.loads(MANIFEST.read_text(encoding="utf-8"))["records"]
     cards, _ = walk("battle_rouge_card.lua")
     rouge, _ = walk("battle_rouge.lua")
     buff_cfg, _ = walk("battle_buff.lua")
@@ -239,18 +262,18 @@ def main() -> int:
     kb = {
         "game": {
             "package": "com.cyberjoy.x3",
-            "version": "8.1.1",
-            "version_code": 126,
+            "version": VERSION,
+            "version_code": VERSION_CODE,
             "engine": "unity-il2cpp + tolua lua (LuaJIT BCDUMP v2)",
         },
         "extracted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "sources": [
-            {"kind": "lua-bytecode", "path": "extract/script.payload.bin",
+            {"kind": "lua-bytecode", "path": source_path(PAYLOAD),
              "sha256": payload_hash},
-            {"kind": "localization", "path": "extract/en_us.ab",
+            {"kind": "localization", "path": source_path(BUNDLE),
              "sha256": sha256(BUNDLE)},
             {"kind": "apk", "path": "apk/base.apk",
-             "sha256": "02de8a4b51bcd403e40037c57624ef66f3c4bc733b6165d895adc30484a006f3"},
+             "sha256": sha256(APK) if APK.is_file() else "absent"},
         ],
         "enums": {name: len(t) for name, t in
                   json.loads((ROOT / "kb" / "enums.json").read_text(encoding="utf-8"))["enums"].items()},
@@ -301,7 +324,7 @@ def main() -> int:
         "upgrades": upgrades,
     }
 
-    out = ROOT / "kb" / "upgrades.json"
+    out = OUT
     out.write_text(json.dumps(kb, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size:,} bytes)")
     print(f"upgrades: {len(upgrades)}")

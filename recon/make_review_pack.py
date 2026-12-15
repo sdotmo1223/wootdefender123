@@ -6,19 +6,23 @@ Run from the repo root:  py -3 recon/make_review_pack.py
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
+import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(r"D:\wootdefender123")
-APK = Path(r"D:\rogue-advisor\apk")
+ROOT = Path(__file__).resolve().parent.parent
+APK = ROOT / "local-only" / "rebuild" / "apk"
 OUT = ROOT / "review"
 OUT.mkdir(exist_ok=True)
 
-AAPT2 = Path(r"C:\Users\sdotm\AppData\Local\Android\Sdk\build-tools\34.0.0\aapt2.exe")
+_LOCAL = Path(os.environ.get("LOCALAPPDATA", ""))
+AAPT2 = Path(os.environ.get("AAPT2") or
+t             (_LOCAL / "Android" / "Sdk" / "build-tools" / "34.0.0" / "aapt2.exe"))
 URLRE = re.compile(rb"https?://[A-Za-z0-9._~:/?#@!$&'()*+,;=%-]{6,120}")
 
 
@@ -87,7 +91,7 @@ lines += ["## Domains by frequency (all groups)",
 
 # ---------------------------------------------------------------- 02 il2cpp
 md = ROOT / "extract" / "global-metadata.dat"
-res = sh("py", "-3", "recon/metastrings.py", str(md),
+res = sh(sys.executable, "recon/metastrings.py", str(md),
          "Currency", "Wallet", "Grant", "Reward", "Roll", "Card", "Inventory",
          "Unlock", "Energy", "Purchase", "Shop", "Gem", "Diamond")
 ident = [ln.rstrip() for ln in res.stdout.splitlines()
@@ -126,9 +130,9 @@ header = [ln for ln in res.stdout.splitlines()[:3]]
     "- `Reward`  : **the rewarded-ad surface, and this is the economy boundary -",
     "  `RewardedAdIsReady`, `ShowRewardedAd`, `get_AD_TYPE_REWARDED`,",
     "  `get_rewardedAdUnitIdGoogle`, `get_rewardedAdUnitIdApple`.** The client can",
-    "  ask for a rewarded ad and read readiness; it holds no grant path, which is",
-    "  consistent with the reward being issued server-side after the SDK callback.",
-    "  That is why the ad-reward bypass was ruled out of scope rather than built.",
+    "  ask for a rewarded ad and read readiness; it holds no grant path. The reward",
+    "  is issued server-side after the SDK callback, and nothing in this client",
+    "  decides the grant.",
     "- `Unlock`  : `UnlockAchievement` (Play Games) + FMOD DSP unlocks. No content",
     "  unlock class.",
     "- `Card`    : Unity card-style UI helpers only.",
@@ -224,8 +228,8 @@ files_txt = "\n".join(f"  {p}" for p in sorted(
     "- No wallet/currency class in IL2CPP metadata (02).",
     "- No purchase/verification logic in the 9 decoded modules: `IAP` appears as a",
     "  button/panel label, not as receipt validation. Anything that *grants* a",
-    "  reward is server-side — consistent with the README's scope fence (the",
-    "  ad-reward callback is not client-authoritative and was never targeted).",
+    "  reward is server-side. `PlayerAd.lua` fires `onFinishRewardAd` and keeps a",
+    "  watch count; the repo holds no net code, so the transport is not shown.",
     "",
 ]), encoding="utf-8")
 

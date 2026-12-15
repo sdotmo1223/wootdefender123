@@ -36,16 +36,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import live as L  # noqa: E402
 
-STILLS = L.SESSION / "stills"
+STILLS = L.ROOT / "local-only" / "capture" / "stills"  # never write into tracked kb/
 TMP = STILLS / "_tmp.png"
 FP_W, FP_H = 64, 36
 
 
 def capture_to(path: Path) -> bytes:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("wb") as fh:
-        subprocess.run([str(L.ADB), "-s", L.SERIAL, "exec-out", "screencap", "-p"],
-                       stdout=fh, stderr=subprocess.PIPE, check=False)
+    """One frame via live.grab, so the collector uses the same capture path.
+    A bad frame returns b'' and the loop reports it; it does not abort."""
+    try:
+        L.grab(path, record=False)
+    except SystemExit:
+        return b""
     return path.read_bytes()
 
 

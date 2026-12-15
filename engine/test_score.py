@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 import sys
 
+import score as S
 from score import (
     ARMOR_K, Build, Upgrade, add, apply, dps, ehp, explain, mul, rank, score,
     _with,
@@ -157,6 +158,46 @@ def main() -> int:
           == [allowed.id])
     check("the same card is not banned outside GlobalDefense",
           len(rank_offers(b, [banned, allowed])) == 2)
+
+    print("10. weapon terms: projectiles, penetration, area")
+
+    p2 = _with(b, projectiles=2.0)
+    check("+1 projectile doubles single-target dps",
+          abs(dps(p2) - 2.0 * dps(b)) < 1e-9, f"{dps(p2):.4f} vs {dps(b):.4f}")
+    pen = _with(b, penetration=2.0)
+    check("penetration leaves single-target dps alone",
+          abs(dps(pen) - dps(b)) < 1e-9, f"{dps(pen):.4f} vs {dps(b):.4f}")
+    check("+2 penetration triples crowd throughput",
+          abs(S.clear(pen) - 3.0 * S.clear(b)) < 1e-9,
+          f"{S.clear(pen):.4f} vs {S.clear(b):.4f}")
+    area = _with(b, area=1.5)
+    check("+50% radius adds 50% crowd, the linear low end",
+          abs(S.clear(area) - 1.5 * S.clear(b)) < 1e-9,
+          f"{S.clear(area):.4f} vs {S.clear(b):.4f}")
+    check("penetration is worth less than a projectile of the same count",
+          score(b, Upgrade("p", "+1 pen", (add("penetration", 1),)))
+          < score(b, Upgrade("j", "+1 projectile", (add("projectiles", 1),))))
+    check("a base-count-free model: default build clears as much as it dpses",
+          abs(S.clear(b) - dps(b)) < 1e-9)
+
+    volley = next(u for u in real if u.id == "card_101")
+    check("Volley Shot (+1 bullet, -15% dmg) now scores positive",
+          score(b, volley) > 0, f"{score(b, volley):+.4f}")
+    plain_pen = next(u for u in real if u.id == "card_104")
+    check("a penetration card is priced, and only on crowd",
+          score(b, plain_pen) > 0
+          and abs(dps(apply(b, plain_pen.ops)) - dps(b)) < 1e-9,
+          f"{score(b, plain_pen):+.4f}")
+    area_card = next(u for u in real if u.id == "card_110")
+    check("an area card is priced", score(b, area_card) > 0, f"{score(b, area_card):+.4f}")
+
+    checked = volley
+    parts = sum(S.score(b, Upgrade("x", "x", tuple(o for o in checked.ops if o.stat in st)))
+                for st in (("damage", "attack_speed", "crit_chance", "crit_mult"),
+                           ("projectiles",), ("penetration",), ("area",),
+                           ("hp", "armor", "regen", "economy")) if any(o.stat in st for o in checked.ops))
+    check("per-term values add up to the card's score",
+          abs(parts - score(b, checked)) < 1e-9, f"{parts:.9f} vs {score(b, checked):.9f}")
 
     print()
     if FAILS:

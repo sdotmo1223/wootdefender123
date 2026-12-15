@@ -14,7 +14,7 @@ Record starts are 4-byte aligned. Verified: blob_off + blob_len lands on the nex
 record (modulo zero padding), and the embedded chunkname inside each blob repeats
 the record's own path — two independent sources agreeing on identity.
 
-Usage:  python recon/ljscan.py [--extract NAME ...]
+Usage:  python recon/ljscan.py [--extract NAME ...] [--payload PATH] [--outdir DIR]
 """
 
 from __future__ import annotations
@@ -86,7 +86,17 @@ def valid_record(b: bytes, p: int) -> int:
 
 
 def main(argv: list[str]) -> int:
-    buf = open(PAYLOAD, "rb").read()
+    payload, outdir = PAYLOAD, OUTDIR
+    args = list(argv)
+    if "--payload" in args:
+        i = args.index("--payload")
+        payload = args[i + 1]
+        del args[i:i + 2]
+    if "--outdir" in args:
+        i = args.index("--outdir")
+        outdir = args[i + 1]
+        del args[i:i + 2]
+    buf = open(payload, "rb").read()
     print(f"payload: {len(buf)} bytes")
 
     lj = [m.start() for m in re.finditer(re.escape(LJ_SIG), buf)]
@@ -145,9 +155,9 @@ def main(argv: list[str]) -> int:
     print("header flags:", {hex(k): v for k, v in sorted(flags.items())},
           " (0x02=stripped, 0x08=FR2/64-bit frames)")
 
-    os.makedirs(OUTDIR, exist_ok=True)
-    with open(os.path.join(OUTDIR, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump({"payload": PAYLOAD, "records": records}, f, indent=1)
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump({"payload": payload, "records": records}, f, indent=1)
 
     want = re.compile(r"BattleRouge|BattleSkillConfig|BattleDefine", re.I)
     print("\n--- target modules ---")
@@ -157,7 +167,7 @@ def main(argv: list[str]) -> int:
                   f"flags={r['flags']:#04x} {r['name']}")
             print(f"      {r['chunkname']}")
 
-    print(f"\nmanifest -> {os.path.join(OUTDIR, 'manifest.json')}")
+    print(f"\nmanifest -> {os.path.join(outdir, 'manifest.json')}")
     return 0
 
 

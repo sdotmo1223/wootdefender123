@@ -21,9 +21,10 @@ being silently dropped, so a parse failure is loud rather than a missing field.
 """
 from __future__ import annotations
 
+import os
 import sys
 
-sys.path.insert(0, r"D:\rogue-advisor\recon")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import ljparse as L  # noqa: E402
 from cardextract import load  # noqa: E402

@@ -31,6 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -46,7 +47,20 @@ ROOT = Path(__file__).resolve().parent.parent
 SESSION = ROOT / "kb" / "session"
 LOG = SESSION / "session.jsonl"
 SERIAL = os.environ.get("ORACLE_SERIAL", "adb-R5CW1040A1A-Utkq1e._adb-tls-connect._tcp")
-ADB = Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "platform-tools" / "adb.exe"
+
+
+def _find_adb() -> Path:
+    """$ORACLE_ADB, then PATH, then the SDK default. The old fixed SDK path
+    failed whenever adb came from PATH alone."""
+    if os.environ.get("ORACLE_ADB"):
+        return Path(os.environ["ORACLE_ADB"])
+    found = shutil.which("adb")
+    if found:
+        return Path(found)
+    return Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "platform-tools" / "adb.exe"
+
+
+ADB = _find_adb()
 
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 
@@ -61,12 +75,11 @@ def log(record: dict) -> None:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def capture(label: str = "shot") -> dict:
-    """One screencap. Validated by PNG signature + IHDR geometry, never by exit
-    code: on this build a failed capture can still exit 0."""
-    SESSION.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    path = SESSION / f"{stamp}_{label}.png"
+def grab(path: Path, record: bool = True) -> dict:
+    """One screencap to an exact path. Validated by PNG signature + IHDR
+    geometry, never by exit code: on this build a failed capture can still exit
+    0. Silent; `capture()` adds the printout, `agentplay` adds its own ledger."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     if not ADB.exists():
         raise SystemExit(f"adb not found at {ADB}")
     # Capture to bytes through a pipe, not a shell redirect: PowerShell's `>`
@@ -84,15 +97,23 @@ def capture(label: str = "shot") -> dict:
     rec = {
         "type": "shot",
         "ts": now(),
-        "file": str(path.relative_to(ROOT)),
+        "file": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "width": w,
         "height": h,
     }
-    log(rec)
+    if record:
+        log(rec)
+    return rec
+
+
+def capture(label: str = "shot") -> dict:
+    """One frame into kb/session, logged. Kept for the live loop."""
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    rec = grab(SESSION / f"{stamp}_{label}.png")
     print(f"shot  {rec['file']}")
-    print(f"      {w}x{h}, {rec['bytes']:,} bytes")
+    print(f"      {rec['width']}x{rec['height']}, {rec['bytes']:,} bytes")
     print(f"      sha256 {rec['sha256']}")
     return rec
 

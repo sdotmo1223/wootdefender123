@@ -8,6 +8,12 @@ Design notes
 * Everything is scored in LOG space. Multiplicative upgrades then add, which
   makes "+15% damage" comparable to "+10% attack speed" without hand-tuned
   fudge factors, and makes stacking order-independent.
+* The weapon terms multiply, so they add in log space too: +1 projectile is a
+  multiplier on hits per second, penetration is a multiplier on targets per
+  projectile, and radius is a multiplier on the crowd one blast covers. The
+  card data gives no base counts, so the base is 1 projectile, 1 target and
+  1.0 radius, and each card is priced as a multiple of that. The base is
+  labelled, not hidden: see BASE_ASSUMPTION below.
 * Capped stats (crit chance) are clamped when applied, so an upgrade that
   overflows the cap correctly scores ~0 instead of scoring full.
 * Diminishing returns fall out of the maths: EHP = HP*(1 + armor/K), so the
@@ -29,10 +35,13 @@ from typing import Iterable, Mapping, Sequence
 # --- stat model -------------------------------------------------------------
 
 DEFAULTS: dict[str, float] = {
-    "damage": 10.0,       # per hit
-    "attack_speed": 1.0,  # hits per second
+    "damage": 10.0,       # per hit, per projectile
+    "attack_speed": 1.0,  # shots per second
     "crit_chance": 0.05,  # 0..1
     "crit_mult": 1.5,     # damage multiplier on crit
+    "projectiles": 1.0,   # hits per shot: bullets, missiles, drones, fields
+    "penetration": 0.0,   # extra targets each projectile passes through
+    "area": 1.0,          # effect radius as a multiple of the base radius
     "hp": 100.0,
     "armor": 0.0,         # armor POINTS; reduction = armor/(armor+K)
     "regen": 0.0,         # hp per second
@@ -43,18 +52,36 @@ CAPS: dict[str, float] = {
     "crit_chance": 1.0,
 }
 
+# The card data never states how many bullets, targets or pixels a weapon starts
+# with, so the model starts every weapon at one of each and prices a card as the
+# ratio (base + N) / base. That is exact for "+1 bullet" only when the weapon
+# fires one; on a weapon that already fires three, the same card is worth less.
+# Direction is right either way, size is an upper bound.
+BASE_ASSUMPTION: str = "1 projectile, 1 target per projectile, 1.0 radius"
+
 # Armor constant. Reduction = armor/(armor+K), so EHP = hp*(1+armor/K):
 # each point adds a fixed absolute amount but a shrinking percentage —
 # genuine diminishing returns, no arbitrary cap needed.
 ARMOR_K: float = 100.0
 
+# A blast covers area, so the enemies it catches scale with radius squared. The
+# model uses the radius percentage linearly (exponent 1), which is the LOW end of
+# that range: an area card is priced at the smallest gain the geometry allows, so
+# it is never the card the advisor overvalues. Raise it to 2.0 for the dense-crowd
+# case if you want the other end.
+AREA_EXPONENT: float = 1.0
+
 # Objective weights. dps dominates, ehp is close behind, economy only matters
-# if you are still farming, sustain is a tiebreaker.
+# if you are still farming, sustain is a tiebreaker. `clear` is crowd throughput:
+# single-target dps times the targets each projectile reaches (penetration and
+# area). Most of a wave is trash, but bosses pay the bills, so it is weighted
+# below single-target dps rather than beside it.
 WEIGHTS: dict[str, float] = {
     "dps": 1.0,
     "ehp": 0.7,
     "econ": 0.25,
     "sustain": 0.1,
+    "clear": 0.35,
 }
 
 
@@ -97,10 +124,32 @@ class Build:
 # --- derived quantities -----------------------------------------------------
 
 def dps(b: Build) -> float:
+    """Damage per second into ONE target."""
     crit_amp = 1.0 + min(b.get("crit_chance"), CAPS["crit_chance"]) * (
         b.get("crit_mult") - 1.0
     )
-    return b.get("damage") * b.get("attack_speed") * crit_amp
+    return (
+        b.get("damage")
+        * b.get("attack_speed")
+        * b.get("projectiles")
+        * crit_amp
+    )
+
+
+def area_factor(b: Build) -> float:
+    """How many times more of a crowd one blast covers than at base radius."""
+    return max(b.get("area"), 1e-9) ** AREA_EXPONENT
+
+
+def targets(b: Build) -> float:
+    """Targets one projectile reaches: itself, plus whatever it passes through,
+    times the crowd a single blast covers."""
+    return (1.0 + max(b.get("penetration"), 0.0)) * area_factor(b)
+
+
+def clear(b: Build) -> float:
+    """Crowd throughput: single-target dps times targets per projectile."""
+    return dps(b) * targets(b)
 
 
 def ehp(b: Build) -> float:
@@ -119,6 +168,7 @@ def objective(b: Build, weights: Mapping[str, float] = WEIGHTS) -> float:
         "ehp": max(ehp(b), 1e-9),
         "econ": max(b.get("economy"), 1e-9),
         "sustain": max(sustain(b), 1e-9),
+        "clear": max(clear(b), 1e-9),
     }
     return sum(weights.get(k, 0.0) * math.log(v) for k, v in parts.items())
 
@@ -186,7 +236,8 @@ def explain(b: Build, up: Upgrade, weights: Mapping[str, float] = WEIGHTS) -> st
     """One-line human justification for a pick."""
     before, after = b, apply(b, up.ops)
     deltas = []
-    for name, fn in (("dps", dps), ("ehp", ehp), ("econ", lambda x: x.get("economy"))):
+    for name, fn in (("dps", dps), ("ehp", ehp), ("crowd", clear),
+                     ("econ", lambda x: x.get("economy"))):
         a, z = fn(before), fn(after)
         if abs(z - a) > 1e-9:
             deltas.append(f"{name} {a:.1f}->{z:.1f} ({(z / a - 1) * 100:+.1f}%)")
@@ -209,6 +260,8 @@ def _with(b: Build, **kw: float) -> Build:
 
 __all__ = [
     "Build", "Op", "Upgrade", "DEFAULTS", "CAPS", "WEIGHTS", "ARMOR_K",
+    "AREA_EXPONENT",
     "add", "mul", "apply", "score", "rank", "rank_offers", "explain",
-    "dps", "ehp", "objective", "_with", "replace",
+    "dps", "ehp", "clear", "targets", "area_factor", "objective", "_with",
+    "replace",
 ]

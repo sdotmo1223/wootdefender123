@@ -81,6 +81,8 @@ def build_rows() -> list[dict]:
             ops=tuple(S.Op(o["stat"], o["mode"], float(o["value"])) for o in r.get("ops") or ()),
         ))
         r["_weapon"] = weapon_label(r.get("type"), rows)
+        # the raw enum key, so callers can join on data instead of parsing the label
+        r["_weapon_key"] = WEAPON.get(r.get("type")) or r["_weapon"]
     return rows
 
 
