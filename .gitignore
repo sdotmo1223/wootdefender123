@@ -7,11 +7,22 @@ apk/
 *.xapk
 *.obb
 
+# Keys and secrets never enter the history.
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
 # Python scratch
 __pycache__/
 *.pyc
 *.pyo
 .venv/
+
+# Capture and log output
+*.mp4
+*.log
 
 # Screen-capture corpus (294 MB) — kept on disk, never in git.
 # kb/session/*.png and kb/session/stills/ were moved here for the initial public-shape commit.

@@ -1,0 +1,2365 @@
+== lc.lua flags=0x8 protos=70
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/core/common_lua/lc.lua
+
+===== proto #0  56B flags=0x2 params=0 frame=1 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = '_isMobile'
+; framesize=1 params=0 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_isMobile'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] RET0     r0 1
+
+===== proto #1  157B flags=0x0 params=1 frame=6 bc=18 uv=2 kgc=2 kn=2
+  kgc[0] = '.'
+  kgc[1] = 'split'
+  kn[0] = 100
+  kn[1] = 10000
+; framesize=6 params=1 uv=2 kgc=2 kn=2 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'split'
+  [0003] MOV      r3 r0
+  [0004] KSTR     r4 '.'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] TGETB    r2 r1 3
+  [0007] UGET     r3 uv1
+  [0008] TGETB    r5 r1 2
+  [0009] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0010] MULVN    r3 r3 kn[0]=100
+  [0011] ADDVV    r2 r2 r3
+  [0012] UGET     r3 uv1
+  [0013] TGETB    r5 r1 1
+  [0014] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0015] MULVN    r3 r3 kn[1]=10000
+  [0016] ADDVV    r2 r2 r3
+  [0017] RET1     r2 2
+
+===== proto #2  114B flags=0x0 params=2 frame=6 bc=15 uv=1 kgc=1 kn=0
+  kgc[0] = 'versionStr2Number'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=15 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'versionStr2Number'
+  [0003] MOV      r4 r0
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] UGET     r3 uv0
+  [0006] TGETS    r3 r3 'versionStr2Number'
+  [0007] MOV      r5 r1
+  [0008] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0009] ISLT     r3 r2
+  [0010] JMP      r2 -> 13
+  [0011] KPRI     r2 false
+  [0012] JMP      r3 -> 14
+  [0013] KPRI     r2 true
+  [0014] RET1     r2 2
+
+===== proto #3  432B flags=0x0 params=1 frame=7 bc=50 uv=1 kgc=11 kn=0
+  kgc[0] = 'updateUICamera'
+  kgc[1] = 'BattleView'
+  kgc[2] = '_screenRate'
+  kgc[3] = 'SetResolution'
+  kgc[4] = 'Screen'
+  kgc[5] = '_runtimeWidth'
+  kgc[6] = '_runtimeHeight'
+  kgc[7] = '_screenHeight'
+  kgc[8] = '_screenWidth'
+  kgc[9] = '_designWidth'
+  kgc[10] = '_isMobile'
+; framesize=7 params=1 uv=1 kgc=11 kn=0 bc=50 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_isMobile'
+  [0003] IST      r1
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 '_designWidth'
+  [0008] MULVV    r1 r1 r0
+  [0009] UGET     r2 uv0
+  [0010] TGETS    r2 r2 '_screenWidth'
+  [0011] ISGE     r1 r2
+  [0012] JMP      r2 -> 24
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 '_screenHeight'
+  [0015] MULVV    r2 r1 r2
+  [0016] UGET     r3 uv0
+  [0017] TGETS    r3 r3 '_screenWidth'
+  [0018] DIVVV    r2 r2 r3
+  [0019] UGET     r3 uv0
+  [0020] TSETS    r2 r3 '_runtimeHeight'
+  [0021] UGET     r3 uv0
+  [0022] TSETS    r1 r3 '_runtimeWidth'
+  [0023] JMP      r2 -> 32
+  [0024] UGET     r2 uv0
+  [0025] UGET     r3 uv0
+  [0026] TGETS    r3 r3 '_screenHeight'
+  [0027] TSETS    r3 r2 '_runtimeHeight'
+  [0028] UGET     r2 uv0
+  [0029] UGET     r3 uv0
+  [0030] TGETS    r3 r3 '_screenWidth'
+  [0031] TSETS    r3 r2 '_runtimeWidth'
+  [0032] GGET     r2 'Screen'
+  [0033] TGETS    r2 r2 'SetResolution'
+  [0034] UGET     r4 uv0
+  [0035] TGETS    r4 r4 '_runtimeWidth'
+  [0036] UGET     r5 uv0
+  [0037] TGETS    r5 r5 '_runtimeHeight'
+  [0038] KPRI     r6 true
+  [0039] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0040] UGET     r2 uv0
+  [0041] TSETS    r0 r2 '_screenRate'
+  [0042] GGET     r2 'BattleView'
+  [0043] ISF      r2
+  [0044] JMP      r3 -> 49
+  [0045] GGET     r2 'BattleView'
+  [0046] MOV      r4 r2
+  [0047] TGETS    r2 r2 'updateUICamera'
+  [0048] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0049] RET0     r0 1
+
+===== proto #4  260B flags=0x0 params=1 frame=5 bc=26 uv=2 kgc=7 kn=1
+  kgc[0] = 'targetFrameRate'
+  kgc[1] = '_lowFPS'
+  kgc[2] = '_highFPS'
+  kgc[3] = '_dynamicFPS'
+  kgc[4] = 'graphic_quality'
+  kgc[5] = 'setIntKeyValue'
+  kgc[6] = '_graphicsQuality'
+  kn[0] = 2
+; framesize=5 params=1 uv=2 kgc=7 kn=1 bc=26 children=0
+  [0001] UGET     r1 uv0
+  [0002] TSETS    r0 r1 '_graphicsQuality'
+  [0003] UGET     r1 uv0
+  [0004] TGETS    r1 r1 'setIntKeyValue'
+  [0005] KSTR     r3 'graphic_quality'
+  [0006] MOV      r4 r0
+  [0007] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 '_graphicsQuality'
+  [0010] ISNEN    r1 kn[0]=2
+  [0011] JMP      r1 -> 17
+  [0012] UGET     r1 uv0
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 '_highFPS'
+  [0015] TSETS    r2 r1 '_dynamicFPS'
+  [0016] JMP      r1 -> 21
+  [0017] UGET     r1 uv0
+  [0018] UGET     r2 uv0
+  [0019] TGETS    r2 r2 '_lowFPS'
+  [0020] TSETS    r2 r1 '_dynamicFPS'
+  [0021] UGET     r1 uv1
+  [0022] UGET     r2 uv0
+  [0023] TGETS    r2 r2 '_dynamicFPS'
+  [0024] TSETS    r2 r1 'targetFrameRate'
+  [0025] RET0     r0 1
+
+===== proto #5  90B flags=0x0 params=2 frame=9 bc=9 uv=1 kgc=0 kn=0
+; framesize=9 params=2 uv=1 kgc=0 kn=0 bc=9 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r1
+  [0003] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0004] ISNEXT   r5 -> 6
+  [0005] TSETV    r6 r0 r5
+  [0006] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0007] ITERL    r5 -> 5
+  [0008] RET0     r0 1
+
+===== proto #6  793B flags=0x0 params=3 frame=17 bc=119 uv=4 kgc=16 kn=2
+  kgc[0] = '}'
+  kgc[1] = 'Func'
+  kgc[2] = 'function'
+  kgc[3] = 'false'
+  kgc[4] = 'true'
+  kgc[5] = 'boolean'
+  kgc[6] = 'number'
+  kgc[7] = ' = '
+  kgc[8] = '{'
+  kgc[9] = ', '
+  kgc[10] = 'values'
+  kgc[11] = 'tostring'
+  kgc[12] = 'list'
+  kgc[13] = '__cname'
+  kgc[14] = 'table'
+  kgc[15] = ''
+  kn[0] = 0
+  kn[1] = 1
+; framesize=17 params=3 uv=4 kgc=16 kn=2 bc=119 children=0
+  [0001] IST      r2
+  [0002] JMP      r3 -> 4
+  [0003] KSTR     r2 ''
+  [0004] UGET     r3 uv0
+  [0005] MOV      r5 r0
+  [0006] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0007] ISEQS    r3 'table'
+  [0008] JMP      r3 -> 16
+  [0009] MOV      r3 r2
+  [0010] UGET     r4 uv1
+  [0011] MOV      r6 r0
+  [0012] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0013] CAT      r3 r3 r4
+  [0014] RET1     r3 2
+  [0015] JMP      r3 -> 118
+  [0016] TGETS    r3 r0 '__cname'
+  [0017] ISNES    r3 'list'
+  [0018] JMP      r3 -> 26
+  [0019] UGET     r3 uv2
+  [0020] TGETS    r3 r3 'tostring'
+  [0021] MOV      r7 r0
+  [0022] TGETS    r5 r0 'values'
+  [0023] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0024] CALLMT   r3 0   ; nargs=0 nres=-1
+  [0025] JMP      r3 -> 118
+  [0026] KSTR     r3 ''
+  [0027] ISEQN    r1 kn[0]=0
+  [0028] JMP      r4 -> 117
+  [0029] MOV      r4 r2
+  [0030] KSTR     r5 ', '
+  [0031] CAT      r4 r4 r5
+  [0032] KPRI     r5 true
+  [0033] MOV      r6 r3
+  [0034] MOV      r7 r2
+  [0035] KSTR     r8 '{'
+  [0036] CAT      r3 r6 r8
+  [0037] UGET     r6 uv3
+  [0038] MOV      r8 r0
+  [0039] CALL     r6 r4 2   ; nargs=1 nres=3 args=r8..r8
+  [0040] ISNEXT   r9 -> 111
+  [0041] MOV      r11 r3
+  [0042] ISF      r5
+  [0043] JMP      r12 -> 46
+  [0044] KSTR     r12 ''
+  [0045] JMP      r13 -> 47
+  [0046] MOV      r12 r4
+  [0047] MOV      r13 r9
+  [0048] KSTR     r14 ' = '
+  [0049] CAT      r3 r11 r14
+  [0050] KPRI     r5 false
+  [0051] UGET     r11 uv0
+  [0052] MOV      r13 r10
+  [0053] CALL     r11 r2 2   ; nargs=1 nres=1 args=r13..r13
+  [0054] ISNES    r11 'table'
+  [0055] JMP      r11 -> 64
+  [0056] UGET     r11 uv0
+  [0057] MOV      r13 r1
+  [0058] CALL     r11 r2 2   ; nargs=1 nres=1 args=r13..r13
+  [0059] ISNES    r11 'number'
+  [0060] JMP      r11 -> 92
+  [0061] KSHORT   r11 1
+  [0062] ISGT     r1 r11
+  [0063] JMP      r11 -> 92
+  [0064] UGET     r11 uv0
+  [0065] MOV      r13 r10
+  [0066] CALL     r11 r2 2   ; nargs=1 nres=1 args=r13..r13
+  [0067] ISNES    r11 'boolean'
+  [0068] JMP      r11 -> 77
+  [0069] MOV      r11 r3
+  [0070] ISF      r10
+  [0071] JMP      r12 -> 74
+  [0072] KSTR     r12 'true'
+  [0073] JMP      r13 -> 75
+  [0074] KSTR     r12 'false'
+  [0075] CAT      r3 r11 r12
+  [0076] JMP      r11 -> 111
+  [0077] UGET     r11 uv0
+  [0078] MOV      r13 r10
+  [0079] CALL     r11 r2 2   ; nargs=1 nres=1 args=r13..r13
+  [0080] ISNES    r11 'function'
+  [0081] JMP      r11 -> 86
+  [0082] MOV      r11 r3
+  [0083] KSTR     r12 'Func'
+  [0084] CAT      r3 r11 r12
+  [0085] JMP      r11 -> 111
+  [0086] MOV      r11 r3
+  [0087] UGET     r12 uv1
+  [0088] MOV      r14 r10
+  [0089] CALL     r12 r2 2   ; nargs=1 nres=1 args=r14..r14
+  [0090] CAT      r3 r11 r12
+  [0091] JMP      r11 -> 111
+  [0092] ISNEP    r1 nil
+  [0093] JMP      r11 -> 103
+  [0094] MOV      r11 r3
+  [0095] UGET     r12 uv2
+  [0096] TGETS    r12 r12 'tostring'
+  [0097] MOV      r14 r10
+  [0098] KPRI     r15 nil
+  [0099] MOV      r16 r4
+  [0100] CALL     r12 r2 4   ; nargs=3 nres=1 args=r14..r16
+  [0101] CAT      r3 r11 r12
+  [0102] JMP      r11 -> 111
+  [0103] MOV      r11 r3
+  [0104] UGET     r12 uv2
+  [0105] TGETS    r12 r12 'tostring'
+  [0106] MOV      r14 r10
+  [0107] SUBVN    r15 r1 kn[1]=1
+  [0108] MOV      r16 r4
+  [0109] CALL     r12 r2 4   ; nargs=3 nres=1 args=r14..r16
+  [0110] CAT      r3 r11 r12
+  [0111] ITERN    r9 r3 3   ; nargs=2 nres=2 args=r11..r12
+  [0112] ITERL    r9 -> 41
+  [0113] MOV      r6 r3
+  [0114] MOV      r7 r2
+  [0115] KSTR     r8 '}'
+  [0116] CAT      r3 r6 r8
+  [0117] RET1     r3 2
+  [0118] RET0     r0 1
+
+===== proto #7  48B flags=0x0 params=0 frame=2 bc=4 uv=1 kgc=1 kn=0
+  kgc[0] = 'GetDeviceInfo'
+; framesize=2 params=0 uv=1 kgc=1 kn=0 bc=4 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'GetDeviceInfo'
+  [0003] CALLT    r0 1   ; nargs=0 nres=-1
+
+===== proto #8  63B flags=0x0 params=0 frame=1 bc=4 uv=1 kgc=1 kn=0
+  kgc[0] = 'deviceUniqueIdentifier'
+; framesize=1 params=0 uv=1 kgc=1 kn=0 bc=4 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'deviceUniqueIdentifier'
+  [0003] RET1     r0 2
+
+===== proto #9  184B flags=0x0 params=0 frame=2 bc=23 uv=2 kgc=7 kn=0
+  kgc[0] = '_config'
+  kgc[1] = 'C'
+  kgc[2] = 'GetUDID'
+  kgc[3] = '_isMobile'
+  kgc[4] = 'udid'
+  kgc[5] = 'settings'
+  kgc[6] = 'GMTools'
+; framesize=2 params=0 uv=2 kgc=7 kn=0 bc=23 children=0
+  [0001] GGET     r0 'GMTools'
+  [0002] TGETS    r0 r0 'settings'
+  [0003] TGETS    r0 r0 'udid'
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 10
+  [0006] GGET     r0 'GMTools'
+  [0007] TGETS    r0 r0 'settings'
+  [0008] TGETS    r0 r0 'udid'
+  [0009] RET1     r0 2
+  [0010] UGET     r0 uv0
+  [0011] TGETS    r0 r0 '_isMobile'
+  [0012] ISF      r0
+  [0013] JMP      r1 -> 18
+  [0014] UGET     r0 uv1
+  [0015] TGETS    r0 r0 'GetUDID'
+  [0016] CALLT    r0 1   ; nargs=0 nres=-1
+  [0017] JMP      r0 -> 22
+  [0018] GGET     r0 'C'
+  [0019] TGETS    r0 r0 '_config'
+  [0020] TGETS    r0 r0 'udid'
+  [0021] RET1     r0 2
+  [0022] RET0     r0 1
+
+===== proto #10  264B flags=0x0 params=0 frame=2 bc=34 uv=1 kgc=11 kn=0
+  kgc[0] = 'GOOGLEPLAY'
+  kgc[1] = 'APPSTORE'
+  kgc[2] = '_isiOS'
+  kgc[3] = '_isMobile'
+  kgc[4] = 'ALPHA'
+  kgc[5] = '10003'
+  kgc[6] = '10002'
+  kgc[7] = 'DEV'
+  kgc[8] = '10001'
+  kgc[9] = '_appId'
+  kgc[10] = 'C'
+; framesize=2 params=0 uv=1 kgc=11 kn=0 bc=34 children=0
+  [0001] GGET     r0 'C'
+  [0002] TGETS    r0 r0 '_appId'
+  [0003] ISNES    r0 '10001'
+  [0004] JMP      r1 -> 8
+  [0005] KSTR     r1 'DEV'
+  [0006] RET1     r1 2
+  [0007] JMP      r1 -> 17
+  [0008] ISNES    r0 '10002'
+  [0009] JMP      r1 -> 13
+  [0010] KSTR     r1 'DEV'
+  [0011] RET1     r1 2
+  [0012] JMP      r1 -> 17
+  [0013] ISNES    r0 '10003'
+  [0014] JMP      r1 -> 17
+  [0015] KSTR     r1 'ALPHA'
+  [0016] RET1     r1 2
+  [0017] UGET     r1 uv0
+  [0018] TGETS    r1 r1 '_isMobile'
+  [0019] ISF      r1
+  [0020] JMP      r2 -> 31
+  [0021] UGET     r1 uv0
+  [0022] TGETS    r1 r1 '_isiOS'
+  [0023] ISF      r1
+  [0024] JMP      r2 -> 28
+  [0025] KSTR     r1 'APPSTORE'
+  [0026] RET1     r1 2
+  [0027] JMP      r1 -> 33
+  [0028] KSTR     r1 'GOOGLEPLAY'
+  [0029] RET1     r1 2
+  [0030] JMP      r1 -> 33
+  [0031] KSTR     r1 'DEV'
+  [0032] RET1     r1 2
+  [0033] RET0     r0 1
+
+===== proto #11  372B flags=0x0 params=4 frame=11 bc=56 uv=2 kgc=8 kn=1
+  kgc[0] = '%02x%02x%02x'
+  kgc[1] = '%02x%02x%02x%02x'
+  kgc[2] = 'format'
+  kgc[3] = 'a'
+  kgc[4] = 'b'
+  kgc[5] = 'g'
+  kgc[6] = 'r'
+  kgc[7] = 'table'
+  kn[0] = 255
+; framesize=11 params=4 uv=2 kgc=8 kn=1 bc=56 children=0
+  [0001] UGET     r4 uv0
+  [0002] MOV      r6 r0
+  [0003] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0004] ISNES    r4 'table'
+  [0005] JMP      r4 -> 13
+  [0006] TGETS    r4 r0 'r'
+  [0007] TGETS    r5 r0 'g'
+  [0008] TGETS    r6 r0 'b'
+  [0009] TGETS    r3 r0 'a'
+  [0010] MOV      r2 r6
+  [0011] MOV      r1 r5
+  [0012] MOV      r0 r4
+  [0013] ISF      r0
+  [0014] JMP      r4 -> 18
+  [0015] MULVN    r4 r0 kn[0]=255
+  [0016] ISTC     r0 r4
+  [0017] JMP      r5 -> 19
+  [0018] KSHORT   r0 0
+  [0019] ISF      r1
+  [0020] JMP      r4 -> 24
+  [0021] MULVN    r4 r1 kn[0]=255
+  [0022] ISTC     r1 r4
+  [0023] JMP      r5 -> 25
+  [0024] KSHORT   r1 0
+  [0025] ISF      r2
+  [0026] JMP      r4 -> 30
+  [0027] MULVN    r4 r2 kn[0]=255
+  [0028] ISTC     r2 r4
+  [0029] JMP      r5 -> 31
+  [0030] KSHORT   r2 0
+  [0031] ISF      r3
+  [0032] JMP      r4 -> 36
+  [0033] MULVN    r4 r3 kn[0]=255
+  [0034] ISTC     r3 r4
+  [0035] JMP      r5 -> 37
+  [0036] KSHORT   r3 0
+  [0037] ISF      r3
+  [0038] JMP      r4 -> 48
+  [0039] UGET     r4 uv1
+  [0040] TGETS    r4 r4 'format'
+  [0041] KSTR     r6 '%02x%02x%02x%02x'
+  [0042] MOV      r7 r0
+  [0043] MOV      r8 r1
+  [0044] MOV      r9 r2
+  [0045] MOV      r10 r3
+  [0046] CALLT    r4 6   ; nargs=5 nres=-1 args=r6..r10
+  [0047] JMP      r4 -> 55
+  [0048] UGET     r4 uv1
+  [0049] TGETS    r4 r4 'format'
+  [0050] KSTR     r6 '%02x%02x%02x'
+  [0051] MOV      r7 r0
+  [0052] MOV      r8 r1
+  [0053] MOV      r9 r2
+  [0054] CALLT    r4 5   ; nargs=4 nres=-1 args=r6..r9
+  [0055] RET0     r0 1
+
+===== proto #12  65B flags=0x0 params=0 frame=3 bc=8 uv=2 kgc=0 kn=0
+; framesize=3 params=0 uv=2 kgc=0 kn=0 bc=8 children=0
+  [0001] UGET     r0 uv0
+  [0002] ISF      r0
+  [0003] JMP      r1 -> 7
+  [0004] UGET     r0 uv0
+  [0005] UGET     r2 uv1
+  [0006] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0007] RET0     r0 1
+
+===== proto #13  232B flags=0x1 params=3 frame=9 bc=18 uv=0 kgc=8 kn=0
+  kgc[0] CHILD #12
+  kgc[1] = 'AddListener'
+  kgc[2] = 'onLongPress'
+  kgc[3] = 'UnlistenAll'
+  kgc[4] = 'LongPressEventListener'
+  kgc[5] = 'typeof'
+  kgc[6] = 'GetOrAddComponent'
+  kgc[7] = 'gameObject'
+; framesize=9 params=3 uv=0 kgc=8 kn=0 bc=18 children=1
+  [0001] TGETS    r3 r0 'gameObject'
+  [0002] MOV      r5 r3
+  [0003] TGETS    r3 r3 'GetOrAddComponent'
+  [0004] GGET     r6 'typeof'
+  [0005] GGET     r8 'LongPressEventListener'
+  [0006] CALL     r6 r0 2   ; nargs=1 nres=-1 args=r8..r8
+  [0007] CALLM    r3 r2 1   ; nargs=0 nres=1
+  [0008] MOV      r6 r3
+  [0009] TGETS    r4 r3 'UnlistenAll'
+  [0010] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0011] TGETS    r4 r3 'onLongPress'
+  [0012] MOV      r6 r4
+  [0013] TGETS    r4 r4 'AddListener'
+  [0014] FNEW     r7 <child proto #12> [func 7]
+  [0015] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0016] UCLO     r0 -> 17
+  [0017] RET0     r0 1
+
+===== proto #14  110B flags=0x0 params=1 frame=6 bc=12 uv=2 kgc=1 kn=0
+  kgc[0] = 'onTouchBegan'
+; framesize=6 params=1 uv=2 kgc=1 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'onTouchBegan'
+  [0003] ISF      r1
+  [0004] JMP      r2 -> 11
+  [0005] UGET     r1 uv0
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'onTouchBegan'
+  [0008] MOV      r4 r0
+  [0009] UGET     r5 uv1
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] RET0     r0 1
+
+===== proto #15  110B flags=0x0 params=1 frame=6 bc=12 uv=2 kgc=1 kn=0
+  kgc[0] = 'onTouchMoved'
+; framesize=6 params=1 uv=2 kgc=1 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'onTouchMoved'
+  [0003] ISF      r1
+  [0004] JMP      r2 -> 11
+  [0005] UGET     r1 uv0
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'onTouchMoved'
+  [0008] MOV      r4 r0
+  [0009] UGET     r5 uv1
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] RET0     r0 1
+
+===== proto #16  110B flags=0x0 params=1 frame=6 bc=12 uv=2 kgc=1 kn=0
+  kgc[0] = 'onTouchEnded'
+; framesize=6 params=1 uv=2 kgc=1 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'onTouchEnded'
+  [0003] ISF      r1
+  [0004] JMP      r2 -> 11
+  [0005] UGET     r1 uv0
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'onTouchEnded'
+  [0008] MOV      r4 r0
+  [0009] UGET     r5 uv1
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] RET0     r0 1
+
+===== proto #17  345B flags=0x1 params=3 frame=10 bc=36 uv=0 kgc=13 kn=0
+  kgc[0] CHILD #16
+  kgc[1] = 'onEndDrag'
+  kgc[2] CHILD #15
+  kgc[3] = 'onDrag'
+  kgc[4] CHILD #14
+  kgc[5] = 'AddListener'
+  kgc[6] = 'onBeginDrag'
+  kgc[7] = 'UnlistenAll'
+  kgc[8] = 'typeof'
+  kgc[9] = 'AddComponent'
+  kgc[10] = 'InputEventListener'
+  kgc[11] = 'GetComponent'
+  kgc[12] = 'gameObject'
+; framesize=10 params=3 uv=0 kgc=13 kn=0 bc=36 children=3
+  [0001] TGETS    r3 r0 'gameObject'
+  [0002] MOV      r5 r3
+  [0003] TGETS    r3 r3 'GetComponent'
+  [0004] KSTR     r6 'InputEventListener'
+  [0005] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0006] ISNEP    r3 nil
+  [0007] JMP      r4 -> 16
+  [0008] TGETS    r4 r0 'gameObject'
+  [0009] MOV      r6 r4
+  [0010] TGETS    r4 r4 'AddComponent'
+  [0011] GGET     r7 'typeof'
+  [0012] GGET     r9 'InputEventListener'
+  [0013] CALL     r7 r0 2   ; nargs=1 nres=-1 args=r9..r9
+  [0014] CALLM    r4 r2 1   ; nargs=0 nres=1
+  [0015] MOV      r3 r4
+  [0016] MOV      r6 r3
+  [0017] TGETS    r4 r3 'UnlistenAll'
+  [0018] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0019] TGETS    r4 r3 'onBeginDrag'
+  [0020] MOV      r6 r4
+  [0021] TGETS    r4 r4 'AddListener'
+  [0022] FNEW     r7 <child proto #14> [func 8]
+  [0023] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0024] TGETS    r4 r3 'onDrag'
+  [0025] MOV      r6 r4
+  [0026] TGETS    r4 r4 'AddListener'
+  [0027] FNEW     r7 <child proto #15> [func 10]
+  [0028] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0029] TGETS    r4 r3 'onEndDrag'
+  [0030] MOV      r6 r4
+  [0031] TGETS    r4 r4 'AddListener'
+  [0032] FNEW     r7 <child proto #16> [func 12]
+  [0033] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0034] UCLO     r0 -> 35
+  [0035] RET0     r0 1
+
+===== proto #18  111B flags=0x0 params=3 frame=8 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'transform'
+  kgc[1] = 'ScreenPosToUIPos'
+; framesize=8 params=3 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'ScreenPosToUIPos'
+  [0003] TGETS    r5 r0 'transform'
+  [0004] MOV      r6 r1
+  [0005] MOV      r7 r2
+  [0006] CALLT    r3 4   ; nargs=3 nres=-1 args=r5..r7
+
+===== proto #19  178B flags=0x0 params=2 frame=10 bc=17 uv=1 kgc=4 kn=0
+  kgc[0] = 'InverseTransformPoint'
+  kgc[1] = 'static'
+  kgc[2] = 'TransformPoint'
+  kgc[3] = 'transform'
+; framesize=10 params=2 uv=1 kgc=4 kn=0 bc=17 children=0
+  [0001] TGETS    r2 r0 'transform'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'TransformPoint'
+  [0004] UGET     r5 uv0
+  [0005] TGETS    r5 r5 'static'
+  [0006] KSHORT   r7 0
+  [0007] KSHORT   r8 0
+  [0008] KSHORT   r9 0
+  [0009] CALL     r5 r0 4   ; nargs=3 nres=-1 args=r7..r9
+  [0010] CALLM    r2 r2 1   ; nargs=0 nres=1
+  [0011] TGETS    r3 r1 'transform'
+  [0012] MOV      r5 r3
+  [0013] TGETS    r3 r3 'InverseTransformPoint'
+  [0014] MOV      r6 r2
+  [0015] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0016] RET1     r3 2
+
+===== proto #20  131B flags=0x0 params=2 frame=6 bc=10 uv=0 kgc=3 kn=0
+  kgc[0] = 'SetStoppedAction'
+  kgc[1] = 'ParticleSystemStoppedEvent'
+  kgc[2] = 'GetComponent'
+; framesize=6 params=2 uv=0 kgc=3 kn=0 bc=10 children=0
+  [0001] MOV      r4 r0
+  [0002] TGETS    r2 r0 'GetComponent'
+  [0003] KSTR     r5 'ParticleSystemStoppedEvent'
+  [0004] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0005] MOV      r4 r2
+  [0006] TGETS    r2 r2 'SetStoppedAction'
+  [0007] MOV      r5 r1
+  [0008] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0009] RET0     r0 1
+
+===== proto #21  128B flags=0x0 params=2 frame=6 bc=10 uv=0 kgc=3 kn=0
+  kgc[0] = 'AddAnimationEvent'
+  kgc[1] = 'AnimationEventCallback'
+  kgc[2] = 'GetComponent'
+; framesize=6 params=2 uv=0 kgc=3 kn=0 bc=10 children=0
+  [0001] MOV      r4 r0
+  [0002] TGETS    r2 r0 'GetComponent'
+  [0003] KSTR     r5 'AnimationEventCallback'
+  [0004] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0005] MOV      r4 r2
+  [0006] TGETS    r2 r2 'AddAnimationEvent'
+  [0007] MOV      r5 r1
+  [0008] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0009] RET0     r0 1
+
+===== proto #22  122B flags=0x0 params=1 frame=5 bc=17 uv=1 kgc=3 kn=0
+  kgc[0] = 'close'
+  kgc[1] = 'rb'
+  kgc[2] = 'open'
+; framesize=5 params=1 uv=1 kgc=3 kn=0 bc=17 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'open'
+  [0003] MOV      r3 r0
+  [0004] KSTR     r4 'rb'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] ISF      r1
+  [0007] JMP      r2 -> 11
+  [0008] MOV      r4 r1
+  [0009] TGETS    r2 r1 'close'
+  [0010] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0011] ISNEP    r1 nil
+  [0012] JMP      r2 -> 15
+  [0013] KPRI     r2 false
+  [0014] JMP      r3 -> 16
+  [0015] KPRI     r2 true
+  [0016] RET1     r2 2
+
+===== proto #23  315B flags=0x2 params=0 frame=11 bc=38 uv=2 kgc=6 kn=1
+  kgc[0] = 'Append'
+  kgc[1] = 'AppendInterval'
+  kgc[2] = 'number'
+  kgc[3] = 'AppendCallback'
+  kgc[4] = 'function'
+  kgc[5] = 'Sequence'
+  kn[0] = 4503599627370497.0
+; framesize=11 params=0 uv=2 kgc=6 kn=1 bc=38 children=0
+  [0001] TNEW     r0 3
+  [0002] VARG     r1 r0 0
+  [0003] TSETM    r1 kn[0]=4503599627370497.0
+  [0004] UGET     r1 uv0
+  [0005] TGETS    r1 r1 'Sequence'
+  [0006] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0007] KSHORT   r2 1
+  [0008] LEN      r3 r0
+  [0009] KSHORT   r4 1
+  [0010] FORI     r2 -> 37
+  [0011] TGETV    r6 r0 r5
+  [0012] UGET     r7 uv1
+  [0013] MOV      r9 r6
+  [0014] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0015] ISNES    r7 'function'
+  [0016] JMP      r7 -> 22
+  [0017] MOV      r9 r1
+  [0018] TGETS    r7 r1 'AppendCallback'
+  [0019] MOV      r10 r6
+  [0020] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0021] JMP      r7 -> 36
+  [0022] UGET     r7 uv1
+  [0023] MOV      r9 r6
+  [0024] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0025] ISNES    r7 'number'
+  [0026] JMP      r7 -> 32
+  [0027] MOV      r9 r1
+  [0028] TGETS    r7 r1 'AppendInterval'
+  [0029] MOV      r10 r6
+  [0030] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0031] JMP      r7 -> 36
+  [0032] MOV      r9 r1
+  [0033] TGETS    r7 r1 'Append'
+  [0034] MOV      r10 r6
+  [0035] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0036] FORL     r2 -> 11
+  [0037] RET1     r1 2
+
+===== proto #24  185B flags=0x0 params=4 frame=10 bc=20 uv=1 kgc=3 kn=0
+  kgc[0] = 'SetLink'
+  kgc[1] = 'SetUpdate'
+  kgc[2] = 'sequence'
+; framesize=10 params=4 uv=1 kgc=3 kn=0 bc=20 children=0
+  [0001] UGET     r4 uv0
+  [0002] TGETS    r4 r4 'sequence'
+  [0003] MOV      r6 r0
+  [0004] MOV      r7 r1
+  [0005] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0006] ISF      r3
+  [0007] JMP      r5 -> 13
+  [0008] MOV      r7 r4
+  [0009] TGETS    r5 r4 'SetUpdate'
+  [0010] KSHORT   r8 0
+  [0011] KPRI     r9 true
+  [0012] CALL     r5 r1 4   ; nargs=3 nres=0 args=r7..r9
+  [0013] ISF      r2
+  [0014] JMP      r5 -> 19
+  [0015] MOV      r7 r4
+  [0016] TGETS    r5 r4 'SetLink'
+  [0017] MOV      r8 r2
+  [0018] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0019] RET1     r4 2
+
+===== proto #25  566B flags=0x0 params=3 frame=10 bc=71 uv=1 kgc=12 kn=1
+  kgc[0] = 'DOVerticalNormalizedPos'
+  kgc[1] = 'max'
+  kgc[2] = 'height'
+  kgc[3] = 'gameObject'
+  kgc[4] = 'SetLink'
+  kgc[5] = 'DOHorizontalNormalizedPos'
+  kgc[6] = 'min'
+  kgc[7] = 'width'
+  kgc[8] = 'rect'
+  kgc[9] = 'transform'
+  kgc[10] = 'content'
+  kgc[11] = 'horizontal'
+  kn[0] = 1
+; framesize=10 params=3 uv=1 kgc=12 kn=1 bc=71 children=0
+  [0001] KSHORT   r3 0
+  [0002] ISGE     r1 r3
+  [0003] JMP      r3 -> 5
+  [0004] KSHORT   r1 0
+  [0005] TGETS    r3 r0 'horizontal'
+  [0006] ISF      r3
+  [0007] JMP      r4 -> 39
+  [0008] TGETS    r3 r0 'content'
+  [0009] TGETS    r3 r3 'transform'
+  [0010] TGETS    r3 r3 'rect'
+  [0011] TGETS    r3 r3 'width'
+  [0012] TGETS    r4 r0 'transform'
+  [0013] TGETS    r4 r4 'rect'
+  [0014] TGETS    r4 r4 'width'
+  [0015] SUBVV    r3 r3 r4
+  [0016] KSHORT   r4 0
+  [0017] ISGE     r4 r3
+  [0018] JMP      r4 -> 26
+  [0019] UGET     r4 uv0
+  [0020] TGETS    r4 r4 'min'
+  [0021] DIVVV    r6 r1 r3
+  [0022] KSHORT   r7 1
+  [0023] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0024] IST      r4
+  [0025] JMP      r5 -> 27
+  [0026] KSHORT   r4 0
+  [0027] MOV      r7 r0
+  [0028] TGETS    r5 r0 'DOHorizontalNormalizedPos'
+  [0029] MOV      r8 r4
+  [0030] ISTC     r9 r2
+  [0031] JMP      r9 -> 33
+  [0032] KSHORT   r9 0
+  [0033] CALL     r5 r2 4   ; nargs=3 nres=1 args=r7..r9
+  [0034] MOV      r7 r5
+  [0035] TGETS    r5 r5 'SetLink'
+  [0036] TGETS    r8 r0 'gameObject'
+  [0037] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0038] JMP      r3 -> 70
+  [0039] TGETS    r3 r0 'content'
+  [0040] TGETS    r3 r3 'transform'
+  [0041] TGETS    r3 r3 'rect'
+  [0042] TGETS    r3 r3 'height'
+  [0043] TGETS    r4 r0 'transform'
+  [0044] TGETS    r4 r4 'rect'
+  [0045] TGETS    r4 r4 'height'
+  [0046] SUBVV    r3 r3 r4
+  [0047] KSHORT   r4 0
+  [0048] ISGE     r4 r3
+  [0049] JMP      r4 -> 58
+  [0050] UGET     r4 uv0
+  [0051] TGETS    r4 r4 'max'
+  [0052] DIVVV    r6 r1 r3
+  [0053] SUBNV    r6 r6 kn[0]=1
+  [0054] KSHORT   r7 0
+  [0055] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0056] IST      r4
+  [0057] JMP      r5 -> 59
+  [0058] KSHORT   r4 0
+  [0059] MOV      r7 r0
+  [0060] TGETS    r5 r0 'DOVerticalNormalizedPos'
+  [0061] MOV      r8 r4
+  [0062] ISTC     r9 r2
+  [0063] JMP      r9 -> 65
+  [0064] KSHORT   r9 0
+  [0065] CALL     r5 r2 4   ; nargs=3 nres=1 args=r7..r9
+  [0066] MOV      r7 r5
+  [0067] TGETS    r5 r5 'SetLink'
+  [0068] TGETS    r8 r0 'gameObject'
+  [0069] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0070] RET0     r0 1
+
+===== proto #26  267B flags=0x0 params=4 frame=11 bc=30 uv=2 kgc=6 kn=1
+  kgc[0] = 'setLocalPosition'
+  kgc[1] = 'setPivot'
+  kgc[2] = 'anchorMax'
+  kgc[3] = 'constHalf'
+  kgc[4] = 'anchorMin'
+  kgc[5] = 'transform'
+  kn[0] = 0.5
+; framesize=11 params=4 uv=2 kgc=6 kn=1 bc=30 children=0
+  [0001] TGETS    r4 r0 'transform'
+  [0002] UGET     r5 uv0
+  [0003] TGETS    r5 r5 'constHalf'
+  [0004] CALL     r5 r2 1   ; nargs=0 nres=1
+  [0005] TSETS    r5 r4 'anchorMin'
+  [0006] UGET     r5 uv0
+  [0007] TGETS    r5 r5 'constHalf'
+  [0008] CALL     r5 r2 1   ; nargs=0 nres=1
+  [0009] TSETS    r5 r4 'anchorMax'
+  [0010] UGET     r5 uv1
+  [0011] TGETS    r5 r5 'setPivot'
+  [0012] MOV      r7 r4
+  [0013] KNUM     r8 kn[0]=0.5
+  [0014] KNUM     r9 kn[0]=0.5
+  [0015] CALL     r5 r1 4   ; nargs=3 nres=0 args=r7..r9
+  [0016] UGET     r5 uv1
+  [0017] TGETS    r5 r5 'setLocalPosition'
+  [0018] MOV      r7 r4
+  [0019] ISTC     r8 r1
+  [0020] JMP      r8 -> 22
+  [0021] KSHORT   r8 0
+  [0022] ISTC     r9 r2
+  [0023] JMP      r9 -> 25
+  [0024] KSHORT   r9 0
+  [0025] ISTC     r10 r3
+  [0026] JMP      r10 -> 28
+  [0027] KSHORT   r10 0
+  [0028] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0029] RET1     r4 2
+
+===== proto #27  142B flags=0x0 params=0 frame=6 bc=13 uv=2 kgc=3 kn=0
+  kgc[0] = 'parse patch error: %s'
+  kgc[1] = 'format'
+  kgc[2] = 'loadstring'
+; framesize=6 params=0 uv=2 kgc=3 kn=0 bc=13 children=0
+  [0001] GGET     r0 'loadstring'
+  [0002] UGET     r2 uv0
+  [0003] CALL     r0 r3 2   ; nargs=1 nres=2 args=r2..r2
+  [0004] ISNEP    r0 nil
+  [0005] JMP      r2 -> 11
+  [0006] UGET     r2 uv1
+  [0007] TGETS    r2 r2 'format'
+  [0008] KSTR     r4 'parse patch error: %s'
+  [0009] MOV      r5 r1
+  [0010] CALLT    r2 3   ; nargs=2 nres=-1 args=r4..r5
+  [0011] MOV      r2 r0
+  [0012] CALLT    r2 1   ; nargs=0 nres=-1
+
+===== proto #28  224B flags=0x1 params=1 frame=6 bc=28 uv=2 kgc=4 kn=1
+  kgc[0] = 'execute ok'
+  kgc[1] CHILD #27
+  kgc[2] = 'pcall'
+  kgc[3] = '[ERROR] Empty code!'
+  kn[0] = 0
+; framesize=6 params=1 uv=2 kgc=4 kn=1 bc=28 children=1
+  [0001] LEN      r1 r0
+  [0002] ISNEN    r1 kn[0]=0
+  [0003] JMP      r1 -> 6
+  [0004] KSTR     r1 '[ERROR] Empty code!'
+  [0005] UCLO     r0 -> 27
+  [0006] GGET     r1 'pcall'
+  [0007] FNEW     r3 <child proto #27> [func 2]
+  [0008] CALL     r1 r3 2   ; nargs=1 nres=2 args=r3..r3
+  [0009] ISF      r1
+  [0010] JMP      r3 -> 23
+  [0011] ISEQP    r2 nil
+  [0012] JMP      r3 -> 18
+  [0013] UGET     r3 uv1
+  [0014] MOV      r5 r2
+  [0015] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0016] IST      r3
+  [0017] JMP      r4 -> 19
+  [0018] KSTR     r3 'execute ok'
+  [0019] MOV      r4 r2
+  [0020] UCLO     r0 -> 21
+  [0021] RET      r3 3
+  [0022] JMP      r3 -> 25
+  [0023] UCLO     r0 -> 24
+  [0024] RET1     r2 2
+  [0025] UCLO     r0 -> 26
+  [0026] RET0     r0 1
+  [0027] RET1     r1 2
+
+===== proto #29  118B flags=0x0 params=3 frame=9 bc=11 uv=1 kgc=1 kn=0
+  kgc[0] = 'startNewTimer'
+; framesize=9 params=3 uv=1 kgc=1 kn=0 bc=11 children=0
+  [0001] ISNEP    r2 nil
+  [0002] JMP      r3 -> 4
+  [0003] KPRI     r2 false
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r3 r3 'startNewTimer'
+  [0006] MOV      r5 r0
+  [0007] MOV      r6 r1
+  [0008] KSHORT   r7 -1
+  [0009] MOV      r8 r2
+  [0010] CALLT    r3 5   ; nargs=4 nres=-1 args=r5..r8
+
+===== proto #30  118B flags=0x0 params=3 frame=9 bc=11 uv=1 kgc=1 kn=0
+  kgc[0] = 'startNewTimer'
+; framesize=9 params=3 uv=1 kgc=1 kn=0 bc=11 children=0
+  [0001] ISNEP    r2 nil
+  [0002] JMP      r3 -> 4
+  [0003] KPRI     r2 false
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r3 r3 'startNewTimer'
+  [0006] MOV      r5 r0
+  [0007] MOV      r6 r1
+  [0008] KSHORT   r7 1
+  [0009] MOV      r8 r2
+  [0010] CALLT    r3 5   ; nargs=4 nres=-1 args=r5..r8
+
+===== proto #31  38B flags=0x0 params=0 frame=2 bc=4 uv=1 kgc=0 kn=0
+; framesize=2 params=0 uv=1 kgc=0 kn=0 bc=4 children=0
+  [0001] UGET     r0 uv0
+  [0002] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0003] RET0     r0 1
+
+===== proto #32  143B flags=0x1 params=4 frame=10 bc=13 uv=1 kgc=3 kn=0
+  kgc[0] = 'Start'
+  kgc[1] CHILD #31
+  kgc[2] = 'New'
+; framesize=10 params=4 uv=1 kgc=3 kn=0 bc=13 children=1
+  [0001] UGET     r4 uv0
+  [0002] TGETS    r4 r4 'New'
+  [0003] FNEW     r6 <child proto #31> [func 1]
+  [0004] MOV      r7 r1
+  [0005] MOV      r8 r2
+  [0006] MOV      r9 r3
+  [0007] CALL     r4 r2 5   ; nargs=4 nres=1 args=r6..r9
+  [0008] MOV      r7 r4
+  [0009] TGETS    r5 r4 'Start'
+  [0010] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0011] UCLO     r0 -> 12
+  [0012] RET1     r4 2
+
+===== proto #33  60B flags=0x0 params=1 frame=4 bc=8 uv=0 kgc=1 kn=0
+  kgc[0] = 'Stop'
+; framesize=4 params=1 uv=0 kgc=1 kn=0 bc=8 children=0
+  [0001] ISNEP    r0 nil
+  [0002] JMP      r1 -> 4
+  [0003] RET0     r0 1
+  [0004] MOV      r3 r0
+  [0005] TGETS    r1 r0 'Stop'
+  [0006] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0007] RET0     r0 1
+
+===== proto #34  114B flags=0x0 params=1 frame=8 bc=14 uv=1 kgc=1 kn=0
+  kgc[0] = 'stopTimer'
+; framesize=8 params=1 uv=1 kgc=1 kn=0 bc=14 children=0
+  [0001] ISNEP    r0 nil
+  [0002] JMP      r1 -> 4
+  [0003] RET0     r0 1
+  [0004] KSHORT   r1 1
+  [0005] LEN      r2 r0
+  [0006] KSHORT   r3 1
+  [0007] FORI     r1 -> 13
+  [0008] UGET     r5 uv0
+  [0009] TGETS    r5 r5 'stopTimer'
+  [0010] TGETV    r7 r0 r4
+  [0011] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0012] FORL     r1 -> 8
+  [0013] RET0     r0 1
+
+===== proto #35  113B flags=0x0 params=3 frame=10 bc=15 uv=1 kgc=2 kn=0
+  kgc[0] = 'max'
+  kgc[1] = 'min'
+; framesize=10 params=3 uv=1 kgc=2 kn=0 bc=15 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'min'
+  [0003] KSHORT   r5 1
+  [0004] UGET     r6 uv0
+  [0005] TGETS    r6 r6 'max'
+  [0006] KSHORT   r8 0
+  [0007] MOV      r9 r2
+  [0008] CALL     r6 r0 3   ; nargs=2 nres=-1 args=r8..r9
+  [0009] CALLM    r3 r2 1   ; nargs=0 nres=1
+  [0010] MOV      r2 r3
+  [0011] SUBVV    r3 r1 r0
+  [0012] MULVV    r3 r3 r2
+  [0013] ADDVV    r3 r0 r3
+  [0014] RET1     r3 2
+
+===== proto #36  92B flags=0x0 params=3 frame=10 bc=10 uv=1 kgc=2 kn=0
+  kgc[0] = 'max'
+  kgc[1] = 'min'
+; framesize=10 params=3 uv=1 kgc=2 kn=0 bc=10 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'min'
+  [0003] MOV      r5 r2
+  [0004] UGET     r6 uv0
+  [0005] TGETS    r6 r6 'max'
+  [0006] MOV      r8 r1
+  [0007] MOV      r9 r0
+  [0008] CALL     r6 r0 3   ; nargs=2 nres=-1 args=r8..r9
+  [0009] CALLMT   r3 1   ; nargs=0 nres=-1
+
+===== proto #37  80B flags=0x0 params=1 frame=8 bc=10 uv=1 kgc=2 kn=0
+  kgc[0] = 'max'
+  kgc[1] = 'min'
+; framesize=8 params=1 uv=1 kgc=2 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'min'
+  [0003] KSHORT   r3 1
+  [0004] UGET     r4 uv0
+  [0005] TGETS    r4 r4 'max'
+  [0006] KSHORT   r6 0
+  [0007] MOV      r7 r0
+  [0008] CALL     r4 r0 3   ; nargs=2 nres=-1 args=r6..r7
+  [0009] CALLMT   r1 1   ; nargs=0 nres=-1
+
+===== proto #38  75B flags=0x0 params=2 frame=6 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'SetInt'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'SetInt'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] RET0     r0 1
+
+===== proto #39  77B flags=0x0 params=2 frame=6 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'GetInt'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'GetInt'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALLT    r2 3   ; nargs=2 nres=-1 args=r4..r5
+
+===== proto #40  78B flags=0x0 params=2 frame=6 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'SetString'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'SetString'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] RET0     r0 1
+
+===== proto #41  80B flags=0x0 params=2 frame=6 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'GetString'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'GetString'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALLT    r2 3   ; nargs=2 nres=-1 args=r4..r5
+
+===== proto #42  155B flags=0x0 params=2 frame=8 bc=17 uv=2 kgc=3 kn=0
+  kgc[0] = 'DeleteKey'
+  kgc[1] = 'encode'
+  kgc[2] = 'SetString'
+; framesize=8 params=2 uv=2 kgc=3 kn=0 bc=17 children=0
+  [0001] ISF      r1
+  [0002] JMP      r2 -> 12
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 'SetString'
+  [0005] MOV      r4 r0
+  [0006] UGET     r5 uv1
+  [0007] TGETS    r5 r5 'encode'
+  [0008] MOV      r7 r1
+  [0009] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0010] CALLM    r2 r1 1   ; nargs=0 nres=0
+  [0011] JMP      r2 -> 16
+  [0012] UGET     r2 uv0
+  [0013] TGETS    r2 r2 'DeleteKey'
+  [0014] MOV      r4 r0
+  [0015] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0016] RET0     r0 1
+
+===== proto #43  193B flags=0x0 params=2 frame=6 bc=22 uv=3 kgc=4 kn=0
+  kgc[0] = 'decode'
+  kgc[1] = 'len'
+  kgc[2] = ''
+  kgc[3] = 'GetString'
+; framesize=6 params=2 uv=3 kgc=4 kn=0 bc=22 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'GetString'
+  [0003] MOV      r4 r0
+  [0004] KSTR     r5 ''
+  [0005] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0006] ISF      r2
+  [0007] JMP      r3 -> 20
+  [0008] UGET     r3 uv1
+  [0009] TGETS    r3 r3 'len'
+  [0010] MOV      r5 r2
+  [0011] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0012] KSHORT   r4 0
+  [0013] ISGE     r4 r3
+  [0014] JMP      r3 -> 20
+  [0015] UGET     r3 uv2
+  [0016] TGETS    r3 r3 'decode'
+  [0017] MOV      r5 r2
+  [0018] CALLT    r3 2   ; nargs=1 nres=-1 args=r5..r5
+  [0019] JMP      r3 -> 21
+  [0020] RET1     r1 2
+  [0021] RET0     r0 1
+
+===== proto #44  105B flags=0x0 params=1 frame=5 bc=11 uv=1 kgc=4 kn=0
+  kgc[0] = 'peer'
+  kgc[1] = 'prefabVar'
+  kgc[2] = 'setPeer'
+  kgc[3] = 'LuaUnity'
+; framesize=5 params=1 uv=1 kgc=4 kn=0 bc=11 children=0
+  [0001] GGET     r1 'LuaUnity'
+  [0002] TGETS    r1 r1 'setPeer'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] UGET     r1 uv0
+  [0006] TGETS    r1 r1 'prefabVar'
+  [0007] MOV      r3 r0
+  [0008] TGETS    r4 r0 'peer'
+  [0009] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0010] RET0     r0 1
+
+===== proto #45  81B flags=0x0 params=2 frame=6 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'initPrefabVar'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'initPrefabVar'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] RET0     r0 1
+
+===== proto #46  87B flags=0x0 params=2 frame=6 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'initPrefabVarNumber'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'initPrefabVarNumber'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] RET0     r0 1
+
+===== proto #47  86B flags=0x0 params=2 frame=6 bc=7 uv=1 kgc=1 kn=0
+  kgc[0] = 'initPrefabVarArray'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=7 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'initPrefabVarArray'
+  [0003] MOV      r4 r0
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] RET0     r0 1
+
+===== proto #48  327B flags=0x0 params=1 frame=8 bc=32 uv=4 kgc=8 kn=0
+  kgc[0] = 'AESEncrypt'
+  kgc[1] = 'RawBase64Encode'
+  kgc[2] = 'EncryptHelper'
+  kgc[3] = 'ToLuaByteBuffer'
+  kgc[4] = 'encrypt'
+  kgc[5] = 'len'
+  kgc[6] = 'deflateCompressByte'
+  kgc[7] = 'FileUtils'
+; framesize=8 params=1 uv=4 kgc=8 kn=0 bc=32 children=0
+  [0001] GGET     r1 'FileUtils'
+  [0002] TGETS    r1 r1 'deflateCompressByte'
+  [0003] MOV      r3 r0
+  [0004] KSHORT   r4 0
+  [0005] UGET     r5 uv0
+  [0006] TGETS    r5 r5 'len'
+  [0007] MOV      r7 r0
+  [0008] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0009] CALLM    r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0010] MOV      r0 r1
+  [0011] UGET     r1 uv0
+  [0012] TGETS    r1 r1 'encrypt'
+  [0013] UGET     r3 uv1
+  [0014] TGETS    r3 r3 'ToLuaByteBuffer'
+  [0015] MOV      r5 r0
+  [0016] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0017] UGET     r4 uv2
+  [0018] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0019] MOV      r0 r1
+  [0020] GGET     r1 'EncryptHelper'
+  [0021] TGETS    r1 r1 'RawBase64Encode'
+  [0022] MOV      r3 r0
+  [0023] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0024] MOV      r0 r1
+  [0025] GGET     r1 'EncryptHelper'
+  [0026] TGETS    r1 r1 'AESEncrypt'
+  [0027] MOV      r3 r0
+  [0028] UGET     r4 uv3
+  [0029] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0030] MOV      r0 r1
+  [0031] RET1     r0 2
+
+===== proto #49  344B flags=0x0 params=1 frame=10 bc=35 uv=4 kgc=8 kn=0
+  kgc[0] = 'len'
+  kgc[1] = 'deflateDeCompressByte'
+  kgc[2] = 'FileUtils'
+  kgc[3] = 'decrypt'
+  kgc[4] = 'RawBase64Decode'
+  kgc[5] = 'ToLuaByteBuffer'
+  kgc[6] = 'AESDecrypt'
+  kgc[7] = 'EncryptHelper'
+; framesize=10 params=1 uv=4 kgc=8 kn=0 bc=35 children=0
+  [0001] GGET     r1 'EncryptHelper'
+  [0002] TGETS    r1 r1 'AESDecrypt'
+  [0003] MOV      r3 r0
+  [0004] UGET     r4 uv0
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] MOV      r0 r1
+  [0007] UGET     r1 uv1
+  [0008] TGETS    r1 r1 'ToLuaByteBuffer'
+  [0009] GGET     r3 'EncryptHelper'
+  [0010] TGETS    r3 r3 'RawBase64Decode'
+  [0011] MOV      r5 r0
+  [0012] CALL     r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0013] CALLM    r1 r2 0   ; nargs=0 nres=1
+  [0014] MOV      r0 r1
+  [0015] UGET     r1 uv2
+  [0016] TGETS    r1 r1 'decrypt'
+  [0017] MOV      r3 r0
+  [0018] UGET     r4 uv3
+  [0019] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0020] MOV      r0 r1
+  [0021] UGET     r1 uv1
+  [0022] TGETS    r1 r1 'ToLuaByteBuffer'
+  [0023] GGET     r3 'FileUtils'
+  [0024] TGETS    r3 r3 'deflateDeCompressByte'
+  [0025] MOV      r5 r0
+  [0026] KSHORT   r6 0
+  [0027] UGET     r7 uv2
+  [0028] TGETS    r7 r7 'len'
+  [0029] MOV      r9 r0
+  [0030] CALL     r7 r0 2   ; nargs=1 nres=-1 args=r9..r9
+  [0031] CALLM    r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0032] CALLM    r1 r2 0   ; nargs=0 nres=1
+  [0033] MOV      r0 r1
+  [0034] RET1     r0 2
+
+===== proto #50  90B flags=0x0 params=1 frame=2 bc=11 uv=0 kgc=3 kn=0
+  kgc[0] = 'number'
+  kgc[1] = '__type'
+  kgc[2] = '__cname'
+; framesize=2 params=1 uv=0 kgc=3 kn=0 bc=11 children=0
+  [0001] TGETS    r1 r0 '__cname'
+  [0002] ISF      r1
+  [0003] JMP      r2 -> 9
+  [0004] TGETS    r1 r0 '__type'
+  [0005] ISNES    r1 'number'
+  [0006] JMP      r1 -> 9
+  [0007] KPRI     r1 true
+  [0008] RET1     r1 2
+  [0009] KPRI     r1 false
+  [0010] RET1     r1 2
+
+===== proto #51  869B flags=0x0 params=2 frame=16 bc=124 uv=6 kgc=16 kn=1
+  kgc[0] = 'can not serialize a t'
+  kgc[1] = 'nil'
+  kgc[2] = '}'
+  kgc[3] = ' type.'
+  kgc[4] = 'can not serialize a k'
+  kgc[5] = 'error'
+  kgc[6] = '["%s"]='
+  kgc[7] = '[%d]='
+  kgc[8] = ','
+  kgc[9] = '{'
+  kgc[10] = 'table'
+  kgc[11] = '%q'
+  kgc[12] = 'format'
+  kgc[13] = 'string'
+  kgc[14] = 'boolean'
+  kgc[15] = 'number'
+  kn[0] = 1
+; framesize=16 params=2 uv=6 kgc=16 kn=1 bc=124 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r0
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] ISNES    r2 'number'
+  [0005] JMP      r3 -> 13
+  [0006] LEN      r3 r1
+  [0007] ADDVN    r3 r3 kn[0]=1
+  [0008] UGET     r4 uv1
+  [0009] MOV      r6 r0
+  [0010] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0011] TSETV    r4 r1 r3
+  [0012] JMP      r3 -> 123
+  [0013] ISNES    r2 'boolean'
+  [0014] JMP      r3 -> 22
+  [0015] LEN      r3 r1
+  [0016] ADDVN    r3 r3 kn[0]=1
+  [0017] UGET     r4 uv1
+  [0018] MOV      r6 r0
+  [0019] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0020] TSETV    r4 r1 r3
+  [0021] JMP      r3 -> 123
+  [0022] ISNES    r2 'string'
+  [0023] JMP      r3 -> 33
+  [0024] LEN      r3 r1
+  [0025] ADDVN    r3 r3 kn[0]=1
+  [0026] UGET     r4 uv2
+  [0027] TGETS    r4 r4 'format'
+  [0028] KSTR     r6 '%q'
+  [0029] MOV      r7 r0
+  [0030] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0031] TSETV    r4 r1 r3
+  [0032] JMP      r3 -> 123
+  [0033] ISNES    r2 'table'
+  [0034] JMP      r3 -> 114
+  [0035] UGET     r3 uv3
+  [0036] MOV      r5 r0
+  [0037] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0038] ISF      r3
+  [0039] JMP      r4 -> 48
+  [0040] LEN      r3 r1
+  [0041] ADDVN    r3 r3 kn[0]=1
+  [0042] UGET     r4 uv1
+  [0043] MOV      r6 r0
+  [0044] CALL     r6 r0 1   ; nargs=0 nres=-1
+  [0045] CALLM    r4 r2 0   ; nargs=0 nres=1
+  [0046] TSETV    r4 r1 r3
+  [0047] JMP      r3 -> 123
+  [0048] LEN      r3 r1
+  [0049] ADDVN    r3 r3 kn[0]=1
+  [0050] KSTR     r4 '{'
+  [0051] TSETV    r4 r1 r3
+  [0052] KSHORT   r3 0
+  [0053] UGET     r4 uv4
+  [0054] MOV      r6 r0
+  [0055] CALL     r4 r4 2   ; nargs=1 nres=3 args=r6..r6
+  [0056] ISNEXT   r7 -> 107
+  [0057] KSHORT   r9 0
+  [0058] ISGE     r9 r3
+  [0059] JMP      r9 -> 64
+  [0060] LEN      r9 r1
+  [0061] ADDVN    r9 r9 kn[0]=1
+  [0062] KSTR     r10 ','
+  [0063] TSETV    r10 r1 r9
+  [0064] ADDVN    r3 r3 kn[0]=1
+  [0065] UGET     r9 uv0
+  [0066] MOV      r11 r7
+  [0067] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0068] UGET     r10 uv0
+  [0069] MOV      r12 r8
+  [0070] CALL     r10 r2 2   ; nargs=1 nres=1 args=r12..r12
+  [0071] ISNES    r9 'number'
+  [0072] JMP      r11 -> 86
+  [0073] LEN      r11 r1
+  [0074] ADDVN    r11 r11 kn[0]=1
+  [0075] UGET     r12 uv2
+  [0076] TGETS    r12 r12 'format'
+  [0077] KSTR     r14 '[%d]='
+  [0078] MOV      r15 r7
+  [0079] CALL     r12 r2 3   ; nargs=2 nres=1 args=r14..r15
+  [0080] TSETV    r12 r1 r11
+  [0081] UGET     r11 uv5
+  [0082] MOV      r13 r8
+  [0083] MOV      r14 r1
+  [0084] CALL     r11 r1 3   ; nargs=2 nres=0 args=r13..r14
+  [0085] JMP      r11 -> 107
+  [0086] ISNES    r9 'string'
+  [0087] JMP      r11 -> 101
+  [0088] LEN      r11 r1
+  [0089] ADDVN    r11 r11 kn[0]=1
+  [0090] UGET     r12 uv2
+  [0091] TGETS    r12 r12 'format'
+  [0092] KSTR     r14 '["%s"]='
+  [0093] MOV      r15 r7
+  [0094] CALL     r12 r2 3   ; nargs=2 nres=1 args=r14..r15
+  [0095] TSETV    r12 r1 r11
+  [0096] UGET     r11 uv5
+  [0097] MOV      r13 r8
+  [0098] MOV      r14 r1
+  [0099] CALL     r11 r1 3   ; nargs=2 nres=0 args=r13..r14
+  [0100] JMP      r11 -> 107
+  [0101] GGET     r11 'error'
+  [0102] KSTR     r13 'can not serialize a k'
+  [0103] MOV      r14 r7
+  [0104] KSTR     r15 ' type.'
+  [0105] CAT      r13 r13 r15
+  [0106] CALL     r11 r1 2   ; nargs=1 nres=0 args=r13..r13
+  [0107] ITERN    r7 r3 3   ; nargs=2 nres=2 args=r9..r10
+  [0108] ITERL    r7 -> 57
+  [0109] LEN      r4 r1
+  [0110] ADDVN    r4 r4 kn[0]=1
+  [0111] KSTR     r5 '}'
+  [0112] TSETV    r5 r1 r4
+  [0113] JMP      r3 -> 123
+  [0114] ISNES    r2 'nil'
+  [0115] JMP      r3 -> 117
+  [0116] JMP      r3 -> 123
+  [0117] GGET     r3 'error'
+  [0118] KSTR     r5 'can not serialize a t'
+  [0119] MOV      r6 r2
+  [0120] KSTR     r7 ' type.'
+  [0121] CAT      r5 r5 r7
+  [0122] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0123] RET0     r0 1
+
+===== proto #52  140B flags=0x0 params=1 frame=6 bc=16 uv=2 kgc=3 kn=0
+  kgc[0] = 'concat'
+  kgc[1] = 'return '
+  kgc[2] = 'new'
+; framesize=6 params=1 uv=2 kgc=3 kn=0 bc=16 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'new'
+  [0003] KSHORT   r3 4096
+  [0004] KSHORT   r4 0
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] KSTR     r2 'return '
+  [0007] TSETB    r2 r1 1
+  [0008] UGET     r2 uv1
+  [0009] MOV      r4 r0
+  [0010] MOV      r5 r1
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] UGET     r2 uv0
+  [0013] TGETS    r2 r2 'concat'
+  [0014] MOV      r4 r1
+  [0015] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+
+===== proto #53  57B flags=0x0 params=2 frame=3 bc=8 uv=0 kgc=0 kn=0
+; framesize=3 params=2 uv=0 kgc=0 kn=0 bc=8 children=0
+  [0001] TGETV    r2 r0 r1
+  [0002] ISNEP    r2 nil
+  [0003] JMP      r2 -> 6
+  [0004] TNEW     r2 0
+  [0005] TSETV    r2 r0 r1
+  [0006] TGETV    r2 r0 r1
+  [0007] RET1     r2 2
+
+===== proto #54  446B flags=0x0 params=3 frame=15 bc=58 uv=1 kgc=8 kn=3
+  kgc[0] = 'tobit'
+  kgc[1] = 'lshift'
+  kgc[2] = 'bxor'
+  kgc[3] = 'bit'
+  kgc[4] = 'byte'
+  kgc[5] = '%s_%s_%d'
+  kgc[6] = 'format'
+  kgc[7] = 'Default'
+  kn[0] = -2128831035
+  kn[1] = 147
+  kn[2] = 4294967296.0
+; framesize=15 params=3 uv=1 kgc=8 kn=3 bc=58 children=0
+  [0001] IST      r1
+  [0002] JMP      r3 -> 4
+  [0003] KSTR     r1 'Default'
+  [0004] IST      r2
+  [0005] JMP      r3 -> 7
+  [0006] KSHORT   r2 0
+  [0007] UGET     r3 uv0
+  [0008] TGETS    r3 r3 'format'
+  [0009] KSTR     r5 '%s_%s_%d'
+  [0010] MOV      r6 r0
+  [0011] MOV      r7 r1
+  [0012] MOV      r8 r2
+  [0013] CALL     r3 r2 5   ; nargs=4 nres=1 args=r5..r8
+  [0014] KNUM     r4 kn[0]=-2128831035
+  [0015] KSHORT   r5 1
+  [0016] LEN      r6 r3
+  [0017] KSHORT   r7 1
+  [0018] FORI     r5 -> 50
+  [0019] UGET     r9 uv0
+  [0020] TGETS    r9 r9 'byte'
+  [0021] MOV      r11 r3
+  [0022] MOV      r12 r8
+  [0023] CALL     r9 r2 3   ; nargs=2 nres=1 args=r11..r12
+  [0024] GGET     r10 'bit'
+  [0025] TGETS    r10 r10 'bxor'
+  [0026] MOV      r12 r4
+  [0027] MOV      r13 r9
+  [0028] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0029] MOV      r4 r10
+  [0030] GGET     r10 'bit'
+  [0031] TGETS    r10 r10 'lshift'
+  [0032] MOV      r12 r4
+  [0033] KSHORT   r13 24
+  [0034] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0035] ADDVV    r10 r4 r10
+  [0036] GGET     r11 'bit'
+  [0037] TGETS    r11 r11 'lshift'
+  [0038] MOV      r13 r4
+  [0039] KSHORT   r14 8
+  [0040] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0041] ADDVV    r10 r10 r11
+  [0042] MULVN    r11 r4 kn[1]=147
+  [0043] ADDVV    r4 r10 r11
+  [0044] GGET     r10 'bit'
+  [0045] TGETS    r10 r10 'tobit'
+  [0046] MOV      r12 r4
+  [0047] CALL     r10 r2 2   ; nargs=1 nres=1 args=r12..r12
+  [0048] MOV      r4 r10
+  [0049] FORL     r5 -> 19
+  [0050] KSHORT   r5 0
+  [0051] ISGE     r4 r5
+  [0052] JMP      r5 -> 56
+  [0053] ADDVN    r5 r4 kn[2]=4294967296.0
+  [0054] RET1     r5 2
+  [0055] JMP      r5 -> 57
+  [0056] RET1     r4 2
+  [0057] RET0     r0 1
+
+===== proto #55  219B flags=0x0 params=1 frame=13 bc=31 uv=1 kgc=0 kn=2
+  kn[0] = 0
+  kn[1] = 1
+; framesize=13 params=1 uv=1 kgc=0 kn=2 bc=31 children=0
+  [0001] TNEW     r1 0
+  [0002] UGET     r2 uv0
+  [0003] MOV      r4 r0
+  [0004] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0005] JMP      r5 -> 28
+  [0006] LEN      r7 r1
+  [0007] ISNEN    r7 kn[0]=0
+  [0008] JMP      r7 -> 11
+  [0009] TSETB    r6 r1 1
+  [0010] JMP      r7 -> 28
+  [0011] KSHORT   r7 0
+  [0012] KSHORT   r8 1
+  [0013] LEN      r9 r1
+  [0014] KSHORT   r10 1
+  [0015] FORI     r8 -> 22
+  [0016] TGETV    r12 r1 r11
+  [0017] ISNEV    r6 r12
+  [0018] JMP      r12 -> 20
+  [0019] JMP      r8 -> 22
+  [0020] ADDVN    r7 r7 kn[1]=1
+  [0021] FORL     r8 -> 16
+  [0022] LEN      r8 r1
+  [0023] ISNEV    r7 r8
+  [0024] JMP      r8 -> 28
+  [0025] LEN      r8 r1
+  [0026] ADDVN    r8 r8 kn[1]=1
+  [0027] TSETV    r6 r1 r8
+  [0028] ITERC    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0029] ITERL    r5 -> 6
+  [0030] RET1     r1 2
+
+===== proto #56  49B flags=0x0 params=3 frame=5 bc=6 uv=0 kgc=0 kn=0
+; framesize=5 params=3 uv=0 kgc=0 kn=0 bc=6 children=0
+  [0001] TGETV    r3 r0 r2
+  [0002] TGETV    r4 r0 r1
+  [0003] TSETV    r4 r0 r2
+  [0004] TSETV    r3 r0 r1
+  [0005] RET0     r0 1
+
+===== proto #57  250B flags=0x0 params=4 frame=12 bc=37 uv=1 kgc=0 kn=1
+  kn[0] = 1
+; framesize=12 params=4 uv=1 kgc=0 kn=1 bc=37 children=0
+  [0001] TGETV    r4 r0 r1
+  [0002] ADDVN    r5 r1 kn[0]=1
+  [0003] MOV      r6 r2
+  [0004] ISGT     r5 r6
+  [0005] JMP      r7 -> 31
+  [0006] LOOP     r7 -> 31
+  [0007] MOV      r7 r3
+  [0008] TGETV    r9 r0 r5
+  [0009] MOV      r10 r4
+  [0010] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0011] ISF      r7
+  [0012] JMP      r8 -> 15
+  [0013] ADDVN    r5 r5 kn[0]=1
+  [0014] JMP      r7 -> 4
+  [0015] MOV      r7 r3
+  [0016] MOV      r9 r4
+  [0017] TGETV    r10 r0 r6
+  [0018] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0019] ISF      r7
+  [0020] JMP      r8 -> 23
+  [0021] SUBVN    r6 r6 kn[0]=1
+  [0022] JMP      r7 -> 4
+  [0023] UGET     r7 uv0
+  [0024] MOV      r9 r0
+  [0025] MOV      r10 r5
+  [0026] MOV      r11 r6
+  [0027] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0028] ADDVN    r5 r5 kn[0]=1
+  [0029] SUBVN    r6 r6 kn[0]=1
+  [0030] JMP      r7 -> 4
+  [0031] UGET     r7 uv0
+  [0032] MOV      r9 r0
+  [0033] MOV      r10 r1
+  [0034] MOV      r11 r6
+  [0035] CALL     r7 r1 4   ; nargs=3 nres=0 args=r9..r11
+  [0036] RET1     r6 2
+
+===== proto #58  201B flags=0x0 params=4 frame=11 bc=24 uv=2 kgc=1 kn=1
+  kgc[0] = 'stableQuickSort'
+  kn[0] = 1
+; framesize=11 params=4 uv=2 kgc=1 kn=1 bc=24 children=0
+  [0001] ISGE     r1 r2
+  [0002] JMP      r4 -> 23
+  [0003] UGET     r4 uv0
+  [0004] MOV      r6 r0
+  [0005] MOV      r7 r1
+  [0006] MOV      r8 r2
+  [0007] MOV      r9 r3
+  [0008] CALL     r4 r2 5   ; nargs=4 nres=1 args=r6..r9
+  [0009] UGET     r5 uv1
+  [0010] TGETS    r5 r5 'stableQuickSort'
+  [0011] MOV      r7 r0
+  [0012] MOV      r8 r1
+  [0013] SUBVN    r9 r4 kn[0]=1
+  [0014] MOV      r10 r3
+  [0015] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0016] UGET     r5 uv1
+  [0017] TGETS    r5 r5 'stableQuickSort'
+  [0018] MOV      r7 r0
+  [0019] ADDVN    r8 r4 kn[0]=1
+  [0020] MOV      r9 r2
+  [0021] MOV      r10 r3
+  [0022] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0023] RET0     r0 1
+
+===== proto #59  88B flags=0x0 params=1 frame=5 bc=11 uv=0 kgc=2 kn=0
+  kgc[0] = '^[%w_ ]+$'
+  kgc[1] = 'match'
+; framesize=5 params=1 uv=0 kgc=2 kn=0 bc=11 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'match'
+  [0003] KSTR     r4 '^[%w_ ]+$'
+  [0004] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0005] ISNEP    r1 nil
+  [0006] JMP      r1 -> 9
+  [0007] KPRI     r1 false
+  [0008] JMP      r2 -> 10
+  [0009] KPRI     r1 true
+  [0010] RET1     r1 2
+
+===== proto #60  61B flags=0x0 params=0 frame=2 bc=4 uv=1 kgc=1 kn=0
+  kgc[0] = 'IsNetworkNotReachable'
+; framesize=2 params=0 uv=1 kgc=1 kn=0 bc=4 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'IsNetworkNotReachable'
+  [0003] CALLT    r0 1   ; nargs=0 nres=-1
+
+===== proto #61  186B flags=0x0 params=1 frame=9 bc=17 uv=1 kgc=3 kn=1
+  kgc[0] = 'UpdateLocalizedText'
+  kgc[1] = 'Length'
+  kgc[2] = 'GetComponentsInChildren'
+  kn[0] = 1
+; framesize=9 params=1 uv=1 kgc=3 kn=1 bc=17 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'GetComponentsInChildren'
+  [0003] UGET     r4 uv0
+  [0004] KPRI     r5 true
+  [0005] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0006] KSHORT   r2 0
+  [0007] TGETS    r3 r1 'Length'
+  [0008] SUBVN    r3 r3 kn[0]=1
+  [0009] KSHORT   r4 1
+  [0010] FORI     r2 -> 16
+  [0011] TGETV    r6 r1 r5
+  [0012] MOV      r8 r6
+  [0013] TGETS    r6 r6 'UpdateLocalizedText'
+  [0014] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0015] FORL     r2 -> 11
+  [0016] RET0     r0 1
+
+===== proto #62  45B flags=0x0 params=1 frame=2 bc=6 uv=0 kgc=1 kn=0
+  kgc[0] = 'c'
+; framesize=2 params=1 uv=0 kgc=1 kn=0 bc=6 children=0
+  [0001] TGETS    r1 r0 'c'
+  [0002] IST      r1
+  [0003] JMP      r2 -> 5
+  [0004] LEN      r1 r0
+  [0005] RET1     r1 2
+
+===== proto #63  196B flags=0x0 params=1 frame=12 bc=28 uv=1 kgc=4 kn=1
+  kgc[0] = '0'
+  kgc[1] = '1'
+  kgc[2] = 'byte'
+  kgc[3] = ''
+  kn[0] = 1
+; framesize=12 params=1 uv=1 kgc=4 kn=1 bc=28 children=0
+  [0001] KSTR     r1 ''
+  [0002] KPRI     r2 nil
+  [0003] MOV      r5 r0
+  [0004] TGETS    r3 r0 'byte'
+  [0005] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0006] KSHORT   r4 8
+  [0007] KSHORT   r5 1
+  [0008] KSHORT   r6 -1
+  [0009] FORI     r4 -> 27
+  [0010] MOV      r8 r1
+  [0011] UGET     r9 uv0
+  [0012] TGETV    r9 r9 r7
+  [0013] MODVV    r9 r3 r9
+  [0014] UGET     r10 uv0
+  [0015] SUBVN    r11 r7 kn[0]=1
+  [0016] TGETV    r10 r10 r11
+  [0017] MODVV    r10 r3 r10
+  [0018] SUBVV    r9 r9 r10
+  [0019] KSHORT   r10 0
+  [0020] ISGE     r10 r9
+  [0021] JMP      r9 -> 24
+  [0022] KSTR     r9 '1'
+  [0023] JMP      r10 -> 25
+  [0024] KSTR     r9 '0'
+  [0025] CAT      r1 r8 r9
+  [0026] FORL     r4 -> 10
+  [0027] RET1     r1 2
+
+===== proto #64  102B flags=0x0 params=1 frame=7 bc=12 uv=2 kgc=1 kn=1
+  kgc[0] = 'sub'
+  kn[0] = 1
+; framesize=7 params=1 uv=2 kgc=1 kn=1 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] MOV      r3 r0
+  [0003] KSHORT   r4 2
+  [0004] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0005] ADDVN    r1 r1 kn[0]=1
+  [0006] UGET     r2 uv1
+  [0007] MOV      r4 r2
+  [0008] TGETS    r2 r2 'sub'
+  [0009] MOV      r5 r1
+  [0010] MOV      r6 r1
+  [0011] CALLT    r2 4   ; nargs=3 nres=-1 args=r4..r6
+
+===== proto #65  183B flags=0x1 params=1 frame=7 bc=20 uv=3 kgc=6 kn=2
+  kgc[0] CHILD #64
+  kgc[1] = '%d%d%d%d%d%d'
+  kgc[2] CHILD #63
+  kgc[3] = '.'
+  kgc[4] = 'gsub'
+  kgc[5] TABLE 4 entries
+      1 -> None
+      2 -> ''
+      3 -> '  '
+      4 -> ' '
+  kn[0] = 3
+  kn[1] = 1
+; framesize=7 params=1 uv=3 kgc=6 kn=2 bc=20 children=2
+  [0001] LEN      r1 r0
+  [0002] MOV      r2 r0
+  [0003] TDUP     r3 <table 4 entries> [tab 0]
+  [0004] MODVN    r4 r1 kn[0]=3
+  [0005] ADDVN    r4 r4 kn[1]=1
+  [0006] TGETV    r3 r3 r4
+  [0007] CAT      r0 r2 r3
+  [0008] MOV      r4 r0
+  [0009] TGETS    r2 r0 'gsub'
+  [0010] KSTR     r5 '.'
+  [0011] FNEW     r6 <child proto #63> [func 3]
+  [0012] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0013] MOV      r4 r2
+  [0014] TGETS    r2 r2 'gsub'
+  [0015] KSTR     r5 '%d%d%d%d%d%d'
+  [0016] FNEW     r6 <child proto #64> [func 5]
+  [0017] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0018] UCLO     r0 -> 19
+  [0019] RET1     r2 2
+
+===== proto #66  211B flags=0x0 params=1 frame=11 bc=30 uv=2 kgc=4 kn=1
+  kgc[0] = '0'
+  kgc[1] = '1'
+  kgc[2] = 'find'
+  kgc[3] = ''
+  kn[0] = 1
+; framesize=11 params=1 uv=2 kgc=4 kn=1 bc=30 children=0
+  [0001] KSTR     r1 ''
+  [0002] UGET     r2 uv0
+  [0003] MOV      r4 r2
+  [0004] TGETS    r2 r2 'find'
+  [0005] MOV      r5 r0
+  [0006] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0007] SUBVN    r2 r2 kn[0]=1
+  [0008] KSHORT   r3 6
+  [0009] KSHORT   r4 1
+  [0010] KSHORT   r5 -1
+  [0011] FORI     r3 -> 29
+  [0012] MOV      r7 r1
+  [0013] UGET     r8 uv1
+  [0014] TGETV    r8 r8 r6
+  [0015] MODVV    r8 r2 r8
+  [0016] UGET     r9 uv1
+  [0017] SUBVN    r10 r6 kn[0]=1
+  [0018] TGETV    r9 r9 r10
+  [0019] MODVV    r9 r2 r9
+  [0020] SUBVV    r8 r8 r9
+  [0021] KSHORT   r9 0
+  [0022] ISGE     r9 r8
+  [0023] JMP      r8 -> 26
+  [0024] KSTR     r8 '1'
+  [0025] JMP      r9 -> 27
+  [0026] KSTR     r8 '0'
+  [0027] CAT      r1 r7 r8
+  [0028] FORL     r3 -> 12
+  [0029] RET1     r1 2
+
+===== proto #67  76B flags=0x0 params=1 frame=7 bc=8 uv=2 kgc=1 kn=0
+  kgc[0] = 'char'
+; framesize=7 params=1 uv=2 kgc=1 kn=0 bc=8 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'char'
+  [0003] UGET     r3 uv1
+  [0004] MOV      r5 r0
+  [0005] KSHORT   r6 2
+  [0006] CALL     r3 r0 3   ; nargs=2 nres=-1 args=r5..r6
+  [0007] CALLMT   r1 0   ; nargs=0 nres=-1
+
+===== proto #68  143B flags=0x1 params=1 frame=6 bc=13 uv=4 kgc=5 kn=0
+  kgc[0] CHILD #67
+  kgc[1] = '%d%d%d%d%d%d%d%d'
+  kgc[2] CHILD #66
+  kgc[3] = '.'
+  kgc[4] = 'gsub'
+; framesize=6 params=1 uv=4 kgc=5 kn=0 bc=13 children=2
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'gsub'
+  [0003] KSTR     r4 '.'
+  [0004] FNEW     r5 <child proto #66> [func 2]
+  [0005] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'gsub'
+  [0008] KSTR     r4 '%d%d%d%d%d%d%d%d'
+  [0009] FNEW     r5 <child proto #67> [func 4]
+  [0010] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0011] UCLO     r0 -> 12
+  [0012] RET1     r1 2
+
+===== proto #69  3923B flags=0x3 params=0 frame=36 bc=306 uv=0 kgc=184 kn=3
+  kgc[0] CHILD #68
+  kgc[1] = 'fromBase64'
+  kgc[2] CHILD #65
+  kgc[3] = 'toBase64'
+  kgc[4] TABLE 9 entries
+      1 -> 1
+      2 -> 2
+      3 -> 4
+      4 -> 8
+      5 -> 16
+      6 -> 32
+      7 -> 64
+      8 -> 128
+      9 -> 256
+  kgc[5] = '0123456789+/AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz'
+  kgc[6] CHILD #62
+  kgc[7] = 'lenTable'
+  kgc[8] CHILD #61
+  kgc[9] = 'updateLocalizedTmp'
+  kgc[10] = 'TMP_Text'
+  kgc[11] = 'TMPro'
+  kgc[12] = 'typeof'
+  kgc[13] CHILD #60
+  kgc[14] = 'isNetworkNotReachable'
+  kgc[15] CHILD #59
+  kgc[16] = 'isNameStrValid'
+  kgc[17] CHILD #58
+  kgc[18] = 'stableQuickSort'
+  kgc[19] CHILD #57
+  kgc[20] CHILD #56
+  kgc[21] CHILD #55
+  kgc[22] = 'unique'
+  kgc[23] CHILD #54
+  kgc[24] = 'genRandomSeed'
+  kgc[25] CHILD #53
+  kgc[26] = 'assignTable'
+  kgc[27] CHILD #52
+  kgc[28] = 'serialize'
+  kgc[29] CHILD #51
+  kgc[30] CHILD #50
+  kgc[31] CHILD #49
+  kgc[32] = 'decodeString'
+  kgc[33] CHILD #48
+  kgc[34] = 'encodeString'
+  kgc[35] CHILD #47
+  kgc[36] = 'prefabVarArray'
+  kgc[37] CHILD #46
+  kgc[38] = 'prefabVarNumber'
+  kgc[39] CHILD #45
+  kgc[40] = 'prefabVar'
+  kgc[41] CHILD #44
+  kgc[42] = 'prefabVarPeer'
+  kgc[43] = 'PrefabVar'
+  kgc[44] CHILD #43
+  kgc[45] = 'getTableKeyValue'
+  kgc[46] CHILD #42
+  kgc[47] = 'setTableKeyValue'
+  kgc[48] CHILD #41
+  kgc[49] = 'getStringKeyValue'
+  kgc[50] CHILD #40
+  kgc[51] = 'setStringKeyValue'
+  kgc[52] CHILD #39
+  kgc[53] = 'getIntKeyValue'
+  kgc[54] CHILD #38
+  kgc[55] = 'setIntKeyValue'
+  kgc[56] CHILD #37
+  kgc[57] = 'numberClamp01'
+  kgc[58] CHILD #36
+  kgc[59] = 'numberClamp'
+  kgc[60] CHILD #35
+  kgc[61] = 'numberLerp'
+  kgc[62] CHILD #34
+  kgc[63] = 'stopTimers'
+  kgc[64] CHILD #33
+  kgc[65] = 'stopTimer'
+  kgc[66] CHILD #32
+  kgc[67] = 'startNewTimer'
+  kgc[68] CHILD #30
+  kgc[69] = 'setTimer'
+  kgc[70] CHILD #29
+  kgc[71] = 'setInterval'
+  kgc[72] CHILD #28
+  kgc[73] = 'runStringCode'
+  kgc[74] CHILD #26
+  kgc[75] = 'resetTransform'
+  kgc[76] CHILD #25
+  kgc[77] = 'scrollTo'
+  kgc[78] CHILD #24
+  kgc[79] = 'delayFunc'
+  kgc[80] CHILD #23
+  kgc[81] = 'sequence'
+  kgc[82] CHILD #22
+  kgc[83] = 'isFileExist'
+  kgc[84] CHILD #21
+  kgc[85] = 'setAnimationCompletedEvent'
+  kgc[86] CHILD #20
+  kgc[87] = 'setParticleSystemStoppedEvent'
+  kgc[88] CHILD #19
+  kgc[89] = 'covert2NodePos'
+  kgc[90] CHILD #18
+  kgc[91] = 'screenPosToUIPos'
+  kgc[92] CHILD #17
+  kgc[93] = 'addListeners'
+  kgc[94] CHILD #13
+  kgc[95] = 'addLongPress'
+  kgc[96] CHILD #11
+  kgc[97] = 'clrToHex'
+  kgc[98] CHILD #10
+  kgc[99] = 'getChannelName'
+  kgc[100] CHILD #9
+  kgc[101] = 'getUdid'
+  kgc[102] CHILD #8
+  kgc[103] = 'getDeviceId'
+  kgc[104] CHILD #7
+  kgc[105] = 'getDeviceInfoString'
+  kgc[106] CHILD #6
+  kgc[107] = 'tostring'
+  kgc[108] CHILD #5
+  kgc[109] = 'appendFunctions'
+  kgc[110] CHILD #4
+  kgc[111] = 'setGraphicsQuality'
+  kgc[112] = 'targetFrameRate'
+  kgc[113] = 'systemMemorySize'
+  kgc[114] = 'graphicsMemorySize'
+  kgc[115] CHILD #3
+  kgc[116] = 'setResolution'
+  kgc[117] = '_bestFitScale'
+  kgc[118] = '_floatWidth'
+  kgc[119] = '_floatHeight'
+  kgc[120] = '_canvasScale'
+  kgc[121] = '_runtimeHeight'
+  kgc[122] = '_runtimeWidth'
+  kgc[123] = 'width'
+  kgc[124] = '_screenWidth'
+  kgc[125] = 'height'
+  kgc[126] = 'Screen'
+  kgc[127] = '_screenHeight'
+  kgc[128] = '_screenRate'
+  kgc[129] = '_defaultScreenRate'
+  kgc[130] = '_designHeight'
+  kgc[131] = '_designWidth'
+  kgc[132] = '_lowFPS'
+  kgc[133] = '_highFPS'
+  kgc[134] = '_dynamicFPS'
+  kgc[135] = 'graphic_quality'
+  kgc[136] = 'GetInt'
+  kgc[137] = '_graphicsQuality'
+  kgc[138] = 'ios'
+  kgc[139] = 'Platform'
+  kgc[140] = 'isMobilePlatform'
+  kgc[141] = '_appVersion'
+  kgc[142] = 'version'
+  kgc[143] = '_appVersionStr'
+  kgc[144] = '_isAndroid'
+  kgc[145] = '_isiOS'
+  kgc[146] = '_isMobile'
+  kgc[147] = 'Release'
+  kgc[148] = 'AppConst'
+  kgc[149] = '_isRelease'
+  kgc[150] CHILD #2
+  kgc[151] = 'versionAGreaterThanB'
+  kgc[152] CHILD #1
+  kgc[153] = 'versionStr2Number'
+  kgc[154] = 'print'
+  kgc[155] CHILD #0
+  kgc[156] = 'f_print'
+  kgc[157] = 'Tweening'
+  kgc[158] = 'DG'
+  kgc[159] = 'Ease'
+  kgc[160] = 'LuaTableStr'
+  kgc[161] = 'requireLua'
+  kgc[162] = 'PlayerPrefs'
+  kgc[163] = 'SystemInfo'
+  kgc[164] = 'UnityEngine'
+  kgc[165] = 'ServerTimestamp'
+  kgc[166] = 'Time'
+  kgc[167] = 'Timer'
+  kgc[168] = 'Color'
+  kgc[169] = 'Vector3'
+  kgc[170] = 'Vector2'
+  kgc[171] = 'Util'
+  kgc[172] = 'LuaHelper'
+  kgc[173] = 'DOTween'
+  kgc[174] = 'Application'
+  kgc[175] = 'tonumber'
+  kgc[176] = 'ipairs'
+  kgc[177] = 'pairs'
+  kgc[178] = 'io'
+  kgc[179] = 'string'
+  kgc[180] = 'type'
+  kgc[181] = 'math'
+  kgc[182] = 'table'
+  kgc[183] = 'lc'
+  kn[0] = -1
+  kn[1] = 0.8
+  kn[2] = 2
+; framesize=36 params=0 uv=0 kgc=184 kn=3 bc=306 children=59
+  [0001] TNEW     r0 0
+  [0002] GSET     r0 'lc'
+  [0003] GGET     r0 'lc'
+  [0004] GGET     r1 'table'
+  [0005] GGET     r2 'math'
+  [0006] GGET     r3 'type'
+  [0007] GGET     r4 'string'
+  [0008] GGET     r5 'io'
+  [0009] GGET     r6 'pairs'
+  [0010] GGET     r7 'ipairs'
+  [0011] GGET     r8 'tonumber'
+  [0012] GGET     r9 'Application'
+  [0013] GGET     r10 'DOTween'
+  [0014] GGET     r11 'LuaHelper'
+  [0015] GGET     r12 'Util'
+  [0016] GGET     r13 'Vector2'
+  [0017] GGET     r14 'Vector3'
+  [0018] GGET     r15 'Color'
+  [0019] GGET     r16 'Timer'
+  [0020] GGET     r17 'Time'
+  [0021] GGET     r18 'ServerTimestamp'
+  [0022] GGET     r19 'UnityEngine'
+  [0023] TGETS    r19 r19 'SystemInfo'
+  [0024] GGET     r20 'PlayerPrefs'
+  [0025] GGET     r21 'requireLua'
+  [0026] KSTR     r23 'LuaTableStr'
+  [0027] CALL     r21 r2 2   ; nargs=1 nres=1 args=r23..r23
+  [0028] GGET     r22 'DG'
+  [0029] TGETS    r22 r22 'Tweening'
+  [0030] TGETS    r22 r22 'Ease'
+  [0031] TSETS    r22 r0 'Ease'
+  [0032] GGET     r22 'f_print'
+  [0033] FNEW     r23 <child proto #0> [func 28]
+  [0034] GSET     r23 'print'
+  [0035] FNEW     r23 <child proto #1> [func 31]
+  [0036] TSETS    r23 r0 'versionStr2Number'
+  [0037] FNEW     r23 <child proto #2> [func 33]
+  [0038] TSETS    r23 r0 'versionAGreaterThanB'
+  [0039] GGET     r23 'AppConst'
+  [0040] TGETS    r23 r23 'Release'
+  [0041] TSETS    r23 r0 '_isRelease'
+  [0042] KPRI     r23 false
+  [0043] TSETS    r23 r0 '_isMobile'
+  [0044] KPRI     r23 false
+  [0045] TSETS    r23 r0 '_isiOS'
+  [0046] KPRI     r23 false
+  [0047] TSETS    r23 r0 '_isAndroid'
+  [0048] TGETS    r23 r9 'version'
+  [0049] TSETS    r23 r0 '_appVersionStr'
+  [0050] TGETS    r23 r0 'versionStr2Number'
+  [0051] TGETS    r25 r9 'version'
+  [0052] CALL     r23 r2 2   ; nargs=1 nres=1 args=r25..r25
+  [0053] TSETS    r23 r0 '_appVersion'
+  [0054] TGETS    r23 r9 'isMobilePlatform'
+  [0055] ISF      r23
+  [0056] JMP      r24 -> 70
+  [0057] KPRI     r23 true
+  [0058] TSETS    r23 r0 '_isMobile'
+  [0059] GGET     r23 'AppConst'
+  [0060] TGETS    r23 r23 'Platform'
+  [0061] GGET     r24 'AppConst'
+  [0062] TGETS    r24 r24 'ios'
+  [0063] ISNEV    r23 r24
+  [0064] JMP      r23 -> 68
+  [0065] KPRI     r23 true
+  [0066] TSETS    r23 r0 '_isiOS'
+  [0067] JMP      r23 -> 70
+  [0068] KPRI     r23 true
+  [0069] TSETS    r23 r0 '_isAndroid'
+  [0070] TGETS    r23 r20 'GetInt'
+  [0071] KSTR     r25 'graphic_quality'
+  [0072] KSHORT   r26 -1
+  [0073] CALL     r23 r2 3   ; nargs=2 nres=1 args=r25..r26
+  [0074] TSETS    r23 r0 '_graphicsQuality'
+  [0075] KSHORT   r23 60
+  [0076] TSETS    r23 r0 '_dynamicFPS'
+  [0077] KSHORT   r23 60
+  [0078] TSETS    r23 r0 '_highFPS'
+  [0079] KSHORT   r23 30
+  [0080] TSETS    r23 r0 '_lowFPS'
+  [0081] KSHORT   r23 810
+  [0082] TSETS    r23 r0 '_designWidth'
+  [0083] KSHORT   r23 1440
+  [0084] TSETS    r23 r0 '_designHeight'
+  [0085] KSHORT   r23 1
+  [0086] TSETS    r23 r0 '_defaultScreenRate'
+  [0087] KSHORT   r23 1
+  [0088] TSETS    r23 r0 '_screenRate'
+  [0089] GGET     r23 'Screen'
+  [0090] TGETS    r23 r23 'height'
+  [0091] TSETS    r23 r0 '_screenHeight'
+  [0092] GGET     r23 'Screen'
+  [0093] TGETS    r23 r23 'width'
+  [0094] TSETS    r23 r0 '_screenWidth'
+  [0095] TGETS    r23 r0 '_screenWidth'
+  [0096] TSETS    r23 r0 '_runtimeWidth'
+  [0097] TGETS    r23 r0 '_screenHeight'
+  [0098] TSETS    r23 r0 '_runtimeHeight'
+  [0099] TGETS    r23 r0 '_screenHeight'
+  [0100] TGETS    r24 r0 '_screenWidth'
+  [0101] DIVVV    r23 r23 r24
+  [0102] TGETS    r24 r0 '_designHeight'
+  [0103] TGETS    r25 r0 '_designWidth'
+  [0104] DIVVV    r24 r24 r25
+  [0105] DIVVV    r23 r23 r24
+  [0106] KSHORT   r24 1
+  [0107] ISGT     r24 r23
+  [0108] JMP      r24 -> 122
+  [0109] TGETS    r24 r0 '_screenWidth'
+  [0110] TGETS    r25 r0 '_designWidth'
+  [0111] DIVVV    r24 r24 r25
+  [0112] TSETS    r24 r0 '_canvasScale'
+  [0113] TGETS    r24 r0 '_screenHeight'
+  [0114] TGETS    r25 r0 '_designHeight'
+  [0115] TGETS    r26 r0 '_canvasScale'
+  [0116] MULVV    r25 r25 r26
+  [0117] SUBVV    r24 r24 r25
+  [0118] TSETS    r24 r0 '_floatHeight'
+  [0119] KSHORT   r24 0
+  [0120] TSETS    r24 r0 '_floatWidth'
+  [0121] JMP      r24 -> 134
+  [0122] TGETS    r24 r0 '_screenHeight'
+  [0123] TGETS    r25 r0 '_designHeight'
+  [0124] DIVVV    r24 r24 r25
+  [0125] TSETS    r24 r0 '_canvasScale'
+  [0126] KSHORT   r24 0
+  [0127] TSETS    r24 r0 '_floatHeight'
+  [0128] TGETS    r24 r0 '_screenWidth'
+  [0129] TGETS    r25 r0 '_designWidth'
+  [0130] TGETS    r26 r0 '_screenRate'
+  [0131] MULVV    r25 r25 r26
+  [0132] SUBVV    r24 r24 r25
+  [0133] TSETS    r24 r0 '_floatWidth'
+  [0134] TGETS    r24 r0 '_canvasScale'
+  [0135] TSETS    r24 r0 '_bestFitScale'
+  [0136] FNEW     r24 <child proto #3> [func 68]
+  [0137] TSETS    r24 r0 'setResolution'
+  [0138] TGETS    r24 r0 '_graphicsQuality'
+  [0139] ISNEN    r24 kn[0]=-1
+  [0140] JMP      r24 -> 176
+  [0141] TGETS    r24 r0 '_isAndroid'
+  [0142] ISF      r24
+  [0143] JMP      r25 -> 170
+  [0144] GGET     r24 'UnityEngine'
+  [0145] TGETS    r24 r24 'SystemInfo'
+  [0146] TGETS    r25 r24 'graphicsMemorySize'
+  [0147] TGETS    r26 r24 'systemMemorySize'
+  [0148] KSHORT   r27 1
+  [0149] KSHORT   r28 2000
+  [0150] ISGE     r25 r28
+  [0151] JMP      r28 -> 158
+  [0152] KSHORT   r28 1
+  [0153] TSETS    r28 r0 '_graphicsQuality'
+  [0154] TGETS    r28 r0 '_lowFPS'
+  [0155] TSETS    r28 r0 '_dynamicFPS'
+  [0156] KNUM     r27 kn[1]=0.8
+  [0157] JMP      r28 -> 160
+  [0158] KSHORT   r28 2
+  [0159] TSETS    r28 r0 '_graphicsQuality'
+  [0160] TGETS    r28 r0 '_graphicsQuality'
+  [0161] KSHORT   r29 2
+  [0162] ISGE     r28 r29
+  [0163] JMP      r28 -> 167
+  [0164] TGETS    r28 r0 'setResolution'
+  [0165] MOV      r30 r27
+  [0166] CALL     r28 r1 2   ; nargs=1 nres=0 args=r30..r30
+  [0167] TGETS    r28 r0 '_dynamicFPS'
+  [0168] TSETS    r28 r9 'targetFrameRate'
+  [0169] JMP      r24 -> 184
+  [0170] TGETS    r24 r0 '_isMobile'
+  [0171] IST      r24
+  [0172] JMP      r24 -> 184
+  [0173] KSHORT   r24 2
+  [0174] TSETS    r24 r0 '_graphicsQuality'
+  [0175] JMP      r24 -> 184
+  [0176] TGETS    r24 r0 '_graphicsQuality'
+  [0177] ISNEN    r24 kn[2]=2
+  [0178] JMP      r24 -> 182
+  [0179] TGETS    r24 r0 '_highFPS'
+  [0180] TSETS    r24 r0 '_dynamicFPS'
+  [0181] JMP      r24 -> 184
+  [0182] TGETS    r24 r0 '_lowFPS'
+  [0183] TSETS    r24 r0 '_dynamicFPS'
+  [0184] FNEW     r24 <child proto #4> [func 73]
+  [0185] TSETS    r24 r0 'setGraphicsQuality'
+  [0186] TGETS    r24 r0 '_dynamicFPS'
+  [0187] TSETS    r24 r9 'targetFrameRate'
+  [0188] FNEW     r24 <child proto #5> [func 75]
+  [0189] TSETS    r24 r0 'appendFunctions'
+  [0190] GGET     r24 'tostring'
+  [0191] FNEW     r25 <child proto #6> [func 77]
+  [0192] TSETS    r25 r0 'tostring'
+  [0193] FNEW     r25 <child proto #7> [func 79]
+  [0194] TSETS    r25 r0 'getDeviceInfoString'
+  [0195] FNEW     r25 <child proto #8> [func 81]
+  [0196] TSETS    r25 r0 'getDeviceId'
+  [0197] FNEW     r25 <child proto #9> [func 83]
+  [0198] TSETS    r25 r0 'getUdid'
+  [0199] FNEW     r25 <child proto #10> [func 85]
+  [0200] TSETS    r25 r0 'getChannelName'
+  [0201] FNEW     r25 <child proto #11> [func 87]
+  [0202] TSETS    r25 r0 'clrToHex'
+  [0203] FNEW     r25 <child proto #13> [func 89]
+  [0204] TSETS    r25 r0 'addLongPress'
+  [0205] FNEW     r25 <child proto #17> [func 91]
+  [0206] TSETS    r25 r0 'addListeners'
+  [0207] FNEW     r25 <child proto #18> [func 93]
+  [0208] TSETS    r25 r0 'screenPosToUIPos'
+  [0209] FNEW     r25 <child proto #19> [func 95]
+  [0210] TSETS    r25 r0 'covert2NodePos'
+  [0211] FNEW     r25 <child proto #20> [func 97]
+  [0212] TSETS    r25 r0 'setParticleSystemStoppedEvent'
+  [0213] FNEW     r25 <child proto #21> [func 99]
+  [0214] TSETS    r25 r0 'setAnimationCompletedEvent'
+  [0215] FNEW     r25 <child proto #22> [func 101]
+  [0216] TSETS    r25 r0 'isFileExist'
+  [0217] FNEW     r25 <child proto #23> [func 103]
+  [0218] TSETS    r25 r0 'sequence'
+  [0219] FNEW     r25 <child proto #24> [func 105]
+  [0220] TSETS    r25 r0 'delayFunc'
+  [0221] FNEW     r25 <child proto #25> [func 107]
+  [0222] TSETS    r25 r0 'scrollTo'
+  [0223] FNEW     r25 <child proto #26> [func 109]
+  [0224] TSETS    r25 r0 'resetTransform'
+  [0225] FNEW     r25 <child proto #28> [func 111]
+  [0226] TSETS    r25 r0 'runStringCode'
+  [0227] FNEW     r25 <child proto #29> [func 113]
+  [0228] TSETS    r25 r0 'setInterval'
+  [0229] FNEW     r25 <child proto #30> [func 115]
+  [0230] TSETS    r25 r0 'setTimer'
+  [0231] FNEW     r25 <child proto #32> [func 117]
+  [0232] TSETS    r25 r0 'startNewTimer'
+  [0233] FNEW     r25 <child proto #33> [func 119]
+  [0234] TSETS    r25 r0 'stopTimer'
+  [0235] FNEW     r25 <child proto #34> [func 121]
+  [0236] TSETS    r25 r0 'stopTimers'
+  [0237] FNEW     r25 <child proto #35> [func 123]
+  [0238] TSETS    r25 r0 'numberLerp'
+  [0239] FNEW     r25 <child proto #36> [func 125]
+  [0240] TSETS    r25 r0 'numberClamp'
+  [0241] FNEW     r25 <child proto #37> [func 127]
+  [0242] TSETS    r25 r0 'numberClamp01'
+  [0243] FNEW     r25 <child proto #38> [func 129]
+  [0244] TSETS    r25 r0 'setIntKeyValue'
+  [0245] FNEW     r25 <child proto #39> [func 131]
+  [0246] TSETS    r25 r0 'getIntKeyValue'
+  [0247] FNEW     r25 <child proto #40> [func 133]
+  [0248] TSETS    r25 r0 'setStringKeyValue'
+  [0249] FNEW     r25 <child proto #41> [func 135]
+  [0250] TSETS    r25 r0 'getStringKeyValue'
+  [0251] FNEW     r25 <child proto #42> [func 137]
+  [0252] TSETS    r25 r0 'setTableKeyValue'
+  [0253] FNEW     r25 <child proto #43> [func 139]
+  [0254] TSETS    r25 r0 'getTableKeyValue'
+  [0255] GGET     r25 'requireLua'
+  [0256] KSTR     r27 'PrefabVar'
+  [0257] CALL     r25 r2 2   ; nargs=1 nres=1 args=r27..r27
+  [0258] FNEW     r26 <child proto #44> [func 142]
+  [0259] TSETS    r26 r0 'prefabVarPeer'
+  [0260] FNEW     r26 <child proto #45> [func 144]
+  [0261] TSETS    r26 r0 'prefabVar'
+  [0262] FNEW     r26 <child proto #46> [func 146]
+  [0263] TSETS    r26 r0 'prefabVarNumber'
+  [0264] FNEW     r26 <child proto #47> [func 148]
+  [0265] TSETS    r26 r0 'prefabVarArray'
+  [0266] KNIL     r26 r27
+  [0267] FNEW     r28 <child proto #48> [func 150]
+  [0268] TSETS    r28 r0 'encodeString'
+  [0269] FNEW     r28 <child proto #49> [func 152]
+  [0270] TSETS    r28 r0 'decodeString'
+  [0271] FNEW     r28 <child proto #50> [func 153]
+  [0272] KPRI     r29 nil
+  [0273] FNEW     r29 <child proto #51> [func 154]
+  [0274] FNEW     r30 <child proto #52> [func 156]
+  [0275] TSETS    r30 r0 'serialize'
+  [0276] FNEW     r30 <child proto #53> [func 158]
+  [0277] TSETS    r30 r0 'assignTable'
+  [0278] FNEW     r30 <child proto #54> [func 160]
+  [0279] TSETS    r30 r0 'genRandomSeed'
+  [0280] FNEW     r30 <child proto #55> [func 162]
+  [0281] TSETS    r30 r0 'unique'
+  [0282] FNEW     r30 <child proto #56> [func 163]
+  [0283] FNEW     r31 <child proto #57> [func 164]
+  [0284] FNEW     r32 <child proto #58> [func 166]
+  [0285] TSETS    r32 r0 'stableQuickSort'
+  [0286] FNEW     r32 <child proto #59> [func 168]
+  [0287] TSETS    r32 r0 'isNameStrValid'
+  [0288] FNEW     r32 <child proto #60> [func 170]
+  [0289] TSETS    r32 r0 'isNetworkNotReachable'
+  [0290] GGET     r32 'typeof'
+  [0291] GGET     r34 'TMPro'
+  [0292] TGETS    r34 r34 'TMP_Text'
+  [0293] CALL     r32 r2 2   ; nargs=1 nres=1 args=r34..r34
+  [0294] FNEW     r33 <child proto #61> [func 175]
+  [0295] TSETS    r33 r0 'updateLocalizedTmp'
+  [0296] FNEW     r33 <child proto #62> [func 177]
+  [0297] TSETS    r33 r0 'lenTable'
+  [0298] KSTR     r33 '0123456789+/AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz'
+  [0299] TDUP     r34 <table 9 entries> [tab 179]
+  [0300] FNEW     r35 <child proto #65> [func 181]
+  [0301] TSETS    r35 r0 'toBase64'
+  [0302] FNEW     r35 <child proto #68> [func 183]
+  [0303] TSETS    r35 r0 'fromBase64'
+  [0304] UCLO     r0 -> 305
+  [0305] RET1     r0 2

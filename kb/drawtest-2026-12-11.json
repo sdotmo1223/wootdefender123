@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-11",
+  "purpose": "test the measured draw table against live level-up offers",
+  "device": {
+    "model": "SM-S918U",
+    "game": "com.cyberjoy.x3 8.2.0 (129)",
+    "display": 8,
+    "display_note": "private virtual display from scrcpy 5.0.1 --new-display; display 0 was never used",
+    "stage": "Normal Stage 26",
+    "choice": "top row every hand",
+    "ad_button": "not used"
+  },
+  "run": "test1",
+  "hands": [
+    {"hand": 1, "level": 2, "cards": [
+      {"name": "Beam", "weight": 1, "new": true},
+      {"name": "Thunder Core", "weight": 1, "new": true},
+      {"name": "Power Singularity", "weight": 1, "new": true}], "w3": 0},
+    {"hand": 2, "level": 3, "cards": [
+      {"name": "Matrix Drone", "weight": 1, "new": true},
+      {"name": "Focus Laser", "weight": 1, "new": true},
+      {"name": "Firewheel", "weight": 1, "new": true}], "w3": 0},
+    {"hand": 3, "level": 4, "cards": [
+      {"name": "Flame Missile", "weight": 1, "new": true},
+      {"name": "Volley Shot", "weight": 2, "new": false},
+      {"name": "Phantom Dart", "weight": 1, "new": true}], "w3": 0},
+    {"hand": 4, "level": 5, "cards": [
+      {"name": "Field Amplification", "id": 501, "weight": 3, "new": false},
+      {"name": "Volley Missile", "weight": 3, "new": false},
+      {"name": "Field Expansion", "weight": 3, "new": false}], "w3": 3},
+    {"hand": 5, "level": 6, "cards": [
+      {"name": "Volley Shot", "weight": 2, "new": false},
+      {"name": "Field Expansion", "weight": 3, "new": false},
+      {"name": "Piercing Bullet", "weight": 3, "new": false}], "w3": 2},
+    {"hand": 6, "level": 7, "cards": [
+      {"name": "Dense Matrix", "weight": 3, "new": false},
+      {"name": "Echo Drone", "weight": 1, "new": false},
+      {"name": "Field Duration", "weight": 3, "new": false}], "w3": 2},
+    {"hand": 7, "level": 8, "cards": [
+      {"name": "Volley Missile", "weight": 3, "new": false},
+      {"name": "Bullets Boost", "weight": 3, "new": false},
+      {"name": "Rapid Barrage", "weight": 3, "new": false}], "w3": 3},
+    {"hand": 8, "level": 9, "cards": [
+      {"name": "Bullet Explosion", "weight": 1, "new": false},
+      {"name": "Rapid Barrage", "weight": 3, "new": false},
+      {"name": "Field Expansion", "weight": 3, "new": false}], "w3": 2},
+    {"hand": 9, "level": 10, "cards": [
+      {"name": "Volley Shot", "weight": 2, "new": false},
+      {"name": "Stable Energy", "weight": 3, "new": false},
+      {"name": "Flame Boost", "weight": 3, "new": false}], "w3": 2},
+    {"hand": 10, "level": 11, "cards": [
+      {"name": "Drone Assault", "weight": 3, "new": false},
+      {"name": "Beam Reflection", "weight": 3, "new": false},
+      {"name": "Field Expansion", "weight": 3, "new": false}], "w3": 3}
+  ],
+  "interruption": {
+    "what": "Elite Loot panel between hand 6 and hand 7",
+    "detail": "five face-down cards, one pick shown (Stable Energy), 1/1 refresh, ad button present",
+    "action": "took the shown card with Confirm; the ad button was not tapped"
+  },
+  "badge_observation": "the star badge on a card did not differ between weight-2 and weight-3 cards (Volley Shot weight 2 and Field Amplification weight 3 both showed one badge star), so the badge does not show the table weight"
+}

@@ -5,7 +5,7 @@
     "version_code": 126,
     "engine": "unity-il2cpp + tolua lua (LuaJIT BCDUMP v2)"
   },
-  "extracted_at": "2026-11-23T01:45:35Z",
+  "extracted_at": "2026-12-10T22:49:09Z",
   "sources": [
     {
       "kind": "lua-bytecode",
@@ -20,7 +20,7 @@
     {
       "kind": "apk",
       "path": "apk/base.apk",
-      "sha256": "02de8a4b51bcd403e40037c57624ef66f3c4bc733b6165d895adc30484a006f3"
+      "sha256": "absent"
     }
   ],
   "enums": {
@@ -39,6 +39,9 @@
       "attack_speed",
       "crit_chance",
       "crit_mult",
+      "projectiles",
+      "penetration",
+      "area",
       "hp",
       "armor",
       "regen",
@@ -52,8 +55,12 @@
       "CritRate",
       "DmgAddPer",
       "DmgFinalAddPer",
+      "DmgRangeAddPer",
       "MaxHp",
-      "MaxHpAddPer"
+      "MaxHpAddPer",
+      "PenetrateNum",
+      "RunningFire",
+      "Salvo"
     ],
     "unmapped_props_used_by_cards": [
       "AtkRangeAddPer",
@@ -80,7 +87,6 @@
       "DamageNum",
       "DamageNumAddPer",
       "DamageNumMul",
-      "DmgRangeAddPer",
       "DragIntensity",
       "DragIntensityAddPer",
       "KnockBackIntensityUpAddPer",
@@ -88,12 +94,9 @@
       "LiveDurationAddPer",
       "MoveSpeedAddPer",
       "ParalysisTimeAddPer",
-      "PenetrateNum",
       "ProtalProbability",
       "RangerBegan",
       "ReflectAdd",
-      "RunningFire",
-      "Salvo",
       "SlowdownIntensityUp",
       "TriggerProbabilityAddPer"
     ],
@@ -1846,6 +1849,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -2289,7 +2297,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 80,
@@ -2706,7 +2720,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -3115,7 +3135,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.5
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -3876,7 +3902,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 80,
@@ -6706,7 +6738,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -6851,6 +6889,11 @@
       "rarity": null,
       "tags": [],
       "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 2.0
+        },
         {
           "stat": "damage",
           "mode": "mul",
@@ -8238,6 +8281,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -8823,7 +8871,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.3
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -9095,7 +9149,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 3
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -9656,7 +9716,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -11041,6 +11107,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -11191,6 +11262,11 @@
       "rarity": null,
       "tags": [],
       "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.3
+        },
         {
           "stat": "damage",
           "mode": "mul",
@@ -11620,7 +11696,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 4
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -14454,7 +14536,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.22
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -15989,7 +16077,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -16856,6 +16950,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -17298,7 +17397,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -17444,7 +17549,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -18014,7 +18125,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.7
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -18686,7 +18803,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 80,
@@ -20241,7 +20364,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -22068,7 +22197,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.25
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -24622,6 +24757,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -24772,6 +24912,11 @@
       "rarity": null,
       "tags": [],
       "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 1
+        },
         {
           "stat": "damage",
           "mode": "mul",
@@ -25735,7 +25880,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 3
+        }
+      ],
       "props": [
         {
           "id": 70,
@@ -27134,6 +27285,11 @@
       "tags": [],
       "ops": [
         {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        },
+        {
           "stat": "damage",
           "mode": "mul",
           "value": 0.85
@@ -27286,7 +27442,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.2
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -27425,7 +27587,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "penetration",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 80,
@@ -29631,7 +29799,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.25
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -30197,7 +30371,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 2.0
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -30474,7 +30654,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.5
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -30913,7 +31099,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 1
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -32603,7 +32795,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.3
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -34856,7 +35054,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.25
+        }
+      ],
       "props": [
         {
           "id": 14,
@@ -35560,7 +35764,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "projectiles",
+          "mode": "add",
+          "value": 2
+        }
+      ],
       "props": [
         {
           "id": 54,
@@ -37112,7 +37322,13 @@
       "short_text": null,
       "rarity": null,
       "tags": [],
-      "ops": [],
+      "ops": [
+        {
+          "stat": "area",
+          "mode": "mul",
+          "value": 1.3
+        }
+      ],
       "props": [
         {
           "id": 14,

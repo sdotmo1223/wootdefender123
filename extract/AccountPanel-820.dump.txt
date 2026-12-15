@@ -1,0 +1,566 @@
+== AccountPanel.lua flags=0x8 protos=17
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/common/AccountPanel.lua
+
+===== proto #0  64B flags=0x0 params=1 frame=4 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'Awake'
+  kgc[1] = 'super'
+; framesize=4 params=1 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] RET0     r0 1
+
+===== proto #1  23B flags=0x0 params=1 frame=1 bc=2 uv=0 kgc=0 kn=0
+; framesize=1 params=1 uv=0 kgc=0 kn=0 bc=2 children=0
+  [0001] RET0     r0 1
+
+===== proto #2  121B flags=0x0 params=1 frame=4 bc=13 uv=1 kgc=4 kn=0
+  kgc[0] = 'updateApple'
+  kgc[1] = 'updateGoogle'
+  kgc[2] = 'onEnter'
+  kgc[3] = 'super'
+; framesize=4 params=1 uv=1 kgc=4 kn=0 bc=13 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onEnter'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'updateGoogle'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] MOV      r3 r0
+  [0010] TGETS    r1 r0 'updateApple'
+  [0011] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0012] RET0     r0 1
+
+===== proto #3  215B flags=0x0 params=0 frame=3 bc=20 uv=3 kgc=7 kn=0
+  kgc[0] = 'google'
+  kgc[1] = 'linkAccount'
+  kgc[2] = 'showWaiting'
+  kgc[3] = 'NETWORK_NOTREACHABLE'
+  kgc[4] = 'SID'
+  kgc[5] = 'showToast'
+  kgc[6] = 'isNetworkNotReachable'
+; framesize=3 params=0 uv=3 kgc=7 kn=0 bc=20 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'isNetworkNotReachable'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'showToast'
+  [0008] GGET     r2 'SID'
+  [0009] TGETS    r2 r2 'NETWORK_NOTREACHABLE'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+  [0012] UGET     r0 uv1
+  [0013] TGETS    r0 r0 'showWaiting'
+  [0014] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0015] UGET     r0 uv2
+  [0016] TGETS    r0 r0 'linkAccount'
+  [0017] KSTR     r2 'google'
+  [0018] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0019] RET0     r0 1
+
+===== proto #4  214B flags=0x0 params=0 frame=3 bc=20 uv=3 kgc=7 kn=0
+  kgc[0] = 'apple'
+  kgc[1] = 'linkAccount'
+  kgc[2] = 'showWaiting'
+  kgc[3] = 'NETWORK_NOTREACHABLE'
+  kgc[4] = 'SID'
+  kgc[5] = 'showToast'
+  kgc[6] = 'isNetworkNotReachable'
+; framesize=3 params=0 uv=3 kgc=7 kn=0 bc=20 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'isNetworkNotReachable'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'showToast'
+  [0008] GGET     r2 'SID'
+  [0009] TGETS    r2 r2 'NETWORK_NOTREACHABLE'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+  [0012] UGET     r0 uv1
+  [0013] TGETS    r0 r0 'showWaiting'
+  [0014] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0015] UGET     r0 uv2
+  [0016] TGETS    r0 r0 'linkAccount'
+  [0017] KSTR     r2 'apple'
+  [0018] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0019] RET0     r0 1
+
+===== proto #5  279B flags=0x0 params=0 frame=3 bc=28 uv=3 kgc=8 kn=0
+  kgc[0] = 'DeleteAccountPanel'
+  kgc[1] = 'openPanel'
+  kgc[2] = 'DEL_ACCOUNT_TIPS3'
+  kgc[3] = 'isGuest'
+  kgc[4] = 'NETWORK_NOTREACHABLE'
+  kgc[5] = 'SID'
+  kgc[6] = 'showToast'
+  kgc[7] = 'isNetworkNotReachable'
+; framesize=3 params=0 uv=3 kgc=8 kn=0 bc=28 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'isNetworkNotReachable'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'showToast'
+  [0008] GGET     r2 'SID'
+  [0009] TGETS    r2 r2 'NETWORK_NOTREACHABLE'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+  [0012] UGET     r0 uv2
+  [0013] TGETS    r0 r0 'isGuest'
+  [0014] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0015] ISF      r0
+  [0016] JMP      r1 -> 23
+  [0017] UGET     r0 uv1
+  [0018] TGETS    r0 r0 'showToast'
+  [0019] GGET     r2 'SID'
+  [0020] TGETS    r2 r2 'DEL_ACCOUNT_TIPS3'
+  [0021] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0022] RET0     r0 1
+  [0023] UGET     r0 uv1
+  [0024] TGETS    r0 r0 'openPanel'
+  [0025] KSTR     r2 'DeleteAccountPanel'
+  [0026] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0027] RET0     r0 1
+
+===== proto #6  163B flags=0x1 params=1 frame=6 bc=17 uv=3 kgc=7 kn=0
+  kgc[0] CHILD #5
+  kgc[1] = '_btnDelete'
+  kgc[2] CHILD #4
+  kgc[3] = '_btnApple'
+  kgc[4] CHILD #3
+  kgc[5] = '_btnGoogle'
+  kgc[6] = 'setClick'
+; framesize=6 params=1 uv=3 kgc=7 kn=0 bc=17 children=3
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'setClick'
+  [0003] TGETS    r4 r0 '_btnGoogle'
+  [0004] FNEW     r5 <child proto #3> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'setClick'
+  [0008] TGETS    r4 r0 '_btnApple'
+  [0009] FNEW     r5 <child proto #4> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'setClick'
+  [0013] TGETS    r4 r0 '_btnDelete'
+  [0014] FNEW     r5 <child proto #5> [func 6]
+  [0015] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0016] RET0     r0 1
+
+===== proto #7  388B flags=0x0 params=0 frame=6 bc=41 uv=3 kgc=11 kn=0
+  kgc[0] = 'saveGameData'
+  kgc[1] = 'updateApple'
+  kgc[2] = 'updateGoogle'
+  kgc[3] = 'city.home.menu.setting'
+  kgc[4] = 'updateRedDotPath'
+  kgc[5] = 'showRewardClaimPanel'
+  kgc[6] = 'V'
+  kgc[7] = '_linkReward'
+  kgc[8] = 'P'
+  kgc[9] = '_savediOSAuthType'
+  kgc[10] = 'hideWaiting'
+; framesize=6 params=0 uv=3 kgc=11 kn=0 bc=41 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv1
+  [0005] TGETS    r0 r0 '_savediOSAuthType'
+  [0006] ISF      r0
+  [0007] JMP      r1 -> 40
+  [0008] GGET     r0 'P'
+  [0009] TGETS    r0 r0 '_linkReward'
+  [0010] ISF      r0
+  [0011] JMP      r1 -> 22
+  [0012] GGET     r1 'V'
+  [0013] TGETS    r1 r1 'showRewardClaimPanel'
+  [0014] TNEW     r3 3
+  [0015] TNEW     r4 3
+  [0016] TGETB    r5 r0 1
+  [0017] TSETB    r5 r4 1
+  [0018] TGETB    r5 r0 2
+  [0019] TSETB    r5 r4 2
+  [0020] TSETB    r4 r3 1
+  [0021] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0022] UGET     r1 uv2
+  [0023] MOV      r3 r1
+  [0024] TGETS    r1 r1 'updateRedDotPath'
+  [0025] KSTR     r4 'city.home.menu.setting'
+  [0026] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0027] UGET     r1 uv2
+  [0028] MOV      r3 r1
+  [0029] TGETS    r1 r1 'updateGoogle'
+  [0030] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0031] UGET     r1 uv2
+  [0032] MOV      r3 r1
+  [0033] TGETS    r1 r1 'updateApple'
+  [0034] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0035] GGET     r1 'P'
+  [0036] MOV      r3 r1
+  [0037] TGETS    r1 r1 'saveGameData'
+  [0038] KPRI     r4 true
+  [0039] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0040] RET0     r0 1
+
+===== proto #8  104B flags=0x0 params=0 frame=3 bc=10 uv=1 kgc=4 kn=0
+  kgc[0] = 'LINK_FAIL'
+  kgc[1] = 'SID'
+  kgc[2] = 'showToast'
+  kgc[3] = 'hideWaiting'
+; framesize=3 params=0 uv=1 kgc=4 kn=0 bc=10 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv0
+  [0005] TGETS    r0 r0 'showToast'
+  [0006] GGET     r2 'SID'
+  [0007] TGETS    r2 r2 'LINK_FAIL'
+  [0008] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0009] RET0     r0 1
+
+===== proto #9  108B flags=0x0 params=0 frame=3 bc=10 uv=1 kgc=4 kn=0
+  kgc[0] = 'LOGOUT_TIPS_3'
+  kgc[1] = 'SID'
+  kgc[2] = 'showToast'
+  kgc[3] = 'hideWaiting'
+; framesize=3 params=0 uv=1 kgc=4 kn=0 bc=10 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv0
+  [0005] TGETS    r0 r0 'showToast'
+  [0006] GGET     r2 'SID'
+  [0007] TGETS    r2 r2 'LOGOUT_TIPS_3'
+  [0008] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0009] RET0     r0 1
+
+===== proto #10  55B flags=0x0 params=0 frame=2 bc=5 uv=1 kgc=1 kn=0
+  kgc[0] = 'hideWaiting'
+; framesize=2 params=0 uv=1 kgc=1 kn=0 bc=5 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] RET0     r0 1
+
+===== proto #11  164B flags=0x0 params=0 frame=2 bc=16 uv=2 kgc=6 kn=0
+  kgc[0] = 'RestartApp'
+  kgc[1] = 'LuaHelper'
+  kgc[2] = 'Quit'
+  kgc[3] = 'Application'
+  kgc[4] = '_isiOS'
+  kgc[5] = 'resetBlockTouch'
+; framesize=2 params=0 uv=2 kgc=6 kn=0 bc=16 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'resetBlockTouch'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv1
+  [0005] TGETS    r0 r0 '_isiOS'
+  [0006] ISF      r0
+  [0007] JMP      r1 -> 12
+  [0008] GGET     r0 'Application'
+  [0009] TGETS    r0 r0 'Quit'
+  [0010] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0011] JMP      r0 -> 15
+  [0012] GGET     r0 'LuaHelper'
+  [0013] TGETS    r0 r0 'RestartApp'
+  [0014] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0015] RET0     r0 1
+
+===== proto #12  175B flags=0x1 params=0 frame=5 bc=16 uv=4 kgc=5 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] CHILD #11
+  kgc[2] = 'delayFunc'
+  kgc[3] = '_resetingAccount'
+  kgc[4] = 'hideWaiting'
+  kn[0] = 0.2
+; framesize=5 params=0 uv=4 kgc=5 kn=1 bc=16 children=1
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv1
+  [0005] TGETS    r0 r0 '_resetingAccount'
+  [0006] ISF      r0
+  [0007] JMP      r1 -> 15
+  [0008] UGET     r0 uv2
+  [0009] TGETS    r0 r0 'delayFunc'
+  [0010] KNUM     r2 kn[0]=0.2
+  [0011] FNEW     r3 <child proto #11> [func 3]
+  [0012] UGET     r4 uv3
+  [0013] TGETS    r4 r4 'gameObject'
+  [0014] CALL     r0 r1 4   ; nargs=3 nres=0 args=r2..r4
+  [0015] RET0     r0 1
+
+===== proto #13  280B flags=0x1 params=1 frame=6 bc=28 uv=3 kgc=11 kn=0
+  kgc[0] CHILD #12
+  kgc[1] = 'firebase.store.save.successful'
+  kgc[2] CHILD #10
+  kgc[3] = 'firebase.auth.successful'
+  kgc[4] CHILD #9
+  kgc[5] = 'firebase.auth.fail'
+  kgc[6] CHILD #8
+  kgc[7] = 'link.fail'
+  kgc[8] CHILD #7
+  kgc[9] = 'link.succeed'
+  kgc[10] = 'on'
+; framesize=6 params=1 uv=3 kgc=11 kn=0 bc=28 children=5
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'on'
+  [0003] KSTR     r4 'link.succeed'
+  [0004] FNEW     r5 <child proto #7> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'on'
+  [0008] KSTR     r4 'link.fail'
+  [0009] FNEW     r5 <child proto #8> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'on'
+  [0013] KSTR     r4 'firebase.auth.fail'
+  [0014] FNEW     r5 <child proto #9> [func 6]
+  [0015] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0016] MOV      r3 r0
+  [0017] TGETS    r1 r0 'on'
+  [0018] KSTR     r4 'firebase.auth.successful'
+  [0019] FNEW     r5 <child proto #10> [func 8]
+  [0020] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0021] MOV      r3 r0
+  [0022] TGETS    r1 r0 'on'
+  [0023] KSTR     r4 'firebase.store.save.successful'
+  [0024] FNEW     r5 <child proto #12> [func 10]
+  [0025] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0026] UCLO     r0 -> 27
+  [0027] RET0     r0 1
+
+===== proto #14  508B flags=0x0 params=1 frame=7 bc=51 uv=2 kgc=17 kn=0
+  kgc[0] = 'isGuest'
+  kgc[1] = '_goLinkGoogleReward'
+  kgc[2] = '_isSwitchAccount'
+  kgc[3] = 'SWITCH_ACCOUNT'
+  kgc[4] = 'SetActive'
+  kgc[5] = 'parent'
+  kgc[6] = 'transform'
+  kgc[7] = '_tmpGoogleMail'
+  kgc[8] = '_bind_reward'
+  kgc[9] = '_globalConfig'
+  kgc[10] = 'text'
+  kgc[11] = '_tmpLinkGoogleReward'
+  kgc[12] = 'STR_LINK_GOOGLE'
+  kgc[13] = 'SID'
+  kgc[14] = 'SetLocalize'
+  kgc[15] = '_tmpLinkGoogle'
+  kgc[16] = 'getGoogleEmail'
+; framesize=7 params=1 uv=2 kgc=17 kn=0 bc=51 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'getGoogleEmail'
+  [0003] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0004] ISNEP    r1 nil
+  [0005] JMP      r2 -> 26
+  [0006] TGETS    r2 r0 '_tmpLinkGoogle'
+  [0007] MOV      r4 r2
+  [0008] TGETS    r2 r2 'SetLocalize'
+  [0009] GGET     r5 'SID'
+  [0010] TGETS    r5 r5 'STR_LINK_GOOGLE'
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] TGETS    r2 r0 '_tmpLinkGoogleReward'
+  [0013] UGET     r3 uv1
+  [0014] TGETS    r3 r3 '_globalConfig'
+  [0015] TGETS    r3 r3 '_bind_reward'
+  [0016] TGETB    r3 r3 2
+  [0017] TSETS    r3 r2 'text'
+  [0018] TGETS    r2 r0 '_tmpGoogleMail'
+  [0019] TGETS    r2 r2 'transform'
+  [0020] TGETS    r2 r2 'parent'
+  [0021] MOV      r4 r2
+  [0022] TGETS    r2 r2 'SetActive'
+  [0023] KPRI     r5 false
+  [0024] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0025] JMP      r2 -> 43
+  [0026] TGETS    r2 r0 '_tmpLinkGoogle'
+  [0027] MOV      r4 r2
+  [0028] TGETS    r2 r2 'SetLocalize'
+  [0029] GGET     r5 'SID'
+  [0030] TGETS    r5 r5 'SWITCH_ACCOUNT'
+  [0031] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0032] TGETS    r2 r0 '_tmpGoogleMail'
+  [0033] TGETS    r2 r2 'transform'
+  [0034] TGETS    r2 r2 'parent'
+  [0035] MOV      r4 r2
+  [0036] TGETS    r2 r2 'SetActive'
+  [0037] KPRI     r5 true
+  [0038] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0039] TGETS    r2 r0 '_tmpGoogleMail'
+  [0040] TSETS    r1 r2 'text'
+  [0041] KPRI     r2 true
+  [0042] TSETS    r2 r0 '_isSwitchAccount'
+  [0043] TGETS    r2 r0 '_goLinkGoogleReward'
+  [0044] MOV      r4 r2
+  [0045] TGETS    r2 r2 'SetActive'
+  [0046] UGET     r5 uv0
+  [0047] TGETS    r5 r5 'isGuest'
+  [0048] CALL     r5 r0 1   ; nargs=0 nres=-1
+  [0049] CALLM    r2 r1 1   ; nargs=0 nres=0
+  [0050] RET0     r0 1
+
+===== proto #15  654B flags=0x0 params=1 frame=6 bc=75 uv=3 kgc=20 kn=0
+  kgc[0] = 'isGuest'
+  kgc[1] = '_goLinkAppleReward'
+  kgc[2] = '_isSwitchAccount'
+  kgc[3] = 'SWITCH_ACCOUNT'
+  kgc[4] = 'parent'
+  kgc[5] = 'transform'
+  kgc[6] = '_tmpAppleMail'
+  kgc[7] = '_bind_reward'
+  kgc[8] = '_globalConfig'
+  kgc[9] = 'text'
+  kgc[10] = '_tmpLinkAppleReward'
+  kgc[11] = 'STR_LINK_APPLE'
+  kgc[12] = 'SID'
+  kgc[13] = 'SetLocalize'
+  kgc[14] = '_tmpLinkApple'
+  kgc[15] = 'getAppleEmail'
+  kgc[16] = '_goLinkTip'
+  kgc[17] = '_isiOS'
+  kgc[18] = 'SetActive'
+  kgc[19] = '_btnApple'
+; framesize=6 params=1 uv=3 kgc=20 kn=0 bc=75 children=0
+  [0001] TGETS    r1 r0 '_btnApple'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'SetActive'
+  [0004] UGET     r4 uv0
+  [0005] TGETS    r4 r4 '_isiOS'
+  [0006] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0007] TGETS    r1 r0 '_goLinkTip'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'SetActive'
+  [0010] UGET     r4 uv0
+  [0011] TGETS    r4 r4 '_isiOS'
+  [0012] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0013] UGET     r1 uv0
+  [0014] TGETS    r1 r1 '_isiOS'
+  [0015] ISF      r1
+  [0016] JMP      r2 -> 60
+  [0017] UGET     r1 uv1
+  [0018] TGETS    r1 r1 'getAppleEmail'
+  [0019] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0020] ISNEP    r1 nil
+  [0021] JMP      r2 -> 42
+  [0022] TGETS    r2 r0 '_tmpLinkApple'
+  [0023] MOV      r4 r2
+  [0024] TGETS    r2 r2 'SetLocalize'
+  [0025] GGET     r5 'SID'
+  [0026] TGETS    r5 r5 'STR_LINK_APPLE'
+  [0027] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0028] TGETS    r2 r0 '_tmpLinkAppleReward'
+  [0029] UGET     r3 uv2
+  [0030] TGETS    r3 r3 '_globalConfig'
+  [0031] TGETS    r3 r3 '_bind_reward'
+  [0032] TGETB    r3 r3 2
+  [0033] TSETS    r3 r2 'text'
+  [0034] TGETS    r2 r0 '_tmpAppleMail'
+  [0035] TGETS    r2 r2 'transform'
+  [0036] TGETS    r2 r2 'parent'
+  [0037] MOV      r4 r2
+  [0038] TGETS    r2 r2 'SetActive'
+  [0039] KPRI     r5 false
+  [0040] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0041] JMP      r2 -> 67
+  [0042] TGETS    r2 r0 '_tmpLinkApple'
+  [0043] MOV      r4 r2
+  [0044] TGETS    r2 r2 'SetLocalize'
+  [0045] GGET     r5 'SID'
+  [0046] TGETS    r5 r5 'SWITCH_ACCOUNT'
+  [0047] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0048] TGETS    r2 r0 '_tmpAppleMail'
+  [0049] TGETS    r2 r2 'transform'
+  [0050] TGETS    r2 r2 'parent'
+  [0051] MOV      r4 r2
+  [0052] TGETS    r2 r2 'SetActive'
+  [0053] KPRI     r5 true
+  [0054] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0055] TGETS    r2 r0 '_tmpAppleMail'
+  [0056] TSETS    r1 r2 'text'
+  [0057] KPRI     r2 true
+  [0058] TSETS    r2 r0 '_isSwitchAccount'
+  [0059] JMP      r1 -> 67
+  [0060] TGETS    r1 r0 '_tmpAppleMail'
+  [0061] TGETS    r1 r1 'transform'
+  [0062] TGETS    r1 r1 'parent'
+  [0063] MOV      r3 r1
+  [0064] TGETS    r1 r1 'SetActive'
+  [0065] KPRI     r4 false
+  [0066] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0067] TGETS    r1 r0 '_goLinkAppleReward'
+  [0068] MOV      r3 r1
+  [0069] TGETS    r1 r1 'SetActive'
+  [0070] UGET     r4 uv1
+  [0071] TGETS    r4 r4 'isGuest'
+  [0072] CALL     r4 r0 1   ; nargs=0 nres=-1
+  [0073] CALLM    r1 r1 1   ; nargs=0 nres=0
+  [0074] RET0     r0 1
+
+===== proto #16  398B flags=0x3 params=0 frame=12 bc=31 uv=0 kgc=25 kn=0
+  kgc[0] CHILD #15
+  kgc[1] = 'updateApple'
+  kgc[2] CHILD #14
+  kgc[3] = 'updateGoogle'
+  kgc[4] CHILD #13
+  kgc[5] = 'addEvents'
+  kgc[6] CHILD #6
+  kgc[7] = 'addClicks'
+  kgc[8] CHILD #2
+  kgc[9] = 'onEnter'
+  kgc[10] CHILD #1
+  kgc[11] = 'initUI'
+  kgc[12] CHILD #0
+  kgc[13] = 'Awake'
+  kgc[14] = 'D'
+  kgc[15] = 'C'
+  kgc[16] = 'BasePanel'
+  kgc[17] = 'AccountPanel'
+  kgc[18] = 'class'
+  kgc[19] = 'requireLua'
+  kgc[20] = 'lc'
+  kgc[21] = 'LuaUnity'
+  kgc[22] = 'UIManager'
+  kgc[23] = 'setmetatable'
+  kgc[24] = 'string'
+; framesize=12 params=0 uv=0 kgc=25 kn=0 bc=31 children=7
+  [0001] GGET     r0 'string'
+  [0002] GGET     r1 'setmetatable'
+  [0003] GGET     r2 'UIManager'
+  [0004] GGET     r3 'LuaUnity'
+  [0005] GGET     r4 'lc'
+  [0006] GGET     r5 'requireLua'
+  [0007] GGET     r6 'class'
+  [0008] KSTR     r8 'AccountPanel'
+  [0009] MOV      r9 r5
+  [0010] KSTR     r11 'BasePanel'
+  [0011] CALL     r9 r0 2   ; nargs=1 nres=-1 args=r11..r11
+  [0012] CALLM    r6 r2 1   ; nargs=0 nres=1
+  [0013] GGET     r7 'C'
+  [0014] GGET     r8 'D'
+  [0015] FNEW     r9 <child proto #0> [func 12]
+  [0016] TSETS    r9 r6 'Awake'
+  [0017] FNEW     r9 <child proto #1> [func 14]
+  [0018] TSETS    r9 r6 'initUI'
+  [0019] FNEW     r9 <child proto #2> [func 16]
+  [0020] TSETS    r9 r6 'onEnter'
+  [0021] FNEW     r9 <child proto #6> [func 18]
+  [0022] TSETS    r9 r6 'addClicks'
+  [0023] FNEW     r9 <child proto #13> [func 20]
+  [0024] TSETS    r9 r6 'addEvents'
+  [0025] FNEW     r9 <child proto #14> [func 22]
+  [0026] TSETS    r9 r6 'updateGoogle'
+  [0027] FNEW     r9 <child proto #15> [func 24]
+  [0028] TSETS    r9 r6 'updateApple'
+  [0029] UCLO     r0 -> 30
+  [0030] RET1     r6 2

@@ -787,5 +787,5 @@ Sources: `grep -ohiE '\b(currency|wallet|grant|reward|roll|inventory|unlock|ener
 - No wallet/currency class in IL2CPP metadata (02).
 - No purchase/verification logic in the 9 decoded modules: `IAP` appears as a
   button/panel label, not as receipt validation. Anything that *grants* a
-  reward is server-side — consistent with the README's scope fence (the
-  ad-reward callback is not client-authoritative and was never targeted).
+  reward is server-side. `PlayerAd.lua` fires `onFinishRewardAd` and keeps a
+  watch count; the repo holds no net code, so the transport is not shown.

@@ -1,0 +1,208 @@
+{
+  "start_weapons": [
+    1,
+    5
+  ],
+  "assumptions": [
+    "level = weapons.levels[w] minus 1 for every weapon except Turret, as BattleRougePool compares it (proto #9 [0046]-[0057]); a weapon's level is the number of its cards taken, and its acquisition card is one of them",
+    "start loadout is Turret + Distortion Field, forced by the sample (poolcheck)",
+    "a card is eligible if its weapon is owned, or it is the weapon's own acquisition card",
+    "each offer is one draw from the eligible pool, so the expected share equals the pool share"
+  ],
+  "variants": [
+    {
+      "label": "A no gate",
+      "gate": "none",
+      "cap": 99,
+      "mae": 0.2628,
+      "pred_overall": 0.275,
+      "curve": {
+        "1": 0.2206,
+        "2": 0.2401,
+        "3": 0.2641,
+        "4": 0.2789,
+        "5": 0.285,
+        "6": 0.2892,
+        "7": 0.289,
+        "8": 0.2931,
+        "9": 0.2952,
+        "10": 0.2945
+      }
+    },
+    {
+      "label": "B unlock_level <= level - 1",
+      "gate": "unlock",
+      "cap": 99,
+      "mae": 0.2887,
+      "pred_overall": 0.24,
+      "curve": {
+        "1": 0.2222,
+        "2": 0.2261,
+        "3": 0.2334,
+        "4": 0.2395,
+        "5": 0.2427,
+        "6": 0.2459,
+        "7": 0.2457,
+        "8": 0.2473,
+        "9": 0.2485,
+        "10": 0.2485
+      }
+    },
+    {
+      "label": "C stage <= level - 1",
+      "gate": "stage",
+      "cap": 99,
+      "mae": 0.3089,
+      "pred_overall": 0.2141,
+      "curve": {
+        "1": 0.2,
+        "2": 0.203,
+        "3": 0.2089,
+        "4": 0.2138,
+        "5": 0.2163,
+        "6": 0.2188,
+        "7": 0.2187,
+        "8": 0.2199,
+        "9": 0.2208,
+        "10": 0.2208
+      }
+    },
+    {
+      "label": "D min_level <= level - 1",
+      "gate": "min",
+      "cap": 99,
+      "mae": 0.2887,
+      "pred_overall": 0.24,
+      "curve": {
+        "1": 0.2222,
+        "2": 0.2261,
+        "3": 0.2334,
+        "4": 0.2395,
+        "5": 0.2427,
+        "6": 0.2459,
+        "7": 0.2457,
+        "8": 0.2473,
+        "9": 0.2485,
+        "10": 0.2485
+      }
+    },
+    {
+      "label": "E cap 2 only",
+      "gate": "none",
+      "cap": 2,
+      "mae": 0.2755,
+      "pred_overall": 0.2589,
+      "curve": {
+        "1": 0.2206,
+        "2": 0.2322,
+        "3": 0.2559,
+        "4": 0.27,
+        "5": 0.2729,
+        "6": 0.2725,
+        "7": 0.2653,
+        "8": 0.27,
+        "9": 0.2668,
+        "10": 0.2631
+      }
+    },
+    {
+      "label": "F unlock_level + cap 2",
+      "gate": "unlock",
+      "cap": 2,
+      "mae": 0.3289,
+      "pred_overall": 0.1927,
+      "curve": {
+        "1": 0.2222,
+        "2": 0.2036,
+        "3": 0.2021,
+        "4": 0.1987,
+        "5": 0.2011,
+        "6": 0.1955,
+        "7": 0.1872,
+        "8": 0.1887,
+        "9": 0.1636,
+        "10": 0.1643
+      }
+    },
+    {
+      "label": "G stage + cap 2",
+      "gate": "stage",
+      "cap": 2,
+      "mae": 0.3462,
+      "pred_overall": 0.171,
+      "curve": {
+        "1": 0.2,
+        "2": 0.1824,
+        "3": 0.1802,
+        "4": 0.1766,
+        "5": 0.1784,
+        "6": 0.173,
+        "7": 0.1654,
+        "8": 0.1665,
+        "9": 0.1439,
+        "10": 0.144
+      }
+    },
+    {
+      "label": "H grow expire (decoded)",
+      "gate": "grow",
+      "cap": 99,
+      "mae": 0.2628,
+      "pred_overall": 0.275,
+      "curve": {
+        "1": 0.2206,
+        "2": 0.2401,
+        "3": 0.2641,
+        "4": 0.2789,
+        "5": 0.285,
+        "6": 0.2892,
+        "7": 0.289,
+        "8": 0.2931,
+        "9": 0.2952,
+        "10": 0.2945
+      }
+    },
+    {
+      "label": "I grow expire + cap 2",
+      "gate": "grow",
+      "cap": 2,
+      "mae": 0.2755,
+      "pred_overall": 0.2589,
+      "curve": {
+        "1": 0.2206,
+        "2": 0.2322,
+        "3": 0.2559,
+        "4": 0.27,
+        "5": 0.2729,
+        "6": 0.2725,
+        "7": 0.2653,
+        "8": 0.27,
+        "9": 0.2668,
+        "10": 0.2631
+      }
+    }
+  ],
+  "observed": {
+    "1": 0.278,
+    "2": 0.222,
+    "3": 0.167,
+    "4": 0.278,
+    "5": 0.444,
+    "6": 0.667,
+    "7": 0.556,
+    "8": 0.778,
+    "9": 0.867,
+    "10": 0.889
+  },
+  "verdict": "no card-table gate explains the rise",
+  "gate_tables": {
+    "weapon_grow_rows": 72,
+    "weapon_grow_addRouge_populated": 0,
+    "weapon_grow_delRouge_populated": 72,
+    "weapon_grow_expire_entries": 72,
+    "defender_upgrade_rows": 200,
+    "defender_upgrade_rouge_populated": 34,
+    "defender_upgrade_rougeDelete_populated": 7,
+    "id_slot_populated": 0
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "source": "Read off the phone on 2026-12-08 from the Skill page (bottom tab 4) of com.cyberjoy.x3 8.2.0, on a private virtual display (scrcpy --new-display; id 107 and then 108). One screenshot per weapon panel; the values below are copied from those panels. The Pod tab was opened too: it answers 'Unlocks after clearing Normal Stage 30', and the account is on Normal 24.",
+  "player": {
+    "uid": "UserWdvH9k",
+    "gold": 9698,
+    "gems": 4450,
+    "energy": "36/30",
+    "normal_stage": 24,
+    "elite_stage_available": true,
+    "crit_dmg_bonus": "70% + 15% (skin)",
+    "player_level": 40
+  },
+  "notes": {
+    "pool": "The Skill page lists 12 weapons, and all 12 are owned: each row shows a level and an upgrade bar, and none shows a lock. Turret is not on that page; it is the base weapon and is always in the run. The Pod tab is a second skill tree, locked until Normal stage 30.",
+    "dps": "Sheet DPS = damage per cast x casts worth of ticks / cooldown, from the panel numbers only. It is one target, base comparison, not the in-run figure: the in-run stats page showed 1035 DPS for Turret and 1475 for Distortion Field with run levels and cards on top.",
+    "unknown": "Firewheel does not print a damage interval, so its DPS is left null. Matrix Drone is assumed to hit once a second."
+  },
+  "base_weapon": {"name": "Turret", "weapon": "Turret", "level": null, "type": "Physical",
+     "panel": {}, "dps": null, "dps_basis": "no Skill page panel; in-run stats showed 1035 DPS at run level 2", "hits": "single target"},
+  "weapons": [
+    {"name": "Focus Laser", "weapon": "Plasma", "level": 8, "type": "Energy",
+     "panel": {"DMG": 1494, "Duration": 4.8, "DMG Interval": 0.2, "CD": 15},
+     "dps": 2390, "dps_basis": "1494 / 0.2 x 4.8 / 15", "hits": "single target"},
+
+    {"name": "Mortar", "weapon": "Aeroblast", "level": 8, "type": "Physical",
+     "panel": {"Impact DMG": 5053, "Explosion DMG": 3536, "DMG Range": 516, "CD": 10},
+     "dps": 859, "dps_basis": "(5053 + 3536) / 10", "hits": "cone, multi"},
+
+    {"name": "Matrix Drone", "weapon": "BeeColony", "level": 4, "type": "Force-field",
+     "panel": {"DMG": 1779, "Duration": 7, "CD": 18, "ATK Range": 2},
+     "dps": 692, "dps_basis": "1779 x 7 / 18 (assumes 1 hit a second)", "hits": "multi"},
+
+    {"name": "Flame Missile", "weapon": "FollowMissile", "level": 8, "type": "Fire",
+     "panel": {"Impact DMG": 4002, "Explosion DMG": 2614, "DMG Range": 400, "CD": 12},
+     "dps": 551, "dps_basis": "(4002 + 2614) / 12", "hits": "explosion"},
+
+    {"name": "Power Singularity", "weapon": "TwinLaser", "level": 3, "type": "Energy",
+     "panel": {"Path DMG": 693, "Explosion DMG": 1732, "DMG Range": 220, "CD": 9},
+     "dps": 539, "dps_basis": "(693 + 1732) x 2 orbs / 9", "hits": "path + explosion"},
+
+    {"name": "Lightning Bomb", "weapon": "Railgun", "level": 7, "type": "Electric",
+     "panel": {"Explosion DMG": 4537, "DMG Range": 276, "CD": 9},
+     "dps": 504, "dps_basis": "4537 / 9", "hits": "explosion, multi"},
+
+    {"name": "Phantom Dart", "weapon": "Penetrator", "level": 1, "type": "Physical",
+     "panel": {"DMG": 1897, "Penetration": 2, "CD": 6},
+     "dps": 316, "dps_basis": "1897 / 6 (one target)", "hits": "pierce 2"},
+
+    {"name": "Beam", "weapon": "PulsedLaser", "level": 4, "type": "Energy",
+     "panel": {"DMG": 264, "Duration": 2, "DMG Interval": 0.2, "CD": 9},
+     "dps": 293, "dps_basis": "264 / 0.2 x 2 / 9", "hits": "line"},
+
+    {"name": "Distortion Field", "weapon": "SlowField", "level": 7, "type": "Force-field",
+     "panel": {"DMG": 267, "Duration": 6, "DMG Interval": 0.5, "CD": 12},
+     "dps": 267, "dps_basis": "267 / 0.5 x 6 / 12", "hits": "area, slows"},
+
+    {"name": "Thunder Core", "weapon": "Thunderbolt", "level": 7, "type": "Electric",
+     "panel": {"DMG": 1367, "DMG Range": 1200, "CD": 13},
+     "dps": 105, "dps_basis": "1367 / 13", "hits": "line"},
+
+    {"name": "Firewheel", "weapon": "FireDrone", "level": 7, "type": "Fire",
+     "panel": {"DMG": 729, "DMG Range": 250, "Duration": 18, "CD": 15},
+     "dps": null, "dps_basis": "interval not shown on the panel", "hits": "area, bounces"},
+
+    {"name": "Traction Field", "weapon": "GravityVortex", "level": 1, "type": "Force-field",
+     "panel": {"DMG": 826, "DMG Range": 280, "CD": 12},
+     "dps": 69, "dps_basis": "826 / 12", "hits": "pull + damage"}
+  ]
+}

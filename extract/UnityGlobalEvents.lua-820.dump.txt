@@ -1,0 +1,1348 @@
+== UnityGlobalEvents.lua flags=0x8 protos=29
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/core/LuaUnityEngine/UnityGlobalEvents.lua
+
+===== proto #0  217B flags=0x0 params=2 frame=4 bc=18 uv=0 kgc=9 kn=0
+  kgc[0] = 'PGSManager'
+  kgc[1] = 'GetPGSManager'
+  kgc[2] = 'FirebaseManager'
+  kgc[3] = 'GetFirebaseManager'
+  kgc[4] = 'ADManager'
+  kgc[5] = 'GetADManager'
+  kgc[6] = 'IAP'
+  kgc[7] = 'GetIAPManager'
+  kgc[8] = 'LuaHelper'
+; framesize=4 params=2 uv=0 kgc=9 kn=0 bc=18 children=0
+  [0001] GGET     r2 'LuaHelper'
+  [0002] TGETS    r2 r2 'GetIAPManager'
+  [0003] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0004] GSET     r2 'IAP'
+  [0005] GGET     r2 'LuaHelper'
+  [0006] TGETS    r2 r2 'GetADManager'
+  [0007] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0008] GSET     r2 'ADManager'
+  [0009] GGET     r2 'LuaHelper'
+  [0010] TGETS    r2 r2 'GetFirebaseManager'
+  [0011] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0012] GSET     r2 'FirebaseManager'
+  [0013] GGET     r2 'LuaHelper'
+  [0014] TGETS    r2 r2 'GetPGSManager'
+  [0015] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0016] GSET     r2 'PGSManager'
+  [0017] RET0     r0 1
+
+===== proto #1  79B flags=0x0 params=2 frame=5 bc=6 uv=0 kgc=3 kn=0
+  kgc[0] = 'purchase.inited'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+; framesize=5 params=2 uv=0 kgc=3 kn=0 bc=6 children=0
+  [0001] GGET     r2 'SimpleEvent'
+  [0002] TGETS    r2 r2 'emit'
+  [0003] KSTR     r4 'purchase.inited'
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] RET0     r0 1
+
+===== proto #2  94B flags=0x0 params=2 frame=7 bc=9 uv=0 kgc=3 kn=0
+  kgc[0] = 'onPurchaseSucceed'
+  kgc[1] = '_playerStore'
+  kgc[2] = 'P'
+; framesize=7 params=2 uv=0 kgc=3 kn=0 bc=9 children=0
+  [0001] GGET     r2 'P'
+  [0002] TGETS    r2 r2 '_playerStore'
+  [0003] MOV      r4 r2
+  [0004] TGETS    r2 r2 'onPurchaseSucceed'
+  [0005] MOV      r5 r0
+  [0006] MOV      r6 r1
+  [0007] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0008] RET0     r0 1
+
+===== proto #3  93B flags=0x0 params=2 frame=7 bc=9 uv=0 kgc=3 kn=0
+  kgc[0] = 'onPurchaseFailed'
+  kgc[1] = '_playerStore'
+  kgc[2] = 'P'
+; framesize=7 params=2 uv=0 kgc=3 kn=0 bc=9 children=0
+  [0001] GGET     r2 'P'
+  [0002] TGETS    r2 r2 '_playerStore'
+  [0003] MOV      r4 r2
+  [0004] TGETS    r2 r2 'onPurchaseFailed'
+  [0005] MOV      r5 r0
+  [0006] MOV      r6 r1
+  [0007] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0008] RET0     r0 1
+
+===== proto #4  326B flags=0x0 params=2 frame=8 bc=36 uv=0 kgc=12 kn=1
+  kgc[0] = 'tonumber'
+  kgc[1] = 'onFinishRewardAd'
+  kgc[2] = '_playerAd'
+  kgc[3] = 'P'
+  kgc[4] = '_soundFlag'
+  kgc[5] = 'SetSoundMute'
+  kgc[6] = '_musicFlag'
+  kgc[7] = 'C'
+  kgc[8] = 'SetMusicMute'
+  kgc[9] = 'AudioService'
+  kgc[10] = 'traceAdRewardReceived'
+  kgc[11] = 'Trace'
+  kn[0] = 0
+; framesize=8 params=2 uv=0 kgc=12 kn=1 bc=36 children=0
+  [0001] GGET     r2 'Trace'
+  [0002] TGETS    r2 r2 'traceAdRewardReceived'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] GGET     r2 'AudioService'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'SetMusicMute'
+  [0008] GGET     r5 'C'
+  [0009] TGETS    r5 r5 '_musicFlag'
+  [0010] ISEQN    r5 kn[0]=0
+  [0011] JMP      r5 -> 14
+  [0012] KPRI     r5 false
+  [0013] JMP      r6 -> 15
+  [0014] KPRI     r5 true
+  [0015] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0016] GGET     r2 'AudioService'
+  [0017] MOV      r4 r2
+  [0018] TGETS    r2 r2 'SetSoundMute'
+  [0019] GGET     r5 'C'
+  [0020] TGETS    r5 r5 '_soundFlag'
+  [0021] ISEQN    r5 kn[0]=0
+  [0022] JMP      r5 -> 25
+  [0023] KPRI     r5 false
+  [0024] JMP      r6 -> 26
+  [0025] KPRI     r5 true
+  [0026] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0027] GGET     r2 'P'
+  [0028] TGETS    r2 r2 '_playerAd'
+  [0029] MOV      r4 r2
+  [0030] TGETS    r2 r2 'onFinishRewardAd'
+  [0031] GGET     r5 'tonumber'
+  [0032] MOV      r7 r1
+  [0033] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0034] CALLM    r2 r1 1   ; nargs=0 nres=0
+  [0035] RET0     r0 1
+
+===== proto #5  168B flags=0x0 params=2 frame=6 bc=19 uv=0 kgc=8 kn=0
+  kgc[0] = 'ad.ready'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+  kgc[3] = 'true'
+  kgc[4] = 'lower'
+  kgc[5] = 'string'
+  kgc[6] = '_isAdReady'
+  kgc[7] = 'C'
+; framesize=6 params=2 uv=0 kgc=8 kn=0 bc=19 children=0
+  [0001] GGET     r2 'C'
+  [0002] GGET     r3 'string'
+  [0003] TGETS    r3 r3 'lower'
+  [0004] MOV      r5 r1
+  [0005] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0006] ISEQS    r3 'true'
+  [0007] JMP      r3 -> 10
+  [0008] KPRI     r3 false
+  [0009] JMP      r4 -> 11
+  [0010] KPRI     r3 true
+  [0011] TSETS    r3 r2 '_isAdReady'
+  [0012] GGET     r2 'SimpleEvent'
+  [0013] TGETS    r2 r2 'emit'
+  [0014] KSTR     r4 'ad.ready'
+  [0015] GGET     r5 'C'
+  [0016] TGETS    r5 r5 '_isAdReady'
+  [0017] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0018] RET0     r0 1
+
+===== proto #6  201B flags=0x0 params=2 frame=8 bc=19 uv=0 kgc=8 kn=0
+  kgc[0] = 'tonumber'
+  kgc[1] = 'LogFacebookAdImpression'
+  kgc[2] = 'LuaHelper'
+  kgc[3] = 'AF_traceAdRevenue'
+  kgc[4] = 'Trace'
+  kgc[5] = ','
+  kgc[6] = 'split'
+  kgc[7] = 'string'
+; framesize=8 params=2 uv=0 kgc=8 kn=0 bc=19 children=0
+  [0001] GGET     r2 'string'
+  [0002] TGETS    r2 r2 'split'
+  [0003] MOV      r4 r1
+  [0004] KSTR     r5 ','
+  [0005] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0006] GGET     r3 'Trace'
+  [0007] TGETS    r3 r3 'AF_traceAdRevenue'
+  [0008] MOV      r5 r0
+  [0009] TGETB    r6 r2 2
+  [0010] TGETB    r7 r2 1
+  [0011] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0012] GGET     r3 'LuaHelper'
+  [0013] TGETS    r3 r3 'LogFacebookAdImpression'
+  [0014] GGET     r5 'tonumber'
+  [0015] TGETB    r7 r2 2
+  [0016] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0017] CALLM    r3 r1 0   ; nargs=0 nres=0
+  [0018] RET0     r0 1
+
+===== proto #7  288B flags=0x0 params=2 frame=6 bc=33 uv=0 kgc=11 kn=1
+  kgc[0] = 'traceAdFail'
+  kgc[1] = 'Trace'
+  kgc[2] = 'ad.fail'
+  kgc[3] = 'emit'
+  kgc[4] = 'SimpleEvent'
+  kgc[5] = '_soundFlag'
+  kgc[6] = 'SetSoundMute'
+  kgc[7] = '_musicFlag'
+  kgc[8] = 'C'
+  kgc[9] = 'SetMusicMute'
+  kgc[10] = 'AudioService'
+  kn[0] = 0
+; framesize=6 params=2 uv=0 kgc=11 kn=1 bc=33 children=0
+  [0001] GGET     r2 'AudioService'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'SetMusicMute'
+  [0004] GGET     r5 'C'
+  [0005] TGETS    r5 r5 '_musicFlag'
+  [0006] ISEQN    r5 kn[0]=0
+  [0007] JMP      r5 -> 10
+  [0008] KPRI     r5 false
+  [0009] JMP      r6 -> 11
+  [0010] KPRI     r5 true
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] GGET     r2 'AudioService'
+  [0013] MOV      r4 r2
+  [0014] TGETS    r2 r2 'SetSoundMute'
+  [0015] GGET     r5 'C'
+  [0016] TGETS    r5 r5 '_soundFlag'
+  [0017] ISEQN    r5 kn[0]=0
+  [0018] JMP      r5 -> 21
+  [0019] KPRI     r5 false
+  [0020] JMP      r6 -> 22
+  [0021] KPRI     r5 true
+  [0022] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0023] GGET     r2 'SimpleEvent'
+  [0024] TGETS    r2 r2 'emit'
+  [0025] KSTR     r4 'ad.fail'
+  [0026] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0027] GGET     r2 'Trace'
+  [0028] TGETS    r2 r2 'traceAdFail'
+  [0029] MOV      r4 r0
+  [0030] MOV      r5 r1
+  [0031] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0032] RET0     r0 1
+
+===== proto #8  64B flags=0x0 params=2 frame=5 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'traceAdShow'
+  kgc[1] = 'Trace'
+; framesize=5 params=2 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] GGET     r2 'Trace'
+  [0002] TGETS    r2 r2 'traceAdShow'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] RET0     r0 1
+
+===== proto #9  55B flags=0x0 params=2 frame=4 bc=5 uv=0 kgc=2 kn=0
+  kgc[0] = '_watchingAd'
+  kgc[1] = 'C'
+; framesize=4 params=2 uv=0 kgc=2 kn=0 bc=5 children=0
+  [0001] GGET     r2 'C'
+  [0002] KPRI     r3 false
+  [0003] TSETS    r3 r2 '_watchingAd'
+  [0004] RET0     r0 1
+
+===== proto #10  182B flags=0x0 params=2 frame=7 bc=12 uv=0 kgc=6 kn=0
+  kgc[0] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'EventName.FACEBOOK_INITED'
+  kgc[1] = 'e01_before_auth'
+  kgc[2] = 'AF_traceEvent'
+  kgc[3] = 'Trace'
+  kgc[4] = '_isFacebookInited'
+  kgc[5] = 'C'
+; framesize=7 params=2 uv=0 kgc=6 kn=0 bc=12 children=0
+  [0001] GGET     r2 'C'
+  [0002] KPRI     r3 true
+  [0003] TSETS    r3 r2 '_isFacebookInited'
+  [0004] GGET     r2 'Trace'
+  [0005] TGETS    r2 r2 'AF_traceEvent'
+  [0006] KSTR     r4 'e01_before_auth'
+  [0007] TNEW     r5 3
+  [0008] TDUP     r6 <table 2 entries> [tab 5]
+  [0009] TSETB    r6 r5 1
+  [0010] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0011] RET0     r0 1
+
+===== proto #11  182B flags=0x0 params=2 frame=7 bc=12 uv=0 kgc=6 kn=0
+  kgc[0] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'EventName.FIREBASE_INITED'
+  kgc[1] = 'e01_before_auth'
+  kgc[2] = 'AF_traceEvent'
+  kgc[3] = 'Trace'
+  kgc[4] = '_isFirebaseInited'
+  kgc[5] = 'C'
+; framesize=7 params=2 uv=0 kgc=6 kn=0 bc=12 children=0
+  [0001] GGET     r2 'C'
+  [0002] KPRI     r3 true
+  [0003] TSETS    r3 r2 '_isFirebaseInited'
+  [0004] GGET     r2 'Trace'
+  [0005] TGETS    r2 r2 'AF_traceEvent'
+  [0006] KSTR     r4 'e01_before_auth'
+  [0007] TNEW     r5 3
+  [0008] TDUP     r6 <table 2 entries> [tab 5]
+  [0009] TSETB    r6 r5 1
+  [0010] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0011] RET0     r0 1
+
+===== proto #12  668B flags=0x0 params=2 frame=7 bc=70 uv=1 kgc=21 kn=0
+  kgc[0] = '_value'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[2] = 'RESULT_FAILED'
+  kgc[3] = 'firebase.auth.fail'
+  kgc[4] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'cancel'
+  kgc[5] = 'RESULT_CANCELED'
+  kgc[6] = 'updateFirebaseEmails'
+  kgc[7] = '_firebaseId'
+  kgc[8] = 'C'
+  kgc[9] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'finish'
+  kgc[10] = 'e01_auth'
+  kgc[11] = 'AF_traceEvent'
+  kgc[12] = 'Trace'
+  kgc[13] = 'firebase.auth.successful'
+  kgc[14] = 'emit'
+  kgc[15] = 'SimpleEvent'
+  kgc[16] = 'firebase.udid'
+  kgc[17] = 'SetString'
+  kgc[18] = 'PlayerPrefs'
+  kgc[19] = 'P'
+  kgc[20] = 'RESULT_SUCCEED'
+; framesize=7 params=2 uv=1 kgc=21 kn=0 bc=70 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 37
+  [0005] GGET     r2 'P'
+  [0006] ISF      r2
+  [0007] JMP      r3 -> 18
+  [0008] GGET     r2 'PlayerPrefs'
+  [0009] TGETS    r2 r2 'SetString'
+  [0010] KSTR     r4 'firebase.udid'
+  [0011] MOV      r5 r1
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] GGET     r2 'SimpleEvent'
+  [0014] TGETS    r2 r2 'emit'
+  [0015] KSTR     r4 'firebase.auth.successful'
+  [0016] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0017] RET0     r0 1
+  [0018] GGET     r2 'Trace'
+  [0019] TGETS    r2 r2 'AF_traceEvent'
+  [0020] KSTR     r4 'e01_auth'
+  [0021] TNEW     r5 3
+  [0022] TDUP     r6 <table 2 entries> [tab 11]
+  [0023] TSETB    r6 r5 1
+  [0024] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0025] GGET     r2 'C'
+  [0026] TSETS    r1 r2 '_firebaseId'
+  [0027] GGET     r2 'PlayerPrefs'
+  [0028] TGETS    r2 r2 'SetString'
+  [0029] KSTR     r4 'firebase.udid'
+  [0030] GGET     r5 'C'
+  [0031] TGETS    r5 r5 '_firebaseId'
+  [0032] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0033] GGET     r2 'C'
+  [0034] TGETS    r2 r2 'updateFirebaseEmails'
+  [0035] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0036] JMP      r2 -> 69
+  [0037] UGET     r2 uv0
+  [0038] TGETS    r2 r2 'RESULT_CANCELED'
+  [0039] ISNEV    r0 r2
+  [0040] JMP      r2 -> 53
+  [0041] GGET     r2 'Trace'
+  [0042] TGETS    r2 r2 'AF_traceEvent'
+  [0043] KSTR     r4 'e01_auth'
+  [0044] TNEW     r5 3
+  [0045] TDUP     r6 <table 2 entries> [tab 16]
+  [0046] TSETB    r6 r5 1
+  [0047] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0048] GGET     r2 'SimpleEvent'
+  [0049] TGETS    r2 r2 'emit'
+  [0050] KSTR     r4 'firebase.auth.fail'
+  [0051] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0052] JMP      r2 -> 69
+  [0053] UGET     r2 uv0
+  [0054] TGETS    r2 r2 'RESULT_FAILED'
+  [0055] ISNEV    r0 r2
+  [0056] JMP      r2 -> 69
+  [0057] GGET     r2 'Trace'
+  [0058] TGETS    r2 r2 'AF_traceEvent'
+  [0059] KSTR     r4 'e01_auth'
+  [0060] TNEW     r5 3
+  [0061] TDUP     r6 <table 1 entries> [tab 19]
+  [0062] TSETS    r1 r6 '_value'
+  [0063] TSETB    r6 r5 1
+  [0064] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0065] GGET     r2 'SimpleEvent'
+  [0066] TGETS    r2 r2 'emit'
+  [0067] KSTR     r4 'firebase.auth.fail'
+  [0068] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0069] RET0     r0 1
+
+===== proto #13  1082B flags=0x0 params=2 frame=12 bc=110 uv=1 kgc=37 kn=0
+  kgc[0] = 'saveGameDataToRemote'
+  kgc[1] = '_isNeedAutoIncIdSaveOnceMore'
+  kgc[2] = 'showToast'
+  kgc[3] = 'UIManager'
+  kgc[4] = 'firebase.store.save.failed.archivetimestamp'
+  kgc[5] = 'PermissionDenied'
+  kgc[6] = 'firebase.store.sync.failed'
+  kgc[7] = 'tostring'
+  kgc[8] = ':'
+  kgc[9] = '0'
+  kgc[10] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[11] = 'e01_savedata'
+  kgc[12] = 'RESULT_FAILED'
+  kgc[13] = 'firebase.store.sync.successful'
+  kgc[14] = '_isSyncData'
+  kgc[15] = 'getCurTime'
+  kgc[16] = 'syncTimestamp'
+  kgc[17] = 'tonumber'
+  kgc[18] = 'dataVersion'
+  kgc[19] = '_saveData'
+  kgc[20] = '_value'
+  kgc[21] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[22] = 'e01_savedata_info'
+  kgc[23] = 'AF_traceEvent'
+  kgc[24] = 'Trace'
+  kgc[25] = 'len'
+  kgc[26] = 'string'
+  kgc[27] = 'firebase.store.save.successful'
+  kgc[28] = 'emit'
+  kgc[29] = 'SimpleEvent'
+  kgc[30] = 'RESULT_SUCCEED'
+  kgc[31] = 'is_saving'
+  kgc[32] = 'PrefKey'
+  kgc[33] = 'setIntKeyValue'
+  kgc[34] = 'lc'
+  kgc[35] = '_isAutoIncIdSaving'
+  kgc[36] = 'C'
+; framesize=12 params=2 uv=1 kgc=37 kn=0 bc=110 children=0
+  [0001] GGET     r2 'C'
+  [0002] KPRI     r3 false
+  [0003] TSETS    r3 r2 '_isAutoIncIdSaving'
+  [0004] GGET     r2 'lc'
+  [0005] TGETS    r2 r2 'setIntKeyValue'
+  [0006] GGET     r4 'C'
+  [0007] TGETS    r4 r4 'PrefKey'
+  [0008] TGETS    r4 r4 'is_saving'
+  [0009] KSHORT   r5 0
+  [0010] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0011] UGET     r2 uv0
+  [0012] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0013] ISNEV    r0 r2
+  [0014] JMP      r2 -> 57
+  [0015] GGET     r2 'SimpleEvent'
+  [0016] TGETS    r2 r2 'emit'
+  [0017] KSTR     r4 'firebase.store.save.successful'
+  [0018] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0019] ISF      r1
+  [0020] JMP      r2 -> 36
+  [0021] GGET     r2 'string'
+  [0022] TGETS    r2 r2 'len'
+  [0023] MOV      r4 r1
+  [0024] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0025] KSHORT   r3 0
+  [0026] ISGE     r3 r2
+  [0027] JMP      r2 -> 36
+  [0028] GGET     r2 'Trace'
+  [0029] TGETS    r2 r2 'AF_traceEvent'
+  [0030] KSTR     r4 'e01_savedata_info'
+  [0031] TNEW     r5 3
+  [0032] TDUP     r6 <table 1 entries> [tab 15]
+  [0033] TSETS    r1 r6 '_value'
+  [0034] TSETB    r6 r5 1
+  [0035] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0036] GGET     r2 'C'
+  [0037] TGETS    r2 r2 '_saveData'
+  [0038] GGET     r3 'tonumber'
+  [0039] MOV      r5 r1
+  [0040] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0041] TSETS    r3 r2 'dataVersion'
+  [0042] GGET     r2 'C'
+  [0043] TGETS    r2 r2 '_saveData'
+  [0044] GGET     r3 'C'
+  [0045] TGETS    r3 r3 'getCurTime'
+  [0046] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0047] TSETS    r3 r2 'syncTimestamp'
+  [0048] GGET     r2 'C'
+  [0049] TGETS    r2 r2 '_isSyncData'
+  [0050] ISF      r2
+  [0051] JMP      r3 -> 99
+  [0052] GGET     r2 'SimpleEvent'
+  [0053] TGETS    r2 r2 'emit'
+  [0054] KSTR     r4 'firebase.store.sync.successful'
+  [0055] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0056] JMP      r2 -> 99
+  [0057] UGET     r2 uv0
+  [0058] TGETS    r2 r2 'RESULT_FAILED'
+  [0059] ISNEV    r0 r2
+  [0060] JMP      r2 -> 99
+  [0061] GGET     r2 'Trace'
+  [0062] TGETS    r2 r2 'AF_traceEvent'
+  [0063] KSTR     r4 'e01_savedata'
+  [0064] TNEW     r5 3
+  [0065] TDUP     r6 <table 1 entries> [tab 26]
+  [0066] GGET     r7 'C'
+  [0067] TGETS    r7 r7 '_saveData'
+  [0068] TGETS    r7 r7 'dataVersion'
+  [0069] IST      r7
+  [0070] JMP      r8 -> 72
+  [0071] KSTR     r7 '0'
+  [0072] KSTR     r8 ':'
+  [0073] GGET     r9 'tostring'
+  [0074] MOV      r11 r1
+  [0075] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0076] CAT      r7 r7 r9
+  [0077] TSETS    r7 r6 '_value'
+  [0078] TSETB    r6 r5 1
+  [0079] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0080] GGET     r2 'C'
+  [0081] TGETS    r2 r2 '_isSyncData'
+  [0082] ISF      r2
+  [0083] JMP      r3 -> 88
+  [0084] GGET     r2 'SimpleEvent'
+  [0085] TGETS    r2 r2 'emit'
+  [0086] KSTR     r4 'firebase.store.sync.failed'
+  [0087] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0088] ISNES    r1 'PermissionDenied'
+  [0089] JMP      r2 -> 95
+  [0090] GGET     r2 'SimpleEvent'
+  [0091] TGETS    r2 r2 'emit'
+  [0092] KSTR     r4 'firebase.store.save.failed.archivetimestamp'
+  [0093] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0094] JMP      r2 -> 99
+  [0095] GGET     r2 'UIManager'
+  [0096] TGETS    r2 r2 'showToast'
+  [0097] MOV      r4 r1
+  [0098] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0099] GGET     r2 'C'
+  [0100] TGETS    r2 r2 '_isNeedAutoIncIdSaveOnceMore'
+  [0101] ISF      r2
+  [0102] JMP      r3 -> 109
+  [0103] GGET     r2 'C'
+  [0104] KPRI     r3 false
+  [0105] TSETS    r3 r2 '_isNeedAutoIncIdSaveOnceMore'
+  [0106] GGET     r2 'C'
+  [0107] TGETS    r2 r2 'saveGameDataToRemote'
+  [0108] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0109] RET0     r0 1
+
+===== proto #14  131B flags=0x0 params=2 frame=5 bc=15 uv=1 kgc=3 kn=0
+  kgc[0] = 'onStorePinged'
+  kgc[1] = 'C'
+  kgc[2] = 'RESULT_SUCCEED'
+; framesize=5 params=2 uv=1 kgc=3 kn=0 bc=15 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 10
+  [0005] GGET     r2 'C'
+  [0006] TGETS    r2 r2 'onStorePinged'
+  [0007] KPRI     r4 true
+  [0008] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0009] JMP      r2 -> 14
+  [0010] GGET     r2 'C'
+  [0011] TGETS    r2 r2 'onStorePinged'
+  [0012] KPRI     r4 false
+  [0013] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0014] RET0     r0 1
+
+===== proto #15  543B flags=0x0 params=2 frame=7 bc=54 uv=1 kgc=16 kn=0
+  kgc[0] = '_value'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[2] = 'RESULT_FAILED'
+  kgc[3] = '_remoteSaveDataLoadFail'
+  kgc[4] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'cancel'
+  kgc[5] = 'firebase.store.load.fail'
+  kgc[6] = 'emit'
+  kgc[7] = 'SimpleEvent'
+  kgc[8] = 'RESULT_CANCELED'
+  kgc[9] = '_remoteJsonData'
+  kgc[10] = 'C'
+  kgc[11] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'finish'
+  kgc[12] = 'e01_syncdata'
+  kgc[13] = 'AF_traceEvent'
+  kgc[14] = 'Trace'
+  kgc[15] = 'RESULT_SUCCEED'
+; framesize=7 params=2 uv=1 kgc=16 kn=0 bc=54 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 15
+  [0005] GGET     r2 'Trace'
+  [0006] TGETS    r2 r2 'AF_traceEvent'
+  [0007] KSTR     r4 'e01_syncdata'
+  [0008] TNEW     r5 3
+  [0009] TDUP     r6 <table 2 entries> [tab 4]
+  [0010] TSETB    r6 r5 1
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] GGET     r2 'C'
+  [0013] TSETS    r1 r2 '_remoteJsonData'
+  [0014] JMP      r2 -> 53
+  [0015] UGET     r2 uv0
+  [0016] TGETS    r2 r2 'RESULT_CANCELED'
+  [0017] ISNEV    r0 r2
+  [0018] JMP      r2 -> 34
+  [0019] GGET     r2 'SimpleEvent'
+  [0020] TGETS    r2 r2 'emit'
+  [0021] KSTR     r4 'firebase.store.load.fail'
+  [0022] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0023] GGET     r2 'Trace'
+  [0024] TGETS    r2 r2 'AF_traceEvent'
+  [0025] KSTR     r4 'e01_syncdata'
+  [0026] TNEW     r5 3
+  [0027] TDUP     r6 <table 2 entries> [tab 11]
+  [0028] TSETB    r6 r5 1
+  [0029] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0030] GGET     r2 'C'
+  [0031] KPRI     r3 true
+  [0032] TSETS    r3 r2 '_remoteSaveDataLoadFail'
+  [0033] JMP      r2 -> 53
+  [0034] UGET     r2 uv0
+  [0035] TGETS    r2 r2 'RESULT_FAILED'
+  [0036] ISNEV    r0 r2
+  [0037] JMP      r2 -> 53
+  [0038] GGET     r2 'SimpleEvent'
+  [0039] TGETS    r2 r2 'emit'
+  [0040] KSTR     r4 'firebase.store.load.fail'
+  [0041] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0042] GGET     r2 'Trace'
+  [0043] TGETS    r2 r2 'AF_traceEvent'
+  [0044] KSTR     r4 'e01_syncdata'
+  [0045] TNEW     r5 3
+  [0046] TDUP     r6 <table 1 entries> [tab 14]
+  [0047] TSETS    r1 r6 '_value'
+  [0048] TSETB    r6 r5 1
+  [0049] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0050] GGET     r2 'C'
+  [0051] KPRI     r3 true
+  [0052] TSETS    r3 r2 '_remoteSaveDataLoadFail'
+  [0053] RET0     r0 1
+
+===== proto #16  164B flags=0x0 params=0 frame=5 bc=13 uv=0 kgc=6 kn=0
+  kgc[0] = 'Logout'
+  kgc[1] = 'FirebaseManager'
+  kgc[2] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'success_confirm'
+  kgc[3] = 'e01_link'
+  kgc[4] = 'AF_traceEvent'
+  kgc[5] = 'Trace'
+; framesize=5 params=0 uv=0 kgc=6 kn=0 bc=13 children=0
+  [0001] GGET     r0 'Trace'
+  [0002] TGETS    r0 r0 'AF_traceEvent'
+  [0003] KSTR     r2 'e01_link'
+  [0004] TNEW     r3 3
+  [0005] TDUP     r4 <table 2 entries> [tab 3]
+  [0006] TSETB    r4 r3 1
+  [0007] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0008] GGET     r0 'FirebaseManager'
+  [0009] MOV      r2 r0
+  [0010] TGETS    r0 r0 'Logout'
+  [0011] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0012] RET0     r0 1
+
+===== proto #17  71B flags=0x0 params=0 frame=3 bc=6 uv=0 kgc=3 kn=0
+  kgc[0] = 'link.cancel.user'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+; framesize=3 params=0 uv=0 kgc=3 kn=0 bc=6 children=0
+  [0001] GGET     r0 'SimpleEvent'
+  [0002] TGETS    r0 r0 'emit'
+  [0003] KSTR     r2 'link.cancel.user'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #18  855B flags=0x1 params=2 frame=7 bc=83 uv=1 kgc=34 kn=0
+  kgc[0] = '_value'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[2] = '_cancelCallback'
+  kgc[3] CHILD #17
+  kgc[4] = '_confirmCallback'
+  kgc[5] CHILD #16
+  kgc[6] = '_content'
+  kgc[7] TABLE 0 entries
+  kgc[8] = 'LINK_ALREADY_LINKED'
+  kgc[9] = 'SID'
+  kgc[10] = 'showMessageBox'
+  kgc[11] = 'V'
+  kgc[12] = 'hideWaiting'
+  kgc[13] = 'UIManager'
+  kgc[14] = 'LINK_FAIL_MSG_BY_ALREADY_LINKED'
+  kgc[15] = 'FirebaseManager'
+  kgc[16] = 'find'
+  kgc[17] = 'string'
+  kgc[18] = 'RESULT_FAILED'
+  kgc[19] = 'link.fail'
+  kgc[20] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'cancel'
+  kgc[21] = 'RESULT_CANCELED'
+  kgc[22] = 'link.succeed'
+  kgc[23] = 'emit'
+  kgc[24] = 'SimpleEvent'
+  kgc[25] = 'tryClaimLinkReward'
+  kgc[26] = 'P'
+  kgc[27] = 'updateFirebaseEmails'
+  kgc[28] = 'C'
+  kgc[29] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'success'
+  kgc[30] = 'e01_link'
+  kgc[31] = 'AF_traceEvent'
+  kgc[32] = 'Trace'
+  kgc[33] = 'RESULT_SUCCEED'
+; framesize=7 params=2 uv=1 kgc=34 kn=0 bc=83 children=2
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 27
+  [0005] GGET     r2 'Trace'
+  [0006] TGETS    r2 r2 'AF_traceEvent'
+  [0007] KSTR     r4 'e01_link'
+  [0008] TNEW     r5 3
+  [0009] TDUP     r6 <table 2 entries> [tab 4]
+  [0010] TSETB    r6 r5 1
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] GGET     r2 'C'
+  [0013] TGETS    r2 r2 'updateFirebaseEmails'
+  [0014] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0015] GGET     r2 'P'
+  [0016] ISF      r2
+  [0017] JMP      r3 -> 22
+  [0018] GGET     r2 'P'
+  [0019] MOV      r4 r2
+  [0020] TGETS    r2 r2 'tryClaimLinkReward'
+  [0021] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0022] GGET     r2 'SimpleEvent'
+  [0023] TGETS    r2 r2 'emit'
+  [0024] KSTR     r4 'link.succeed'
+  [0025] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0026] JMP      r2 -> 82
+  [0027] UGET     r2 uv0
+  [0028] TGETS    r2 r2 'RESULT_CANCELED'
+  [0029] ISNEV    r0 r2
+  [0030] JMP      r2 -> 43
+  [0031] GGET     r2 'Trace'
+  [0032] TGETS    r2 r2 'AF_traceEvent'
+  [0033] KSTR     r4 'e01_link'
+  [0034] TNEW     r5 3
+  [0035] TDUP     r6 <table 2 entries> [tab 13]
+  [0036] TSETB    r6 r5 1
+  [0037] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0038] GGET     r2 'SimpleEvent'
+  [0039] TGETS    r2 r2 'emit'
+  [0040] KSTR     r4 'link.fail'
+  [0041] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0042] JMP      r2 -> 82
+  [0043] UGET     r2 uv0
+  [0044] TGETS    r2 r2 'RESULT_FAILED'
+  [0045] ISNEV    r0 r2
+  [0046] JMP      r2 -> 82
+  [0047] GGET     r2 'string'
+  [0048] TGETS    r2 r2 'find'
+  [0049] MOV      r4 r1
+  [0050] GGET     r5 'FirebaseManager'
+  [0051] TGETS    r5 r5 'LINK_FAIL_MSG_BY_ALREADY_LINKED'
+  [0052] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0053] ISEQP    r2 nil
+  [0054] JMP      r2 -> 70
+  [0055] GGET     r2 'UIManager'
+  [0056] TGETS    r2 r2 'hideWaiting'
+  [0057] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0058] GGET     r2 'V'
+  [0059] TGETS    r2 r2 'showMessageBox'
+  [0060] TDUP     r4 <table 0 entries> [tab 26]
+  [0061] GGET     r5 'SID'
+  [0062] TGETS    r5 r5 'LINK_ALREADY_LINKED'
+  [0063] TSETS    r5 r4 '_content'
+  [0064] FNEW     r5 <child proto #16> [func 28]
+  [0065] TSETS    r5 r4 '_confirmCallback'
+  [0066] FNEW     r5 <child proto #17> [func 30]
+  [0067] TSETS    r5 r4 '_cancelCallback'
+  [0068] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0069] JMP      r2 -> 82
+  [0070] GGET     r2 'Trace'
+  [0071] TGETS    r2 r2 'AF_traceEvent'
+  [0072] KSTR     r4 'e01_link'
+  [0073] TNEW     r5 3
+  [0074] TDUP     r6 <table 1 entries> [tab 32]
+  [0075] TSETS    r1 r6 '_value'
+  [0076] TSETB    r6 r5 1
+  [0077] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0078] GGET     r2 'SimpleEvent'
+  [0079] TGETS    r2 r2 'emit'
+  [0080] KSTR     r4 'link.fail'
+  [0081] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0082] RET0     r0 1
+
+===== proto #19  60B flags=0x0 params=0 frame=3 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'Logout'
+  kgc[1] = 'FirebaseManager'
+; framesize=3 params=0 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] GGET     r0 'FirebaseManager'
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'Logout'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #20  461B flags=0x1 params=2 frame=6 bc=39 uv=1 kgc=21 kn=0
+  kgc[0] = 'USER_DELETE_FAIL_TIP'
+  kgc[1] = 'showToast'
+  kgc[2] = 'UIManager'
+  kgc[3] = '_confirmCallback'
+  kgc[4] CHILD #19
+  kgc[5] = '_content'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'USER_DELETE_NEED_RESTART'
+  kgc[8] = 'SID'
+  kgc[9] = 'showMessageBox'
+  kgc[10] = 'V'
+  kgc[11] = 'DELETE_FAIL_MSG_BY_NEED_LOGIN'
+  kgc[12] = 'find'
+  kgc[13] = 'string'
+  kgc[14] = 'USER_DELETED_TIP'
+  kgc[15] = 'STR'
+  kgc[16] = 'confirmRestart'
+  kgc[17] = 'C'
+  kgc[18] = 'AfterDeleted'
+  kgc[19] = 'FirebaseManager'
+  kgc[20] = 'RESULT_SUCCEED'
+; framesize=6 params=2 uv=1 kgc=21 kn=0 bc=39 children=1
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 15
+  [0005] GGET     r2 'FirebaseManager'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'AfterDeleted'
+  [0008] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0009] GGET     r2 'C'
+  [0010] TGETS    r2 r2 'confirmRestart'
+  [0011] GGET     r4 'STR'
+  [0012] TGETS    r4 r4 'USER_DELETED_TIP'
+  [0013] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0014] JMP      r2 -> 38
+  [0015] GGET     r2 'string'
+  [0016] TGETS    r2 r2 'find'
+  [0017] MOV      r4 r1
+  [0018] GGET     r5 'FirebaseManager'
+  [0019] TGETS    r5 r5 'DELETE_FAIL_MSG_BY_NEED_LOGIN'
+  [0020] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0021] ISEQP    r2 nil
+  [0022] JMP      r2 -> 33
+  [0023] GGET     r2 'V'
+  [0024] TGETS    r2 r2 'showMessageBox'
+  [0025] TDUP     r4 <table 0 entries> [tab 14]
+  [0026] GGET     r5 'SID'
+  [0027] TGETS    r5 r5 'USER_DELETE_NEED_RESTART'
+  [0028] TSETS    r5 r4 '_content'
+  [0029] FNEW     r5 <child proto #19> [func 16]
+  [0030] TSETS    r5 r4 '_confirmCallback'
+  [0031] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0032] JMP      r2 -> 38
+  [0033] GGET     r2 'UIManager'
+  [0034] TGETS    r2 r2 'showToast'
+  [0035] GGET     r4 'SID'
+  [0036] TGETS    r4 r4 'USER_DELETE_FAIL_TIP'
+  [0037] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0038] RET0     r0 1
+
+===== proto #21  345B flags=0x0 params=2 frame=6 bc=32 uv=1 kgc=16 kn=0
+  kgc[0] = 'firebase.auth.logout'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+  kgc[3] = ''
+  kgc[4] = 'firebase.udid'
+  kgc[5] = 'AF_traceLogout'
+  kgc[6] = 'Trace'
+  kgc[7] = 'Save'
+  kgc[8] = '_savediOSAuthType'
+  kgc[9] = 'C'
+  kgc[10] = 'ios.auth.type'
+  kgc[11] = 'SetString'
+  kgc[12] = 'PlayerPrefs'
+  kgc[13] = '_isiOS'
+  kgc[14] = 'lc'
+  kgc[15] = 'RESULT_SUCCEED'
+; framesize=6 params=2 uv=1 kgc=16 kn=0 bc=32 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_SUCCEED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 31
+  [0005] GGET     r2 'lc'
+  [0006] TGETS    r2 r2 '_isiOS'
+  [0007] ISF      r2
+  [0008] JMP      r3 -> 18
+  [0009] GGET     r2 'PlayerPrefs'
+  [0010] TGETS    r2 r2 'SetString'
+  [0011] KSTR     r4 'ios.auth.type'
+  [0012] GGET     r5 'C'
+  [0013] TGETS    r5 r5 '_savediOSAuthType'
+  [0014] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0015] GGET     r2 'PlayerPrefs'
+  [0016] TGETS    r2 r2 'Save'
+  [0017] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0018] GGET     r2 'Trace'
+  [0019] TGETS    r2 r2 'AF_traceLogout'
+  [0020] MOV      r4 r1
+  [0021] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0022] GGET     r2 'PlayerPrefs'
+  [0023] TGETS    r2 r2 'SetString'
+  [0024] KSTR     r4 'firebase.udid'
+  [0025] KSTR     r5 ''
+  [0026] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0027] GGET     r2 'SimpleEvent'
+  [0028] TGETS    r2 r2 'emit'
+  [0029] KSTR     r4 'firebase.auth.logout'
+  [0030] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0031] RET0     r0 1
+
+===== proto #22  70B flags=0x0 params=2 frame=5 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'runStringCode'
+  kgc[1] = 'lc'
+; framesize=5 params=2 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] GGET     r2 'lc'
+  [0002] TGETS    r2 r2 'runStringCode'
+  [0003] MOV      r4 r0
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] RET0     r0 1
+
+===== proto #23  171B flags=0x0 params=2 frame=7 bc=14 uv=1 kgc=6 kn=0
+  kgc[0] = '_value'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[2] = 'e02_session_saved'
+  kgc[3] = 'AF_traceEvent'
+  kgc[4] = 'Trace'
+  kgc[5] = 'RESULT_FAILED'
+; framesize=7 params=2 uv=1 kgc=6 kn=0 bc=14 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'RESULT_FAILED'
+  [0003] ISNEV    r0 r2
+  [0004] JMP      r2 -> 13
+  [0005] GGET     r2 'Trace'
+  [0006] TGETS    r2 r2 'AF_traceEvent'
+  [0007] KSTR     r4 'e02_session_saved'
+  [0008] TNEW     r5 3
+  [0009] TDUP     r6 <table 1 entries> [tab 4]
+  [0010] TSETS    r1 r6 '_value'
+  [0011] TSETB    r6 r5 1
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] RET0     r0 1
+
+===== proto #24  268B flags=0x0 params=2 frame=11 bc=23 uv=0 kgc=11 kn=0
+  kgc[0] = 'firebase.session.changed'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+  kgc[3] = '_value'
+  kgc[4] = ' != '
+  kgc[5] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[6] = 'e02_session_changed'
+  kgc[7] = 'AF_traceEvent'
+  kgc[8] = 'Trace'
+  kgc[9] = 'getDeviceId'
+  kgc[10] = 'C'
+; framesize=11 params=2 uv=0 kgc=11 kn=0 bc=23 children=0
+  [0001] GGET     r2 'C'
+  [0002] TGETS    r2 r2 'getDeviceId'
+  [0003] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0004] ISEQV    r2 r0
+  [0005] JMP      r3 -> 22
+  [0006] GGET     r3 'Trace'
+  [0007] TGETS    r3 r3 'AF_traceEvent'
+  [0008] KSTR     r5 'e02_session_changed'
+  [0009] TNEW     r6 3
+  [0010] TDUP     r7 <table 1 entries> [tab 5]
+  [0011] MOV      r8 r0
+  [0012] KSTR     r9 ' != '
+  [0013] MOV      r10 r2
+  [0014] CAT      r8 r8 r10
+  [0015] TSETS    r8 r7 '_value'
+  [0016] TSETB    r7 r6 1
+  [0017] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0018] GGET     r3 'SimpleEvent'
+  [0019] TGETS    r3 r3 'emit'
+  [0020] KSTR     r5 'firebase.session.changed'
+  [0021] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0022] RET0     r0 1
+
+===== proto #25  92B flags=0x0 params=3 frame=7 bc=11 uv=1 kgc=0 kn=0
+; framesize=7 params=3 uv=1 kgc=0 kn=0 bc=11 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETV    r3 r3 r0
+  [0003] ISF      r3
+  [0004] JMP      r4 -> 10
+  [0005] UGET     r3 uv0
+  [0006] TGETV    r3 r3 r0
+  [0007] MOV      r5 r1
+  [0008] MOV      r6 r2
+  [0009] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0010] RET0     r0 1
+
+===== proto #26  1233B flags=0x0 params=0 frame=9 bc=154 uv=1 kgc=34 kn=1
+  kgc[0] = 'no battle core'
+  kgc[1] = '_lv'
+  kgc[2] = '_msId'
+  kgc[3] = 'battle - mission: %s, level: %s, '
+  kgc[4] = 'BattleCore'
+  kgc[5] = 'getGuideStep'
+  kgc[6] = '_playerGuide'
+  kgc[7] = 'P'
+  kgc[8] = 'gudestep: %s'
+  kgc[9] = 'clickbutton: %s'
+  kgc[10] = '__lastClickButton'
+  kgc[11] = 'closepanel: %s'
+  kgc[12] = '__lastClosePanel'
+  kgc[13] = 'openpanel: %s'
+  kgc[14] = '__lastOpenPanel'
+  kgc[15] = 'firebaseId'
+  kgc[16] = '_data'
+  kgc[17] = 'OtherInfoPanel-playerid: %s'
+  kgc[18] = 'OtherInfoPanel'
+  kgc[19] = 'id'
+  kgc[20] = 'toppanel: %s'
+  kgc[21] = '__prefabArg'
+  kgc[22] = 'getTopPanel'
+  kgc[23] = 'UIManager'
+  kgc[24] = 'sevendayIndex: %s'
+  kgc[25] = 'format'
+  kgc[26] = 'string'
+  kgc[27] = '__senvenDayTabIndex'
+  kgc[28] = 'V'
+  kgc[29] = 'forbid_login: true'
+  kgc[30] = '_isForbidLogin'
+  kgc[31] = 'in_blacklist: true'
+  kgc[32] = '_isInBlacklist'
+  kgc[33] = 'C'
+  kn[0] = 1
+; framesize=9 params=0 uv=1 kgc=34 kn=1 bc=154 children=0
+  [0001] GGET     r0 'C'
+  [0002] TGETS    r0 r0 '_isInBlacklist'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 11
+  [0005] UGET     r0 uv0
+  [0006] UGET     r1 uv0
+  [0007] LEN      r1 r1
+  [0008] ADDVN    r1 r1 kn[0]=1
+  [0009] KSTR     r2 'in_blacklist: true'
+  [0010] TSETV    r2 r0 r1
+  [0011] GGET     r0 'C'
+  [0012] TGETS    r0 r0 '_isForbidLogin'
+  [0013] ISF      r0
+  [0014] JMP      r1 -> 21
+  [0015] UGET     r0 uv0
+  [0016] UGET     r1 uv0
+  [0017] LEN      r1 r1
+  [0018] ADDVN    r1 r1 kn[0]=1
+  [0019] KSTR     r2 'forbid_login: true'
+  [0020] TSETV    r2 r0 r1
+  [0021] GGET     r0 'V'
+  [0022] TGETS    r0 r0 '__senvenDayTabIndex'
+  [0023] ISF      r0
+  [0024] JMP      r1 -> 36
+  [0025] UGET     r0 uv0
+  [0026] UGET     r1 uv0
+  [0027] LEN      r1 r1
+  [0028] ADDVN    r1 r1 kn[0]=1
+  [0029] GGET     r2 'string'
+  [0030] TGETS    r2 r2 'format'
+  [0031] KSTR     r4 'sevendayIndex: %s'
+  [0032] GGET     r5 'V'
+  [0033] TGETS    r5 r5 '__senvenDayTabIndex'
+  [0034] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0035] TSETV    r2 r0 r1
+  [0036] GGET     r0 'UIManager'
+  [0037] TGETS    r0 r0 'getTopPanel'
+  [0038] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0039] ISF      r0
+  [0040] JMP      r1 -> 70
+  [0041] TGETS    r1 r0 '__prefabArg'
+  [0042] ISF      r1
+  [0043] JMP      r2 -> 70
+  [0044] UGET     r1 uv0
+  [0045] UGET     r2 uv0
+  [0046] LEN      r2 r2
+  [0047] ADDVN    r2 r2 kn[0]=1
+  [0048] GGET     r3 'string'
+  [0049] TGETS    r3 r3 'format'
+  [0050] KSTR     r5 'toppanel: %s'
+  [0051] TGETS    r6 r0 '__prefabArg'
+  [0052] TGETS    r6 r6 'id'
+  [0053] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0054] TSETV    r3 r1 r2
+  [0055] TGETS    r1 r0 '__prefabArg'
+  [0056] TGETS    r1 r1 'id'
+  [0057] ISNES    r1 'OtherInfoPanel'
+  [0058] JMP      r1 -> 70
+  [0059] UGET     r1 uv0
+  [0060] UGET     r2 uv0
+  [0061] LEN      r2 r2
+  [0062] ADDVN    r2 r2 kn[0]=1
+  [0063] GGET     r3 'string'
+  [0064] TGETS    r3 r3 'format'
+  [0065] KSTR     r5 'OtherInfoPanel-playerid: %s'
+  [0066] TGETS    r6 r0 '_data'
+  [0067] TGETS    r6 r6 'firebaseId'
+  [0068] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0069] TSETV    r3 r1 r2
+  [0070] GGET     r1 'V'
+  [0071] TGETS    r1 r1 '__lastOpenPanel'
+  [0072] ISF      r1
+  [0073] JMP      r2 -> 85
+  [0074] UGET     r1 uv0
+  [0075] UGET     r2 uv0
+  [0076] LEN      r2 r2
+  [0077] ADDVN    r2 r2 kn[0]=1
+  [0078] GGET     r3 'string'
+  [0079] TGETS    r3 r3 'format'
+  [0080] KSTR     r5 'openpanel: %s'
+  [0081] GGET     r6 'V'
+  [0082] TGETS    r6 r6 '__lastOpenPanel'
+  [0083] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0084] TSETV    r3 r1 r2
+  [0085] GGET     r1 'V'
+  [0086] TGETS    r1 r1 '__lastClosePanel'
+  [0087] ISF      r1
+  [0088] JMP      r2 -> 100
+  [0089] UGET     r1 uv0
+  [0090] UGET     r2 uv0
+  [0091] LEN      r2 r2
+  [0092] ADDVN    r2 r2 kn[0]=1
+  [0093] GGET     r3 'string'
+  [0094] TGETS    r3 r3 'format'
+  [0095] KSTR     r5 'closepanel: %s'
+  [0096] GGET     r6 'V'
+  [0097] TGETS    r6 r6 '__lastClosePanel'
+  [0098] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0099] TSETV    r3 r1 r2
+  [0100] GGET     r1 'V'
+  [0101] TGETS    r1 r1 '__lastClickButton'
+  [0102] ISF      r1
+  [0103] JMP      r2 -> 115
+  [0104] UGET     r1 uv0
+  [0105] UGET     r2 uv0
+  [0106] LEN      r2 r2
+  [0107] ADDVN    r2 r2 kn[0]=1
+  [0108] GGET     r3 'string'
+  [0109] TGETS    r3 r3 'format'
+  [0110] KSTR     r5 'clickbutton: %s'
+  [0111] GGET     r6 'V'
+  [0112] TGETS    r6 r6 '__lastClickButton'
+  [0113] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0114] TSETV    r3 r1 r2
+  [0115] UGET     r1 uv0
+  [0116] UGET     r2 uv0
+  [0117] LEN      r2 r2
+  [0118] ADDVN    r2 r2 kn[0]=1
+  [0119] GGET     r3 'string'
+  [0120] TGETS    r3 r3 'format'
+  [0121] KSTR     r5 'gudestep: %s'
+  [0122] GGET     r6 'P'
+  [0123] TGETS    r6 r6 '_playerGuide'
+  [0124] MOV      r8 r6
+  [0125] TGETS    r6 r6 'getGuideStep'
+  [0126] CALL     r6 r0 2   ; nargs=1 nres=-1 args=r8..r8
+  [0127] CALLM    r3 r2 1   ; nargs=0 nres=1
+  [0128] TSETV    r3 r1 r2
+  [0129] GGET     r1 'BattleCore'
+  [0130] ISF      r1
+  [0131] JMP      r2 -> 147
+  [0132] UGET     r1 uv0
+  [0133] UGET     r2 uv0
+  [0134] LEN      r2 r2
+  [0135] ADDVN    r2 r2 kn[0]=1
+  [0136] GGET     r3 'string'
+  [0137] TGETS    r3 r3 'format'
+  [0138] KSTR     r5 'battle - mission: %s, level: %s, '
+  [0139] GGET     r6 'BattleCore'
+  [0140] TGETS    r6 r6 '_msId'
+  [0141] GGET     r7 'BattleCore'
+  [0142] TGETS    r7 r7 '_lv'
+  [0143] CALL     r7 r0 1   ; nargs=0 nres=-1
+  [0144] CALLM    r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0145] TSETV    r3 r1 r2
+  [0146] JMP      r1 -> 153
+  [0147] UGET     r1 uv0
+  [0148] UGET     r2 uv0
+  [0149] LEN      r2 r2
+  [0150] ADDVN    r2 r2 kn[0]=1
+  [0151] KSTR     r3 'no battle core'
+  [0152] TSETV    r3 r1 r2
+  [0153] RET0     r0 1
+
+===== proto #27  177B flags=0x1 params=0 frame=5 bc=17 uv=0 kgc=8 kn=0
+  kgc[0] = '\n'
+  kgc[1] = 'concat'
+  kgc[2] = 'table'
+  kgc[3] CHILD #26
+  kgc[4] = 'pcall'
+  kgc[5] TABLE 2 entries
+      1 -> None
+      2 -> '\n=========================== error info'
+  kgc[6] = '\nNo Login\n'
+  kgc[7] = 'P'
+; framesize=5 params=0 uv=0 kgc=8 kn=0 bc=17 children=1
+  [0001] GGET     r0 'P'
+  [0002] IST      r0
+  [0003] JMP      r0 -> 6
+  [0004] KSTR     r0 '\nNo Login\n'
+  [0005] UCLO     r0 -> 16
+  [0006] TDUP     r0 <table 2 entries> [tab 2]
+  [0007] GGET     r1 'pcall'
+  [0008] FNEW     r3 <child proto #26> [func 4]
+  [0009] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0010] GGET     r1 'table'
+  [0011] TGETS    r1 r1 'concat'
+  [0012] MOV      r3 r0
+  [0013] KSTR     r4 '\n'
+  [0014] UCLO     r0 -> 15
+  [0015] CALLT    r1 3   ; nargs=2 nres=-1 args=r3..r4
+  [0016] RET1     r0 2
+
+===== proto #28  973B flags=0x3 params=0 frame=5 bc=77 uv=0 kgc=51 kn=0
+  kgc[0] = 'CatchErrorCustomInfo'
+  kgc[1] CHILD #27
+  kgc[2] = 'OnSDKEvent'
+  kgc[3] CHILD #25
+  kgc[4] CHILD #24
+  kgc[5] = 'FIREBASE_SESSION_CHANGED'
+  kgc[6] CHILD #23
+  kgc[7] = 'FIREBASE_SESSION_SAVED'
+  kgc[8] CHILD #22
+  kgc[9] = 'FIREBASE_STORE_EXECUTE'
+  kgc[10] CHILD #21
+  kgc[11] = 'FIREBASE_LOGGED_OUT'
+  kgc[12] CHILD #20
+  kgc[13] = 'FIREBASE_DELETED'
+  kgc[14] CHILD #18
+  kgc[15] = 'FIREBASE_LINKED'
+  kgc[16] CHILD #15
+  kgc[17] = 'FIREBASE_STORE_LOADED'
+  kgc[18] CHILD #14
+  kgc[19] = 'FIREBASE_STORE_PINGED'
+  kgc[20] CHILD #13
+  kgc[21] = 'FIREBASE_STORE_SAVED'
+  kgc[22] CHILD #12
+  kgc[23] = 'FIREBASE_AUTHED'
+  kgc[24] CHILD #11
+  kgc[25] = 'FIREBASE_INITED'
+  kgc[26] CHILD #10
+  kgc[27] = 'FACEBOOK_INITED'
+  kgc[28] CHILD #9
+  kgc[29] = 'AD_CLOSED'
+  kgc[30] CHILD #8
+  kgc[31] = 'AD_OPENING'
+  kgc[32] CHILD #7
+  kgc[33] = 'AD_FAILED_TO_SHOW'
+  kgc[34] CHILD #6
+  kgc[35] = 'AD_REVENUE_PAIDED'
+  kgc[36] CHILD #5
+  kgc[37] = 'AD_READY_CHANGED'
+  kgc[38] CHILD #4
+  kgc[39] = 'AD_REWARDED'
+  kgc[40] CHILD #3
+  kgc[41] = 'PURCHASE_FAILED'
+  kgc[42] CHILD #2
+  kgc[43] = 'purchase_verify_order_id'
+  kgc[44] CHILD #1
+  kgc[45] = 'PURCHASE_INITED'
+  kgc[46] CHILD #0
+  kgc[47] = 'ROOT_AWAKE'
+  kgc[48] = 'Const'
+  kgc[49] = 'EventName'
+  kgc[50] = 'LCSDKLibrary'
+; framesize=5 params=0 uv=0 kgc=51 kn=0 bc=77 children=24
+  [0001] GGET     r0 'LCSDKLibrary'
+  [0002] TGETS    r0 r0 'EventName'
+  [0003] GGET     r1 'LCSDKLibrary'
+  [0004] TGETS    r1 r1 'Const'
+  [0005] TNEW     r2 0
+  [0006] TGETS    r3 r0 'ROOT_AWAKE'
+  [0007] FNEW     r4 <child proto #0> [func 4]
+  [0008] TSETV    r4 r2 r3
+  [0009] TGETS    r3 r0 'PURCHASE_INITED'
+  [0010] FNEW     r4 <child proto #1> [func 6]
+  [0011] TSETV    r4 r2 r3
+  [0012] FNEW     r3 <child proto #2> [func 8]
+  [0013] TSETS    r3 r2 'purchase_verify_order_id'
+  [0014] TGETS    r3 r0 'PURCHASE_FAILED'
+  [0015] FNEW     r4 <child proto #3> [func 10]
+  [0016] TSETV    r4 r2 r3
+  [0017] TGETS    r3 r0 'AD_REWARDED'
+  [0018] FNEW     r4 <child proto #4> [func 12]
+  [0019] TSETV    r4 r2 r3
+  [0020] TGETS    r3 r0 'AD_READY_CHANGED'
+  [0021] FNEW     r4 <child proto #5> [func 14]
+  [0022] TSETV    r4 r2 r3
+  [0023] TGETS    r3 r0 'AD_REVENUE_PAIDED'
+  [0024] FNEW     r4 <child proto #6> [func 16]
+  [0025] TSETV    r4 r2 r3
+  [0026] TGETS    r3 r0 'AD_FAILED_TO_SHOW'
+  [0027] FNEW     r4 <child proto #7> [func 18]
+  [0028] TSETV    r4 r2 r3
+  [0029] TGETS    r3 r0 'AD_OPENING'
+  [0030] FNEW     r4 <child proto #8> [func 20]
+  [0031] TSETV    r4 r2 r3
+  [0032] TGETS    r3 r0 'AD_CLOSED'
+  [0033] FNEW     r4 <child proto #9> [func 22]
+  [0034] TSETV    r4 r2 r3
+  [0035] TGETS    r3 r0 'FACEBOOK_INITED'
+  [0036] FNEW     r4 <child proto #10> [func 24]
+  [0037] TSETV    r4 r2 r3
+  [0038] TGETS    r3 r0 'FIREBASE_INITED'
+  [0039] FNEW     r4 <child proto #11> [func 26]
+  [0040] TSETV    r4 r2 r3
+  [0041] TGETS    r3 r0 'FIREBASE_AUTHED'
+  [0042] FNEW     r4 <child proto #12> [func 28]
+  [0043] TSETV    r4 r2 r3
+  [0044] TGETS    r3 r0 'FIREBASE_STORE_SAVED'
+  [0045] FNEW     r4 <child proto #13> [func 30]
+  [0046] TSETV    r4 r2 r3
+  [0047] TGETS    r3 r0 'FIREBASE_STORE_PINGED'
+  [0048] FNEW     r4 <child proto #14> [func 32]
+  [0049] TSETV    r4 r2 r3
+  [0050] TGETS    r3 r0 'FIREBASE_STORE_LOADED'
+  [0051] FNEW     r4 <child proto #15> [func 34]
+  [0052] TSETV    r4 r2 r3
+  [0053] TGETS    r3 r0 'FIREBASE_LINKED'
+  [0054] FNEW     r4 <child proto #18> [func 36]
+  [0055] TSETV    r4 r2 r3
+  [0056] TGETS    r3 r0 'FIREBASE_DELETED'
+  [0057] FNEW     r4 <child proto #20> [func 38]
+  [0058] TSETV    r4 r2 r3
+  [0059] TGETS    r3 r0 'FIREBASE_LOGGED_OUT'
+  [0060] FNEW     r4 <child proto #21> [func 40]
+  [0061] TSETV    r4 r2 r3
+  [0062] TGETS    r3 r0 'FIREBASE_STORE_EXECUTE'
+  [0063] FNEW     r4 <child proto #22> [func 42]
+  [0064] TSETV    r4 r2 r3
+  [0065] TGETS    r3 r0 'FIREBASE_SESSION_SAVED'
+  [0066] FNEW     r4 <child proto #23> [func 44]
+  [0067] TSETV    r4 r2 r3
+  [0068] TGETS    r3 r0 'FIREBASE_SESSION_CHANGED'
+  [0069] FNEW     r4 <child proto #24> [func 46]
+  [0070] TSETV    r4 r2 r3
+  [0071] FNEW     r3 <child proto #25> [func 47]
+  [0072] GSET     r3 'OnSDKEvent'
+  [0073] FNEW     r3 <child proto #27> [func 49]
+  [0074] GSET     r3 'CatchErrorCustomInfo'
+  [0075] UCLO     r0 -> 76
+  [0076] RET0     r0 1

@@ -1,0 +1,1470 @@
+== LoginPanel.lua flags=0x8 protos=28
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/login/LoginPanel.lua
+
+===== proto #0  329B flags=0x0 params=0 frame=6 bc=33 uv=2 kgc=7 kn=3
+  kgc[0] = '_goSpectrum'
+  kgc[1] = 'barYScale'
+  kgc[2] = 'RebuildSpectrum'
+  kgc[3] = 'SimpleSpectrum'
+  kgc[4] = 'GetComponent'
+  kgc[5] = '_goSpectrumTitle'
+  kgc[6] = '_musicVolume'
+  kn[0] = 0
+  kn[1] = 0.001
+  kn[2] = 100
+; framesize=6 params=0 uv=2 kgc=7 kn=3 bc=33 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_musicVolume'
+  [0003] ISNEN    r0 kn[0]=0
+  [0004] JMP      r1 -> 6
+  [0005] KNUM     r0 kn[1]=0.001
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 '_goSpectrumTitle'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'GetComponent'
+  [0010] KSTR     r4 'SimpleSpectrum'
+  [0011] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0012] MOV      r4 r1
+  [0013] TGETS    r2 r1 'RebuildSpectrum'
+  [0014] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0015] TGETS    r2 r1 'barYScale'
+  [0016] DIVVN    r3 r0 kn[2]=100
+  [0017] DIVVV    r2 r2 r3
+  [0018] TSETS    r2 r1 'barYScale'
+  [0019] UGET     r2 uv1
+  [0020] TGETS    r2 r2 '_goSpectrum'
+  [0021] MOV      r4 r2
+  [0022] TGETS    r2 r2 'GetComponent'
+  [0023] KSTR     r5 'SimpleSpectrum'
+  [0024] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0025] MOV      r5 r2
+  [0026] TGETS    r3 r2 'RebuildSpectrum'
+  [0027] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0028] TGETS    r3 r2 'barYScale'
+  [0029] DIVVN    r4 r0 kn[2]=100
+  [0030] DIVVV    r3 r3 r4
+  [0031] TSETS    r3 r2 'barYScale'
+  [0032] RET0     r0 1
+
+===== proto #1  737B flags=0x1 params=1 frame=6 bc=81 uv=3 kgc=27 kn=1
+  kgc[0] CHILD #0
+  kgc[1] = 'delayFunc'
+  kgc[2] = 'music_loading'
+  kgc[3] = 'playMusic'
+  kgc[4] = 'onLoginSuccess'
+  kgc[5] = 'updateUID'
+  kgc[6] = '_failRetryCount'
+  kgc[7] = 'gameObject'
+  kgc[8] = '_btnCopy'
+  kgc[9] = '_localFirebaseId'
+  kgc[10] = 'len'
+  kgc[11] = ''
+  kgc[12] = 'firebase.udid'
+  kgc[13] = 'GetString'
+  kgc[14] = 'PlayerPrefs'
+  kgc[15] = 'setLoginStep'
+  kgc[16] = '_firebaseId'
+  kgc[17] = 'SetActive'
+  kgc[18] = '_goBG'
+  kgc[19] = 'MainGameRoot'
+  kgc[20] = 'LOGIN_PROGRESS_TIPS1'
+  kgc[21] = 'SID'
+  kgc[22] = 'SetLocalize'
+  kgc[23] = '_tmpTip'
+  kgc[24] = '_ignoreTracePanel'
+  kgc[25] = 'Awake'
+  kgc[26] = 'super'
+  kn[0] = 0.2
+; framesize=6 params=1 uv=3 kgc=27 kn=1 bc=81 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] KPRI     r1 true
+  [0007] TSETS    r1 r0 '_ignoreTracePanel'
+  [0008] TGETS    r1 r0 '_tmpTip'
+  [0009] MOV      r3 r1
+  [0010] TGETS    r1 r1 'SetLocalize'
+  [0011] GGET     r4 'SID'
+  [0012] TGETS    r4 r4 'LOGIN_PROGRESS_TIPS1'
+  [0013] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0014] GGET     r1 'MainGameRoot'
+  [0015] TGETS    r1 r1 '_goBG'
+  [0016] MOV      r3 r1
+  [0017] TGETS    r1 r1 'SetActive'
+  [0018] KPRI     r4 false
+  [0019] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0020] UGET     r1 uv1
+  [0021] TGETS    r1 r1 '_firebaseId'
+  [0022] ISNEP    r1 nil
+  [0023] JMP      r1 -> 60
+  [0024] MOV      r3 r0
+  [0025] TGETS    r1 r0 'setLoginStep'
+  [0026] KSHORT   r4 1
+  [0027] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0028] GGET     r1 'PlayerPrefs'
+  [0029] TGETS    r1 r1 'GetString'
+  [0030] KSTR     r3 'firebase.udid'
+  [0031] KSTR     r4 ''
+  [0032] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0033] MOV      r4 r1
+  [0034] TGETS    r2 r1 'len'
+  [0035] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0036] KSHORT   r3 0
+  [0037] ISGE     r3 r2
+  [0038] JMP      r2 -> 47
+  [0039] TSETS    r1 r0 '_localFirebaseId'
+  [0040] TGETS    r2 r0 '_btnCopy'
+  [0041] TGETS    r2 r2 'gameObject'
+  [0042] MOV      r4 r2
+  [0043] TGETS    r2 r2 'SetActive'
+  [0044] KPRI     r5 true
+  [0045] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0046] JMP      r2 -> 53
+  [0047] TGETS    r2 r0 '_btnCopy'
+  [0048] TGETS    r2 r2 'gameObject'
+  [0049] MOV      r4 r2
+  [0050] TGETS    r2 r2 'SetActive'
+  [0051] KPRI     r5 false
+  [0052] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0053] KSHORT   r2 0
+  [0054] TSETS    r2 r0 '_failRetryCount'
+  [0055] MOV      r4 r0
+  [0056] TGETS    r2 r0 'updateUID'
+  [0057] MOV      r5 r1
+  [0058] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0059] JMP      r1 -> 70
+  [0060] MOV      r3 r0
+  [0061] TGETS    r1 r0 'setLoginStep'
+  [0062] KSHORT   r4 4
+  [0063] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0064] MOV      r3 r0
+  [0065] TGETS    r1 r0 'updateUID'
+  [0066] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0067] UGET     r1 uv1
+  [0068] TGETS    r1 r1 'onLoginSuccess'
+  [0069] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0070] UGET     r1 uv1
+  [0071] TGETS    r1 r1 'playMusic'
+  [0072] KSTR     r3 'music_loading'
+  [0073] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0074] UGET     r1 uv2
+  [0075] TGETS    r1 r1 'delayFunc'
+  [0076] KNUM     r3 kn[0]=0.2
+  [0077] FNEW     r4 <child proto #0> [func 26]
+  [0078] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0079] UCLO     r0 -> 80
+  [0080] RET0     r0 1
+
+===== proto #2  177B flags=0x0 params=1 frame=5 bc=18 uv=1 kgc=5 kn=0
+  kgc[0] = 'Destroy'
+  kgc[1] = 'UpdateLoadingPanel'
+  kgc[2] = 'Find'
+  kgc[3] = 'onEnter'
+  kgc[4] = 'startUpdater'
+; framesize=5 params=1 uv=1 kgc=5 kn=0 bc=18 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'startUpdater'
+  [0003] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0004] MOV      r3 r0
+  [0005] TGETS    r1 r0 'onEnter'
+  [0006] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0007] UGET     r1 uv0
+  [0008] TGETS    r1 r1 'Find'
+  [0009] KSTR     r3 'UpdateLoadingPanel'
+  [0010] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0011] ISF      r1
+  [0012] JMP      r2 -> 17
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 'Destroy'
+  [0015] MOV      r4 r1
+  [0016] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0017] RET0     r0 1
+
+===== proto #3  219B flags=0x0 params=0 frame=4 bc=19 uv=3 kgc=7 kn=0
+  kgc[0] = 'CONT_COPY_SUCCEED'
+  kgc[1] = 'SID'
+  kgc[2] = 'showToast'
+  kgc[3] = 'SetText'
+  kgc[4] = 'UniClipboard'
+  kgc[5] = '_localFirebaseId'
+  kgc[6] = '_firebaseId'
+; framesize=4 params=0 uv=3 kgc=7 kn=0 bc=19 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_firebaseId'
+  [0003] IST      r0
+  [0004] JMP      r1 -> 7
+  [0005] UGET     r0 uv1
+  [0006] TGETS    r0 r0 '_localFirebaseId'
+  [0007] ISF      r0
+  [0008] JMP      r1 -> 18
+  [0009] GGET     r1 'UniClipboard'
+  [0010] TGETS    r1 r1 'SetText'
+  [0011] MOV      r3 r0
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] UGET     r1 uv2
+  [0014] TGETS    r1 r1 'showToast'
+  [0015] GGET     r3 'SID'
+  [0016] TGETS    r3 r3 'CONT_COPY_SUCCEED'
+  [0017] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0018] RET0     r0 1
+
+===== proto #4  54B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'enterLogin'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'enterLogin'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #5  107B flags=0x0 params=0 frame=3 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'checkBackDoorCode'
+  kgc[1] = '1'
+  kgc[2] = '_backDoorCode'
+; framesize=3 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r1 uv0
+  [0003] TGETS    r1 r1 '_backDoorCode'
+  [0004] KSTR     r2 '1'
+  [0005] CAT      r1 r1 r2
+  [0006] TSETS    r1 r0 '_backDoorCode'
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'checkBackDoorCode'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #6  107B flags=0x0 params=0 frame=3 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'checkBackDoorCode'
+  kgc[1] = '2'
+  kgc[2] = '_backDoorCode'
+; framesize=3 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r1 uv0
+  [0003] TGETS    r1 r1 '_backDoorCode'
+  [0004] KSTR     r2 '2'
+  [0005] CAT      r1 r1 r2
+  [0006] TSETS    r1 r0 '_backDoorCode'
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'checkBackDoorCode'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #7  107B flags=0x0 params=0 frame=3 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'checkBackDoorCode'
+  kgc[1] = '3'
+  kgc[2] = '_backDoorCode'
+; framesize=3 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r1 uv0
+  [0003] TGETS    r1 r1 '_backDoorCode'
+  [0004] KSTR     r2 '3'
+  [0005] CAT      r1 r1 r2
+  [0006] TSETS    r1 r0 '_backDoorCode'
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'checkBackDoorCode'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #8  355B flags=0x1 params=1 frame=8 bc=41 uv=2 kgc=17 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_btnGrid'
+  kgc[2] CHILD #7
+  kgc[3] = '_btnB3'
+  kgc[4] CHILD #6
+  kgc[5] = '_btnB2'
+  kgc[6] CHILD #5
+  kgc[7] = '_btnB1'
+  kgc[8] = ''
+  kgc[9] = '_backDoorCode'
+  kgc[10] = '_isListenMode'
+  kgc[11] CHILD #4
+  kgc[12] = '_btnBg'
+  kgc[13] = 'setClickWithoutAction'
+  kgc[14] CHILD #3
+  kgc[15] = '_btnCopy'
+  kgc[16] = 'setClick'
+; framesize=8 params=1 uv=2 kgc=17 kn=0 bc=41 children=5
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'setClick'
+  [0003] TGETS    r4 r0 '_btnCopy'
+  [0004] FNEW     r5 <child proto #3> [func 2]
+  [0005] KPRI     r6 nil
+  [0006] CALL     r1 r1 5   ; nargs=4 nres=0 args=r3..r6
+  [0007] MOV      r3 r0
+  [0008] TGETS    r1 r0 'setClickWithoutAction'
+  [0009] TGETS    r4 r0 '_btnBg'
+  [0010] FNEW     r5 <child proto #4> [func 5]
+  [0011] KPRI     r6 nil
+  [0012] KPRI     r7 false
+  [0013] CALL     r1 r1 6   ; nargs=5 nres=0 args=r3..r7
+  [0014] UGET     r1 uv0
+  [0015] KPRI     r2 false
+  [0016] TSETS    r2 r1 '_isListenMode'
+  [0017] KSTR     r1 ''
+  [0018] TSETS    r1 r0 '_backDoorCode'
+  [0019] MOV      r3 r0
+  [0020] TGETS    r1 r0 'setClick'
+  [0021] TGETS    r4 r0 '_btnB1'
+  [0022] FNEW     r5 <child proto #5> [func 10]
+  [0023] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0024] MOV      r3 r0
+  [0025] TGETS    r1 r0 'setClick'
+  [0026] TGETS    r4 r0 '_btnB2'
+  [0027] FNEW     r5 <child proto #6> [func 12]
+  [0028] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0029] MOV      r3 r0
+  [0030] TGETS    r1 r0 'setClick'
+  [0031] TGETS    r4 r0 '_btnB3'
+  [0032] FNEW     r5 <child proto #7> [func 14]
+  [0033] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0034] TGETS    r1 r0 '_btnGrid'
+  [0035] MOV      r3 r1
+  [0036] TGETS    r1 r1 'SetActive'
+  [0037] KPRI     r4 false
+  [0038] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0039] UCLO     r0 -> 40
+  [0040] RET0     r0 1
+
+===== proto #9  69B flags=0x0 params=0 frame=3 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'ManuallyAuthenticate'
+  kgc[1] = 'PGSManager'
+; framesize=3 params=0 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] GGET     r0 'PGSManager'
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'ManuallyAuthenticate'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #10  131B flags=0x1 params=0 frame=4 bc=11 uv=1 kgc=7 kn=0
+  kgc[0] = '_confirmCallback'
+  kgc[1] CHILD #9
+  kgc[2] = '_content'
+  kgc[3] TABLE 0 entries
+  kgc[4] = 'PGS_AUTH_FAILED'
+  kgc[5] = 'SID'
+  kgc[6] = 'showMessageBox'
+; framesize=4 params=0 uv=1 kgc=7 kn=0 bc=11 children=1
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'showMessageBox'
+  [0003] TDUP     r2 <table 0 entries> [tab 3]
+  [0004] GGET     r3 'SID'
+  [0005] TGETS    r3 r3 'PGS_AUTH_FAILED'
+  [0006] TSETS    r3 r2 '_content'
+  [0007] FNEW     r3 <child proto #9> [func 5]
+  [0008] TSETS    r3 r2 '_confirmCallback'
+  [0009] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0010] RET0     r0 1
+
+===== proto #11  97B flags=0x0 params=0 frame=4 bc=10 uv=2 kgc=2 kn=0
+  kgc[0] = 'setLoginStep'
+  kgc[1] = '_failRetryCount'
+; framesize=4 params=0 uv=2 kgc=2 kn=0 bc=10 children=0
+  [0001] UGET     r0 uv0
+  [0002] KSHORT   r1 0
+  [0003] TSETS    r1 r0 '_failRetryCount'
+  [0004] UGET     r0 uv1
+  [0005] MOV      r2 r0
+  [0006] TGETS    r0 r0 'setLoginStep'
+  [0007] KSHORT   r3 1
+  [0008] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0009] RET0     r0 1
+
+===== proto #12  435B flags=0x1 params=0 frame=5 bc=45 uv=3 kgc=17 kn=2
+  kgc[0] = 'setLoginStep'
+  kgc[1] = '_confirmCallback'
+  kgc[2] CHILD #11
+  kgc[3] = '_content'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'LOGIN_FAILED'
+  kgc[6] = 'SID'
+  kgc[7] = 'showMessageBox'
+  kgc[8] = '_failRetryCount'
+  kgc[9] = 'e01_guest'
+  kgc[10] = 'AF_traceKey'
+  kgc[11] = 'Trace'
+  kgc[12] = '_isChangeToGuest'
+  kgc[13] = ''
+  kgc[14] = 'firebase.udid'
+  kgc[15] = 'GetString'
+  kgc[16] = 'PlayerPrefs'
+  kn[0] = 3
+  kn[1] = 1
+; framesize=5 params=0 uv=3 kgc=17 kn=2 bc=45 children=1
+  [0001] GGET     r0 'PlayerPrefs'
+  [0002] TGETS    r0 r0 'GetString'
+  [0003] KSTR     r2 'firebase.udid'
+  [0004] KSTR     r3 ''
+  [0005] CALL     r0 r2 3   ; nargs=2 nres=1 args=r2..r3
+  [0006] ISNES    r0 ''
+  [0007] JMP      r1 -> 19
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 '_isChangeToGuest'
+  [0010] IST      r1
+  [0011] JMP      r1 -> 16
+  [0012] GGET     r1 'Trace'
+  [0013] TGETS    r1 r1 'AF_traceKey'
+  [0014] KSTR     r3 'e01_guest'
+  [0015] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0016] UGET     r1 uv0
+  [0017] KPRI     r2 true
+  [0018] TSETS    r2 r1 '_isChangeToGuest'
+  [0019] UGET     r1 uv0
+  [0020] TGETS    r1 r1 '_failRetryCount'
+  [0021] ISNEN    r1 kn[0]=3
+  [0022] JMP      r1 -> 34
+  [0023] UGET     r1 uv1
+  [0024] TGETS    r1 r1 'showMessageBox'
+  [0025] TDUP     r3 <table 0 entries> [tab 12]
+  [0026] GGET     r4 'SID'
+  [0027] TGETS    r4 r4 'LOGIN_FAILED'
+  [0028] TSETS    r4 r3 '_content'
+  [0029] FNEW     r4 <child proto #11> [func 14]
+  [0030] TSETS    r4 r3 '_confirmCallback'
+  [0031] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0032] UCLO     r0 -> 33
+  [0033] RET0     r0 1
+  [0034] UGET     r1 uv0
+  [0035] UGET     r2 uv0
+  [0036] TGETS    r2 r2 '_failRetryCount'
+  [0037] ADDVN    r2 r2 kn[1]=1
+  [0038] TSETS    r2 r1 '_failRetryCount'
+  [0039] UGET     r1 uv0
+  [0040] MOV      r3 r1
+  [0041] TGETS    r1 r1 'setLoginStep'
+  [0042] KSHORT   r4 1
+  [0043] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0044] RET0     r0 1
+
+===== proto #13  127B flags=0x1 params=1 frame=6 bc=13 uv=2 kgc=5 kn=0
+  kgc[0] CHILD #12
+  kgc[1] = 'firebase.auth.fail'
+  kgc[2] CHILD #10
+  kgc[3] = 'pgs.auth.failed'
+  kgc[4] = 'on'
+; framesize=6 params=1 uv=2 kgc=5 kn=0 bc=13 children=2
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'on'
+  [0003] KSTR     r4 'pgs.auth.failed'
+  [0004] FNEW     r5 <child proto #10> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'on'
+  [0008] KSTR     r4 'firebase.auth.fail'
+  [0009] FNEW     r5 <child proto #12> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] UCLO     r0 -> 12
+  [0012] RET0     r0 1
+
+===== proto #14  168B flags=0x0 params=0 frame=4 bc=16 uv=2 kgc=5 kn=0
+  kgc[0] = '_loadStoreTime'
+  kgc[1] = 'setLoginStep'
+  kgc[2] = '_firebaseId'
+  kgc[3] = 'LoadFromStore'
+  kgc[4] = 'FirebaseManager'
+; framesize=4 params=0 uv=2 kgc=5 kn=0 bc=16 children=0
+  [0001] GGET     r0 'FirebaseManager'
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'LoadFromStore'
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r3 r3 '_firebaseId'
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv1
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'setLoginStep'
+  [0010] KSHORT   r3 3
+  [0011] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0012] UGET     r0 uv1
+  [0013] KSHORT   r1 0
+  [0014] TSETS    r1 r0 '_loadStoreTime'
+  [0015] RET0     r0 1
+
+===== proto #15  49B flags=0x0 params=0 frame=2 bc=5 uv=0 kgc=2 kn=0
+  kgc[0] = 'Quit'
+  kgc[1] = 'Application'
+; framesize=2 params=0 uv=0 kgc=2 kn=0 bc=5 children=0
+  [0001] GGET     r0 'Application'
+  [0002] TGETS    r0 r0 'Quit'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] RET0     r0 1
+
+===== proto #16  2322B flags=0x1 params=1 frame=6 bc=294 uv=3 kgc=56 kn=6
+  kgc[0] = 'setReady'
+  kgc[1] = 'createPlayer'
+  kgc[2] = 'checkCouldLogin'
+  kgc[3] = 'checkOldSavaData'
+  kgc[4] = 'LOGIN_PROGRESS_TIPS4'
+  kgc[5] = '_countdown'
+  kgc[6] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'finish'
+  kgc[7] = 'LOGIN_PROGRESS_TIPS3'
+  kgc[8] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'finish_local'
+  kgc[9] = '_cancelCallback'
+  kgc[10] CHILD #15
+  kgc[11] = '_confirmCallback'
+  kgc[12] CHILD #14
+  kgc[13] = '_content'
+  kgc[14] = 'STR_SAVE_DATA_TIP10'
+  kgc[15] TABLE 1 entries
+      '_type' -> 2
+  kgc[16] = 'showMessageBox'
+  kgc[17] TABLE 2 entries
+      '_key' -> 'strParam'
+      '_value' -> 'wait_user'
+  kgc[18] = 'e01_loadSaveData'
+  kgc[19] = 'AF_traceEvent'
+  kgc[20] = 'Trace'
+  kgc[21] = '_waitSyncRemote'
+  kgc[22] = 'unscaledDeltaTime'
+  kgc[23] = 'Time'
+  kgc[24] = '_loadStoreTime'
+  kgc[25] = '_remoteJsonData'
+  kgc[26] = 'LoadFromStore'
+  kgc[27] = 'LOGIN_PROGRESS_TIPS2'
+  kgc[28] = 'SID'
+  kgc[29] = 'SetLocalize'
+  kgc[30] = '_tmpTip'
+  kgc[31] = 'udid'
+  kgc[32] = '_config'
+  kgc[33] = 'onLoginSuccess'
+  kgc[34] = 'SetActive'
+  kgc[35] = 'gameObject'
+  kgc[36] = '_btnCopy'
+  kgc[37] = 'updateUID'
+  kgc[38] = 'getUdid'
+  kgc[39] = '_firebaseId'
+  kgc[40] = 'setLoginStep'
+  kgc[41] = 'Login'
+  kgc[42] = 'FIREBASE_AUTH_TYPE_GOOGLE'
+  kgc[43] = '_isAndroid'
+  kgc[44] = 'FIREBASE_AUTH_TYPE_APPLE'
+  kgc[45] = 'ios.auth.type'
+  kgc[46] = 'GetString'
+  kgc[47] = 'PlayerPrefs'
+  kgc[48] = '_isChangeToGuest'
+  kgc[49] = '_isiOS'
+  kgc[50] = 'FIREBASE_AUTH_TYPE_GUEST'
+  kgc[51] = 'FirebaseManager'
+  kgc[52] = '_isFacebookInited'
+  kgc[53] = '_isFirebaseInited'
+  kgc[54] = '_useFirebaseAccount'
+  kgc[55] = '_loginStep'
+  kn[0] = 1
+  kn[1] = 2
+  kn[2] = 3
+  kn[3] = 4
+  kn[4] = 5
+  kn[5] = 10
+; framesize=6 params=1 uv=3 kgc=56 kn=6 bc=294 children=2
+  [0001] TGETS    r1 r0 '_loginStep'
+  [0002] ISNEN    r1 kn[0]=1
+  [0003] JMP      r1 -> 79
+  [0004] UGET     r1 uv0
+  [0005] TGETS    r1 r1 '_useFirebaseAccount'
+  [0006] ISF      r1
+  [0007] JMP      r2 -> 57
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 '_isFirebaseInited'
+  [0010] ISF      r1
+  [0011] JMP      r2 -> 292
+  [0012] UGET     r1 uv0
+  [0013] TGETS    r1 r1 '_isFacebookInited'
+  [0014] ISF      r1
+  [0015] JMP      r2 -> 292
+  [0016] GGET     r1 'FirebaseManager'
+  [0017] TGETS    r1 r1 'FIREBASE_AUTH_TYPE_GUEST'
+  [0018] UGET     r2 uv1
+  [0019] TGETS    r2 r2 '_isiOS'
+  [0020] ISF      r2
+  [0021] JMP      r3 -> 35
+  [0022] TGETS    r2 r0 '_isChangeToGuest'
+  [0023] ISF      r2
+  [0024] JMP      r3 -> 28
+  [0025] GGET     r2 'FirebaseManager'
+  [0026] TGETS    r1 r2 'FIREBASE_AUTH_TYPE_GUEST'
+  [0027] JMP      r2 -> 35
+  [0028] GGET     r2 'PlayerPrefs'
+  [0029] TGETS    r2 r2 'GetString'
+  [0030] KSTR     r4 'ios.auth.type'
+  [0031] GGET     r5 'FirebaseManager'
+  [0032] TGETS    r5 r5 'FIREBASE_AUTH_TYPE_APPLE'
+  [0033] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0034] MOV      r1 r2
+  [0035] UGET     r2 uv1
+  [0036] TGETS    r2 r2 '_isAndroid'
+  [0037] ISF      r2
+  [0038] JMP      r3 -> 47
+  [0039] TGETS    r2 r0 '_isChangeToGuest'
+  [0040] ISF      r2
+  [0041] JMP      r3 -> 45
+  [0042] GGET     r2 'FirebaseManager'
+  [0043] TGETS    r1 r2 'FIREBASE_AUTH_TYPE_GUEST'
+  [0044] JMP      r2 -> 47
+  [0045] GGET     r2 'FirebaseManager'
+  [0046] TGETS    r1 r2 'FIREBASE_AUTH_TYPE_GOOGLE'
+  [0047] GGET     r2 'FirebaseManager'
+  [0048] MOV      r4 r2
+  [0049] TGETS    r2 r2 'Login'
+  [0050] MOV      r5 r1
+  [0051] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0052] MOV      r4 r0
+  [0053] TGETS    r2 r0 'setLoginStep'
+  [0054] KSHORT   r5 2
+  [0055] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0056] JMP      r1 -> 292
+  [0057] UGET     r1 uv0
+  [0058] UGET     r2 uv1
+  [0059] TGETS    r2 r2 'getUdid'
+  [0060] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0061] TSETS    r2 r1 '_firebaseId'
+  [0062] MOV      r3 r0
+  [0063] TGETS    r1 r0 'updateUID'
+  [0064] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0065] TGETS    r1 r0 '_btnCopy'
+  [0066] TGETS    r1 r1 'gameObject'
+  [0067] MOV      r3 r1
+  [0068] TGETS    r1 r1 'SetActive'
+  [0069] KPRI     r4 true
+  [0070] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0071] UGET     r1 uv0
+  [0072] TGETS    r1 r1 'onLoginSuccess'
+  [0073] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0074] MOV      r3 r0
+  [0075] TGETS    r1 r0 'setLoginStep'
+  [0076] KSHORT   r4 4
+  [0077] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0078] JMP      r1 -> 292
+  [0079] TGETS    r1 r0 '_loginStep'
+  [0080] ISNEN    r1 kn[1]=2
+  [0081] JMP      r1 -> 127
+  [0082] UGET     r1 uv0
+  [0083] TGETS    r1 r1 '_firebaseId'
+  [0084] ISF      r1
+  [0085] JMP      r2 -> 292
+  [0086] UGET     r1 uv0
+  [0087] TGETS    r1 r1 '_config'
+  [0088] TGETS    r1 r1 'udid'
+  [0089] ISF      r1
+  [0090] JMP      r2 -> 96
+  [0091] UGET     r1 uv0
+  [0092] UGET     r2 uv0
+  [0093] TGETS    r2 r2 '_config'
+  [0094] TGETS    r2 r2 'udid'
+  [0095] TSETS    r2 r1 '_firebaseId'
+  [0096] MOV      r3 r0
+  [0097] TGETS    r1 r0 'updateUID'
+  [0098] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0099] TGETS    r1 r0 '_btnCopy'
+  [0100] TGETS    r1 r1 'gameObject'
+  [0101] MOV      r3 r1
+  [0102] TGETS    r1 r1 'SetActive'
+  [0103] KPRI     r4 true
+  [0104] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0105] TGETS    r1 r0 '_tmpTip'
+  [0106] MOV      r3 r1
+  [0107] TGETS    r1 r1 'SetLocalize'
+  [0108] GGET     r4 'SID'
+  [0109] TGETS    r4 r4 'LOGIN_PROGRESS_TIPS2'
+  [0110] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0111] GGET     r1 'FirebaseManager'
+  [0112] MOV      r3 r1
+  [0113] TGETS    r1 r1 'LoadFromStore'
+  [0114] UGET     r4 uv0
+  [0115] TGETS    r4 r4 '_firebaseId'
+  [0116] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0117] UGET     r1 uv0
+  [0118] KPRI     r2 nil
+  [0119] TSETS    r2 r1 '_remoteJsonData'
+  [0120] MOV      r3 r0
+  [0121] TGETS    r1 r0 'setLoginStep'
+  [0122] KSHORT   r4 3
+  [0123] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0124] KSHORT   r1 0
+  [0125] TSETS    r1 r0 '_loadStoreTime'
+  [0126] JMP      r1 -> 292
+  [0127] TGETS    r1 r0 '_loginStep'
+  [0128] ISNEN    r1 kn[2]=3
+  [0129] JMP      r1 -> 223
+  [0130] TGETS    r1 r0 '_loadStoreTime'
+  [0131] ISF      r1
+  [0132] JMP      r2 -> 193
+  [0133] TGETS    r1 r0 '_loadStoreTime'
+  [0134] GGET     r2 'Time'
+  [0135] TGETS    r2 r2 'unscaledDeltaTime'
+  [0136] ADDVV    r1 r1 r2
+  [0137] TSETS    r1 r0 '_loadStoreTime'
+  [0138] TGETS    r1 r0 '_loadStoreTime'
+  [0139] KSHORT   r2 10
+  [0140] ISGT     r2 r1
+  [0141] JMP      r1 -> 193
+  [0142] KPRI     r1 nil
+  [0143] TSETS    r1 r0 '_loadStoreTime'
+  [0144] UGET     r1 uv0
+  [0145] KPRI     r2 false
+  [0146] TSETS    r2 r1 '_waitSyncRemote'
+  [0147] UGET     r1 uv0
+  [0148] TGETS    r1 r1 'onLoginSuccess'
+  [0149] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0150] UGET     r1 uv0
+  [0151] TGETS    r1 r1 '_waitSyncRemote'
+  [0152] ISF      r1
+  [0153] JMP      r2 -> 180
+  [0154] UGET     r1 uv0
+  [0155] KPRI     r2 nil
+  [0156] TSETS    r2 r1 '_waitSyncRemote'
+  [0157] MOV      r3 r0
+  [0158] TGETS    r1 r0 'setLoginStep'
+  [0159] KSHORT   r4 0
+  [0160] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0161] GGET     r1 'Trace'
+  [0162] TGETS    r1 r1 'AF_traceEvent'
+  [0163] KSTR     r3 'e01_loadSaveData'
+  [0164] TNEW     r4 3
+  [0165] TDUP     r5 <table 2 entries> [tab 38]
+  [0166] TSETB    r5 r4 1
+  [0167] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0168] UGET     r1 uv2
+  [0169] TGETS    r1 r1 'showMessageBox'
+  [0170] TDUP     r3 <table 1 entries> [tab 40]
+  [0171] GGET     r4 'SID'
+  [0172] TGETS    r4 r4 'STR_SAVE_DATA_TIP10'
+  [0173] TSETS    r4 r3 '_content'
+  [0174] FNEW     r4 <child proto #14> [func 43]
+  [0175] TSETS    r4 r3 '_confirmCallback'
+  [0176] FNEW     r4 <child proto #15> [func 45]
+  [0177] TSETS    r4 r3 '_cancelCallback'
+  [0178] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0179] JMP      r1 -> 191
+  [0180] MOV      r3 r0
+  [0181] TGETS    r1 r0 'setLoginStep'
+  [0182] KSHORT   r4 4
+  [0183] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0184] GGET     r1 'Trace'
+  [0185] TGETS    r1 r1 'AF_traceEvent'
+  [0186] KSTR     r3 'e01_loadSaveData'
+  [0187] TNEW     r4 3
+  [0188] TDUP     r5 <table 2 entries> [tab 47]
+  [0189] TSETB    r5 r4 1
+  [0190] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0191] UCLO     r0 -> 192
+  [0192] RET0     r0 1
+  [0193] UGET     r1 uv0
+  [0194] TGETS    r1 r1 '_remoteJsonData'
+  [0195] ISF      r1
+  [0196] JMP      r2 -> 292
+  [0197] TGETS    r1 r0 '_tmpTip'
+  [0198] MOV      r3 r1
+  [0199] TGETS    r1 r1 'SetLocalize'
+  [0200] GGET     r4 'SID'
+  [0201] TGETS    r4 r4 'LOGIN_PROGRESS_TIPS3'
+  [0202] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0203] UGET     r1 uv0
+  [0204] TGETS    r1 r1 'onLoginSuccess'
+  [0205] UGET     r3 uv0
+  [0206] TGETS    r3 r3 '_remoteJsonData'
+  [0207] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0208] UGET     r1 uv0
+  [0209] KPRI     r2 nil
+  [0210] TSETS    r2 r1 '_remoteJsonData'
+  [0211] MOV      r3 r0
+  [0212] TGETS    r1 r0 'setLoginStep'
+  [0213] KSHORT   r4 4
+  [0214] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0215] GGET     r1 'Trace'
+  [0216] TGETS    r1 r1 'AF_traceEvent'
+  [0217] KSTR     r3 'e01_loadSaveData'
+  [0218] TNEW     r4 3
+  [0219] TDUP     r5 <table 2 entries> [tab 49]
+  [0220] TSETB    r5 r4 1
+  [0221] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0222] JMP      r1 -> 292
+  [0223] TGETS    r1 r0 '_loginStep'
+  [0224] ISNEN    r1 kn[3]=4
+  [0225] JMP      r1 -> 239
+  [0226] MOV      r3 r0
+  [0227] TGETS    r1 r0 'setLoginStep'
+  [0228] KSHORT   r4 5
+  [0229] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0230] KSHORT   r1 1
+  [0231] TSETS    r1 r0 '_countdown'
+  [0232] TGETS    r1 r0 '_tmpTip'
+  [0233] MOV      r3 r1
+  [0234] TGETS    r1 r1 'SetLocalize'
+  [0235] GGET     r4 'SID'
+  [0236] TGETS    r4 r4 'LOGIN_PROGRESS_TIPS4'
+  [0237] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0238] JMP      r1 -> 292
+  [0239] TGETS    r1 r0 '_loginStep'
+  [0240] ISNEN    r1 kn[4]=5
+  [0241] JMP      r1 -> 273
+  [0242] TGETS    r1 r0 '_countdown'
+  [0243] GGET     r2 'Time'
+  [0244] TGETS    r2 r2 'unscaledDeltaTime'
+  [0245] SUBVV    r1 r1 r2
+  [0246] TSETS    r1 r0 '_countdown'
+  [0247] TGETS    r1 r0 '_countdown'
+  [0248] KSHORT   r2 0
+  [0249] ISGT     r1 r2
+  [0250] JMP      r1 -> 292
+  [0251] MOV      r3 r0
+  [0252] TGETS    r1 r0 'checkOldSavaData'
+  [0253] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0254] IST      r1
+  [0255] JMP      r1 -> 268
+  [0256] MOV      r3 r0
+  [0257] TGETS    r1 r0 'checkCouldLogin'
+  [0258] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0259] ISF      r1
+  [0260] JMP      r2 -> 268
+  [0261] UGET     r1 uv0
+  [0262] TGETS    r1 r1 'createPlayer'
+  [0263] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0264] MOV      r3 r0
+  [0265] TGETS    r1 r0 'setReady'
+  [0266] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0267] JMP      r1 -> 268
+  [0268] MOV      r3 r0
+  [0269] TGETS    r1 r0 'setLoginStep'
+  [0270] KSHORT   r4 0
+  [0271] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0272] JMP      r1 -> 292
+  [0273] TGETS    r1 r0 '_loginStep'
+  [0274] ISNEN    r1 kn[5]=10
+  [0275] JMP      r1 -> 292
+  [0276] TGETS    r1 r0 '_countdown'
+  [0277] GGET     r2 'Time'
+  [0278] TGETS    r2 r2 'unscaledDeltaTime'
+  [0279] SUBVV    r1 r1 r2
+  [0280] TSETS    r1 r0 '_countdown'
+  [0281] TGETS    r1 r0 '_countdown'
+  [0282] KSHORT   r2 0
+  [0283] ISGT     r1 r2
+  [0284] JMP      r1 -> 292
+  [0285] MOV      r3 r0
+  [0286] TGETS    r1 r0 'setReady'
+  [0287] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0288] MOV      r3 r0
+  [0289] TGETS    r1 r0 'setLoginStep'
+  [0290] KSHORT   r4 0
+  [0291] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0292] UCLO     r0 -> 293
+  [0293] RET0     r0 1
+
+===== proto #17  97B flags=0x0 params=2 frame=6 bc=8 uv=0 kgc=4 kn=0
+  kgc[0] = 'step'
+  kgc[1] = 'AF_traceLogin'
+  kgc[2] = 'Trace'
+  kgc[3] = '_loginStep'
+; framesize=6 params=2 uv=0 kgc=4 kn=0 bc=8 children=0
+  [0001] TSETS    r1 r0 '_loginStep'
+  [0002] GGET     r2 'Trace'
+  [0003] TGETS    r2 r2 'AF_traceLogin'
+  [0004] KSTR     r4 'step'
+  [0005] MOV      r5 r1
+  [0006] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0007] RET0     r0 1
+
+===== proto #18  49B flags=0x0 params=0 frame=2 bc=5 uv=0 kgc=2 kn=0
+  kgc[0] = 'Quit'
+  kgc[1] = 'Application'
+; framesize=2 params=0 uv=0 kgc=2 kn=0 bc=5 children=0
+  [0001] GGET     r0 'Application'
+  [0002] TGETS    r0 r0 'Quit'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] RET0     r0 1
+
+===== proto #19  172B flags=0x1 params=0 frame=5 bc=15 uv=3 kgc=7 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] CHILD #18
+  kgc[2] = 'delayFunc'
+  kgc[3] = 'appUpdateUrl'
+  kgc[4] = '_appConfig'
+  kgc[5] = 'OpenUrl'
+  kgc[6] = 'LuaHelper'
+  kn[0] = 0.1
+; framesize=5 params=0 uv=3 kgc=7 kn=1 bc=15 children=1
+  [0001] GGET     r0 'LuaHelper'
+  [0002] TGETS    r0 r0 'OpenUrl'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 '_appConfig'
+  [0005] TGETS    r2 r2 'appUpdateUrl'
+  [0006] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0007] UGET     r0 uv1
+  [0008] TGETS    r0 r0 'delayFunc'
+  [0009] KNUM     r2 kn[0]=0.1
+  [0010] FNEW     r3 <child proto #18> [func 5]
+  [0011] UGET     r4 uv2
+  [0012] TGETS    r4 r4 'gameObject'
+  [0013] CALL     r0 r1 4   ; nargs=3 nres=0 args=r2..r4
+  [0014] RET0     r0 1
+
+===== proto #20  482B flags=0x1 params=1 frame=5 bc=44 uv=3 kgc=17 kn=0
+  kgc[0] = 'FORBID_LOGIN'
+  kgc[1] = '_forbidReason'
+  kgc[2] = 'showForbiddenMessageBox'
+  kgc[3] = '_isForbidLogin'
+  kgc[4] = '_confirmCallback'
+  kgc[5] CHILD #19
+  kgc[6] = '_txtConfirm'
+  kgc[7] = 'GO_UPDATE_APP'
+  kgc[8] = '_content'
+  kgc[9] = 'LOGIN_TIME_ERROR2'
+  kgc[10] = 'SID'
+  kgc[11] TABLE 1 entries
+      '_type' -> 1
+  kgc[12] = 'showMessageBox'
+  kgc[13] = 'e02_lowVersion'
+  kgc[14] = 'AF_traceKey'
+  kgc[15] = 'Trace'
+  kgc[16] = 'compareAppVersionAndArchiveVersion'
+; framesize=5 params=1 uv=3 kgc=17 kn=0 bc=44 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'compareAppVersionAndArchiveVersion'
+  [0003] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0004] IST      r1
+  [0005] JMP      r1 -> 25
+  [0006] GGET     r1 'Trace'
+  [0007] TGETS    r1 r1 'AF_traceKey'
+  [0008] KSTR     r3 'e02_lowVersion'
+  [0009] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0010] UGET     r1 uv1
+  [0011] TGETS    r1 r1 'showMessageBox'
+  [0012] TDUP     r3 <table 1 entries> [tab 5]
+  [0013] GGET     r4 'SID'
+  [0014] TGETS    r4 r4 'LOGIN_TIME_ERROR2'
+  [0015] TSETS    r4 r3 '_content'
+  [0016] GGET     r4 'SID'
+  [0017] TGETS    r4 r4 'GO_UPDATE_APP'
+  [0018] TSETS    r4 r3 '_txtConfirm'
+  [0019] FNEW     r4 <child proto #19> [func 11]
+  [0020] TSETS    r4 r3 '_confirmCallback'
+  [0021] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0022] KPRI     r1 false
+  [0023] UCLO     r0 -> 24
+  [0024] RET1     r1 2
+  [0025] UGET     r1 uv0
+  [0026] TGETS    r1 r1 '_isForbidLogin'
+  [0027] ISF      r1
+  [0028] JMP      r2 -> 41
+  [0029] UGET     r1 uv1
+  [0030] TGETS    r1 r1 'showForbiddenMessageBox'
+  [0031] UGET     r3 uv0
+  [0032] TGETS    r3 r3 '_forbidReason'
+  [0033] IST      r3
+  [0034] JMP      r4 -> 37
+  [0035] GGET     r3 'SID'
+  [0036] TGETS    r3 r3 'FORBID_LOGIN'
+  [0037] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0038] KPRI     r1 false
+  [0039] UCLO     r0 -> 40
+  [0040] RET1     r1 2
+  [0041] KPRI     r1 true
+  [0042] UCLO     r0 -> 43
+  [0043] RET1     r1 2
+
+===== proto #21  381B flags=0x0 params=1 frame=10 bc=43 uv=2 kgc=13 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'SetLink'
+  kgc[2] = 'SetLoops'
+  kgc[3] = 'DOFade'
+  kgc[4] = 'sequence'
+  kgc[5] = 'FFFFFF-00'
+  kgc[6] = 'color'
+  kgc[7] = 'TAP_TO_START'
+  kgc[8] = 'SID'
+  kgc[9] = 'SetLocalize'
+  kgc[10] = '_tmpTip'
+  kgc[11] = 'updateUID'
+  kgc[12] = '_isReady'
+  kn[0] = 0.5
+; framesize=10 params=1 uv=2 kgc=13 kn=1 bc=43 children=0
+  [0001] KPRI     r1 true
+  [0002] TSETS    r1 r0 '_isReady'
+  [0003] MOV      r3 r0
+  [0004] TGETS    r1 r0 'updateUID'
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] TGETS    r1 r0 '_tmpTip'
+  [0007] MOV      r3 r1
+  [0008] TGETS    r1 r1 'SetLocalize'
+  [0009] GGET     r4 'SID'
+  [0010] TGETS    r4 r4 'TAP_TO_START'
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] TGETS    r1 r0 '_tmpTip'
+  [0013] UGET     r2 uv0
+  [0014] KSTR     r4 'FFFFFF-00'
+  [0015] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0016] TSETS    r2 r1 'color'
+  [0017] KNUM     r1 kn[0]=0.5
+  [0018] UGET     r2 uv1
+  [0019] TGETS    r2 r2 'sequence'
+  [0020] TGETS    r4 r0 '_tmpTip'
+  [0021] MOV      r6 r4
+  [0022] TGETS    r4 r4 'DOFade'
+  [0023] KSHORT   r7 1
+  [0024] MOV      r8 r1
+  [0025] CALL     r4 r2 4   ; nargs=3 nres=1 args=r6..r8
+  [0026] TGETS    r5 r0 '_tmpTip'
+  [0027] MOV      r7 r5
+  [0028] TGETS    r5 r5 'DOFade'
+  [0029] KSHORT   r8 0
+  [0030] MOV      r9 r1
+  [0031] CALL     r5 r0 4   ; nargs=3 nres=-1 args=r7..r9
+  [0032] CALLM    r2 r2 1   ; nargs=0 nres=1
+  [0033] MOV      r4 r2
+  [0034] TGETS    r2 r2 'SetLoops'
+  [0035] KSHORT   r5 -1
+  [0036] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0037] MOV      r4 r2
+  [0038] TGETS    r2 r2 'SetLink'
+  [0039] TGETS    r5 r0 '_tmpTip'
+  [0040] TGETS    r5 r5 'gameObject'
+  [0041] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0042] RET0     r0 1
+
+===== proto #22  388B flags=0x0 params=2 frame=9 bc=53 uv=2 kgc=13 kn=0
+  kgc[0] = 'UID: %s'
+  kgc[1] = '1'
+  kgc[2] = '2'
+  kgc[3] = 'isTestB'
+  kgc[4] = 'UID: %s-%s'
+  kgc[5] = 'format'
+  kgc[6] = 'text'
+  kgc[7] = 'P'
+  kgc[8] = 'SetActive'
+  kgc[9] = 'gameObject'
+  kgc[10] = '_tmpUID'
+  kgc[11] = 'len'
+  kgc[12] = '_firebaseId'
+; framesize=9 params=2 uv=2 kgc=13 kn=0 bc=53 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_firebaseId'
+  [0005] ISF      r1
+  [0006] JMP      r2 -> 46
+  [0007] MOV      r4 r1
+  [0008] TGETS    r2 r1 'len'
+  [0009] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0010] KSHORT   r3 0
+  [0011] ISGE     r3 r2
+  [0012] JMP      r2 -> 46
+  [0013] TGETS    r2 r0 '_tmpUID'
+  [0014] TGETS    r2 r2 'gameObject'
+  [0015] MOV      r4 r2
+  [0016] TGETS    r2 r2 'SetActive'
+  [0017] KPRI     r5 true
+  [0018] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0019] GGET     r2 'P'
+  [0020] ISF      r2
+  [0021] JMP      r3 -> 38
+  [0022] TGETS    r2 r0 '_tmpUID'
+  [0023] UGET     r3 uv1
+  [0024] TGETS    r3 r3 'format'
+  [0025] KSTR     r5 'UID: %s-%s'
+  [0026] MOV      r6 r1
+  [0027] UGET     r7 uv0
+  [0028] TGETS    r7 r7 'isTestB'
+  [0029] CALL     r7 r2 1   ; nargs=0 nres=1
+  [0030] ISF      r7
+  [0031] JMP      r8 -> 34
+  [0032] KSTR     r7 '2'
+  [0033] JMP      r8 -> 35
+  [0034] KSTR     r7 '1'
+  [0035] CALL     r3 r2 4   ; nargs=3 nres=1 args=r5..r7
+  [0036] TSETS    r3 r2 'text'
+  [0037] JMP      r2 -> 52
+  [0038] TGETS    r2 r0 '_tmpUID'
+  [0039] UGET     r3 uv1
+  [0040] TGETS    r3 r3 'format'
+  [0041] KSTR     r5 'UID: %s'
+  [0042] MOV      r6 r1
+  [0043] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0044] TSETS    r3 r2 'text'
+  [0045] JMP      r2 -> 52
+  [0046] TGETS    r2 r0 '_tmpUID'
+  [0047] TGETS    r2 r2 'gameObject'
+  [0048] MOV      r4 r2
+  [0049] TGETS    r2 r2 'SetActive'
+  [0050] KPRI     r5 false
+  [0051] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0052] RET0     r0 1
+
+===== proto #23  214B flags=0x0 params=0 frame=4 bc=18 uv=1 kgc=10 kn=0
+  kgc[0] = 'login'
+  kgc[1] = 'MainPanel'
+  kgc[2] = 'PrefabDefine'
+  kgc[3] = 'openPanel'
+  kgc[4] = 'e02_enterMainScene'
+  kgc[5] = 'AF_traceKey'
+  kgc[6] = 'Trace'
+  kgc[7] = 'SetActive'
+  kgc[8] = '_goBG'
+  kgc[9] = 'MainGameRoot'
+; framesize=4 params=0 uv=1 kgc=10 kn=0 bc=18 children=0
+  [0001] GGET     r0 'MainGameRoot'
+  [0002] TGETS    r0 r0 '_goBG'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] GGET     r0 'Trace'
+  [0008] TGETS    r0 r0 'AF_traceKey'
+  [0009] KSTR     r2 'e02_enterMainScene'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] UGET     r0 uv0
+  [0012] TGETS    r0 r0 'openPanel'
+  [0013] GGET     r2 'PrefabDefine'
+  [0014] TGETS    r2 r2 'MainPanel'
+  [0015] KSTR     r3 'login'
+  [0016] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0017] RET0     r0 1
+
+===== proto #24  1511B flags=0x1 params=1 frame=7 bc=155 uv=6 kgc=35 kn=1
+  kgc[0] = 'battle'
+  kgc[1] = 'GuideManager'
+  kgc[2] = 'e02_enterMainScene'
+  kgc[3] = 'AF_traceKey'
+  kgc[4] = 'Trace'
+  kgc[5] CHILD #23
+  kgc[6] = 'Login2CityScene'
+  kgc[7] = 'SceneHelper'
+  kgc[8] = 'Common'
+  kgc[9] = 'MissionType'
+  kgc[10] = 'isMissionComplete'
+  kgc[11] = '_playerMission'
+  kgc[12] = 'P'
+  kgc[13] = 'daily_login_count'
+  kgc[14] = '_isNeedCheckNetwork'
+  kgc[15] = 'setIntKeyValue'
+  kgc[16] = 'daily_multi_device_login_count'
+  kgc[17] = 'getIntKeyValue'
+  kgc[18] = '_isMobile'
+  kgc[19] = 'isNeedCheckNetwork'
+  kgc[20] = 'recordDeviceIds'
+  kgc[21] = 'findArray'
+  kgc[22] = 'lastDeviceId'
+  kgc[23] = '_saveData'
+  kgc[24] = 'LOGIN_FAILED'
+  kgc[25] = 'STR'
+  kgc[26] = 'showRestartMessageBox'
+  kgc[27] = 'find'
+  kgc[28] = 'getDeviceId'
+  kgc[29] TABLE 7 entries
+      1 -> None
+      2 -> 'e13c1e6e32e114e7da8763b66c65ce40'
+      3 -> '592659f50cb0ba442f2dfe4ec48656a5'
+      4 -> '78361d0fe9b0cfa35709a5f0f570bb5d'
+      5 -> '8de34fcc9359c96a7aa4b65332dcce95'
+      6 -> '527ca9e164b49d958101d4cf6ed5f6cf'
+      7 -> 'eba8c0d8eb617acfccc180cdd0b18930'
+  kgc[30] = 'com.android.vending'
+  kgc[31] = 'installerName'
+  kgc[32] = 'Application'
+  kgc[33] = '_isAndroid'
+  kgc[34] = '_isReady'
+  kn[0] = 1
+; framesize=7 params=1 uv=6 kgc=35 kn=1 bc=155 children=1
+  [0001] TGETS    r1 r0 '_isReady'
+  [0002] IST      r1
+  [0003] JMP      r1 -> 6
+  [0004] KPRI     r1 false
+  [0005] UCLO     r0 -> 153
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 '_isAndroid'
+  [0008] ISF      r1
+  [0009] JMP      r2 -> 31
+  [0010] GGET     r1 'Application'
+  [0011] TGETS    r1 r1 'installerName'
+  [0012] ISEQS    r1 'com.android.vending'
+  [0013] JMP      r1 -> 31
+  [0014] TDUP     r1 <table 7 entries> [tab 5]
+  [0015] UGET     r2 uv1
+  [0016] TGETS    r2 r2 'getDeviceId'
+  [0017] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0018] UGET     r3 uv2
+  [0019] TGETS    r3 r3 'find'
+  [0020] MOV      r5 r1
+  [0021] MOV      r6 r2
+  [0022] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0023] ISNEP    r3 nil
+  [0024] JMP      r3 -> 31
+  [0025] UGET     r3 uv3
+  [0026] TGETS    r3 r3 'showRestartMessageBox'
+  [0027] GGET     r5 'STR'
+  [0028] TGETS    r5 r5 'LOGIN_FAILED'
+  [0029] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0030] UCLO     r0 -> 154
+  [0031] UGET     r1 uv1
+  [0032] TGETS    r1 r1 '_saveData'
+  [0033] UGET     r2 uv1
+  [0034] TGETS    r2 r2 'getDeviceId'
+  [0035] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0036] TSETS    r2 r1 'lastDeviceId'
+  [0037] UGET     r1 uv2
+  [0038] TGETS    r1 r1 'findArray'
+  [0039] UGET     r3 uv1
+  [0040] TGETS    r3 r3 '_saveData'
+  [0041] TGETS    r3 r3 'recordDeviceIds'
+  [0042] UGET     r4 uv1
+  [0043] TGETS    r4 r4 'getDeviceId'
+  [0044] CALL     r4 r0 1   ; nargs=0 nres=-1
+  [0045] CALLM    r1 r2 1   ; nargs=0 nres=1
+  [0046] IST      r1
+  [0047] JMP      r1 -> 60
+  [0048] UGET     r1 uv1
+  [0049] TGETS    r1 r1 '_saveData'
+  [0050] TGETS    r1 r1 'recordDeviceIds'
+  [0051] UGET     r2 uv1
+  [0052] TGETS    r2 r2 '_saveData'
+  [0053] TGETS    r2 r2 'recordDeviceIds'
+  [0054] LEN      r2 r2
+  [0055] ADDVN    r2 r2 kn[0]=1
+  [0056] UGET     r3 uv1
+  [0057] TGETS    r3 r3 'getDeviceId'
+  [0058] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0059] TSETV    r3 r1 r2
+  [0060] UGET     r1 uv1
+  [0061] TGETS    r1 r1 '_saveData'
+  [0062] TGETS    r1 r1 'lastDeviceId'
+  [0063] UGET     r2 uv1
+  [0064] TGETS    r2 r2 'getDeviceId'
+  [0065] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0066] ISEQV    r1 r2
+  [0067] JMP      r1 -> 98
+  [0068] UGET     r1 uv1
+  [0069] TGETS    r1 r1 '_saveData'
+  [0070] TGETS    r1 r1 'isNeedCheckNetwork'
+  [0071] IST      r1
+  [0072] JMP      r1 -> 98
+  [0073] UGET     r1 uv0
+  [0074] TGETS    r1 r1 '_isMobile'
+  [0075] ISF      r1
+  [0076] JMP      r2 -> 98
+  [0077] UGET     r1 uv0
+  [0078] TGETS    r1 r1 'getIntKeyValue'
+  [0079] KSTR     r3 'daily_multi_device_login_count'
+  [0080] KSHORT   r4 0
+  [0081] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0082] ADDVN    r1 r1 kn[0]=1
+  [0083] UGET     r2 uv0
+  [0084] TGETS    r2 r2 'setIntKeyValue'
+  [0085] KSTR     r4 'daily_multi_device_login_count'
+  [0086] MOV      r5 r1
+  [0087] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0088] KSHORT   r2 20
+  [0089] ISGT     r2 r1
+  [0090] JMP      r2 -> 98
+  [0091] UGET     r2 uv1
+  [0092] TGETS    r2 r2 '_saveData'
+  [0093] KPRI     r3 true
+  [0094] TSETS    r3 r2 'isNeedCheckNetwork'
+  [0095] UGET     r2 uv1
+  [0096] KPRI     r3 true
+  [0097] TSETS    r3 r2 '_isNeedCheckNetwork'
+  [0098] UGET     r1 uv1
+  [0099] TGETS    r1 r1 '_saveData'
+  [0100] TGETS    r1 r1 'isNeedCheckNetwork'
+  [0101] IST      r1
+  [0102] JMP      r1 -> 128
+  [0103] UGET     r1 uv0
+  [0104] TGETS    r1 r1 '_isMobile'
+  [0105] ISF      r1
+  [0106] JMP      r2 -> 128
+  [0107] UGET     r1 uv0
+  [0108] TGETS    r1 r1 'getIntKeyValue'
+  [0109] KSTR     r3 'daily_login_count'
+  [0110] KSHORT   r4 0
+  [0111] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0112] ADDVN    r1 r1 kn[0]=1
+  [0113] UGET     r2 uv0
+  [0114] TGETS    r2 r2 'setIntKeyValue'
+  [0115] KSTR     r4 'daily_login_count'
+  [0116] MOV      r5 r1
+  [0117] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0118] KSHORT   r2 40
+  [0119] ISGT     r2 r1
+  [0120] JMP      r2 -> 128
+  [0121] UGET     r2 uv1
+  [0122] TGETS    r2 r2 '_saveData'
+  [0123] KPRI     r3 true
+  [0124] TSETS    r3 r2 'isNeedCheckNetwork'
+  [0125] UGET     r2 uv1
+  [0126] KPRI     r3 true
+  [0127] TSETS    r3 r2 '_isNeedCheckNetwork'
+  [0128] GGET     r1 'P'
+  [0129] TGETS    r1 r1 '_playerMission'
+  [0130] MOV      r3 r1
+  [0131] TGETS    r1 r1 'isMissionComplete'
+  [0132] KSHORT   r4 10001
+  [0133] UGET     r5 uv4
+  [0134] TGETS    r5 r5 'MissionType'
+  [0135] TGETS    r5 r5 'Common'
+  [0136] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0137] ISF      r1
+  [0138] JMP      r2 -> 145
+  [0139] GGET     r1 'SceneHelper'
+  [0140] MOV      r3 r1
+  [0141] TGETS    r1 r1 'Login2CityScene'
+  [0142] FNEW     r4 <child proto #23> [func 29]
+  [0143] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0144] JMP      r1 -> 152
+  [0145] GGET     r1 'Trace'
+  [0146] TGETS    r1 r1 'AF_traceKey'
+  [0147] KSTR     r3 'e02_enterMainScene'
+  [0148] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0149] GGET     r1 'GuideManager'
+  [0150] TGETS    r1 r1 'battle'
+  [0151] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0152] RET0     r0 1
+  [0153] RET1     r1 2
+  [0154] RET0     r0 1
+
+===== proto #25  140B flags=0x0 params=1 frame=3 bc=17 uv=1 kgc=3 kn=0
+  kgc[0] = 'version'
+  kgc[1] = '_saveData'
+  kgc[2] = 'isAlpha'
+; framesize=3 params=1 uv=1 kgc=3 kn=0 bc=17 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'isAlpha'
+  [0003] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 8
+  [0006] KPRI     r1 false
+  [0007] RET1     r1 2
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 '_saveData'
+  [0010] TGETS    r2 r1 'version'
+  [0011] ISF      r2
+  [0012] JMP      r3 -> 15
+  [0013] KPRI     r2 false
+  [0014] RET1     r2 2
+  [0015] KPRI     r2 true
+  [0016] RET1     r2 2
+
+===== proto #26  213B flags=0x0 params=1 frame=5 bc=22 uv=1 kgc=7 kn=0
+  kgc[0] = '_firebaseId'
+  kgc[1] = 'StartListenStore'
+  kgc[2] = 'FirebaseManager'
+  kgc[3] = '121323'
+  kgc[4] = 'find'
+  kgc[5] = '_backDoorCode'
+  kgc[6] = '_isListenMode'
+; framesize=5 params=1 uv=1 kgc=7 kn=0 bc=22 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_isListenMode'
+  [0003] IST      r1
+  [0004] JMP      r1 -> 21
+  [0005] TGETS    r1 r0 '_backDoorCode'
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'find'
+  [0008] KSTR     r4 '121323'
+  [0009] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0010] ISEQP    r1 nil
+  [0011] JMP      r1 -> 21
+  [0012] GGET     r1 'FirebaseManager'
+  [0013] MOV      r3 r1
+  [0014] TGETS    r1 r1 'StartListenStore'
+  [0015] UGET     r4 uv0
+  [0016] TGETS    r4 r4 '_firebaseId'
+  [0017] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0018] UGET     r1 uv0
+  [0019] KPRI     r2 true
+  [0020] TSETS    r2 r1 '_isListenMode'
+  [0021] RET0     r0 1
+
+===== proto #27  677B flags=0x3 params=0 frame=16 bc=48 uv=0 kgc=40 kn=0
+  kgc[0] CHILD #26
+  kgc[1] = 'checkBackDoorCode'
+  kgc[2] CHILD #25
+  kgc[3] = 'checkOldSavaData'
+  kgc[4] CHILD #24
+  kgc[5] = 'enterLogin'
+  kgc[6] CHILD #22
+  kgc[7] = 'updateUID'
+  kgc[8] CHILD #21
+  kgc[9] = 'setReady'
+  kgc[10] CHILD #20
+  kgc[11] = 'checkCouldLogin'
+  kgc[12] CHILD #17
+  kgc[13] = 'setLoginStep'
+  kgc[14] CHILD #16
+  kgc[15] = 'Update'
+  kgc[16] CHILD #13
+  kgc[17] = 'addEvents'
+  kgc[18] CHILD #8
+  kgc[19] = 'addClicks'
+  kgc[20] CHILD #2
+  kgc[21] = 'Start'
+  kgc[22] CHILD #1
+  kgc[23] = 'Awake'
+  kgc[24] = 'ColorDefine'
+  kgc[25] = 'V'
+  kgc[26] = 'D'
+  kgc[27] = 'C'
+  kgc[28] = 'BasePanel'
+  kgc[29] = 'LoginPanel'
+  kgc[30] = 'class'
+  kgc[31] = 'requireLua'
+  kgc[32] = 'lc'
+  kgc[33] = 'GameObject'
+  kgc[34] = 'LuaUnity'
+  kgc[35] = 'UIManager'
+  kgc[36] = 'tonumber'
+  kgc[37] = 'pairs'
+  kgc[38] = 'string'
+  kgc[39] = 'table'
+; framesize=16 params=0 uv=0 kgc=40 kn=0 bc=48 children=12
+  [0001] GGET     r0 'table'
+  [0002] GGET     r1 'string'
+  [0003] GGET     r2 'pairs'
+  [0004] GGET     r3 'tonumber'
+  [0005] GGET     r4 'UIManager'
+  [0006] GGET     r5 'LuaUnity'
+  [0007] GGET     r6 'GameObject'
+  [0008] GGET     r7 'lc'
+  [0009] GGET     r8 'requireLua'
+  [0010] GGET     r9 'class'
+  [0011] KSTR     r11 'LoginPanel'
+  [0012] MOV      r12 r8
+  [0013] KSTR     r14 'BasePanel'
+  [0014] CALL     r12 r0 2   ; nargs=1 nres=-1 args=r14..r14
+  [0015] CALLM    r9 r2 1   ; nargs=0 nres=1
+  [0016] GGET     r10 'C'
+  [0017] GGET     r11 'D'
+  [0018] GGET     r12 'V'
+  [0019] MOV      r13 r8
+  [0020] KSTR     r15 'ColorDefine'
+  [0021] CALL     r13 r2 2   ; nargs=1 nres=1 args=r15..r15
+  [0022] FNEW     r14 <child proto #1> [func 17]
+  [0023] TSETS    r14 r9 'Awake'
+  [0024] FNEW     r14 <child proto #2> [func 19]
+  [0025] TSETS    r14 r9 'Start'
+  [0026] FNEW     r14 <child proto #8> [func 21]
+  [0027] TSETS    r14 r9 'addClicks'
+  [0028] FNEW     r14 <child proto #13> [func 23]
+  [0029] TSETS    r14 r9 'addEvents'
+  [0030] FNEW     r14 <child proto #16> [func 25]
+  [0031] TSETS    r14 r9 'Update'
+  [0032] FNEW     r14 <child proto #17> [func 27]
+  [0033] TSETS    r14 r9 'setLoginStep'
+  [0034] FNEW     r14 <child proto #20> [func 29]
+  [0035] TSETS    r14 r9 'checkCouldLogin'
+  [0036] FNEW     r14 <child proto #21> [func 31]
+  [0037] TSETS    r14 r9 'setReady'
+  [0038] FNEW     r14 <child proto #22> [func 33]
+  [0039] TSETS    r14 r9 'updateUID'
+  [0040] FNEW     r14 <child proto #24> [func 35]
+  [0041] TSETS    r14 r9 'enterLogin'
+  [0042] FNEW     r14 <child proto #25> [func 37]
+  [0043] TSETS    r14 r9 'checkOldSavaData'
+  [0044] FNEW     r14 <child proto #26> [func 39]
+  [0045] TSETS    r14 r9 'checkBackDoorCode'
+  [0046] UCLO     r0 -> 47
+  [0047] RET1     r9 2

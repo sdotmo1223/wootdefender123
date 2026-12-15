@@ -1,0 +1,1498 @@
+== SettingsPanel.lua flags=0x8 protos=45
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/common/SettingsPanel.lua
+
+===== proto #0  64B flags=0x0 params=1 frame=4 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'Awake'
+  kgc[1] = 'super'
+; framesize=4 params=1 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] RET0     r0 1
+
+===== proto #1  90B flags=0x0 params=1 frame=4 bc=10 uv=1 kgc=3 kn=0
+  kgc[0] = 'updateUI'
+  kgc[1] = 'onEnter'
+  kgc[2] = 'super'
+; framesize=4 params=1 uv=1 kgc=3 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onEnter'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'updateUI'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] RET0     r0 1
+
+===== proto #2  262B flags=0x0 params=1 frame=5 bc=30 uv=2 kgc=6 kn=1
+  kgc[0] = 'tap'
+  kgc[1] = 'playSound'
+  kgc[2] = 'getCurTime'
+  kgc[3] = '_soundTestTime'
+  kgc[4] = 'updateMusic'
+  kgc[5] = 'updateMusicVolume'
+  kn[0] = 0.1
+; framesize=5 params=1 uv=2 kgc=6 kn=1 bc=30 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'updateMusicVolume'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] UGET     r1 uv1
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'updateMusic'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] UGET     r1 uv1
+  [0010] TGETS    r1 r1 '_soundTestTime'
+  [0011] ISEQP    r1 nil
+  [0012] JMP      r2 -> 20
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 'getCurTime'
+  [0015] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0016] SUBVV    r2 r2 r1
+  [0017] KNUM     r3 kn[0]=0.1
+  [0018] ISGE     r3 r2
+  [0019] JMP      r2 -> 29
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 'playSound'
+  [0022] KSTR     r4 'tap'
+  [0023] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0024] UGET     r2 uv1
+  [0025] UGET     r3 uv0
+  [0026] TGETS    r3 r3 'getCurTime'
+  [0027] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0028] TSETS    r3 r2 '_soundTestTime'
+  [0029] RET0     r0 1
+
+===== proto #3  262B flags=0x0 params=1 frame=5 bc=30 uv=2 kgc=6 kn=1
+  kgc[0] = 'tap'
+  kgc[1] = 'playSound'
+  kgc[2] = 'getCurTime'
+  kgc[3] = '_soundTestTime'
+  kgc[4] = 'updateSound'
+  kgc[5] = 'updateSoundVolume'
+  kn[0] = 0.1
+; framesize=5 params=1 uv=2 kgc=6 kn=1 bc=30 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'updateSoundVolume'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] UGET     r1 uv1
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'updateSound'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] UGET     r1 uv1
+  [0010] TGETS    r1 r1 '_soundTestTime'
+  [0011] ISEQP    r1 nil
+  [0012] JMP      r2 -> 20
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 'getCurTime'
+  [0015] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0016] SUBVV    r2 r2 r1
+  [0017] KNUM     r3 kn[0]=0.1
+  [0018] ISGE     r3 r2
+  [0019] JMP      r2 -> 29
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 'playSound'
+  [0022] KSTR     r4 'tap'
+  [0023] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0024] UGET     r2 uv1
+  [0025] UGET     r3 uv0
+  [0026] TGETS    r3 r3 'getCurTime'
+  [0027] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0028] TSETS    r3 r2 '_soundTestTime'
+  [0029] RET0     r0 1
+
+===== proto #4  61B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'updateBattleMusic'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateBattleMusic'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #5  335B flags=0x1 params=0 frame=5 bc=31 uv=5 kgc=10 kn=0
+  kgc[0] CHILD #4
+  kgc[1] = 'setCloseCallback'
+  kgc[2] = 'MusicPanel'
+  kgc[3] = 'openPanel'
+  kgc[4] = '_unlockVal'
+  kgc[5] = '_systemUnlockConfig'
+  kgc[6] = 'showUnlockToast'
+  kgc[7] = 'MonthCard'
+  kgc[8] = 'SystemType'
+  kgc[9] = 'isSystemUnlocked'
+; framesize=5 params=0 uv=5 kgc=10 kn=0 bc=31 children=1
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'isSystemUnlocked'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 'SystemType'
+  [0005] TGETS    r2 r2 'MonthCard'
+  [0006] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0007] IST      r0
+  [0008] JMP      r0 -> 20
+  [0009] UGET     r0 uv1
+  [0010] TGETS    r0 r0 'showUnlockToast'
+  [0011] UGET     r2 uv0
+  [0012] TGETS    r2 r2 '_systemUnlockConfig'
+  [0013] UGET     r3 uv0
+  [0014] TGETS    r3 r3 'SystemType'
+  [0015] TGETS    r3 r3 'MonthCard'
+  [0016] TGETV    r2 r2 r3
+  [0017] TGETS    r2 r2 '_unlockVal'
+  [0018] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0019] UCLO     r0 -> 30
+  [0020] UGET     r0 uv2
+  [0021] TGETS    r0 r0 'openPanel'
+  [0022] UGET     r2 uv3
+  [0023] TGETS    r2 r2 'MusicPanel'
+  [0024] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0025] MOV      r3 r0
+  [0026] TGETS    r1 r0 'setCloseCallback'
+  [0027] FNEW     r4 <child proto #4> [func 9]
+  [0028] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0029] RET0     r0 1
+  [0030] RET0     r0 1
+
+===== proto #6  106B flags=0x0 params=0 frame=4 bc=11 uv=1 kgc=3 kn=1
+  kgc[0] = 'setBeatFeature'
+  kgc[1] = 'BattleView'
+  kgc[2] = '_uiRhythmFlag'
+  kn[0] = 1
+; framesize=4 params=0 uv=1 kgc=3 kn=1 bc=11 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_uiRhythmFlag'
+  [0003] ISNEN    r0 kn[0]=1
+  [0004] JMP      r0 -> 10
+  [0005] GGET     r0 'BattleView'
+  [0006] MOV      r2 r0
+  [0007] TGETS    r0 r0 'setBeatFeature'
+  [0008] KPRI     r3 true
+  [0009] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0010] RET0     r0 1
+
+===== proto #7  225B flags=0x1 params=0 frame=5 bc=26 uv=2 kgc=6 kn=1
+  kgc[0] CHILD #6
+  kgc[1] = 'todoAtNextBeat'
+  kgc[2] = 'setBeatFeature'
+  kgc[3] = 'BattleView'
+  kgc[4] = 'updateRhythm'
+  kgc[5] = 'switchUiRhythm'
+  kn[0] = 0
+; framesize=5 params=0 uv=2 kgc=6 kn=1 bc=26 children=1
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'switchUiRhythm'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] UGET     r1 uv1
+  [0005] MOV      r3 r1
+  [0006] TGETS    r1 r1 'updateRhythm'
+  [0007] MOV      r4 r0
+  [0008] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0009] GGET     r1 'BattleView'
+  [0010] ISF      r1
+  [0011] JMP      r2 -> 25
+  [0012] ISNEN    r0 kn[0]=0
+  [0013] JMP      r1 -> 20
+  [0014] GGET     r1 'BattleView'
+  [0015] MOV      r3 r1
+  [0016] TGETS    r1 r1 'setBeatFeature'
+  [0017] KPRI     r4 false
+  [0018] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0019] JMP      r1 -> 25
+  [0020] GGET     r1 'BattleView'
+  [0021] MOV      r3 r1
+  [0022] TGETS    r1 r1 'todoAtNextBeat'
+  [0023] FNEW     r4 <child proto #6> [func 5]
+  [0024] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0025] RET0     r0 1
+
+===== proto #8  145B flags=0x0 params=1 frame=6 bc=14 uv=3 kgc=3 kn=0
+  kgc[0] = 'updateGraphics'
+  kgc[1] = 'setGraphicsLevel'
+  kgc[2] = '_level'
+; framesize=6 params=1 uv=3 kgc=3 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETV    r1 r1 r0
+  [0003] TGETS    r1 r1 '_level'
+  [0004] UGET     r2 uv1
+  [0005] TGETS    r2 r2 'setGraphicsLevel'
+  [0006] MOV      r4 r1
+  [0007] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0008] UGET     r2 uv2
+  [0009] MOV      r4 r2
+  [0010] TGETS    r2 r2 'updateGraphics'
+  [0011] MOV      r5 r1
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] RET0     r0 1
+
+===== proto #9  397B flags=0x1 params=1 frame=11 bc=43 uv=3 kgc=13 kn=1
+  kgc[0] = 'position'
+  kgc[1] = 'transform'
+  kgc[2] = '_btnGraphics'
+  kgc[3] = 'show'
+  kgc[4] = 'setRayIgnoreLink'
+  kgc[5] CHILD #8
+  kgc[6] = 'ButtonsPopupPanel'
+  kgc[7] = 'openPanel'
+  kgc[8] = '_text'
+  kgc[9] = 'STR'
+  kgc[10] = '_level'
+  kgc[11] TABLE 0 entries
+  kgc[12] = 'GraphicsLevels'
+  kn[0] = 1
+; framesize=11 params=1 uv=3 kgc=13 kn=1 bc=43 children=1
+  [0001] TNEW     r1 0
+  [0002] KSHORT   r2 1
+  [0003] UGET     r3 uv0
+  [0004] TGETS    r3 r3 'GraphicsLevels'
+  [0005] LEN      r3 r3
+  [0006] KSHORT   r4 1
+  [0007] FORI     r2 -> 20
+  [0008] LEN      r6 r1
+  [0009] ADDVN    r6 r6 kn[0]=1
+  [0010] TDUP     r7 <table 0 entries> [tab 1]
+  [0011] TSETS    r5 r7 '_level'
+  [0012] GGET     r8 'STR'
+  [0013] UGET     r9 uv0
+  [0014] TGETS    r9 r9 'GraphicsLevels'
+  [0015] TGETV    r9 r9 r5
+  [0016] TGETV    r8 r8 r9
+  [0017] TSETS    r8 r7 '_text'
+  [0018] TSETV    r7 r1 r6
+  [0019] FORL     r2 -> 8
+  [0020] UGET     r2 uv1
+  [0021] TGETS    r2 r2 'openPanel'
+  [0022] KSTR     r4 'ButtonsPopupPanel'
+  [0023] MOV      r5 r1
+  [0024] FNEW     r6 <child proto #8> [func 7]
+  [0025] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0026] MOV      r4 r2
+  [0027] TGETS    r2 r2 'setRayIgnoreLink'
+  [0028] MOV      r5 r0
+  [0029] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0030] MOV      r5 r2
+  [0031] TGETS    r3 r2 'show'
+  [0032] UGET     r6 uv2
+  [0033] TGETS    r6 r6 '_btnGraphics'
+  [0034] TGETS    r6 r6 'transform'
+  [0035] TGETS    r6 r6 'position'
+  [0036] KSHORT   r7 0
+  [0037] KSHORT   r8 36
+  [0038] KPRI     r9 nil
+  [0039] KSHORT   r10 0
+  [0040] CALL     r3 r1 7   ; nargs=6 nres=0 args=r5..r10
+  [0041] UCLO     r0 -> 42
+  [0042] RET0     r0 1
+
+===== proto #10  148B flags=0x0 params=1 frame=6 bc=14 uv=3 kgc=3 kn=0
+  kgc[0] = 'updateBattleVfx'
+  kgc[1] = 'setBattleVfxLevel'
+  kgc[2] = '_level'
+; framesize=6 params=1 uv=3 kgc=3 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETV    r1 r1 r0
+  [0003] TGETS    r1 r1 '_level'
+  [0004] UGET     r2 uv1
+  [0005] TGETS    r2 r2 'setBattleVfxLevel'
+  [0006] MOV      r4 r1
+  [0007] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0008] UGET     r2 uv2
+  [0009] MOV      r4 r2
+  [0010] TGETS    r2 r2 'updateBattleVfx'
+  [0011] MOV      r5 r1
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] RET0     r0 1
+
+===== proto #11  393B flags=0x1 params=1 frame=11 bc=43 uv=3 kgc=13 kn=1
+  kgc[0] = 'position'
+  kgc[1] = 'transform'
+  kgc[2] = '_btnVfx'
+  kgc[3] = 'show'
+  kgc[4] = 'setRayIgnoreLink'
+  kgc[5] CHILD #10
+  kgc[6] = 'ButtonsPopupPanel'
+  kgc[7] = 'openPanel'
+  kgc[8] = '_text'
+  kgc[9] = 'STR'
+  kgc[10] = '_level'
+  kgc[11] TABLE 0 entries
+  kgc[12] = 'BattleVfxLevels'
+  kn[0] = 1
+; framesize=11 params=1 uv=3 kgc=13 kn=1 bc=43 children=1
+  [0001] TNEW     r1 0
+  [0002] KSHORT   r2 1
+  [0003] UGET     r3 uv0
+  [0004] TGETS    r3 r3 'BattleVfxLevels'
+  [0005] LEN      r3 r3
+  [0006] KSHORT   r4 1
+  [0007] FORI     r2 -> 20
+  [0008] LEN      r6 r1
+  [0009] ADDVN    r6 r6 kn[0]=1
+  [0010] TDUP     r7 <table 0 entries> [tab 1]
+  [0011] TSETS    r5 r7 '_level'
+  [0012] GGET     r8 'STR'
+  [0013] UGET     r9 uv0
+  [0014] TGETS    r9 r9 'BattleVfxLevels'
+  [0015] TGETV    r9 r9 r5
+  [0016] TGETV    r8 r8 r9
+  [0017] TSETS    r8 r7 '_text'
+  [0018] TSETV    r7 r1 r6
+  [0019] FORL     r2 -> 8
+  [0020] UGET     r2 uv1
+  [0021] TGETS    r2 r2 'openPanel'
+  [0022] KSTR     r4 'ButtonsPopupPanel'
+  [0023] MOV      r5 r1
+  [0024] FNEW     r6 <child proto #10> [func 7]
+  [0025] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0026] MOV      r4 r2
+  [0027] TGETS    r2 r2 'setRayIgnoreLink'
+  [0028] MOV      r5 r0
+  [0029] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0030] MOV      r5 r2
+  [0031] TGETS    r3 r2 'show'
+  [0032] UGET     r6 uv2
+  [0033] TGETS    r6 r6 '_btnVfx'
+  [0034] TGETS    r6 r6 'transform'
+  [0035] TGETS    r6 r6 'position'
+  [0036] KSHORT   r7 0
+  [0037] KSHORT   r8 36
+  [0038] KPRI     r9 nil
+  [0039] KSHORT   r10 0
+  [0040] CALL     r3 r1 7   ; nargs=6 nres=0 args=r5..r10
+  [0041] UCLO     r0 -> 42
+  [0042] RET0     r0 1
+
+===== proto #12  218B flags=0x0 params=1 frame=8 bc=20 uv=1 kgc=8 kn=0
+  kgc[0] = 'position'
+  kgc[1] = 'transform'
+  kgc[2] = 'show'
+  kgc[3] = 'setRayIgnoreLink'
+  kgc[4] = 'VFX_LEVEL_TIPS'
+  kgc[5] = 'STR'
+  kgc[6] = 'InfoPopupPanel'
+  kgc[7] = 'openPanel'
+; framesize=8 params=1 uv=1 kgc=8 kn=0 bc=20 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'openPanel'
+  [0003] KSTR     r3 'InfoPopupPanel'
+  [0004] KPRI     r4 nil
+  [0005] GGET     r5 'STR'
+  [0006] TGETS    r5 r5 'VFX_LEVEL_TIPS'
+  [0007] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0008] MOV      r4 r1
+  [0009] TGETS    r2 r1 'setRayIgnoreLink'
+  [0010] MOV      r5 r0
+  [0011] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0012] MOV      r4 r1
+  [0013] TGETS    r2 r1 'show'
+  [0014] TGETS    r5 r0 'transform'
+  [0015] TGETS    r5 r5 'position'
+  [0016] KSHORT   r6 0
+  [0017] KSHORT   r7 30
+  [0018] CALL     r2 r1 5   ; nargs=4 nres=0 args=r4..r7
+  [0019] RET0     r0 1
+
+===== proto #13  69B flags=0x0 params=2 frame=4 bc=9 uv=0 kgc=1 kn=0
+  kgc[0] = '_index'
+; framesize=4 params=2 uv=0 kgc=1 kn=0 bc=9 children=0
+  [0001] TGETS    r2 r0 '_index'
+  [0002] TGETS    r3 r1 '_index'
+  [0003] ISLT     r2 r3
+  [0004] JMP      r2 -> 7
+  [0005] KPRI     r2 false
+  [0006] JMP      r3 -> 8
+  [0007] KPRI     r2 true
+  [0008] RET1     r2 2
+
+===== proto #14  95B flags=0x0 params=1 frame=5 bc=9 uv=2 kgc=2 kn=0
+  kgc[0] = 'changeLang'
+  kgc[1] = '_langId'
+; framesize=5 params=1 uv=2 kgc=2 kn=0 bc=9 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETV    r1 r1 r0
+  [0003] TGETS    r1 r1 '_langId'
+  [0004] UGET     r2 uv1
+  [0005] TGETS    r2 r2 'changeLang'
+  [0006] MOV      r4 r1
+  [0007] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0008] RET0     r0 1
+
+===== proto #15  469B flags=0x1 params=1 frame=12 bc=49 uv=5 kgc=16 kn=1
+  kgc[0] = 'position'
+  kgc[1] = 'transform'
+  kgc[2] = '_btnLang'
+  kgc[3] = 'show'
+  kgc[4] = 'setRayIgnoreLink'
+  kgc[5] CHILD #14
+  kgc[6] = 'ButtonsPopupPanel'
+  kgc[7] = 'openPanel'
+  kgc[8] CHILD #13
+  kgc[9] = 'sort'
+  kgc[10] = '_text'
+  kgc[11] = 'getLangName'
+  kgc[12] = '_langId'
+  kgc[13] TABLE 0 entries
+  kgc[14] = '_index'
+  kgc[15] = 'LangConfig'
+  kn[0] = 1
+; framesize=12 params=1 uv=5 kgc=16 kn=1 bc=49 children=2
+  [0001] TNEW     r1 0
+  [0002] UGET     r2 uv0
+  [0003] UGET     r4 uv1
+  [0004] TGETS    r4 r4 'LangConfig'
+  [0005] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0006] ISNEXT   r5 -> 19
+  [0007] LEN      r7 r1
+  [0008] ADDVN    r7 r7 kn[0]=1
+  [0009] TDUP     r8 <table 0 entries> [tab 2]
+  [0010] TGETS    r9 r6 '_index'
+  [0011] TSETS    r9 r8 '_index'
+  [0012] TSETS    r5 r8 '_langId'
+  [0013] UGET     r9 uv1
+  [0014] TGETS    r9 r9 'getLangName'
+  [0015] MOV      r11 r5
+  [0016] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0017] TSETS    r9 r8 '_text'
+  [0018] TSETV    r8 r1 r7
+  [0019] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0020] ITERL    r5 -> 7
+  [0021] UGET     r2 uv2
+  [0022] TGETS    r2 r2 'sort'
+  [0023] MOV      r4 r1
+  [0024] FNEW     r5 <child proto #13> [func 7]
+  [0025] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0026] UGET     r2 uv3
+  [0027] TGETS    r2 r2 'openPanel'
+  [0028] KSTR     r4 'ButtonsPopupPanel'
+  [0029] MOV      r5 r1
+  [0030] FNEW     r6 <child proto #14> [func 10]
+  [0031] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0032] MOV      r4 r2
+  [0033] TGETS    r2 r2 'setRayIgnoreLink'
+  [0034] MOV      r5 r0
+  [0035] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0036] MOV      r5 r2
+  [0037] TGETS    r3 r2 'show'
+  [0038] UGET     r6 uv4
+  [0039] TGETS    r6 r6 '_btnLang'
+  [0040] TGETS    r6 r6 'transform'
+  [0041] TGETS    r6 r6 'position'
+  [0042] KSHORT   r7 0
+  [0043] KSHORT   r8 36
+  [0044] KPRI     r9 nil
+  [0045] KSHORT   r10 0
+  [0046] CALL     r3 r1 7   ; nargs=6 nres=0 args=r5..r10
+  [0047] UCLO     r0 -> 48
+  [0048] RET0     r0 1
+
+===== proto #16  72B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=2 kn=0
+  kgc[0] = 'AccountPanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=1 kgc=2 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] KSTR     r2 'AccountPanel'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #17  77B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=2 kn=0
+  kgc[0] = 'EmailContactPanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=1 kgc=2 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] KSTR     r2 'EmailContactPanel'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #18  74B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=2 kn=0
+  kgc[0] = 'CommunityPanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=1 kgc=2 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] KSTR     r2 'CommunityPanel'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #19  449B flags=0x0 params=0 frame=6 bc=48 uv=3 kgc=14 kn=0
+  kgc[0] = 'saveGameData'
+  kgc[1] = 'P'
+  kgc[2] = '_isSyncData'
+  kgc[3] = 'showWaiting'
+  kgc[4] = 'SYNC_DATA_WAIT'
+  kgc[5] = 'STR'
+  kgc[6] = 'syncTimestamp'
+  kgc[7] = '_saveData'
+  kgc[8] = 'getCurTime'
+  kgc[9] = 'NETWORK_NOTREACHABLE'
+  kgc[10] = 'SID'
+  kgc[11] = 'showToast'
+  kgc[12] = 'isNetworkNotReachable'
+  kgc[13] = '_isMobile'
+; framesize=6 params=0 uv=3 kgc=14 kn=0 bc=48 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_isMobile'
+  [0003] IST      r0
+  [0004] JMP      r0 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r0 uv0
+  [0007] TGETS    r0 r0 'isNetworkNotReachable'
+  [0008] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0009] ISF      r0
+  [0010] JMP      r1 -> 17
+  [0011] UGET     r0 uv1
+  [0012] TGETS    r0 r0 'showToast'
+  [0013] GGET     r2 'SID'
+  [0014] TGETS    r2 r2 'NETWORK_NOTREACHABLE'
+  [0015] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0016] RET0     r0 1
+  [0017] UGET     r0 uv2
+  [0018] TGETS    r0 r0 'getCurTime'
+  [0019] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0020] UGET     r1 uv2
+  [0021] TGETS    r1 r1 '_saveData'
+  [0022] TGETS    r1 r1 'syncTimestamp'
+  [0023] KSHORT   r2 0
+  [0024] ISGE     r2 r1
+  [0025] JMP      r2 -> 36
+  [0026] SUBVV    r2 r0 r1
+  [0027] KSHORT   r3 1800
+  [0028] ISGE     r2 r3
+  [0029] JMP      r2 -> 36
+  [0030] UGET     r2 uv1
+  [0031] TGETS    r2 r2 'showToast'
+  [0032] GGET     r4 'STR'
+  [0033] TGETS    r4 r4 'SYNC_DATA_WAIT'
+  [0034] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0035] RET0     r0 1
+  [0036] UGET     r2 uv1
+  [0037] TGETS    r2 r2 'showWaiting'
+  [0038] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0039] UGET     r2 uv2
+  [0040] KPRI     r3 true
+  [0041] TSETS    r3 r2 '_isSyncData'
+  [0042] GGET     r2 'P'
+  [0043] MOV      r4 r2
+  [0044] TGETS    r2 r2 'saveGameData'
+  [0045] KPRI     r5 true
+  [0046] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0047] RET0     r0 1
+
+===== proto #20  83B flags=0x0 params=0 frame=3 bc=7 uv=2 kgc=2 kn=0
+  kgc[0] = 'URL_TERM_SERVICE'
+  kgc[1] = 'OpenUrl'
+; framesize=3 params=0 uv=2 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'OpenUrl'
+  [0003] UGET     r2 uv1
+  [0004] TGETS    r2 r2 'URL_TERM_SERVICE'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #21  85B flags=0x0 params=0 frame=3 bc=7 uv=2 kgc=2 kn=0
+  kgc[0] = 'URL_PRIVACY_POLICY'
+  kgc[1] = 'OpenUrl'
+; framesize=3 params=0 uv=2 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'OpenUrl'
+  [0003] UGET     r2 uv1
+  [0004] TGETS    r2 r2 'URL_PRIVACY_POLICY'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #22  700B flags=0x1 params=1 frame=6 bc=75 uv=9 kgc=32 kn=0
+  kgc[0] CHILD #21
+  kgc[1] = '_btnPolicy'
+  kgc[2] CHILD #20
+  kgc[3] = '_btnService'
+  kgc[4] = 'setClickWithoutAction'
+  kgc[5] CHILD #19
+  kgc[6] = '_btnSyncData'
+  kgc[7] CHILD #18
+  kgc[8] = '_btnCommunity'
+  kgc[9] CHILD #17
+  kgc[10] = '_btnSupport'
+  kgc[11] CHILD #16
+  kgc[12] = '_btnAccount'
+  kgc[13] CHILD #15
+  kgc[14] = '_btnLang'
+  kgc[15] CHILD #12
+  kgc[16] = '_btnVfxTip'
+  kgc[17] CHILD #11
+  kgc[18] = '_btnVfx'
+  kgc[19] CHILD #9
+  kgc[20] = '_btnGraphics'
+  kgc[21] CHILD #7
+  kgc[22] = '_btnRhythm'
+  kgc[23] CHILD #5
+  kgc[24] = '_btnModifyMusic'
+  kgc[25] = 'setClick'
+  kgc[26] CHILD #3
+  kgc[27] = '_sliderSfx'
+  kgc[28] CHILD #2
+  kgc[29] = 'AddListener'
+  kgc[30] = 'onValueChanged'
+  kgc[31] = '_sliderMusic'
+; framesize=6 params=1 uv=9 kgc=32 kn=0 bc=75 children=14
+  [0001] TGETS    r1 r0 '_sliderMusic'
+  [0002] TGETS    r1 r1 'onValueChanged'
+  [0003] MOV      r3 r1
+  [0004] TGETS    r1 r1 'AddListener'
+  [0005] FNEW     r4 <child proto #2> [func 3]
+  [0006] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0007] TGETS    r1 r0 '_sliderSfx'
+  [0008] TGETS    r1 r1 'onValueChanged'
+  [0009] MOV      r3 r1
+  [0010] TGETS    r1 r1 'AddListener'
+  [0011] FNEW     r4 <child proto #3> [func 5]
+  [0012] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0013] MOV      r3 r0
+  [0014] TGETS    r1 r0 'setClick'
+  [0015] TGETS    r4 r0 '_btnModifyMusic'
+  [0016] FNEW     r5 <child proto #5> [func 8]
+  [0017] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0018] MOV      r3 r0
+  [0019] TGETS    r1 r0 'setClick'
+  [0020] TGETS    r4 r0 '_btnRhythm'
+  [0021] FNEW     r5 <child proto #7> [func 10]
+  [0022] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0023] MOV      r3 r0
+  [0024] TGETS    r1 r0 'setClick'
+  [0025] TGETS    r4 r0 '_btnGraphics'
+  [0026] FNEW     r5 <child proto #9> [func 12]
+  [0027] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0028] MOV      r3 r0
+  [0029] TGETS    r1 r0 'setClick'
+  [0030] TGETS    r4 r0 '_btnVfx'
+  [0031] FNEW     r5 <child proto #11> [func 14]
+  [0032] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0033] MOV      r3 r0
+  [0034] TGETS    r1 r0 'setClick'
+  [0035] TGETS    r4 r0 '_btnVfxTip'
+  [0036] FNEW     r5 <child proto #12> [func 16]
+  [0037] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0038] MOV      r3 r0
+  [0039] TGETS    r1 r0 'setClick'
+  [0040] TGETS    r4 r0 '_btnLang'
+  [0041] FNEW     r5 <child proto #15> [func 18]
+  [0042] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0043] MOV      r3 r0
+  [0044] TGETS    r1 r0 'setClick'
+  [0045] TGETS    r4 r0 '_btnAccount'
+  [0046] FNEW     r5 <child proto #16> [func 20]
+  [0047] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0048] MOV      r3 r0
+  [0049] TGETS    r1 r0 'setClick'
+  [0050] TGETS    r4 r0 '_btnSupport'
+  [0051] FNEW     r5 <child proto #17> [func 22]
+  [0052] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0053] MOV      r3 r0
+  [0054] TGETS    r1 r0 'setClick'
+  [0055] TGETS    r4 r0 '_btnCommunity'
+  [0056] FNEW     r5 <child proto #18> [func 24]
+  [0057] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0058] MOV      r3 r0
+  [0059] TGETS    r1 r0 'setClick'
+  [0060] TGETS    r4 r0 '_btnSyncData'
+  [0061] FNEW     r5 <child proto #19> [func 26]
+  [0062] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0063] MOV      r3 r0
+  [0064] TGETS    r1 r0 'setClickWithoutAction'
+  [0065] TGETS    r4 r0 '_btnService'
+  [0066] FNEW     r5 <child proto #20> [func 29]
+  [0067] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0068] MOV      r3 r0
+  [0069] TGETS    r1 r0 'setClickWithoutAction'
+  [0070] TGETS    r4 r0 '_btnPolicy'
+  [0071] FNEW     r5 <child proto #21> [func 31]
+  [0072] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0073] UCLO     r0 -> 74
+  [0074] RET0     r0 1
+
+===== proto #23  58B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'updateAccount'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateAccount'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #24  147B flags=0x0 params=0 frame=4 bc=14 uv=2 kgc=5 kn=0
+  kgc[0] = '_saveData'
+  kgc[1] = 'SYNC_DATA'
+  kgc[2] = 'backupEnv'
+  kgc[3] = '_isSyncData'
+  kgc[4] = 'hideWaiting'
+; framesize=4 params=0 uv=2 kgc=5 kn=0 bc=14 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv1
+  [0005] KPRI     r1 false
+  [0006] TSETS    r1 r0 '_isSyncData'
+  [0007] UGET     r0 uv1
+  [0008] TGETS    r0 r0 'backupEnv'
+  [0009] KSTR     r2 'SYNC_DATA'
+  [0010] UGET     r3 uv1
+  [0011] TGETS    r3 r3 '_saveData'
+  [0012] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0013] RET0     r0 1
+
+===== proto #25  129B flags=0x0 params=0 frame=3 bc=12 uv=3 kgc=3 kn=0
+  kgc[0] = 'updateSyncData'
+  kgc[1] = '_isSyncData'
+  kgc[2] = 'hideWaiting'
+; framesize=3 params=0 uv=3 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'hideWaiting'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv1
+  [0005] KPRI     r1 false
+  [0006] TSETS    r1 r0 '_isSyncData'
+  [0007] UGET     r0 uv2
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'updateSyncData'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #26  63B flags=0x0 params=1 frame=3 bc=5 uv=1 kgc=1 kn=0
+  kgc[0] = 'hideWaiting'
+; framesize=3 params=1 uv=1 kgc=1 kn=0 bc=5 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'hideWaiting'
+  [0003] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0004] RET0     r0 1
+
+===== proto #27  60B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=1 kn=0
+  kgc[0] = 'updateCommunity'
+; framesize=3 params=0 uv=1 kgc=1 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateCommunity'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #28  303B flags=0x1 params=1 frame=6 bc=28 uv=2 kgc=11 kn=0
+  kgc[0] CHILD #27
+  kgc[1] = 'community.enter.reward'
+  kgc[2] CHILD #26
+  kgc[3] = 'firebase.store.save.successful'
+  kgc[4] CHILD #25
+  kgc[5] = 'firebase.store.sync.successful'
+  kgc[6] CHILD #24
+  kgc[7] = 'firebase.store.sync.failed'
+  kgc[8] CHILD #23
+  kgc[9] = 'link.succeed'
+  kgc[10] = 'on'
+; framesize=6 params=1 uv=2 kgc=11 kn=0 bc=28 children=5
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'on'
+  [0003] KSTR     r4 'link.succeed'
+  [0004] FNEW     r5 <child proto #23> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'on'
+  [0008] KSTR     r4 'firebase.store.sync.failed'
+  [0009] FNEW     r5 <child proto #24> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'on'
+  [0013] KSTR     r4 'firebase.store.sync.successful'
+  [0014] FNEW     r5 <child proto #25> [func 6]
+  [0015] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0016] MOV      r3 r0
+  [0017] TGETS    r1 r0 'on'
+  [0018] KSTR     r4 'firebase.store.save.successful'
+  [0019] FNEW     r5 <child proto #26> [func 8]
+  [0020] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0021] MOV      r3 r0
+  [0022] TGETS    r1 r0 'on'
+  [0023] KSTR     r4 'community.enter.reward'
+  [0024] FNEW     r5 <child proto #27> [func 10]
+  [0025] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0026] UCLO     r0 -> 27
+  [0027] RET0     r0 1
+
+===== proto #29  475B flags=0x0 params=1 frame=8 bc=44 uv=2 kgc=19 kn=0
+  kgc[0] = '_bundleVersion'
+  kgc[1] = 'version'
+  kgc[2] = 'Application'
+  kgc[3] = 'VERSION'
+  kgc[4] = 'STR'
+  kgc[5] = '%s: %s(%s)'
+  kgc[6] = 'format'
+  kgc[7] = 'text'
+  kgc[8] = '_tmpVersion'
+  kgc[9] = 'updateSyncData'
+  kgc[10] = 'updateCommunity'
+  kgc[11] = 'updateAccount'
+  kgc[12] = 'updateLanguage'
+  kgc[13] = 'updateBattleVfx'
+  kgc[14] = 'updateGraphics'
+  kgc[15] = 'updateRhythm'
+  kgc[16] = 'updateBattleMusic'
+  kgc[17] = 'updateSound'
+  kgc[18] = 'updateMusic'
+; framesize=8 params=1 uv=2 kgc=19 kn=0 bc=44 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'updateMusic'
+  [0003] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0004] MOV      r3 r0
+  [0005] TGETS    r1 r0 'updateSound'
+  [0006] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0007] MOV      r3 r0
+  [0008] TGETS    r1 r0 'updateBattleMusic'
+  [0009] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0010] MOV      r3 r0
+  [0011] TGETS    r1 r0 'updateRhythm'
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] MOV      r3 r0
+  [0014] TGETS    r1 r0 'updateGraphics'
+  [0015] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0016] MOV      r3 r0
+  [0017] TGETS    r1 r0 'updateBattleVfx'
+  [0018] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0019] MOV      r3 r0
+  [0020] TGETS    r1 r0 'updateLanguage'
+  [0021] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0022] MOV      r3 r0
+  [0023] TGETS    r1 r0 'updateAccount'
+  [0024] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0025] MOV      r3 r0
+  [0026] TGETS    r1 r0 'updateCommunity'
+  [0027] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0028] MOV      r3 r0
+  [0029] TGETS    r1 r0 'updateSyncData'
+  [0030] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0031] TGETS    r1 r0 '_tmpVersion'
+  [0032] UGET     r2 uv0
+  [0033] TGETS    r2 r2 'format'
+  [0034] KSTR     r4 '%s: %s(%s)'
+  [0035] GGET     r5 'STR'
+  [0036] TGETS    r5 r5 'VERSION'
+  [0037] GGET     r6 'Application'
+  [0038] TGETS    r6 r6 'version'
+  [0039] UGET     r7 uv1
+  [0040] TGETS    r7 r7 '_bundleVersion'
+  [0041] CALL     r2 r2 5   ; nargs=4 nres=1 args=r4..r7
+  [0042] TSETS    r2 r1 'text'
+  [0043] RET0     r0 1
+
+===== proto #30  146B flags=0x0 params=3 frame=7 bc=13 uv=1 kgc=6 kn=0
+  kgc[0] = 'gray'
+  kgc[1] = 'STR_OFF'
+  kgc[2] = 'SID'
+  kgc[3] = 'SetLocalize'
+  kgc[4] = 'black'
+  kgc[5] = 'color'
+; framesize=7 params=3 uv=1 kgc=6 kn=0 bc=13 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'black'
+  [0003] TSETS    r3 r1 'color'
+  [0004] MOV      r5 r2
+  [0005] TGETS    r3 r2 'SetLocalize'
+  [0006] GGET     r6 'SID'
+  [0007] TGETS    r6 r6 'STR_OFF'
+  [0008] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0009] UGET     r3 uv0
+  [0010] TGETS    r3 r3 'gray'
+  [0011] TSETS    r3 r2 'color'
+  [0012] RET0     r0 1
+
+===== proto #31  147B flags=0x0 params=3 frame=7 bc=13 uv=1 kgc=6 kn=0
+  kgc[0] = 'cyan_1'
+  kgc[1] = 'STR_ON'
+  kgc[2] = 'SID'
+  kgc[3] = 'SetLocalize'
+  kgc[4] = 'white'
+  kgc[5] = 'color'
+; framesize=7 params=3 uv=1 kgc=6 kn=0 bc=13 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'white'
+  [0003] TSETS    r3 r1 'color'
+  [0004] MOV      r5 r2
+  [0005] TGETS    r3 r2 'SetLocalize'
+  [0006] GGET     r6 'SID'
+  [0007] TGETS    r6 r6 'STR_ON'
+  [0008] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0009] UGET     r3 uv0
+  [0010] TGETS    r3 r3 'cyan_1'
+  [0011] TSETS    r3 r2 'color'
+  [0012] RET0     r0 1
+
+===== proto #32  80B flags=0x0 params=1 frame=3 bc=6 uv=1 kgc=3 kn=0
+  kgc[0] = '_musicVolume'
+  kgc[1] = 'value'
+  kgc[2] = '_sliderMusic'
+; framesize=3 params=1 uv=1 kgc=3 kn=0 bc=6 children=0
+  [0001] TGETS    r1 r0 '_sliderMusic'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 '_musicVolume'
+  [0004] TSETS    r2 r1 'value'
+  [0005] RET0     r0 1
+
+===== proto #33  78B flags=0x0 params=1 frame=3 bc=6 uv=1 kgc=3 kn=0
+  kgc[0] = '_soundVolume'
+  kgc[1] = 'value'
+  kgc[2] = '_sliderSfx'
+; framesize=3 params=1 uv=1 kgc=3 kn=0 bc=6 children=0
+  [0001] TGETS    r1 r0 '_sliderSfx'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 '_soundVolume'
+  [0004] TSETS    r2 r1 'value'
+  [0005] RET0     r0 1
+
+===== proto #34  394B flags=0x0 params=2 frame=8 bc=42 uv=2 kgc=14 kn=2
+  kgc[0] = 'hasNewMusic'
+  kgc[1] = '_playerRecord'
+  kgc[2] = 'P'
+  kgc[3] = 'SetActive'
+  kgc[4] = 'dot'
+  kgc[5] = '_btnModifyMusic'
+  kgc[6] = '_nameSid'
+  kgc[7] = '_battleMusicConfig'
+  kgc[8] = 'RANDOM'
+  kgc[9] = 'DEFAULT'
+  kgc[10] = 'SID'
+  kgc[11] = 'SetLocalize'
+  kgc[12] = '_tmpMusicName'
+  kgc[13] = '_battleMusic'
+  kn[0] = 0
+  kn[1] = -1
+; framesize=8 params=2 uv=2 kgc=14 kn=2 bc=42 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_battleMusic'
+  [0005] ISNEN    r1 kn[0]=0
+  [0006] JMP      r2 -> 14
+  [0007] TGETS    r2 r0 '_tmpMusicName'
+  [0008] MOV      r4 r2
+  [0009] TGETS    r2 r2 'SetLocalize'
+  [0010] GGET     r5 'SID'
+  [0011] TGETS    r5 r5 'DEFAULT'
+  [0012] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0013] JMP      r2 -> 31
+  [0014] ISNEN    r1 kn[1]=-1
+  [0015] JMP      r2 -> 23
+  [0016] TGETS    r2 r0 '_tmpMusicName'
+  [0017] MOV      r4 r2
+  [0018] TGETS    r2 r2 'SetLocalize'
+  [0019] GGET     r5 'SID'
+  [0020] TGETS    r5 r5 'RANDOM'
+  [0021] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0022] JMP      r2 -> 31
+  [0023] UGET     r2 uv1
+  [0024] TGETS    r2 r2 '_battleMusicConfig'
+  [0025] TGETV    r2 r2 r1
+  [0026] TGETS    r3 r0 '_tmpMusicName'
+  [0027] MOV      r5 r3
+  [0028] TGETS    r3 r3 'SetLocalize'
+  [0029] TGETS    r6 r2 '_nameSid'
+  [0030] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0031] TGETS    r2 r0 '_btnModifyMusic'
+  [0032] TGETS    r2 r2 'dot'
+  [0033] MOV      r4 r2
+  [0034] TGETS    r2 r2 'SetActive'
+  [0035] GGET     r5 'P'
+  [0036] TGETS    r5 r5 '_playerRecord'
+  [0037] MOV      r7 r5
+  [0038] TGETS    r5 r5 'hasNewMusic'
+  [0039] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0040] CALLM    r2 r1 1   ; nargs=0 nres=0
+  [0041] RET0     r0 1
+
+===== proto #35  170B flags=0x0 params=2 frame=7 bc=19 uv=1 kgc=5 kn=1
+  kgc[0] = 'setOn'
+  kgc[1] = '_tmpRhythm'
+  kgc[2] = '_imgRhythm'
+  kgc[3] = 'setOff'
+  kgc[4] = '_uiRhythmFlag'
+  kn[0] = 0
+; framesize=7 params=2 uv=1 kgc=5 kn=1 bc=19 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_uiRhythmFlag'
+  [0005] ISNEN    r1 kn[0]=0
+  [0006] JMP      r2 -> 13
+  [0007] MOV      r4 r0
+  [0008] TGETS    r2 r0 'setOff'
+  [0009] TGETS    r5 r0 '_imgRhythm'
+  [0010] TGETS    r6 r0 '_tmpRhythm'
+  [0011] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0012] JMP      r2 -> 18
+  [0013] MOV      r4 r0
+  [0014] TGETS    r2 r0 'setOn'
+  [0015] TGETS    r5 r0 '_imgRhythm'
+  [0016] TGETS    r6 r0 '_tmpRhythm'
+  [0017] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0018] RET0     r0 1
+
+===== proto #36  160B flags=0x0 params=2 frame=7 bc=15 uv=1 kgc=5 kn=0
+  kgc[0] = 'GraphicsLevels'
+  kgc[1] = 'SID'
+  kgc[2] = 'SetLocalize'
+  kgc[3] = '_tmpGraphics'
+  kgc[4] = '_graphicsLevel'
+; framesize=7 params=2 uv=1 kgc=5 kn=0 bc=15 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_graphicsLevel'
+  [0005] TGETS    r2 r0 '_tmpGraphics'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'SetLocalize'
+  [0008] GGET     r5 'SID'
+  [0009] UGET     r6 uv0
+  [0010] TGETS    r6 r6 'GraphicsLevels'
+  [0011] TGETV    r6 r6 r1
+  [0012] TGETV    r5 r5 r6
+  [0013] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0014] RET0     r0 1
+
+===== proto #37  157B flags=0x0 params=2 frame=7 bc=15 uv=1 kgc=5 kn=0
+  kgc[0] = 'BattleVfxLevels'
+  kgc[1] = 'SID'
+  kgc[2] = 'SetLocalize'
+  kgc[3] = '_tmpVfx'
+  kgc[4] = '_battleVfxLevel'
+; framesize=7 params=2 uv=1 kgc=5 kn=0 bc=15 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_battleVfxLevel'
+  [0005] TGETS    r2 r0 '_tmpVfx'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'SetLocalize'
+  [0008] GGET     r5 'SID'
+  [0009] UGET     r6 uv0
+  [0010] TGETS    r6 r6 'BattleVfxLevels'
+  [0011] TGETV    r6 r6 r1
+  [0012] TGETV    r5 r5 r6
+  [0013] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0014] RET0     r0 1
+
+===== proto #38  121B flags=0x0 params=2 frame=6 bc=12 uv=1 kgc=4 kn=0
+  kgc[0] = 'getLangName'
+  kgc[1] = 'text'
+  kgc[2] = '_tmpLang'
+  kgc[3] = '_langId'
+; framesize=6 params=2 uv=1 kgc=4 kn=0 bc=12 children=0
+  [0001] IST      r1
+  [0002] JMP      r2 -> 5
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r1 r2 '_langId'
+  [0005] TGETS    r2 r0 '_tmpLang'
+  [0006] UGET     r3 uv0
+  [0007] TGETS    r3 r3 'getLangName'
+  [0008] MOV      r5 r1
+  [0009] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0010] TSETS    r3 r2 'text'
+  [0011] RET0     r0 1
+
+===== proto #39  294B flags=0x0 params=1 frame=6 bc=31 uv=2 kgc=9 kn=0
+  kgc[0] = '_bind_reward'
+  kgc[1] = '_globalConfig'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpLinkReward'
+  kgc[4] = '_goLinkReward'
+  kgc[5] = 'isGuest'
+  kgc[6] = 'BattleCore'
+  kgc[7] = 'SetActive'
+  kgc[8] = '_btnAccount'
+; framesize=6 params=1 uv=2 kgc=9 kn=0 bc=31 children=0
+  [0001] TGETS    r1 r0 '_btnAccount'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'SetActive'
+  [0004] GGET     r4 'BattleCore'
+  [0005] ISEQP    r4 nil
+  [0006] JMP      r4 -> 9
+  [0007] KPRI     r4 false
+  [0008] JMP      r5 -> 10
+  [0009] KPRI     r4 true
+  [0010] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0011] GGET     r1 'BattleCore'
+  [0012] ISNEP    r1 nil
+  [0013] JMP      r1 -> 30
+  [0014] UGET     r1 uv0
+  [0015] TGETS    r1 r1 'isGuest'
+  [0016] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0017] TGETS    r2 r0 '_goLinkReward'
+  [0018] MOV      r4 r2
+  [0019] TGETS    r2 r2 'SetActive'
+  [0020] MOV      r5 r1
+  [0021] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0022] ISF      r1
+  [0023] JMP      r2 -> 30
+  [0024] TGETS    r2 r0 '_tmpLinkReward'
+  [0025] UGET     r3 uv1
+  [0026] TGETS    r3 r3 '_globalConfig'
+  [0027] TGETS    r3 r3 '_bind_reward'
+  [0028] TGETB    r3 r3 2
+  [0029] TSETS    r3 r2 'text'
+  [0030] RET0     r0 1
+
+===== proto #40  483B flags=0x0 params=1 frame=7 bc=54 uv=1 kgc=13 kn=0
+  kgc[0] = '_goCommunityReward'
+  kgc[1] = 'tostring'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpCommunityReward'
+  kgc[4] = 'hasRedditEnterFlag'
+  kgc[5] = 'hasDiscordEnterFlag'
+  kgc[6] = '_playerRecord'
+  kgc[7] = 'P'
+  kgc[8] = '_community_enter_rewards'
+  kgc[9] = '_globalConfig'
+  kgc[10] = 'BattleCore'
+  kgc[11] = 'SetActive'
+  kgc[12] = '_btnCommunity'
+; framesize=7 params=1 uv=1 kgc=13 kn=0 bc=54 children=0
+  [0001] TGETS    r1 r0 '_btnCommunity'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'SetActive'
+  [0004] GGET     r4 'BattleCore'
+  [0005] ISEQP    r4 nil
+  [0006] JMP      r4 -> 9
+  [0007] KPRI     r4 false
+  [0008] JMP      r5 -> 10
+  [0009] KPRI     r4 true
+  [0010] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0011] GGET     r1 'BattleCore'
+  [0012] ISNEP    r1 nil
+  [0013] JMP      r1 -> 53
+  [0014] UGET     r1 uv0
+  [0015] TGETS    r1 r1 '_globalConfig'
+  [0016] TGETS    r1 r1 '_community_enter_rewards'
+  [0017] GGET     r2 'P'
+  [0018] TGETS    r2 r2 '_playerRecord'
+  [0019] MOV      r4 r2
+  [0020] TGETS    r2 r2 'hasDiscordEnterFlag'
+  [0021] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0022] ISF      r2
+  [0023] JMP      r3 -> 26
+  [0024] KSHORT   r2 0
+  [0025] JMP      r3 -> 27
+  [0026] TGETB    r2 r1 1
+  [0027] GGET     r3 'P'
+  [0028] TGETS    r3 r3 '_playerRecord'
+  [0029] MOV      r5 r3
+  [0030] TGETS    r3 r3 'hasRedditEnterFlag'
+  [0031] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0032] ISF      r3
+  [0033] JMP      r4 -> 36
+  [0034] KSHORT   r3 0
+  [0035] JMP      r4 -> 37
+  [0036] TGETB    r3 r1 2
+  [0037] ADDVV    r2 r2 r3
+  [0038] TGETS    r3 r0 '_tmpCommunityReward'
+  [0039] GGET     r4 'tostring'
+  [0040] MOV      r6 r2
+  [0041] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0042] TSETS    r4 r3 'text'
+  [0043] TGETS    r3 r0 '_goCommunityReward'
+  [0044] MOV      r5 r3
+  [0045] TGETS    r3 r3 'SetActive'
+  [0046] KSHORT   r6 0
+  [0047] ISLT     r6 r2
+  [0048] JMP      r6 -> 51
+  [0049] KPRI     r6 false
+  [0050] JMP      r7 -> 52
+  [0051] KPRI     r6 true
+  [0052] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0053] RET0     r0 1
+
+===== proto #41  883B flags=0x0 params=1 frame=15 bc=98 uv=6 kgc=29 kn=1
+  kgc[0] = 'formatPeriod'
+  kgc[1] = 'PERIOD_AGO'
+  kgc[2] = 'formatOrder'
+  kgc[3] = 'SYNC_DATA_TIME'
+  kgc[4] = 'STR'
+  kgc[5] = '%s: %s'
+  kgc[6] = 'format'
+  kgc[7] = 'text'
+  kgc[8] = 'SYNC_DATA_EMPTY'
+  kgc[9] = 'SID'
+  kgc[10] = 'SetLocalize'
+  kgc[11] = 'general/g_btn_03'
+  kgc[12] = 'green_1'
+  kgc[13] = 'dot'
+  kgc[14] = 'general/g_btn_01'
+  kgc[15] = '_imgSyncData'
+  kgc[16] = 'setTPSprite'
+  kgc[17] = '_tmpSyncData'
+  kgc[18] = 'yellow_1'
+  kgc[19] = 'color'
+  kgc[20] = '_tmpSyncTime'
+  kgc[21] = '_isMobile'
+  kgc[22] = 'DAY_SECONDS'
+  kgc[23] = 'syncTimestamp'
+  kgc[24] = '_saveData'
+  kgc[25] = 'getCurTime'
+  kgc[26] = 'BattleCore'
+  kgc[27] = 'SetActive'
+  kgc[28] = '_btnSyncData'
+  kn[0] = 0
+; framesize=15 params=1 uv=6 kgc=29 kn=1 bc=98 children=0
+  [0001] TGETS    r1 r0 '_btnSyncData'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'SetActive'
+  [0004] GGET     r4 'BattleCore'
+  [0005] ISEQP    r4 nil
+  [0006] JMP      r4 -> 9
+  [0007] KPRI     r4 false
+  [0008] JMP      r5 -> 10
+  [0009] KPRI     r4 true
+  [0010] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0011] GGET     r1 'BattleCore'
+  [0012] ISNEP    r1 nil
+  [0013] JMP      r1 -> 97
+  [0014] UGET     r1 uv0
+  [0015] TGETS    r1 r1 'getCurTime'
+  [0016] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0017] UGET     r2 uv0
+  [0018] TGETS    r2 r2 '_saveData'
+  [0019] TGETS    r2 r2 'syncTimestamp'
+  [0020] ISEQN    r2 kn[0]=0
+  [0021] JMP      r3 -> 27
+  [0022] SUBVV    r3 r1 r2
+  [0023] UGET     r4 uv1
+  [0024] TGETS    r4 r4 'DAY_SECONDS'
+  [0025] ISGT     r4 r3
+  [0026] JMP      r3 -> 51
+  [0027] UGET     r3 uv2
+  [0028] TGETS    r3 r3 '_isMobile'
+  [0029] ISF      r3
+  [0030] JMP      r4 -> 51
+  [0031] TGETS    r3 r0 '_tmpSyncTime'
+  [0032] UGET     r4 uv3
+  [0033] TGETS    r4 r4 'yellow_1'
+  [0034] TSETS    r4 r3 'color'
+  [0035] TGETS    r3 r0 '_tmpSyncData'
+  [0036] UGET     r4 uv3
+  [0037] TGETS    r4 r4 'yellow_1'
+  [0038] TSETS    r4 r3 'color'
+  [0039] UGET     r3 uv4
+  [0040] TGETS    r3 r3 'setTPSprite'
+  [0041] TGETS    r5 r0 '_imgSyncData'
+  [0042] KSTR     r6 'general/g_btn_01'
+  [0043] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0044] TGETS    r3 r0 '_btnSyncData'
+  [0045] TGETS    r3 r3 'dot'
+  [0046] MOV      r5 r3
+  [0047] TGETS    r3 r3 'SetActive'
+  [0048] KPRI     r6 true
+  [0049] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0050] JMP      r3 -> 70
+  [0051] TGETS    r3 r0 '_tmpSyncTime'
+  [0052] UGET     r4 uv3
+  [0053] TGETS    r4 r4 'green_1'
+  [0054] TSETS    r4 r3 'color'
+  [0055] TGETS    r3 r0 '_tmpSyncData'
+  [0056] UGET     r4 uv3
+  [0057] TGETS    r4 r4 'green_1'
+  [0058] TSETS    r4 r3 'color'
+  [0059] UGET     r3 uv4
+  [0060] TGETS    r3 r3 'setTPSprite'
+  [0061] TGETS    r5 r0 '_imgSyncData'
+  [0062] KSTR     r6 'general/g_btn_03'
+  [0063] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0064] TGETS    r3 r0 '_btnSyncData'
+  [0065] TGETS    r3 r3 'dot'
+  [0066] MOV      r5 r3
+  [0067] TGETS    r3 r3 'SetActive'
+  [0068] KPRI     r6 false
+  [0069] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0070] ISNEN    r2 kn[0]=0
+  [0071] JMP      r3 -> 79
+  [0072] TGETS    r3 r0 '_tmpSyncTime'
+  [0073] MOV      r5 r3
+  [0074] TGETS    r3 r3 'SetLocalize'
+  [0075] GGET     r6 'SID'
+  [0076] TGETS    r6 r6 'SYNC_DATA_EMPTY'
+  [0077] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0078] JMP      r3 -> 97
+  [0079] TGETS    r3 r0 '_tmpSyncTime'
+  [0080] UGET     r4 uv5
+  [0081] TGETS    r4 r4 'format'
+  [0082] KSTR     r6 '%s: %s'
+  [0083] GGET     r7 'STR'
+  [0084] TGETS    r7 r7 'SYNC_DATA_TIME'
+  [0085] UGET     r8 uv5
+  [0086] TGETS    r8 r8 'formatOrder'
+  [0087] GGET     r10 'STR'
+  [0088] TGETS    r10 r10 'PERIOD_AGO'
+  [0089] UGET     r11 uv0
+  [0090] TGETS    r11 r11 'formatPeriod'
+  [0091] SUBVV    r13 r1 r2
+  [0092] KPRI     r14 true
+  [0093] CALL     r11 r0 3   ; nargs=2 nres=-1 args=r13..r14
+  [0094] CALLM    r8 r0 1   ; nargs=0 nres=-1
+  [0095] CALLM    r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0096] TSETS    r4 r3 'text'
+  [0097] RET0     r0 1
+
+===== proto #42  176B flags=0x0 params=1 frame=7 bc=17 uv=1 kgc=8 kn=0
+  kgc[0] = 'hasNewMusic'
+  kgc[1] = '_playerRecord'
+  kgc[2] = 'P'
+  kgc[3] = 'SetActive'
+  kgc[4] = 'dot'
+  kgc[5] = '_btnModifyMusic'
+  kgc[6] = 'onResume'
+  kgc[7] = 'super'
+; framesize=7 params=1 uv=1 kgc=8 kn=0 bc=17 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onResume'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] TGETS    r1 r0 '_btnModifyMusic'
+  [0007] TGETS    r1 r1 'dot'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'SetActive'
+  [0010] GGET     r4 'P'
+  [0011] TGETS    r4 r4 '_playerRecord'
+  [0012] MOV      r6 r4
+  [0013] TGETS    r4 r4 'hasNewMusic'
+  [0014] CALL     r4 r0 2   ; nargs=1 nres=-1 args=r6..r6
+  [0015] CALLM    r1 r1 1   ; nargs=0 nres=0
+  [0016] RET0     r0 1
+
+===== proto #43  97B flags=0x0 params=1 frame=4 bc=10 uv=1 kgc=3 kn=0
+  kgc[0] = 'updateUI'
+  kgc[1] = 'onLangChanged'
+  kgc[2] = 'super'
+; framesize=4 params=1 uv=1 kgc=3 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onLangChanged'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'updateUI'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] RET0     r0 1
+
+===== proto #44  869B flags=0x3 params=0 frame=16 bc=62 uv=0 kgc=54 kn=0
+  kgc[0] CHILD #43
+  kgc[1] = 'onLangChanged'
+  kgc[2] CHILD #42
+  kgc[3] = 'onResume'
+  kgc[4] CHILD #41
+  kgc[5] = 'updateSyncData'
+  kgc[6] CHILD #40
+  kgc[7] = 'updateCommunity'
+  kgc[8] CHILD #39
+  kgc[9] = 'updateAccount'
+  kgc[10] CHILD #38
+  kgc[11] = 'updateLanguage'
+  kgc[12] CHILD #37
+  kgc[13] = 'updateBattleVfx'
+  kgc[14] CHILD #36
+  kgc[15] = 'updateGraphics'
+  kgc[16] CHILD #35
+  kgc[17] = 'updateRhythm'
+  kgc[18] CHILD #34
+  kgc[19] = 'updateBattleMusic'
+  kgc[20] CHILD #33
+  kgc[21] = 'updateSound'
+  kgc[22] CHILD #32
+  kgc[23] = 'updateMusic'
+  kgc[24] CHILD #31
+  kgc[25] = 'setOn'
+  kgc[26] CHILD #30
+  kgc[27] = 'setOff'
+  kgc[28] CHILD #29
+  kgc[29] = 'updateUI'
+  kgc[30] CHILD #28
+  kgc[31] = 'addEvents'
+  kgc[32] CHILD #22
+  kgc[33] = 'addClicks'
+  kgc[34] CHILD #1
+  kgc[35] = 'onEnter'
+  kgc[36] CHILD #0
+  kgc[37] = 'Awake'
+  kgc[38] = 'ColorDefine'
+  kgc[39] = 'V'
+  kgc[40] = 'D'
+  kgc[41] = 'C'
+  kgc[42] = 'BasePanel'
+  kgc[43] = 'SettingsPanel'
+  kgc[44] = 'class'
+  kgc[45] = 'requireLua'
+  kgc[46] = 'lc'
+  kgc[47] = 'PrefabDefine'
+  kgc[48] = 'LuaUnity'
+  kgc[49] = 'LuaHelper'
+  kgc[50] = 'UIManager'
+  kgc[51] = 'pairs'
+  kgc[52] = 'table'
+  kgc[53] = 'string'
+; framesize=16 params=0 uv=0 kgc=54 kn=0 bc=62 children=19
+  [0001] GGET     r0 'string'
+  [0002] GGET     r1 'table'
+  [0003] GGET     r2 'pairs'
+  [0004] GGET     r3 'UIManager'
+  [0005] GGET     r4 'LuaHelper'
+  [0006] GGET     r5 'LuaUnity'
+  [0007] GGET     r6 'PrefabDefine'
+  [0008] GGET     r7 'lc'
+  [0009] GGET     r8 'requireLua'
+  [0010] GGET     r9 'class'
+  [0011] KSTR     r11 'SettingsPanel'
+  [0012] MOV      r12 r8
+  [0013] KSTR     r14 'BasePanel'
+  [0014] CALL     r12 r0 2   ; nargs=1 nres=-1 args=r14..r14
+  [0015] CALLM    r9 r2 1   ; nargs=0 nres=1
+  [0016] GGET     r10 'C'
+  [0017] GGET     r11 'D'
+  [0018] GGET     r12 'V'
+  [0019] MOV      r13 r8
+  [0020] KSTR     r15 'ColorDefine'
+  [0021] CALL     r13 r2 2   ; nargs=1 nres=1 args=r15..r15
+  [0022] FNEW     r14 <child proto #0> [func 17]
+  [0023] TSETS    r14 r9 'Awake'
+  [0024] FNEW     r14 <child proto #1> [func 19]
+  [0025] TSETS    r14 r9 'onEnter'
+  [0026] FNEW     r14 <child proto #22> [func 21]
+  [0027] TSETS    r14 r9 'addClicks'
+  [0028] FNEW     r14 <child proto #28> [func 23]
+  [0029] TSETS    r14 r9 'addEvents'
+  [0030] FNEW     r14 <child proto #29> [func 25]
+  [0031] TSETS    r14 r9 'updateUI'
+  [0032] FNEW     r14 <child proto #30> [func 27]
+  [0033] TSETS    r14 r9 'setOff'
+  [0034] FNEW     r14 <child proto #31> [func 29]
+  [0035] TSETS    r14 r9 'setOn'
+  [0036] FNEW     r14 <child proto #32> [func 31]
+  [0037] TSETS    r14 r9 'updateMusic'
+  [0038] FNEW     r14 <child proto #33> [func 33]
+  [0039] TSETS    r14 r9 'updateSound'
+  [0040] FNEW     r14 <child proto #34> [func 35]
+  [0041] TSETS    r14 r9 'updateBattleMusic'
+  [0042] FNEW     r14 <child proto #35> [func 37]
+  [0043] TSETS    r14 r9 'updateRhythm'
+  [0044] FNEW     r14 <child proto #36> [func 39]
+  [0045] TSETS    r14 r9 'updateGraphics'
+  [0046] FNEW     r14 <child proto #37> [func 41]
+  [0047] TSETS    r14 r9 'updateBattleVfx'
+  [0048] FNEW     r14 <child proto #38> [func 43]
+  [0049] TSETS    r14 r9 'updateLanguage'
+  [0050] FNEW     r14 <child proto #39> [func 45]
+  [0051] TSETS    r14 r9 'updateAccount'
+  [0052] FNEW     r14 <child proto #40> [func 47]
+  [0053] TSETS    r14 r9 'updateCommunity'
+  [0054] FNEW     r14 <child proto #41> [func 49]
+  [0055] TSETS    r14 r9 'updateSyncData'
+  [0056] FNEW     r14 <child proto #42> [func 51]
+  [0057] TSETS    r14 r9 'onResume'
+  [0058] FNEW     r14 <child proto #43> [func 53]
+  [0059] TSETS    r14 r9 'onLangChanged'
+  [0060] UCLO     r0 -> 61
+  [0061] RET1     r9 2

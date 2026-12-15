@@ -1,0 +1,1415 @@
+{
+  "stage": "Normal 26",
+  "rule": "always take the top card; one blind Elite Loot card per run; never the ad button",
+  "hands": [
+    {
+      "run": "run1",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Power Singularity",
+          "new": true,
+          "weight": 1,
+          "id": "card_13"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Thunder Core",
+          "new": true,
+          "weight": 1,
+          "id": "card_4"
+        },
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        },
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Matrix Drone",
+          "new": true,
+          "weight": 1,
+          "id": "card_12"
+        },
+        {
+          "name": "Additional Sweep",
+          "new": false,
+          "weight": 1,
+          "id": "card_210"
+        },
+        {
+          "name": "Thunder Core",
+          "new": true,
+          "weight": 1,
+          "id": "card_4"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Flame Missile",
+          "new": true,
+          "weight": 1,
+          "id": "card_3"
+        },
+        {
+          "name": "Energy Surge",
+          "new": false,
+          "weight": 1,
+          "id": "card_207"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Beam Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_201"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        },
+        {
+          "name": "Beam Reflection",
+          "new": false,
+          "weight": 3,
+          "id": "card_206"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "Random Disturbance",
+          "new": false,
+          "weight": 1,
+          "id": "card_505"
+        },
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        },
+        {
+          "name": "Beam Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_201"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Beam Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_201"
+        },
+        {
+          "name": "Rapid Barrage",
+          "new": false,
+          "weight": 3,
+          "id": "card_1202"
+        },
+        {
+          "name": "Explosion Spread",
+          "new": false,
+          "weight": 3,
+          "id": "card_307"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 9,
+      "level": 10,
+      "cards": [
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Stable Energy",
+          "new": false,
+          "weight": 3,
+          "id": "card_202"
+        },
+        {
+          "name": "Flame Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_303"
+        }
+      ]
+    },
+    {
+      "run": "run1",
+      "hand": 10,
+      "level": 11,
+      "cards": [
+        {
+          "name": "Explosion Spread",
+          "new": false,
+          "weight": 3,
+          "id": "card_307"
+        },
+        {
+          "name": "Echo Drone",
+          "new": false,
+          "weight": 1,
+          "id": "card_1207"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Power Singularity",
+          "new": true,
+          "weight": 1,
+          "id": "card_13"
+        },
+        {
+          "name": "Flame Missile",
+          "new": true,
+          "weight": 1,
+          "id": "card_3"
+        },
+        {
+          "name": "Random Disturbance",
+          "new": false,
+          "weight": 1,
+          "id": "card_505"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Flame Missile",
+          "new": true,
+          "weight": 1,
+          "id": "card_3"
+        },
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Phantom Dart",
+          "new": true,
+          "weight": 1,
+          "id": "card_9"
+        },
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        },
+        {
+          "name": "Volley Missile",
+          "new": false,
+          "weight": 3,
+          "id": "card_302"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Spawn Impact",
+          "new": false,
+          "weight": 1,
+          "id": "card_1304"
+        },
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Primary Splitting",
+          "new": false,
+          "weight": 1,
+          "id": "card_907"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Singularity Fission",
+          "new": false,
+          "weight": 1,
+          "id": "card_1307"
+        },
+        {
+          "name": "Ignition",
+          "new": false,
+          "weight": 1,
+          "id": "card_311"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Path Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1301"
+        },
+        {
+          "name": "Singularity Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_1302"
+        },
+        {
+          "name": "Impact Reinforcement",
+          "new": false,
+          "weight": 1,
+          "id": "card_308"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "Singularity Fission",
+          "new": false,
+          "weight": 1,
+          "id": "card_1307"
+        },
+        {
+          "name": "Random Disturbance",
+          "new": false,
+          "weight": 1,
+          "id": "card_505"
+        },
+        {
+          "name": "Merge DMG Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1303"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        },
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 9,
+      "level": 10,
+      "cards": [
+        {
+          "name": "Flame Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_303"
+        },
+        {
+          "name": "Explosion Spread",
+          "new": false,
+          "weight": 3,
+          "id": "card_307"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "hand": 10,
+      "level": 11,
+      "cards": [
+        {
+          "name": "Penetrator Upgrade",
+          "new": false,
+          "weight": 3,
+          "id": "card_903"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        },
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Phantom Dart",
+          "new": true,
+          "weight": 1,
+          "id": "card_9"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        },
+        {
+          "name": "Matrix Drone",
+          "new": true,
+          "weight": 1,
+          "id": "card_12"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Matrix Drone",
+          "new": true,
+          "weight": 1,
+          "id": "card_12"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        },
+        {
+          "name": "Flame Missile",
+          "new": true,
+          "weight": 1,
+          "id": "card_3"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        },
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Drone Assault",
+          "new": false,
+          "weight": 3,
+          "id": "card_1201"
+        },
+        {
+          "name": "Rapid Barrage",
+          "new": false,
+          "weight": 3,
+          "id": "card_1202"
+        },
+        {
+          "name": "Dense Matrix",
+          "new": false,
+          "weight": 3,
+          "id": "card_1203"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Dart Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_901"
+        },
+        {
+          "name": "Dart Salvo",
+          "new": false,
+          "weight": 3,
+          "id": "card_902"
+        },
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "High Power Field",
+          "new": false,
+          "weight": 3,
+          "id": "card_1101"
+        },
+        {
+          "name": "Bullet Explosion",
+          "new": false,
+          "weight": 1,
+          "id": "card_109"
+        },
+        {
+          "name": "Rapid Barrage",
+          "new": false,
+          "weight": 3,
+          "id": "card_1202"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Dense Matrix",
+          "new": false,
+          "weight": 3,
+          "id": "card_1203"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        },
+        {
+          "name": "Rapid Barrage",
+          "new": false,
+          "weight": 3,
+          "id": "card_1202"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 9,
+      "level": 10,
+      "cards": [
+        {
+          "name": "Drone Assault",
+          "new": false,
+          "weight": 3,
+          "id": "card_1201"
+        },
+        {
+          "name": "Penetrator Upgrade",
+          "new": false,
+          "weight": 3,
+          "id": "card_903"
+        },
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        }
+      ]
+    },
+    {
+      "run": "run3",
+      "hand": 10,
+      "level": 11,
+      "cards": [
+        {
+          "name": "Dart Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_901"
+        },
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Wide Field",
+          "new": false,
+          "weight": 3,
+          "id": "card_1102"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Phantom Dart",
+          "new": true,
+          "weight": 1,
+          "id": "card_9"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Matrix Drone",
+          "new": true,
+          "weight": 1,
+          "id": "card_12"
+        },
+        {
+          "name": "Field Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_501"
+        },
+        {
+          "name": "Random Disturbance",
+          "new": false,
+          "weight": 1,
+          "id": "card_505"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Phantom Dart",
+          "new": true,
+          "weight": 1,
+          "id": "card_9"
+        },
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Dense Matrix",
+          "new": false,
+          "weight": 3,
+          "id": "card_1203"
+        },
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        },
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Field Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_501"
+        },
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        },
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        },
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        },
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        },
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Contact Pulse",
+          "new": false,
+          "weight": 1,
+          "id": "card_1204"
+        }
+      ]
+    },
+    {
+      "run": "run4",
+      "hand": 9,
+      "level": 10,
+      "cards": [
+        {
+          "name": "Efficient Laser",
+          "new": false,
+          "weight": 3,
+          "id": "card_709"
+        },
+        {
+          "name": "Dense Matrix",
+          "new": false,
+          "weight": 3,
+          "id": "card_1203"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        },
+        {
+          "name": "Power Singularity",
+          "new": true,
+          "weight": 1,
+          "id": "card_13"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Phantom Dart",
+          "new": true,
+          "weight": 1,
+          "id": "card_9"
+        },
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Field Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_501"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        },
+        {
+          "name": "Matrix Drone",
+          "new": true,
+          "weight": 1,
+          "id": "card_12"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Stable Energy",
+          "new": false,
+          "weight": 3,
+          "id": "card_202"
+        },
+        {
+          "name": "Multiple Blast",
+          "new": false,
+          "weight": 3,
+          "id": "card_602"
+        },
+        {
+          "name": "Dart Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_901"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Penetrator Upgrade",
+          "new": false,
+          "weight": 3,
+          "id": "card_903"
+        },
+        {
+          "name": "Dart Salvo",
+          "new": false,
+          "weight": 3,
+          "id": "card_902"
+        },
+        {
+          "name": "Additional Sweep",
+          "new": false,
+          "weight": 1,
+          "id": "card_210"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Impact Enhancement",
+          "new": false,
+          "weight": 3,
+          "id": "card_603"
+        },
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        },
+        {
+          "name": "Multiple Blast",
+          "new": false,
+          "weight": 3,
+          "id": "card_602"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "Charge Activation",
+          "new": false,
+          "weight": 1,
+          "id": "card_105"
+        },
+        {
+          "name": "Multiple Blast",
+          "new": false,
+          "weight": 3,
+          "id": "card_602"
+        },
+        {
+          "name": "Dart Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_901"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Beam Amplification",
+          "new": false,
+          "weight": 3,
+          "id": "card_201"
+        },
+        {
+          "name": "Dart Salvo",
+          "new": false,
+          "weight": 3,
+          "id": "card_902"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        }
+      ]
+    },
+    {
+      "run": "run5",
+      "hand": 9,
+      "level": 10,
+      "cards": [
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Multiple Blast",
+          "new": false,
+          "weight": 3,
+          "id": "card_602"
+        },
+        {
+          "name": "Field Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_507"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 1,
+      "level": 2,
+      "cards": [
+        {
+          "name": "Traction Field",
+          "new": true,
+          "weight": 1,
+          "id": "card_11"
+        },
+        {
+          "name": "Field Duration",
+          "new": false,
+          "weight": 3,
+          "id": "card_503"
+        },
+        {
+          "name": "Mortar",
+          "new": true,
+          "weight": 1,
+          "id": "card_6"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 2,
+      "level": 3,
+      "cards": [
+        {
+          "name": "Power Singularity",
+          "new": true,
+          "weight": 1,
+          "id": "card_13"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        },
+        {
+          "name": "Flame Missile",
+          "new": true,
+          "weight": 1,
+          "id": "card_3"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 3,
+      "level": 4,
+      "cards": [
+        {
+          "name": "Wide Field",
+          "new": false,
+          "weight": 3,
+          "id": "card_1102"
+        },
+        {
+          "name": "Focus Laser",
+          "new": true,
+          "weight": 1,
+          "id": "card_7"
+        },
+        {
+          "name": "Singularity Fission",
+          "new": false,
+          "weight": 1,
+          "id": "card_1307"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 4,
+      "level": 5,
+      "cards": [
+        {
+          "name": "Path Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1301"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        },
+        {
+          "name": "Firewheel",
+          "new": true,
+          "weight": 1,
+          "id": "card_8"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 5,
+      "level": 6,
+      "cards": [
+        {
+          "name": "Beam",
+          "new": true,
+          "weight": 1,
+          "id": "card_2"
+        },
+        {
+          "name": "Merge DMG Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1303"
+        },
+        {
+          "name": "Lightning Bomb",
+          "new": true,
+          "weight": 1,
+          "id": "card_10"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 6,
+      "level": 7,
+      "cards": [
+        {
+          "name": "Volley Shot",
+          "new": false,
+          "weight": 2,
+          "id": "card_101"
+        },
+        {
+          "name": "Merge DMG Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1303"
+        },
+        {
+          "name": "Singularity Fission",
+          "new": false,
+          "weight": 1,
+          "id": "card_1307"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 7,
+      "level": 8,
+      "cards": [
+        {
+          "name": "Singularity Expansion",
+          "new": false,
+          "weight": 3,
+          "id": "card_1302"
+        },
+        {
+          "name": "Bullets Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_102"
+        },
+        {
+          "name": "Piercing Bullet",
+          "new": false,
+          "weight": 3,
+          "id": "card_104"
+        }
+      ]
+    },
+    {
+      "run": "run6",
+      "hand": 8,
+      "level": 9,
+      "cards": [
+        {
+          "name": "Disruption Force",
+          "new": false,
+          "weight": 1,
+          "id": "card_508"
+        },
+        {
+          "name": "Extended Field",
+          "new": false,
+          "weight": 3,
+          "id": "card_1103"
+        },
+        {
+          "name": "Merge DMG Boost",
+          "new": false,
+          "weight": 3,
+          "id": "card_1303"
+        }
+      ]
+    }
+  ],
+  "cards": 168,
+  "weights": {
+    "1": 79,
+    "2": 7,
+    "3": 82
+  },
+  "weight3_share": 0.4880952380952381,
+  "p_vs_third": 3.720157241367092e-05,
+  "p_vs_078": 1.5464090341696757e-16
+}

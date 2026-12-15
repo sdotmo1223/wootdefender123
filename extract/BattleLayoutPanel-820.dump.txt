@@ -1,0 +1,2546 @@
+== BattleLayoutPanel.lua flags=0x8 protos=47
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/city/BattleLayoutPanel.lua
+
+===== proto #0  393B flags=0x0 params=1 frame=4 bc=35 uv=1 kgc=16 kn=0
+  kgc[0] = '_inputChip6'
+  kgc[1] = '_inputChip5'
+  kgc[2] = '_inputChip4'
+  kgc[3] = '_inputChip3'
+  kgc[4] = '_inputChip2'
+  kgc[5] = '_inputChip1'
+  kgc[6] = '_inputChips'
+  kgc[7] = '_chipOverview6'
+  kgc[8] = '_chipOverview5'
+  kgc[9] = '_chipOverview4'
+  kgc[10] = '_chipOverview3'
+  kgc[11] = '_chipOverview2'
+  kgc[12] = '_chipOverview1'
+  kgc[13] = '_chipOverviews'
+  kgc[14] = 'Awake'
+  kgc[15] = 'super'
+; framesize=4 params=1 uv=1 kgc=16 kn=0 bc=35 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] TNEW     r1 7
+  [0007] TGETS    r2 r0 '_chipOverview1'
+  [0008] TSETB    r2 r1 1
+  [0009] TGETS    r2 r0 '_chipOverview2'
+  [0010] TSETB    r2 r1 2
+  [0011] TGETS    r2 r0 '_chipOverview3'
+  [0012] TSETB    r2 r1 3
+  [0013] TGETS    r2 r0 '_chipOverview4'
+  [0014] TSETB    r2 r1 4
+  [0015] TGETS    r2 r0 '_chipOverview5'
+  [0016] TSETB    r2 r1 5
+  [0017] TGETS    r2 r0 '_chipOverview6'
+  [0018] TSETB    r2 r1 6
+  [0019] TSETS    r1 r0 '_chipOverviews'
+  [0020] TNEW     r1 7
+  [0021] TGETS    r2 r0 '_inputChip1'
+  [0022] TSETB    r2 r1 1
+  [0023] TGETS    r2 r0 '_inputChip2'
+  [0024] TSETB    r2 r1 2
+  [0025] TGETS    r2 r0 '_inputChip3'
+  [0026] TSETB    r2 r1 3
+  [0027] TGETS    r2 r0 '_inputChip4'
+  [0028] TSETB    r2 r1 4
+  [0029] TGETS    r2 r0 '_inputChip5'
+  [0030] TSETB    r2 r1 5
+  [0031] TGETS    r2 r0 '_inputChip6'
+  [0032] TSETB    r2 r1 6
+  [0033] TSETS    r1 r0 '_inputChips'
+  [0034] RET0     r0 1
+
+===== proto #1  148B flags=0x0 params=0 frame=5 bc=19 uv=1 kgc=5 kn=1
+  kgc[0] = 'onBtnRoleLv'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'weaponLevels'
+  kgc[4] = '_env'
+  kn[0] = 1
+; framesize=5 params=0 uv=1 kgc=5 kn=1 bc=19 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] GGET     r1 'math'
+  [0005] TGETS    r1 r1 'max'
+  [0006] UGET     r3 uv0
+  [0007] TGETS    r3 r3 '_env'
+  [0008] TGETS    r3 r3 'weaponLevels'
+  [0009] TGETB    r3 r3 1
+  [0010] SUBVN    r3 r3 kn[0]=1
+  [0011] KSHORT   r4 1
+  [0012] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0013] TSETB    r1 r0 1
+  [0014] UGET     r0 uv0
+  [0015] MOV      r2 r0
+  [0016] TGETS    r0 r0 'onBtnRoleLv'
+  [0017] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0018] RET0     r0 1
+
+===== proto #2  171B flags=0x0 params=0 frame=5 bc=20 uv=1 kgc=7 kn=1
+  kgc[0] = 'onBtnRoleLv'
+  kgc[1] = 'MAX_EQUIP_LEVEL'
+  kgc[2] = 'D'
+  kgc[3] = 'min'
+  kgc[4] = 'math'
+  kgc[5] = 'weaponLevels'
+  kgc[6] = '_env'
+  kn[0] = 1
+; framesize=5 params=0 uv=1 kgc=7 kn=1 bc=20 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] GGET     r1 'math'
+  [0005] TGETS    r1 r1 'min'
+  [0006] UGET     r3 uv0
+  [0007] TGETS    r3 r3 '_env'
+  [0008] TGETS    r3 r3 'weaponLevels'
+  [0009] TGETB    r3 r3 1
+  [0010] ADDVN    r3 r3 kn[0]=1
+  [0011] GGET     r4 'D'
+  [0012] TGETS    r4 r4 'MAX_EQUIP_LEVEL'
+  [0013] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0014] TSETB    r1 r0 1
+  [0015] UGET     r0 uv0
+  [0016] MOV      r2 r0
+  [0017] TGETS    r0 r0 'onBtnRoleLv'
+  [0018] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0019] RET0     r0 1
+
+===== proto #3  199B flags=0x0 params=0 frame=6 bc=26 uv=1 kgc=7 kn=1
+  kgc[0] = 'onBtnDomeLv'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'Dome'
+  kgc[4] = 'WeaponEnum'
+  kgc[5] = 'weaponLevels'
+  kgc[6] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=1 kgc=7 kn=1 bc=26 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] GGET     r1 'WeaponEnum'
+  [0005] TGETS    r1 r1 'Dome'
+  [0006] GGET     r2 'math'
+  [0007] TGETS    r2 r2 'max'
+  [0008] UGET     r4 uv0
+  [0009] TGETS    r4 r4 '_env'
+  [0010] TGETS    r4 r4 'weaponLevels'
+  [0011] GGET     r5 'WeaponEnum'
+  [0012] TGETS    r5 r5 'Dome'
+  [0013] TGETV    r4 r4 r5
+  [0014] IST      r4
+  [0015] JMP      r5 -> 17
+  [0016] KSHORT   r4 1
+  [0017] SUBVN    r4 r4 kn[0]=1
+  [0018] KSHORT   r5 1
+  [0019] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0020] TSETV    r2 r0 r1
+  [0021] UGET     r0 uv0
+  [0022] MOV      r2 r0
+  [0023] TGETS    r0 r0 'onBtnDomeLv'
+  [0024] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0025] RET0     r0 1
+
+===== proto #4  230B flags=0x0 params=0 frame=6 bc=28 uv=1 kgc=9 kn=1
+  kgc[0] = 'onBtnDomeLv'
+  kgc[1] = '_domeUpgradeConfig'
+  kgc[2] = 'D'
+  kgc[3] = 'min'
+  kgc[4] = 'math'
+  kgc[5] = 'Dome'
+  kgc[6] = 'WeaponEnum'
+  kgc[7] = 'weaponLevels'
+  kgc[8] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=1 kgc=9 kn=1 bc=28 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] GGET     r1 'WeaponEnum'
+  [0005] TGETS    r1 r1 'Dome'
+  [0006] GGET     r2 'math'
+  [0007] TGETS    r2 r2 'min'
+  [0008] UGET     r4 uv0
+  [0009] TGETS    r4 r4 '_env'
+  [0010] TGETS    r4 r4 'weaponLevels'
+  [0011] GGET     r5 'WeaponEnum'
+  [0012] TGETS    r5 r5 'Dome'
+  [0013] TGETV    r4 r4 r5
+  [0014] IST      r4
+  [0015] JMP      r5 -> 17
+  [0016] KSHORT   r4 1
+  [0017] ADDVN    r4 r4 kn[0]=1
+  [0018] GGET     r5 'D'
+  [0019] TGETS    r5 r5 '_domeUpgradeConfig'
+  [0020] LEN      r5 r5
+  [0021] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0022] TSETV    r2 r0 r1
+  [0023] UGET     r0 uv0
+  [0024] MOV      r2 r0
+  [0025] TGETS    r0 r0 'onBtnDomeLv'
+  [0026] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0027] RET0     r0 1
+
+===== proto #5  110B flags=0x0 params=0 frame=4 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'loadTechInput'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_tfTechInput'
+; framesize=4 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfTechInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'loadTechInput'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #6  306B flags=0x0 params=0 frame=8 bc=36 uv=1 kgc=11 kn=0
+  kgc[0] = 'loadBattleEnv'
+  kgc[1] = 'P'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpTechLv'
+  kgc[4] = '(点击设置)'
+  kgc[5] = '-'
+  kgc[6] = 'domeTechLevels'
+  kgc[7] = '_env'
+  kgc[8] = ''
+  kgc[9] = 'SetActive'
+  kgc[10] = '_tfTechInput'
+; framesize=8 params=0 uv=1 kgc=11 kn=0 bc=36 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfTechInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 false
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] KSTR     r0 ''
+  [0008] KSHORT   r1 1
+  [0009] KSHORT   r2 5
+  [0010] KSHORT   r3 1
+  [0011] FORI     r1 -> 23
+  [0012] MOV      r5 r0
+  [0013] UGET     r6 uv0
+  [0014] TGETS    r6 r6 '_env'
+  [0015] TGETS    r6 r6 'domeTechLevels'
+  [0016] TGETV    r6 r6 r4
+  [0017] IST      r6
+  [0018] JMP      r7 -> 20
+  [0019] KSHORT   r6 0
+  [0020] KSTR     r7 '-'
+  [0021] CAT      r0 r5 r7
+  [0022] FORL     r1 -> 12
+  [0023] MOV      r1 r0
+  [0024] KSTR     r2 '(点击设置)'
+  [0025] CAT      r0 r1 r2
+  [0026] UGET     r1 uv0
+  [0027] TGETS    r1 r1 '_tmpTechLv'
+  [0028] TSETS    r0 r1 'text'
+  [0029] GGET     r1 'P'
+  [0030] MOV      r3 r1
+  [0031] TGETS    r1 r1 'loadBattleEnv'
+  [0032] UGET     r4 uv0
+  [0033] TGETS    r4 r4 '_env'
+  [0034] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0035] RET0     r0 1
+
+===== proto #7  176B flags=0x0 params=1 frame=4 bc=22 uv=1 kgc=5 kn=0
+  kgc[0] = 'weaponLevels'
+  kgc[1] = '_env'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpInputRoleLv'
+  kgc[4] = 'tonumber'
+; framesize=4 params=1 uv=1 kgc=5 kn=0 bc=22 children=0
+  [0001] GGET     r1 'tonumber'
+  [0002] MOV      r3 r0
+  [0003] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0004] ISNEP    r1 nil
+  [0005] JMP      r1 -> 17
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 '_tmpInputRoleLv'
+  [0008] UGET     r2 uv0
+  [0009] TGETS    r2 r2 '_env'
+  [0010] TGETS    r2 r2 'weaponLevels'
+  [0011] TGETB    r2 r2 1
+  [0012] IST      r2
+  [0013] JMP      r3 -> 15
+  [0014] KSHORT   r2 1
+  [0015] TSETS    r2 r1 'text'
+  [0016] RET0     r0 1
+  [0017] UGET     r1 uv0
+  [0018] TGETS    r1 r1 '_env'
+  [0019] TGETS    r1 r1 'weaponLevels'
+  [0020] TSETB    r0 r1 1
+  [0021] RET0     r0 1
+
+===== proto #8  120B flags=0x0 params=0 frame=4 bc=13 uv=2 kgc=3 kn=0
+  kgc[0] = 'loadChipInput'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_tfChipInput'
+; framesize=4 params=0 uv=2 kgc=3 kn=0 bc=13 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfChipInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'loadChipInput'
+  [0010] UGET     r3 uv1
+  [0011] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0012] RET0     r0 1
+
+===== proto #9  160B flags=0x0 params=0 frame=8 bc=18 uv=1 kgc=3 kn=0
+  kgc[0] = 'updateChipOverviews'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_tfChipInput'
+; framesize=8 params=0 uv=1 kgc=3 kn=0 bc=18 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfChipInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 false
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] KSHORT   r0 1
+  [0008] KSHORT   r1 6
+  [0009] KSHORT   r2 1
+  [0010] FORI     r0 -> 17
+  [0011] UGET     r4 uv0
+  [0012] MOV      r6 r4
+  [0013] TGETS    r4 r4 'updateChipOverviews'
+  [0014] MOV      r7 r3
+  [0015] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0016] FORL     r0 -> 11
+  [0017] RET0     r0 1
+
+===== proto #10  115B flags=0x0 params=0 frame=4 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'loadWeaponInput'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_tfWeaponInput'
+; framesize=4 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfWeaponInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'loadWeaponInput'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #11  330B flags=0x0 params=0 frame=8 bc=37 uv=1 kgc=13 kn=0
+  kgc[0] = 'loadBattleEnv'
+  kgc[1] = 'P'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpWeaponLv'
+  kgc[4] = '(点击设置)'
+  kgc[5] = '-'
+  kgc[6] = 'weaponLevels'
+  kgc[7] = '_env'
+  kgc[8] = 'MAX_WEAPON_ID'
+  kgc[9] = 'D'
+  kgc[10] = ''
+  kgc[11] = 'SetActive'
+  kgc[12] = '_tfWeaponInput'
+; framesize=8 params=0 uv=1 kgc=13 kn=0 bc=37 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfWeaponInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 false
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] KSTR     r0 ''
+  [0008] KSHORT   r1 2
+  [0009] GGET     r2 'D'
+  [0010] TGETS    r2 r2 'MAX_WEAPON_ID'
+  [0011] KSHORT   r3 1
+  [0012] FORI     r1 -> 24
+  [0013] MOV      r5 r0
+  [0014] UGET     r6 uv0
+  [0015] TGETS    r6 r6 '_env'
+  [0016] TGETS    r6 r6 'weaponLevels'
+  [0017] TGETV    r6 r6 r4
+  [0018] IST      r6
+  [0019] JMP      r7 -> 21
+  [0020] KSHORT   r6 1
+  [0021] KSTR     r7 '-'
+  [0022] CAT      r0 r5 r7
+  [0023] FORL     r1 -> 13
+  [0024] MOV      r1 r0
+  [0025] KSTR     r2 '(点击设置)'
+  [0026] CAT      r0 r1 r2
+  [0027] UGET     r1 uv0
+  [0028] TGETS    r1 r1 '_tmpWeaponLv'
+  [0029] TSETS    r0 r1 'text'
+  [0030] GGET     r1 'P'
+  [0031] MOV      r3 r1
+  [0032] TGETS    r1 r1 'loadBattleEnv'
+  [0033] UGET     r4 uv0
+  [0034] TGETS    r4 r4 '_env'
+  [0035] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0036] RET0     r0 1
+
+===== proto #12  113B flags=0x0 params=0 frame=4 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'loadEquipInput'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_tfEquipInput'
+; framesize=4 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfEquipInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'loadEquipInput'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #13  170B flags=0x0 params=0 frame=4 bc=18 uv=1 kgc=6 kn=0
+  kgc[0] = '_env'
+  kgc[1] = 'loadBattleEnv'
+  kgc[2] = 'P'
+  kgc[3] = 'updateEquipOverviews'
+  kgc[4] = 'SetActive'
+  kgc[5] = '_tfEquipInput'
+; framesize=4 params=0 uv=1 kgc=6 kn=0 bc=18 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_tfEquipInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 false
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'updateEquipOverviews'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] GGET     r0 'P'
+  [0012] MOV      r2 r0
+  [0013] TGETS    r0 r0 'loadBattleEnv'
+  [0014] UGET     r3 uv0
+  [0015] TGETS    r3 r3 '_env'
+  [0016] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0017] RET0     r0 1
+
+===== proto #14  111B flags=0x0 params=0 frame=4 bc=12 uv=1 kgc=3 kn=0
+  kgc[0] = 'loadBuffInput'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_goDomeInput'
+; framesize=4 params=0 uv=1 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_goDomeInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'loadBuffInput'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] RET0     r0 1
+
+===== proto #15  168B flags=0x0 params=0 frame=4 bc=18 uv=1 kgc=6 kn=0
+  kgc[0] = '_env'
+  kgc[1] = 'loadBattleEnv'
+  kgc[2] = 'P'
+  kgc[3] = 'updateBuffOverviews'
+  kgc[4] = 'SetActive'
+  kgc[5] = '_goDomeInput'
+; framesize=4 params=0 uv=1 kgc=6 kn=0 bc=18 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_goDomeInput'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 false
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] UGET     r0 uv0
+  [0008] MOV      r2 r0
+  [0009] TGETS    r0 r0 'updateBuffOverviews'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] GGET     r0 'P'
+  [0012] MOV      r2 r0
+  [0013] TGETS    r0 r0 'loadBattleEnv'
+  [0014] UGET     r3 uv0
+  [0015] TGETS    r3 r3 '_env'
+  [0016] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0017] RET0     r0 1
+
+===== proto #16  70B flags=0x0 params=0 frame=3 bc=6 uv=0 kgc=3 kn=0
+  kgc[0] = '导出成功'
+  kgc[1] = 'showToast'
+  kgc[2] = 'UIManager'
+; framesize=3 params=0 uv=0 kgc=3 kn=0 bc=6 children=0
+  [0001] GGET     r0 'UIManager'
+  [0002] TGETS    r0 r0 'showToast'
+  [0003] KSTR     r2 '导出成功'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #17  137B flags=0x1 params=0 frame=6 bc=12 uv=1 kgc=7 kn=0
+  kgc[0] = 'out_layout/'
+  kgc[1] = 'BATTLE_UNIT_TEST_DIR'
+  kgc[2] = 'D'
+  kgc[3] CHILD #16
+  kgc[4] = '_env'
+  kgc[5] = 'saveBattleEnv'
+  kgc[6] = 'GMTools'
+; framesize=6 params=0 uv=1 kgc=7 kn=0 bc=12 children=1
+  [0001] GGET     r0 'GMTools'
+  [0002] TGETS    r0 r0 'saveBattleEnv'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 '_env'
+  [0005] FNEW     r3 <child proto #16> [func 3]
+  [0006] GGET     r4 'D'
+  [0007] TGETS    r4 r4 'BATTLE_UNIT_TEST_DIR'
+  [0008] KSTR     r5 'out_layout/'
+  [0009] CAT      r4 r4 r5
+  [0010] CALL     r0 r1 4   ; nargs=3 nres=0 args=r2..r4
+  [0011] RET0     r0 1
+
+===== proto #18  148B flags=0x0 params=1 frame=5 bc=15 uv=1 kgc=6 kn=0
+  kgc[0] = 'loadUI'
+  kgc[1] = '_env'
+  kgc[2] = '_battleEnv'
+  kgc[3] = 'GMTools'
+  kgc[4] = 'loadBattleEnv'
+  kgc[5] = 'P'
+; framesize=5 params=1 uv=1 kgc=6 kn=0 bc=15 children=0
+  [0001] GGET     r1 'P'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'loadBattleEnv'
+  [0004] MOV      r4 r0
+  [0005] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0006] GGET     r1 'GMTools'
+  [0007] TSETS    r0 r1 '_battleEnv'
+  [0008] UGET     r1 uv0
+  [0009] TSETS    r0 r1 '_env'
+  [0010] UGET     r1 uv0
+  [0011] MOV      r3 r1
+  [0012] TGETS    r1 r1 'loadUI'
+  [0013] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0014] RET0     r0 1
+
+===== proto #19  122B flags=0x1 params=0 frame=5 bc=10 uv=1 kgc=6 kn=0
+  kgc[0] = 'out_layout/'
+  kgc[1] = 'BATTLE_UNIT_TEST_DIR'
+  kgc[2] = 'D'
+  kgc[3] CHILD #18
+  kgc[4] = 'loadBattleEnv'
+  kgc[5] = 'GMTools'
+; framesize=5 params=0 uv=1 kgc=6 kn=0 bc=10 children=1
+  [0001] GGET     r0 'GMTools'
+  [0002] TGETS    r0 r0 'loadBattleEnv'
+  [0003] FNEW     r2 <child proto #18> [func 2]
+  [0004] GGET     r3 'D'
+  [0005] TGETS    r3 r3 'BATTLE_UNIT_TEST_DIR'
+  [0006] KSTR     r4 'out_layout/'
+  [0007] CAT      r3 r3 r4
+  [0008] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0009] RET0     r0 1
+
+===== proto #20  1050B flags=0x1 params=1 frame=12 bc=127 uv=0 kgc=43 kn=0
+  kgc[0] CHILD #19
+  kgc[1] = '_btnLoadEnv'
+  kgc[2] CHILD #17
+  kgc[3] = '_btnSaveEnv'
+  kgc[4] CHILD #15
+  kgc[5] = '_closeDomeInput'
+  kgc[6] CHILD #14
+  kgc[7] = 'parent'
+  kgc[8] = 'transform'
+  kgc[9] = '_imgBuff'
+  kgc[10] CHILD #13
+  kgc[11] = '_closeEquipInput'
+  kgc[12] CHILD #12
+  kgc[13] = '_openEquipInput'
+  kgc[14] CHILD #11
+  kgc[15] = '_closeWeaponInput'
+  kgc[16] CHILD #10
+  kgc[17] = '_tmpWeaponLv'
+  kgc[18] CHILD #9
+  kgc[19] = '_closeChipInput'
+  kgc[20] CHILD #8
+  kgc[21] = '_chipOverviews'
+  kgc[22] CHILD #7
+  kgc[23] = 'AddListener'
+  kgc[24] = 'RemoveAllListeners'
+  kgc[25] = 'onEndEdit'
+  kgc[26] = '_tmpInputRoleLv'
+  kgc[27] CHILD #6
+  kgc[28] = '_closeTechInput'
+  kgc[29] CHILD #5
+  kgc[30] = 'Button'
+  kgc[31] = 'GetComponent'
+  kgc[32] = '_tmpTechLv'
+  kgc[33] = 'setClickWithoutAction'
+  kgc[34] CHILD #4
+  kgc[35] = '_btnDomeLvPlus'
+  kgc[36] CHILD #3
+  kgc[37] = '_btnDomeLvMinus'
+  kgc[38] CHILD #2
+  kgc[39] = '_btnRoleLvPlus'
+  kgc[40] CHILD #1
+  kgc[41] = '_btnRoleLvMinus'
+  kgc[42] = 'setClick'
+; framesize=12 params=1 uv=0 kgc=43 kn=0 bc=127 children=17
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'setClick'
+  [0003] TGETS    r4 r0 '_btnRoleLvMinus'
+  [0004] FNEW     r5 <child proto #1> [func 2]
+  [0005] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'setClick'
+  [0008] TGETS    r4 r0 '_btnRoleLvPlus'
+  [0009] FNEW     r5 <child proto #2> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'setClick'
+  [0013] TGETS    r4 r0 '_btnDomeLvMinus'
+  [0014] FNEW     r5 <child proto #3> [func 6]
+  [0015] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0016] MOV      r3 r0
+  [0017] TGETS    r1 r0 'setClick'
+  [0018] TGETS    r4 r0 '_btnDomeLvPlus'
+  [0019] FNEW     r5 <child proto #4> [func 8]
+  [0020] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0021] MOV      r3 r0
+  [0022] TGETS    r1 r0 'setClickWithoutAction'
+  [0023] TGETS    r4 r0 '_tmpTechLv'
+  [0024] MOV      r6 r4
+  [0025] TGETS    r4 r4 'GetComponent'
+  [0026] KSTR     r7 'Button'
+  [0027] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0028] FNEW     r5 <child proto #5> [func 13]
+  [0029] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0030] MOV      r3 r0
+  [0031] TGETS    r1 r0 'setClick'
+  [0032] TGETS    r4 r0 '_closeTechInput'
+  [0033] FNEW     r5 <child proto #6> [func 15]
+  [0034] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0035] TGETS    r1 r0 '_tmpInputRoleLv'
+  [0036] TGETS    r1 r1 'onEndEdit'
+  [0037] MOV      r3 r1
+  [0038] TGETS    r1 r1 'RemoveAllListeners'
+  [0039] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0040] TGETS    r1 r0 '_tmpInputRoleLv'
+  [0041] TGETS    r1 r1 'onEndEdit'
+  [0042] MOV      r3 r1
+  [0043] TGETS    r1 r1 'AddListener'
+  [0044] FNEW     r4 <child proto #7> [func 20]
+  [0045] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0046] KSHORT   r1 1
+  [0047] KSHORT   r2 6
+  [0048] KSHORT   r3 1
+  [0049] FORI     r1 -> 62
+  [0050] MOV      r7 r0
+  [0051] TGETS    r5 r0 'setClickWithoutAction'
+  [0052] TGETS    r8 r0 '_chipOverviews'
+  [0053] TGETV    r8 r8 r4
+  [0054] MOV      r10 r8
+  [0055] TGETS    r8 r8 'GetComponent'
+  [0056] KSTR     r11 'Button'
+  [0057] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0058] FNEW     r9 <child proto #8> [func 22]
+  [0059] CALL     r5 r1 4   ; nargs=3 nres=0 args=r7..r9
+  [0060] UCLO     r4 -> 61
+  [0061] FORL     r1 -> 50
+  [0062] MOV      r3 r0
+  [0063] TGETS    r1 r0 'setClick'
+  [0064] TGETS    r4 r0 '_closeChipInput'
+  [0065] FNEW     r5 <child proto #9> [func 24]
+  [0066] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0067] MOV      r3 r0
+  [0068] TGETS    r1 r0 'setClickWithoutAction'
+  [0069] TGETS    r4 r0 '_tmpWeaponLv'
+  [0070] MOV      r6 r4
+  [0071] TGETS    r4 r4 'GetComponent'
+  [0072] KSTR     r7 'Button'
+  [0073] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0074] FNEW     r5 <child proto #10> [func 26]
+  [0075] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0076] MOV      r3 r0
+  [0077] TGETS    r1 r0 'setClick'
+  [0078] TGETS    r4 r0 '_closeWeaponInput'
+  [0079] FNEW     r5 <child proto #11> [func 28]
+  [0080] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0081] MOV      r3 r0
+  [0082] TGETS    r1 r0 'setClickWithoutAction'
+  [0083] TGETS    r4 r0 '_openEquipInput'
+  [0084] FNEW     r5 <child proto #12> [func 30]
+  [0085] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0086] MOV      r3 r0
+  [0087] TGETS    r1 r0 'setClick'
+  [0088] TGETS    r4 r0 '_closeEquipInput'
+  [0089] FNEW     r5 <child proto #13> [func 32]
+  [0090] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0091] KSHORT   r1 1
+  [0092] KSHORT   r2 3
+  [0093] KSHORT   r3 1
+  [0094] FORI     r1 -> 110
+  [0095] MOV      r7 r0
+  [0096] TGETS    r5 r0 'setClick'
+  [0097] KSTR     r8 '_imgBuff'
+  [0098] MOV      r9 r4
+  [0099] CAT      r8 r8 r9
+  [0100] TGETV    r8 r0 r8
+  [0101] TGETS    r8 r8 'transform'
+  [0102] TGETS    r8 r8 'parent'
+  [0103] MOV      r10 r8
+  [0104] TGETS    r8 r8 'GetComponent'
+  [0105] KSTR     r11 'Button'
+  [0106] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0107] FNEW     r9 <child proto #14> [func 36]
+  [0108] CALL     r5 r1 4   ; nargs=3 nres=0 args=r7..r9
+  [0109] FORL     r1 -> 95
+  [0110] MOV      r3 r0
+  [0111] TGETS    r1 r0 'setClick'
+  [0112] TGETS    r4 r0 '_closeDomeInput'
+  [0113] FNEW     r5 <child proto #15> [func 38]
+  [0114] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0115] MOV      r3 r0
+  [0116] TGETS    r1 r0 'setClick'
+  [0117] TGETS    r4 r0 '_btnSaveEnv'
+  [0118] FNEW     r5 <child proto #17> [func 40]
+  [0119] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0120] MOV      r3 r0
+  [0121] TGETS    r1 r0 'setClick'
+  [0122] TGETS    r4 r0 '_btnLoadEnv'
+  [0123] FNEW     r5 <child proto #19> [func 42]
+  [0124] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0125] UCLO     r0 -> 126
+  [0126] RET0     r0 1
+
+===== proto #21  395B flags=0x0 params=1 frame=6 bc=47 uv=0 kgc=14 kn=1
+  kgc[0] = 'loadUI'
+  kgc[1] = '_tfEquipInput'
+  kgc[2] = '_tfWeaponInput'
+  kgc[3] = 'SetActive'
+  kgc[4] = '_tfChipInput'
+  kgc[5] = 'loadBattleEnv'
+  kgc[6] = '_buffs'
+  kgc[7] = '_playerDome'
+  kgc[8] = 'P'
+  kgc[9] = 'buffs'
+  kgc[10] = 'weaponLevels'
+  kgc[11] = '_battleEnv'
+  kgc[12] = 'GMTools'
+  kgc[13] = '_env'
+  kn[0] = 0
+; framesize=6 params=1 uv=0 kgc=14 kn=1 bc=47 children=0
+  [0001] GGET     r1 'GMTools'
+  [0002] TGETS    r1 r1 '_battleEnv'
+  [0003] TSETS    r1 r0 '_env'
+  [0004] TGETS    r1 r0 '_env'
+  [0005] TGETS    r1 r1 'weaponLevels'
+  [0006] TGETS    r2 r0 '_env'
+  [0007] TGETS    r2 r2 'weaponLevels'
+  [0008] TGETB    r2 r2 1
+  [0009] IST      r2
+  [0010] JMP      r3 -> 12
+  [0011] KSHORT   r2 1
+  [0012] TSETB    r2 r1 1
+  [0013] TGETS    r1 r0 '_env'
+  [0014] TGETS    r1 r1 'buffs'
+  [0015] LEN      r2 r1
+  [0016] ISNEN    r2 kn[0]=0
+  [0017] JMP      r2 -> 23
+  [0018] TGETS    r2 r0 '_env'
+  [0019] GGET     r3 'P'
+  [0020] TGETS    r3 r3 '_playerDome'
+  [0021] TGETS    r3 r3 '_buffs'
+  [0022] TSETS    r3 r2 'buffs'
+  [0023] GGET     r2 'P'
+  [0024] MOV      r4 r2
+  [0025] TGETS    r2 r2 'loadBattleEnv'
+  [0026] TGETS    r5 r0 '_env'
+  [0027] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0028] TGETS    r2 r0 '_tfChipInput'
+  [0029] MOV      r4 r2
+  [0030] TGETS    r2 r2 'SetActive'
+  [0031] KPRI     r5 false
+  [0032] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0033] TGETS    r2 r0 '_tfWeaponInput'
+  [0034] MOV      r4 r2
+  [0035] TGETS    r2 r2 'SetActive'
+  [0036] KPRI     r5 false
+  [0037] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0038] TGETS    r2 r0 '_tfEquipInput'
+  [0039] MOV      r4 r2
+  [0040] TGETS    r2 r2 'SetActive'
+  [0041] KPRI     r5 false
+  [0042] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0043] MOV      r4 r0
+  [0044] TGETS    r2 r0 'loadUI'
+  [0045] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0046] RET0     r0 1
+
+===== proto #22  765B flags=0x0 params=1 frame=11 bc=96 uv=0 kgc=19 kn=0
+  kgc[0] = 'general/domeBuff-buff-'
+  kgc[1] = 'setTPSprite'
+  kgc[2] = 'LuaUnity'
+  kgc[3] = 'SetActive'
+  kgc[4] = '_imgBuff'
+  kgc[5] = 'buffs'
+  kgc[6] = 'domeTechLevels'
+  kgc[7] = 'updateEquipOverviews'
+  kgc[8] = '_tmpWeaponLv'
+  kgc[9] = '(点击设置)'
+  kgc[10] = '-'
+  kgc[11] = 'MAX_WEAPON_ID'
+  kgc[12] = 'D'
+  kgc[13] = ''
+  kgc[14] = 'updateChipOverviews'
+  kgc[15] = 'weaponLevels'
+  kgc[16] = '_env'
+  kgc[17] = 'text'
+  kgc[18] = '_tmpInputRoleLv'
+; framesize=11 params=1 uv=0 kgc=19 kn=0 bc=96 children=0
+  [0001] TGETS    r1 r0 '_tmpInputRoleLv'
+  [0002] TGETS    r2 r0 '_env'
+  [0003] TGETS    r2 r2 'weaponLevels'
+  [0004] TGETB    r2 r2 1
+  [0005] TSETS    r2 r1 'text'
+  [0006] KSHORT   r1 1
+  [0007] KSHORT   r2 6
+  [0008] KSHORT   r3 1
+  [0009] FORI     r1 -> 15
+  [0010] MOV      r7 r0
+  [0011] TGETS    r5 r0 'updateChipOverviews'
+  [0012] MOV      r8 r4
+  [0013] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0014] FORL     r1 -> 10
+  [0015] KSTR     r1 ''
+  [0016] KSHORT   r2 2
+  [0017] GGET     r3 'D'
+  [0018] TGETS    r3 r3 'MAX_WEAPON_ID'
+  [0019] KSHORT   r4 1
+  [0020] FORI     r2 -> 31
+  [0021] MOV      r6 r1
+  [0022] TGETS    r7 r0 '_env'
+  [0023] TGETS    r7 r7 'weaponLevels'
+  [0024] TGETV    r7 r7 r5
+  [0025] IST      r7
+  [0026] JMP      r8 -> 28
+  [0027] KSHORT   r7 1
+  [0028] KSTR     r8 '-'
+  [0029] CAT      r1 r6 r8
+  [0030] FORL     r2 -> 21
+  [0031] MOV      r2 r1
+  [0032] KSTR     r3 '(点击设置)'
+  [0033] CAT      r1 r2 r3
+  [0034] TGETS    r2 r0 '_tmpWeaponLv'
+  [0035] TSETS    r1 r2 'text'
+  [0036] MOV      r4 r0
+  [0037] TGETS    r2 r0 'updateEquipOverviews'
+  [0038] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0039] KSTR     r1 ''
+  [0040] KSHORT   r2 1
+  [0041] KSHORT   r3 5
+  [0042] KSHORT   r4 1
+  [0043] FORI     r2 -> 54
+  [0044] MOV      r6 r1
+  [0045] TGETS    r7 r0 '_env'
+  [0046] TGETS    r7 r7 'domeTechLevels'
+  [0047] TGETV    r7 r7 r5
+  [0048] IST      r7
+  [0049] JMP      r8 -> 51
+  [0050] KSHORT   r7 0
+  [0051] KSTR     r8 '-'
+  [0052] CAT      r1 r6 r8
+  [0053] FORL     r2 -> 44
+  [0054] KSHORT   r2 1
+  [0055] KSHORT   r3 3
+  [0056] KSHORT   r4 1
+  [0057] FORI     r2 -> 95
+  [0058] TGETS    r6 r0 '_env'
+  [0059] TGETS    r6 r6 'buffs'
+  [0060] TGETV    r6 r6 r5
+  [0061] ISF      r6
+  [0062] JMP      r7 -> 86
+  [0063] KSTR     r6 '_imgBuff'
+  [0064] MOV      r7 r5
+  [0065] CAT      r6 r6 r7
+  [0066] TGETV    r6 r0 r6
+  [0067] MOV      r8 r6
+  [0068] TGETS    r6 r6 'SetActive'
+  [0069] KPRI     r9 true
+  [0070] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0071] GGET     r6 'LuaUnity'
+  [0072] TGETS    r6 r6 'setTPSprite'
+  [0073] KSTR     r8 '_imgBuff'
+  [0074] MOV      r9 r5
+  [0075] CAT      r8 r8 r9
+  [0076] TGETV    r8 r0 r8
+  [0077] KSTR     r9 'general/domeBuff-buff-'
+  [0078] TGETS    r10 r0 '_env'
+  [0079] TGETS    r10 r10 'buffs'
+  [0080] TGETV    r10 r10 r5
+  [0081] TGETB    r10 r10 1
+  [0082] CAT      r9 r9 r10
+  [0083] KPRI     r10 true
+  [0084] CALL     r6 r1 4   ; nargs=3 nres=0 args=r8..r10
+  [0085] JMP      r6 -> 94
+  [0086] KSTR     r6 '_imgBuff'
+  [0087] MOV      r7 r5
+  [0088] CAT      r6 r6 r7
+  [0089] TGETV    r6 r0 r6
+  [0090] MOV      r8 r6
+  [0091] TGETS    r6 r6 'SetActive'
+  [0092] KPRI     r9 false
+  [0093] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0094] FORL     r2 -> 58
+  [0095] RET0     r0 1
+
+===== proto #23  88B flags=0x0 params=1 frame=3 bc=7 uv=0 kgc=4 kn=0
+  kgc[0] = 'weaponLevels'
+  kgc[1] = '_env'
+  kgc[2] = 'text'
+  kgc[3] = '_tmpInputRoleLv'
+; framesize=3 params=1 uv=0 kgc=4 kn=0 bc=7 children=0
+  [0001] TGETS    r1 r0 '_tmpInputRoleLv'
+  [0002] TGETS    r2 r0 '_env'
+  [0003] TGETS    r2 r2 'weaponLevels'
+  [0004] TGETB    r2 r2 1
+  [0005] TSETS    r2 r1 'text'
+  [0006] RET0     r0 1
+
+===== proto #24  114B flags=0x0 params=1 frame=4 bc=9 uv=0 kgc=6 kn=0
+  kgc[0] = 'Dome'
+  kgc[1] = 'WeaponEnum'
+  kgc[2] = 'weaponLevels'
+  kgc[3] = '_env'
+  kgc[4] = 'text'
+  kgc[5] = '_tmpInputDomeLv'
+; framesize=4 params=1 uv=0 kgc=6 kn=0 bc=9 children=0
+  [0001] TGETS    r1 r0 '_tmpInputDomeLv'
+  [0002] TGETS    r2 r0 '_env'
+  [0003] TGETS    r2 r2 'weaponLevels'
+  [0004] GGET     r3 'WeaponEnum'
+  [0005] TGETS    r3 r3 'Dome'
+  [0006] TGETV    r2 r2 r3
+  [0007] TSETS    r2 r1 'text'
+  [0008] RET0     r0 1
+
+===== proto #25  543B flags=0x0 params=2 frame=14 bc=70 uv=0 kgc=13 kn=1
+  kgc[0] = '_quality'
+  kgc[1] = '_gemConfig'
+  kgc[2] = 'D'
+  kgc[3] = 'general/chip-g_chip_'
+  kgc[4] = 'Image'
+  kgc[5] = 'GetComponent'
+  kgc[6] = 'setTPSprite'
+  kgc[7] = 'LuaUnity'
+  kgc[8] = 'SetActive'
+  kgc[9] = 'GetChild'
+  kgc[10] = 'gemSlots'
+  kgc[11] = '_env'
+  kgc[12] = '_chipOverviews'
+  kn[0] = 1
+; framesize=14 params=2 uv=0 kgc=13 kn=1 bc=70 children=0
+  [0001] TGETS    r2 r0 '_chipOverviews'
+  [0002] TGETV    r2 r2 r1
+  [0003] TGETS    r3 r0 '_env'
+  [0004] TGETS    r3 r3 'gemSlots'
+  [0005] TGETV    r3 r3 r1
+  [0006] IST      r3
+  [0007] JMP      r4 -> 9
+  [0008] TNEW     r3 0
+  [0009] KSHORT   r4 1
+  [0010] KSHORT   r5 6
+  [0011] KSHORT   r6 1
+  [0012] FORI     r4 -> 69
+  [0013] TGETV    r8 r3 r7
+  [0014] ISF      r8
+  [0015] JMP      r9 -> 56
+  [0016] TGETV    r8 r3 r7
+  [0017] KSHORT   r9 0
+  [0018] ISGE     r9 r8
+  [0019] JMP      r8 -> 56
+  [0020] MOV      r10 r2
+  [0021] TGETS    r8 r2 'GetChild'
+  [0022] SUBVN    r11 r7 kn[0]=1
+  [0023] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0024] MOV      r10 r8
+  [0025] TGETS    r8 r8 'GetChild'
+  [0026] KSHORT   r11 0
+  [0027] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0028] MOV      r10 r8
+  [0029] TGETS    r8 r8 'SetActive'
+  [0030] KPRI     r11 true
+  [0031] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0032] GGET     r8 'LuaUnity'
+  [0033] TGETS    r8 r8 'setTPSprite'
+  [0034] MOV      r12 r2
+  [0035] TGETS    r10 r2 'GetChild'
+  [0036] SUBVN    r13 r7 kn[0]=1
+  [0037] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0038] MOV      r12 r10
+  [0039] TGETS    r10 r10 'GetChild'
+  [0040] KSHORT   r13 0
+  [0041] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0042] MOV      r12 r10
+  [0043] TGETS    r10 r10 'GetComponent'
+  [0044] KSTR     r13 'Image'
+  [0045] CALL     r10 r2 3   ; nargs=2 nres=1 args=r12..r13
+  [0046] KSTR     r11 'general/chip-g_chip_'
+  [0047] GGET     r12 'D'
+  [0048] TGETS    r12 r12 '_gemConfig'
+  [0049] TGETV    r13 r3 r7
+  [0050] TGETV    r12 r12 r13
+  [0051] TGETS    r12 r12 '_quality'
+  [0052] CAT      r11 r11 r12
+  [0053] KPRI     r12 true
+  [0054] CALL     r8 r1 4   ; nargs=3 nres=0 args=r10..r12
+  [0055] JMP      r8 -> 68
+  [0056] MOV      r10 r2
+  [0057] TGETS    r8 r2 'GetChild'
+  [0058] SUBVN    r11 r7 kn[0]=1
+  [0059] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0060] MOV      r10 r8
+  [0061] TGETS    r8 r8 'GetChild'
+  [0062] KSHORT   r11 0
+  [0063] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0064] MOV      r10 r8
+  [0065] TGETS    r8 r8 'SetActive'
+  [0066] KPRI     r11 false
+  [0067] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0068] FORL     r4 -> 13
+  [0069] RET0     r0 1
+
+===== proto #26  651B flags=0x0 params=1 frame=10 bc=84 uv=1 kgc=19 kn=1
+  kgc[0] = '攻击力总和：'
+  kgc[1] = '_tmpEquipTotalAtk'
+  kgc[2] = 'text'
+  kgc[3] = 'TMP_Text'
+  kgc[4] = 'GetComponent'
+  kgc[5] = 'GetChild'
+  kgc[6] = '_equipOverview'
+  kgc[7] = 'atk'
+  kgc[8] = 'create'
+  kgc[9] = 'meta'
+  kgc[10] TABLE 1 entries
+      'level' -> 0
+  kgc[11] = 'cid'
+  kgc[12] TABLE 0 entries
+  kgc[13] = '_inital_equips'
+  kgc[14] = '_globalConfig'
+  kgc[15] = 'D'
+  kgc[16] = 'equips'
+  kgc[17] = '_env'
+  kgc[18] = '_equips'
+  kn[0] = 1
+; framesize=10 params=1 uv=1 kgc=19 kn=1 bc=84 children=0
+  [0001] TNEW     r1 0
+  [0002] TSETS    r1 r0 '_equips'
+  [0003] KSHORT   r1 1
+  [0004] KSHORT   r2 6
+  [0005] KSHORT   r3 1
+  [0006] FORI     r1 -> 33
+  [0007] TGETS    r5 r0 '_env'
+  [0008] TGETS    r5 r5 'equips'
+  [0009] TGETV    r5 r5 r4
+  [0010] IST      r5
+  [0011] JMP      r5 -> 23
+  [0012] TGETS    r5 r0 '_env'
+  [0013] TGETS    r5 r5 'equips'
+  [0014] TDUP     r6 <table 1 entries> [tab 8]
+  [0015] TDUP     r7 <table 0 entries> [tab 6]
+  [0016] GGET     r8 'D'
+  [0017] TGETS    r8 r8 '_globalConfig'
+  [0018] TGETS    r8 r8 '_inital_equips'
+  [0019] TGETV    r8 r8 r4
+  [0020] TSETS    r8 r7 'cid'
+  [0021] TSETS    r7 r6 'meta'
+  [0022] TSETV    r6 r5 r4
+  [0023] TGETS    r5 r0 '_equips'
+  [0024] UGET     r6 uv0
+  [0025] TGETS    r6 r6 'create'
+  [0026] TGETS    r8 r0 '_env'
+  [0027] TGETS    r8 r8 'equips'
+  [0028] TGETV    r8 r8 r4
+  [0029] TGETS    r8 r8 'meta'
+  [0030] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0031] TSETV    r6 r5 r4
+  [0032] FORL     r1 -> 7
+  [0033] KSHORT   r1 0
+  [0034] KSHORT   r2 1
+  [0035] KSHORT   r3 6
+  [0036] KSHORT   r4 1
+  [0037] FORI     r2 -> 78
+  [0038] TGETS    r6 r0 '_equips'
+  [0039] TGETV    r6 r6 r5
+  [0040] ISF      r6
+  [0041] JMP      r7 -> 49
+  [0042] TGETS    r6 r0 '_equips'
+  [0043] TGETV    r6 r6 r5
+  [0044] MOV      r8 r6
+  [0045] TGETS    r6 r6 'atk'
+  [0046] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0047] IST      r6
+  [0048] JMP      r7 -> 50
+  [0049] KSHORT   r6 0
+  [0050] ADDVV    r1 r1 r6
+  [0051] TGETS    r6 r0 '_equipOverview'
+  [0052] MOV      r8 r6
+  [0053] TGETS    r6 r6 'GetChild'
+  [0054] SUBVN    r9 r5 kn[0]=1
+  [0055] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0056] MOV      r8 r6
+  [0057] TGETS    r6 r6 'GetChild'
+  [0058] KSHORT   r9 0
+  [0059] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0060] MOV      r8 r6
+  [0061] TGETS    r6 r6 'GetComponent'
+  [0062] KSTR     r9 'TMP_Text'
+  [0063] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0064] TGETS    r7 r0 '_equips'
+  [0065] TGETV    r7 r7 r5
+  [0066] ISF      r7
+  [0067] JMP      r8 -> 75
+  [0068] TGETS    r7 r0 '_equips'
+  [0069] TGETV    r7 r7 r5
+  [0070] MOV      r9 r7
+  [0071] TGETS    r7 r7 'atk'
+  [0072] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0073] IST      r7
+  [0074] JMP      r8 -> 76
+  [0075] KSHORT   r7 0
+  [0076] TSETS    r7 r6 'text'
+  [0077] FORL     r2 -> 38
+  [0078] TGETS    r2 r0 '_tmpEquipTotalAtk'
+  [0079] KSTR     r3 '攻击力总和：'
+  [0080] MOV      r4 r1
+  [0081] CAT      r3 r3 r4
+  [0082] TSETS    r3 r2 'text'
+  [0083] RET0     r0 1
+
+===== proto #27  210B flags=0x0 params=0 frame=6 bc=27 uv=4 kgc=5 kn=1
+  kgc[0] = 'text'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'weaponLevels'
+  kgc[4] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=4 kgc=5 kn=1 bc=27 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] UGET     r1 uv1
+  [0005] GGET     r2 'math'
+  [0006] TGETS    r2 r2 'max'
+  [0007] UGET     r4 uv0
+  [0008] TGETS    r4 r4 '_env'
+  [0009] TGETS    r4 r4 'weaponLevels'
+  [0010] UGET     r5 uv1
+  [0011] TGETV    r4 r4 r5
+  [0012] IST      r4
+  [0013] JMP      r5 -> 15
+  [0014] KSHORT   r4 1
+  [0015] SUBVN    r4 r4 kn[0]=1
+  [0016] UGET     r5 uv2
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] TSETV    r2 r0 r1
+  [0019] UGET     r0 uv3
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 '_env'
+  [0022] TGETS    r1 r1 'weaponLevels'
+  [0023] UGET     r2 uv1
+  [0024] TGETV    r1 r1 r2
+  [0025] TSETS    r1 r0 'text'
+  [0026] RET0     r0 1
+
+===== proto #28  210B flags=0x0 params=0 frame=6 bc=27 uv=4 kgc=5 kn=1
+  kgc[0] = 'text'
+  kgc[1] = 'min'
+  kgc[2] = 'math'
+  kgc[3] = 'weaponLevels'
+  kgc[4] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=4 kgc=5 kn=1 bc=27 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'weaponLevels'
+  [0004] UGET     r1 uv1
+  [0005] GGET     r2 'math'
+  [0006] TGETS    r2 r2 'min'
+  [0007] UGET     r4 uv0
+  [0008] TGETS    r4 r4 '_env'
+  [0009] TGETS    r4 r4 'weaponLevels'
+  [0010] UGET     r5 uv1
+  [0011] TGETV    r4 r4 r5
+  [0012] IST      r4
+  [0013] JMP      r5 -> 15
+  [0014] KSHORT   r4 1
+  [0015] ADDVN    r4 r4 kn[0]=1
+  [0016] UGET     r5 uv2
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] TSETV    r2 r0 r1
+  [0019] UGET     r0 uv3
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 '_env'
+  [0022] TGETS    r1 r1 'weaponLevels'
+  [0023] UGET     r2 uv1
+  [0024] TGETV    r1 r1 r2
+  [0025] TSETS    r1 r0 'text'
+  [0026] RET0     r0 1
+
+===== proto #29  300B flags=0x0 params=1 frame=7 bc=41 uv=4 kgc=6 kn=0
+  kgc[0] = 'min'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'tonumber'
+  kgc[4] = 'weaponLevels'
+  kgc[5] = '_env'
+; framesize=7 params=1 uv=4 kgc=6 kn=0 bc=41 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_env'
+  [0003] TGETS    r1 r1 'weaponLevels'
+  [0004] UGET     r2 uv1
+  [0005] GGET     r3 'tonumber'
+  [0006] MOV      r5 r0
+  [0007] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0008] IST      r3
+  [0009] JMP      r4 -> 11
+  [0010] KSHORT   r3 1
+  [0011] TSETV    r3 r1 r2
+  [0012] UGET     r1 uv0
+  [0013] TGETS    r1 r1 '_env'
+  [0014] TGETS    r1 r1 'weaponLevels'
+  [0015] UGET     r2 uv1
+  [0016] GGET     r3 'math'
+  [0017] TGETS    r3 r3 'max'
+  [0018] UGET     r5 uv0
+  [0019] TGETS    r5 r5 '_env'
+  [0020] TGETS    r5 r5 'weaponLevels'
+  [0021] UGET     r6 uv1
+  [0022] TGETV    r5 r5 r6
+  [0023] UGET     r6 uv2
+  [0024] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0025] TSETV    r3 r1 r2
+  [0026] UGET     r1 uv0
+  [0027] TGETS    r1 r1 '_env'
+  [0028] TGETS    r1 r1 'weaponLevels'
+  [0029] UGET     r2 uv1
+  [0030] GGET     r3 'math'
+  [0031] TGETS    r3 r3 'min'
+  [0032] UGET     r5 uv0
+  [0033] TGETS    r5 r5 '_env'
+  [0034] TGETS    r5 r5 'weaponLevels'
+  [0035] UGET     r6 uv1
+  [0036] TGETV    r5 r5 r6
+  [0037] UGET     r6 uv3
+  [0038] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0039] TSETV    r3 r1 r2
+  [0040] RET0     r0 1
+
+===== proto #30  558B flags=0x1 params=1 frame=15 bc=63 uv=2 kgc=19 kn=1
+  kgc[0] CHILD #29
+  kgc[1] = 'AddListener'
+  kgc[2] = 'RemoveAllListeners'
+  kgc[3] = 'onEndEdit'
+  kgc[4] CHILD #28
+  kgc[5] = 'plus'
+  kgc[6] CHILD #27
+  kgc[7] = 'Button'
+  kgc[8] = 'minus'
+  kgc[9] = 'setClick'
+  kgc[10] = 'weaponLevels'
+  kgc[11] = '_env'
+  kgc[12] = 'text'
+  kgc[13] = 'TMP_InputField'
+  kgc[14] = 'GetComponent'
+  kgc[15] = 'GetChild'
+  kgc[16] = 'weapons'
+  kgc[17] = 'Find'
+  kgc[18] = '_tfWeaponInput'
+  kn[0] = 1
+; framesize=15 params=1 uv=2 kgc=19 kn=1 bc=63 children=3
+  [0001] TGETS    r1 r0 '_tfWeaponInput'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'Find'
+  [0004] KSTR     r4 'weapons'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] KSHORT   r2 1
+  [0007] KSHORT   r3 8
+  [0008] KSHORT   r4 1
+  [0009] FORI     r2 -> 61
+  [0010] MOV      r8 r1
+  [0011] TGETS    r6 r1 'GetChild'
+  [0012] SUBVN    r9 r5 kn[0]=1
+  [0013] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0014] MOV      r9 r6
+  [0015] TGETS    r7 r6 'GetComponent'
+  [0016] KSTR     r10 'TMP_InputField'
+  [0017] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0018] TGETS    r8 r0 '_env'
+  [0019] TGETS    r8 r8 'weaponLevels'
+  [0020] TGETV    r8 r8 r5
+  [0021] IST      r8
+  [0022] JMP      r9 -> 24
+  [0023] KSHORT   r8 1
+  [0024] TSETS    r8 r7 'text'
+  [0025] MOV      r10 r0
+  [0026] TGETS    r8 r0 'setClick'
+  [0027] MOV      r13 r6
+  [0028] TGETS    r11 r6 'Find'
+  [0029] KSTR     r14 'minus'
+  [0030] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0031] MOV      r13 r11
+  [0032] TGETS    r11 r11 'GetComponent'
+  [0033] KSTR     r14 'Button'
+  [0034] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0035] FNEW     r12 <child proto #27> [func 12]
+  [0036] CALL     r8 r1 4   ; nargs=3 nres=0 args=r10..r12
+  [0037] MOV      r10 r0
+  [0038] TGETS    r8 r0 'setClick'
+  [0039] MOV      r13 r6
+  [0040] TGETS    r11 r6 'Find'
+  [0041] KSTR     r14 'plus'
+  [0042] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0043] MOV      r13 r11
+  [0044] TGETS    r11 r11 'GetComponent'
+  [0045] KSTR     r14 'Button'
+  [0046] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0047] FNEW     r12 <child proto #28> [func 14]
+  [0048] CALL     r8 r1 4   ; nargs=3 nres=0 args=r10..r12
+  [0049] TGETS    r8 r7 'onEndEdit'
+  [0050] MOV      r10 r8
+  [0051] TGETS    r8 r8 'RemoveAllListeners'
+  [0052] CALL     r8 r1 2   ; nargs=1 nres=0 args=r10..r10
+  [0053] TGETS    r8 r7 'onEndEdit'
+  [0054] MOV      r10 r8
+  [0055] TGETS    r8 r8 'AddListener'
+  [0056] FNEW     r11 <child proto #29> [func 18]
+  [0057] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0058] UCLO     r6 -> 59
+  [0059] UCLO     r5 -> 60
+  [0060] FORL     r2 -> 10
+  [0061] UCLO     r0 -> 62
+  [0062] RET0     r0 1
+
+===== proto #31  196B flags=0x0 params=0 frame=6 bc=27 uv=3 kgc=5 kn=1
+  kgc[0] = 'text'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'domeTechLevels'
+  kgc[4] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=3 kgc=5 kn=1 bc=27 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'domeTechLevels'
+  [0004] UGET     r1 uv1
+  [0005] GGET     r2 'math'
+  [0006] TGETS    r2 r2 'max'
+  [0007] UGET     r4 uv0
+  [0008] TGETS    r4 r4 '_env'
+  [0009] TGETS    r4 r4 'domeTechLevels'
+  [0010] UGET     r5 uv1
+  [0011] TGETV    r4 r4 r5
+  [0012] IST      r4
+  [0013] JMP      r5 -> 15
+  [0014] KSHORT   r4 0
+  [0015] SUBVN    r4 r4 kn[0]=1
+  [0016] KSHORT   r5 0
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] TSETV    r2 r0 r1
+  [0019] UGET     r0 uv2
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 '_env'
+  [0022] TGETS    r1 r1 'domeTechLevels'
+  [0023] UGET     r2 uv1
+  [0024] TGETV    r1 r1 r2
+  [0025] TSETS    r1 r0 'text'
+  [0026] RET0     r0 1
+
+===== proto #32  196B flags=0x0 params=0 frame=6 bc=27 uv=3 kgc=5 kn=1
+  kgc[0] = 'text'
+  kgc[1] = 'min'
+  kgc[2] = 'math'
+  kgc[3] = 'domeTechLevels'
+  kgc[4] = '_env'
+  kn[0] = 1
+; framesize=6 params=0 uv=3 kgc=5 kn=1 bc=27 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_env'
+  [0003] TGETS    r0 r0 'domeTechLevels'
+  [0004] UGET     r1 uv1
+  [0005] GGET     r2 'math'
+  [0006] TGETS    r2 r2 'min'
+  [0007] UGET     r4 uv0
+  [0008] TGETS    r4 r4 '_env'
+  [0009] TGETS    r4 r4 'domeTechLevels'
+  [0010] UGET     r5 uv1
+  [0011] TGETV    r4 r4 r5
+  [0012] IST      r4
+  [0013] JMP      r5 -> 15
+  [0014] KSHORT   r4 0
+  [0015] ADDVN    r4 r4 kn[0]=1
+  [0016] KSHORT   r5 6
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] TSETV    r2 r0 r1
+  [0019] UGET     r0 uv2
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 '_env'
+  [0022] TGETS    r1 r1 'domeTechLevels'
+  [0023] UGET     r2 uv1
+  [0024] TGETV    r1 r1 r2
+  [0025] TSETS    r1 r0 'text'
+  [0026] RET0     r0 1
+
+===== proto #33  302B flags=0x0 params=1 frame=7 bc=41 uv=4 kgc=6 kn=0
+  kgc[0] = 'min'
+  kgc[1] = 'max'
+  kgc[2] = 'math'
+  kgc[3] = 'tonumber'
+  kgc[4] = 'domeTechLevels'
+  kgc[5] = '_env'
+; framesize=7 params=1 uv=4 kgc=6 kn=0 bc=41 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_env'
+  [0003] TGETS    r1 r1 'domeTechLevels'
+  [0004] UGET     r2 uv1
+  [0005] GGET     r3 'tonumber'
+  [0006] MOV      r5 r0
+  [0007] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0008] IST      r3
+  [0009] JMP      r4 -> 11
+  [0010] KSHORT   r3 10
+  [0011] TSETV    r3 r1 r2
+  [0012] UGET     r1 uv0
+  [0013] TGETS    r1 r1 '_env'
+  [0014] TGETS    r1 r1 'domeTechLevels'
+  [0015] UGET     r2 uv1
+  [0016] GGET     r3 'math'
+  [0017] TGETS    r3 r3 'max'
+  [0018] UGET     r5 uv0
+  [0019] TGETS    r5 r5 '_env'
+  [0020] TGETS    r5 r5 'domeTechLevels'
+  [0021] UGET     r6 uv1
+  [0022] TGETV    r5 r5 r6
+  [0023] UGET     r6 uv2
+  [0024] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0025] TSETV    r3 r1 r2
+  [0026] UGET     r1 uv0
+  [0027] TGETS    r1 r1 '_env'
+  [0028] TGETS    r1 r1 'domeTechLevels'
+  [0029] UGET     r2 uv1
+  [0030] GGET     r3 'math'
+  [0031] TGETS    r3 r3 'min'
+  [0032] UGET     r5 uv0
+  [0033] TGETS    r5 r5 '_env'
+  [0034] TGETS    r5 r5 'domeTechLevels'
+  [0035] UGET     r6 uv1
+  [0036] TGETV    r5 r5 r6
+  [0037] UGET     r6 uv3
+  [0038] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0039] TSETV    r3 r1 r2
+  [0040] RET0     r0 1
+
+===== proto #34  556B flags=0x1 params=1 frame=15 bc=63 uv=2 kgc=19 kn=1
+  kgc[0] CHILD #33
+  kgc[1] = 'AddListener'
+  kgc[2] = 'RemoveAllListeners'
+  kgc[3] = 'onEndEdit'
+  kgc[4] CHILD #32
+  kgc[5] = 'plus'
+  kgc[6] CHILD #31
+  kgc[7] = 'Button'
+  kgc[8] = 'minus'
+  kgc[9] = 'setClick'
+  kgc[10] = 'domeTechLevels'
+  kgc[11] = '_env'
+  kgc[12] = 'text'
+  kgc[13] = 'TMP_InputField'
+  kgc[14] = 'GetComponent'
+  kgc[15] = 'GetChild'
+  kgc[16] = 'weapons'
+  kgc[17] = 'Find'
+  kgc[18] = '_tfTechInput'
+  kn[0] = 1
+; framesize=15 params=1 uv=2 kgc=19 kn=1 bc=63 children=3
+  [0001] TGETS    r1 r0 '_tfTechInput'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'Find'
+  [0004] KSTR     r4 'weapons'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] KSHORT   r2 1
+  [0007] KSHORT   r3 5
+  [0008] KSHORT   r4 1
+  [0009] FORI     r2 -> 61
+  [0010] MOV      r8 r1
+  [0011] TGETS    r6 r1 'GetChild'
+  [0012] SUBVN    r9 r5 kn[0]=1
+  [0013] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0014] MOV      r9 r6
+  [0015] TGETS    r7 r6 'GetComponent'
+  [0016] KSTR     r10 'TMP_InputField'
+  [0017] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0018] TGETS    r8 r0 '_env'
+  [0019] TGETS    r8 r8 'domeTechLevels'
+  [0020] TGETV    r8 r8 r5
+  [0021] IST      r8
+  [0022] JMP      r9 -> 24
+  [0023] KSHORT   r8 0
+  [0024] TSETS    r8 r7 'text'
+  [0025] MOV      r10 r0
+  [0026] TGETS    r8 r0 'setClick'
+  [0027] MOV      r13 r6
+  [0028] TGETS    r11 r6 'Find'
+  [0029] KSTR     r14 'minus'
+  [0030] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0031] MOV      r13 r11
+  [0032] TGETS    r11 r11 'GetComponent'
+  [0033] KSTR     r14 'Button'
+  [0034] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0035] FNEW     r12 <child proto #31> [func 12]
+  [0036] CALL     r8 r1 4   ; nargs=3 nres=0 args=r10..r12
+  [0037] MOV      r10 r0
+  [0038] TGETS    r8 r0 'setClick'
+  [0039] MOV      r13 r6
+  [0040] TGETS    r11 r6 'Find'
+  [0041] KSTR     r14 'plus'
+  [0042] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0043] MOV      r13 r11
+  [0044] TGETS    r11 r11 'GetComponent'
+  [0045] KSTR     r14 'Button'
+  [0046] CALL     r11 r2 3   ; nargs=2 nres=1 args=r13..r14
+  [0047] FNEW     r12 <child proto #32> [func 14]
+  [0048] CALL     r8 r1 4   ; nargs=3 nres=0 args=r10..r12
+  [0049] TGETS    r8 r7 'onEndEdit'
+  [0050] MOV      r10 r8
+  [0051] TGETS    r8 r8 'RemoveAllListeners'
+  [0052] CALL     r8 r1 2   ; nargs=1 nres=0 args=r10..r10
+  [0053] TGETS    r8 r7 'onEndEdit'
+  [0054] MOV      r10 r8
+  [0055] TGETS    r8 r8 'AddListener'
+  [0056] FNEW     r11 <child proto #33> [func 18]
+  [0057] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0058] UCLO     r6 -> 59
+  [0059] UCLO     r5 -> 60
+  [0060] FORL     r2 -> 10
+  [0061] UCLO     r0 -> 62
+  [0062] RET0     r0 1
+
+===== proto #35  310B flags=0x0 params=1 frame=6 bc=35 uv=4 kgc=10 kn=0
+  kgc[0] = '芯片不存在'
+  kgc[1] = 'showToast'
+  kgc[2] = 'UIManager'
+  kgc[3] = 'loadBattleEnv'
+  kgc[4] = 'P'
+  kgc[5] = 'gemSlots'
+  kgc[6] = '_env'
+  kgc[7] = '_gemConfig'
+  kgc[8] = 'D'
+  kgc[9] = 'tonumber'
+; framesize=6 params=1 uv=4 kgc=10 kn=0 bc=35 children=0
+  [0001] GGET     r1 'tonumber'
+  [0002] MOV      r3 r0
+  [0003] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0004] IST      r1
+  [0005] JMP      r2 -> 7
+  [0006] KSHORT   r1 0
+  [0007] GGET     r2 'D'
+  [0008] TGETS    r2 r2 '_gemConfig'
+  [0009] TGETV    r2 r2 r1
+  [0010] ISF      r2
+  [0011] JMP      r3 -> 28
+  [0012] UGET     r2 uv0
+  [0013] UGET     r3 uv1
+  [0014] TSETV    r1 r2 r3
+  [0015] UGET     r2 uv2
+  [0016] TGETS    r2 r2 '_env'
+  [0017] TGETS    r2 r2 'gemSlots'
+  [0018] UGET     r3 uv3
+  [0019] UGET     r4 uv0
+  [0020] TSETV    r4 r2 r3
+  [0021] GGET     r2 'P'
+  [0022] MOV      r4 r2
+  [0023] TGETS    r2 r2 'loadBattleEnv'
+  [0024] UGET     r5 uv2
+  [0025] TGETS    r5 r5 '_env'
+  [0026] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0027] JMP      r2 -> 34
+  [0028] GGET     r2 'UIManager'
+  [0029] TGETS    r2 r2 'showToast'
+  [0030] MOV      r4 r1
+  [0031] KSTR     r5 '芯片不存在'
+  [0032] CAT      r4 r4 r5
+  [0033] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0034] RET0     r0 1
+
+===== proto #36  342B flags=0x1 params=2 frame=11 bc=37 uv=0 kgc=10 kn=0
+  kgc[0] CHILD #35
+  kgc[1] = 'AddListener'
+  kgc[2] = 'RemoveAllListeners'
+  kgc[3] = 'onEndEdit'
+  kgc[4] = '_inputChips'
+  kgc[5] = 'gemSlots'
+  kgc[6] = '_env'
+  kgc[7] = '当前所选部位'
+  kgc[8] = 'text'
+  kgc[9] = '_tmpInputChipTitle'
+; framesize=11 params=2 uv=0 kgc=10 kn=0 bc=37 children=1
+  [0001] TGETS    r2 r0 '_tmpInputChipTitle'
+  [0002] KSTR     r3 '当前所选部位'
+  [0003] MOV      r4 r1
+  [0004] CAT      r3 r3 r4
+  [0005] TSETS    r3 r2 'text'
+  [0006] TGETS    r2 r0 '_env'
+  [0007] TGETS    r2 r2 'gemSlots'
+  [0008] TGETV    r2 r2 r1
+  [0009] IST      r2
+  [0010] JMP      r3 -> 12
+  [0011] TNEW     r2 0
+  [0012] KSHORT   r3 1
+  [0013] KSHORT   r4 6
+  [0014] KSHORT   r5 1
+  [0015] FORI     r3 -> 35
+  [0016] TGETS    r7 r0 '_inputChips'
+  [0017] TGETV    r7 r7 r6
+  [0018] TGETV    r8 r2 r6
+  [0019] TSETS    r8 r7 'text'
+  [0020] TGETS    r7 r0 '_inputChips'
+  [0021] TGETV    r7 r7 r6
+  [0022] TGETS    r7 r7 'onEndEdit'
+  [0023] MOV      r9 r7
+  [0024] TGETS    r7 r7 'RemoveAllListeners'
+  [0025] CALL     r7 r1 2   ; nargs=1 nres=0 args=r9..r9
+  [0026] TGETS    r7 r0 '_inputChips'
+  [0027] TGETV    r7 r7 r6
+  [0028] TGETS    r7 r7 'onEndEdit'
+  [0029] MOV      r9 r7
+  [0030] TGETS    r7 r7 'AddListener'
+  [0031] FNEW     r10 <child proto #35> [func 9]
+  [0032] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0033] UCLO     r6 -> 34
+  [0034] FORL     r3 -> 16
+  [0035] UCLO     r0 -> 36
+  [0036] RET0     r0 1
+
+===== proto #37  440B flags=0x0 params=0 frame=10 bc=51 uv=6 kgc=13 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'text'
+  kgc[12] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=13 kn=4 bc=51 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] SUBVN    r0 r0 kn[0]=1
+  [0006] GGET     r1 'tonumber'
+  [0007] UGET     r3 uv1
+  [0008] TGETS    r3 r3 'text'
+  [0009] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0010] GGET     r2 'tonumber'
+  [0011] UGET     r4 uv2
+  [0012] TGETS    r4 r4 'text'
+  [0013] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0014] MULVN    r3 r1 kn[1]=1000
+  [0015] ADDNV    r3 r3 kn[2]=30000
+  [0016] UGET     r4 uv3
+  [0017] MULVN    r4 r4 kn[3]=100
+  [0018] ADDVV    r3 r3 r4
+  [0019] ADDVV    r3 r3 r0
+  [0020] GGET     r4 'D'
+  [0021] TGETS    r4 r4 '_equipConfig'
+  [0022] TGETV    r4 r4 r3
+  [0023] ISF      r4
+  [0024] JMP      r5 -> 50
+  [0025] UGET     r4 uv0
+  [0026] TSETS    r0 r4 'text'
+  [0027] UGET     r4 uv4
+  [0028] TGETS    r4 r4 '_env'
+  [0029] TGETS    r4 r4 'equips'
+  [0030] UGET     r5 uv3
+  [0031] TDUP     r6 <table 0 entries> [tab 8]
+  [0032] TDUP     r7 <table 0 entries> [tab 6]
+  [0033] TSETS    r3 r7 'cid'
+  [0034] TSETS    r7 r6 'meta'
+  [0035] TSETS    r2 r6 'level'
+  [0036] TSETV    r6 r4 r5
+  [0037] UGET     r4 uv4
+  [0038] TGETS    r4 r4 '_equips'
+  [0039] UGET     r5 uv3
+  [0040] UGET     r6 uv5
+  [0041] TGETS    r6 r6 'create'
+  [0042] UGET     r8 uv4
+  [0043] TGETS    r8 r8 '_env'
+  [0044] TGETS    r8 r8 'equips'
+  [0045] UGET     r9 uv3
+  [0046] TGETV    r8 r8 r9
+  [0047] TGETS    r8 r8 'meta'
+  [0048] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0049] TSETV    r6 r4 r5
+  [0050] RET0     r0 1
+
+===== proto #38  440B flags=0x0 params=0 frame=10 bc=51 uv=6 kgc=13 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'text'
+  kgc[12] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=13 kn=4 bc=51 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] ADDVN    r0 r0 kn[0]=1
+  [0006] GGET     r1 'tonumber'
+  [0007] UGET     r3 uv1
+  [0008] TGETS    r3 r3 'text'
+  [0009] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0010] GGET     r2 'tonumber'
+  [0011] UGET     r4 uv2
+  [0012] TGETS    r4 r4 'text'
+  [0013] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0014] MULVN    r3 r1 kn[1]=1000
+  [0015] ADDNV    r3 r3 kn[2]=30000
+  [0016] UGET     r4 uv3
+  [0017] MULVN    r4 r4 kn[3]=100
+  [0018] ADDVV    r3 r3 r4
+  [0019] ADDVV    r3 r3 r0
+  [0020] GGET     r4 'D'
+  [0021] TGETS    r4 r4 '_equipConfig'
+  [0022] TGETV    r4 r4 r3
+  [0023] ISF      r4
+  [0024] JMP      r5 -> 50
+  [0025] UGET     r4 uv0
+  [0026] TSETS    r0 r4 'text'
+  [0027] UGET     r4 uv4
+  [0028] TGETS    r4 r4 '_env'
+  [0029] TGETS    r4 r4 'equips'
+  [0030] UGET     r5 uv3
+  [0031] TDUP     r6 <table 0 entries> [tab 8]
+  [0032] TDUP     r7 <table 0 entries> [tab 6]
+  [0033] TSETS    r3 r7 'cid'
+  [0034] TSETS    r7 r6 'meta'
+  [0035] TSETS    r2 r6 'level'
+  [0036] TSETV    r6 r4 r5
+  [0037] UGET     r4 uv4
+  [0038] TGETS    r4 r4 '_equips'
+  [0039] UGET     r5 uv3
+  [0040] UGET     r6 uv5
+  [0041] TGETS    r6 r6 'create'
+  [0042] UGET     r8 uv4
+  [0043] TGETS    r8 r8 '_env'
+  [0044] TGETS    r8 r8 'equips'
+  [0045] UGET     r9 uv3
+  [0046] TGETV    r8 r8 r9
+  [0047] TGETS    r8 r8 'meta'
+  [0048] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0049] TSETV    r6 r4 r5
+  [0050] RET0     r0 1
+
+===== proto #39  440B flags=0x0 params=0 frame=10 bc=51 uv=6 kgc=13 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'text'
+  kgc[12] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=13 kn=4 bc=51 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] GGET     r1 'tonumber'
+  [0006] UGET     r3 uv1
+  [0007] TGETS    r3 r3 'text'
+  [0008] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0009] SUBVN    r1 r1 kn[0]=1
+  [0010] GGET     r2 'tonumber'
+  [0011] UGET     r4 uv2
+  [0012] TGETS    r4 r4 'text'
+  [0013] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0014] MULVN    r3 r1 kn[1]=1000
+  [0015] ADDNV    r3 r3 kn[2]=30000
+  [0016] UGET     r4 uv3
+  [0017] MULVN    r4 r4 kn[3]=100
+  [0018] ADDVV    r3 r3 r4
+  [0019] ADDVV    r3 r3 r0
+  [0020] GGET     r4 'D'
+  [0021] TGETS    r4 r4 '_equipConfig'
+  [0022] TGETV    r4 r4 r3
+  [0023] ISF      r4
+  [0024] JMP      r5 -> 50
+  [0025] UGET     r4 uv1
+  [0026] TSETS    r1 r4 'text'
+  [0027] UGET     r4 uv4
+  [0028] TGETS    r4 r4 '_env'
+  [0029] TGETS    r4 r4 'equips'
+  [0030] UGET     r5 uv3
+  [0031] TDUP     r6 <table 0 entries> [tab 8]
+  [0032] TDUP     r7 <table 0 entries> [tab 6]
+  [0033] TSETS    r3 r7 'cid'
+  [0034] TSETS    r7 r6 'meta'
+  [0035] TSETS    r2 r6 'level'
+  [0036] TSETV    r6 r4 r5
+  [0037] UGET     r4 uv4
+  [0038] TGETS    r4 r4 '_equips'
+  [0039] UGET     r5 uv3
+  [0040] UGET     r6 uv5
+  [0041] TGETS    r6 r6 'create'
+  [0042] UGET     r8 uv4
+  [0043] TGETS    r8 r8 '_env'
+  [0044] TGETS    r8 r8 'equips'
+  [0045] UGET     r9 uv3
+  [0046] TGETV    r8 r8 r9
+  [0047] TGETS    r8 r8 'meta'
+  [0048] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0049] TSETV    r6 r4 r5
+  [0050] RET0     r0 1
+
+===== proto #40  440B flags=0x0 params=0 frame=10 bc=51 uv=6 kgc=13 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'text'
+  kgc[12] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=13 kn=4 bc=51 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] GGET     r1 'tonumber'
+  [0006] UGET     r3 uv1
+  [0007] TGETS    r3 r3 'text'
+  [0008] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0009] ADDVN    r1 r1 kn[0]=1
+  [0010] GGET     r2 'tonumber'
+  [0011] UGET     r4 uv2
+  [0012] TGETS    r4 r4 'text'
+  [0013] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0014] MULVN    r3 r1 kn[1]=1000
+  [0015] ADDNV    r3 r3 kn[2]=30000
+  [0016] UGET     r4 uv3
+  [0017] MULVN    r4 r4 kn[3]=100
+  [0018] ADDVV    r3 r3 r4
+  [0019] ADDVV    r3 r3 r0
+  [0020] GGET     r4 'D'
+  [0021] TGETS    r4 r4 '_equipConfig'
+  [0022] TGETV    r4 r4 r3
+  [0023] ISF      r4
+  [0024] JMP      r5 -> 50
+  [0025] UGET     r4 uv1
+  [0026] TSETS    r1 r4 'text'
+  [0027] UGET     r4 uv4
+  [0028] TGETS    r4 r4 '_env'
+  [0029] TGETS    r4 r4 'equips'
+  [0030] UGET     r5 uv3
+  [0031] TDUP     r6 <table 0 entries> [tab 8]
+  [0032] TDUP     r7 <table 0 entries> [tab 6]
+  [0033] TSETS    r3 r7 'cid'
+  [0034] TSETS    r7 r6 'meta'
+  [0035] TSETS    r2 r6 'level'
+  [0036] TSETV    r6 r4 r5
+  [0037] UGET     r4 uv4
+  [0038] TGETS    r4 r4 '_equips'
+  [0039] UGET     r5 uv3
+  [0040] UGET     r6 uv5
+  [0041] TGETS    r6 r6 'create'
+  [0042] UGET     r8 uv4
+  [0043] TGETS    r8 r8 '_env'
+  [0044] TGETS    r8 r8 'equips'
+  [0045] UGET     r9 uv3
+  [0046] TGETV    r8 r8 r9
+  [0047] TGETS    r8 r8 'meta'
+  [0048] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0049] TSETV    r6 r4 r5
+  [0050] RET0     r0 1
+
+===== proto #41  469B flags=0x0 params=0 frame=10 bc=55 uv=6 kgc=15 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'max'
+  kgc[12] = 'math'
+  kgc[13] = 'text'
+  kgc[14] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=15 kn=4 bc=55 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] GGET     r1 'tonumber'
+  [0006] UGET     r3 uv1
+  [0007] TGETS    r3 r3 'text'
+  [0008] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0009] GGET     r2 'math'
+  [0010] TGETS    r2 r2 'max'
+  [0011] KSHORT   r4 0
+  [0012] GGET     r5 'tonumber'
+  [0013] UGET     r7 uv2
+  [0014] TGETS    r7 r7 'text'
+  [0015] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0016] SUBVN    r5 r5 kn[0]=1
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] MULVN    r3 r1 kn[1]=1000
+  [0019] ADDNV    r3 r3 kn[2]=30000
+  [0020] UGET     r4 uv3
+  [0021] MULVN    r4 r4 kn[3]=100
+  [0022] ADDVV    r3 r3 r4
+  [0023] ADDVV    r3 r3 r0
+  [0024] GGET     r4 'D'
+  [0025] TGETS    r4 r4 '_equipConfig'
+  [0026] TGETV    r4 r4 r3
+  [0027] ISF      r4
+  [0028] JMP      r5 -> 54
+  [0029] UGET     r4 uv2
+  [0030] TSETS    r2 r4 'text'
+  [0031] UGET     r4 uv4
+  [0032] TGETS    r4 r4 '_env'
+  [0033] TGETS    r4 r4 'equips'
+  [0034] UGET     r5 uv3
+  [0035] TDUP     r6 <table 0 entries> [tab 10]
+  [0036] TDUP     r7 <table 0 entries> [tab 8]
+  [0037] TSETS    r3 r7 'cid'
+  [0038] TSETS    r7 r6 'meta'
+  [0039] TSETS    r2 r6 'level'
+  [0040] TSETV    r6 r4 r5
+  [0041] UGET     r4 uv4
+  [0042] TGETS    r4 r4 '_equips'
+  [0043] UGET     r5 uv3
+  [0044] UGET     r6 uv5
+  [0045] TGETS    r6 r6 'create'
+  [0046] UGET     r8 uv4
+  [0047] TGETS    r8 r8 '_env'
+  [0048] TGETS    r8 r8 'equips'
+  [0049] UGET     r9 uv3
+  [0050] TGETV    r8 r8 r9
+  [0051] TGETS    r8 r8 'meta'
+  [0052] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0053] TSETV    r6 r4 r5
+  [0054] RET0     r0 1
+
+===== proto #42  469B flags=0x0 params=0 frame=10 bc=55 uv=6 kgc=15 kn=4
+  kgc[0] = 'create'
+  kgc[1] = '_equips'
+  kgc[2] = 'level'
+  kgc[3] = 'meta'
+  kgc[4] TABLE 0 entries
+  kgc[5] = 'cid'
+  kgc[6] TABLE 0 entries
+  kgc[7] = 'equips'
+  kgc[8] = '_env'
+  kgc[9] = '_equipConfig'
+  kgc[10] = 'D'
+  kgc[11] = 'min'
+  kgc[12] = 'math'
+  kgc[13] = 'text'
+  kgc[14] = 'tonumber'
+  kn[0] = 1
+  kn[1] = 1000
+  kn[2] = 30000
+  kn[3] = 100
+; framesize=10 params=0 uv=6 kgc=15 kn=4 bc=55 children=0
+  [0001] GGET     r0 'tonumber'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'text'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] GGET     r1 'tonumber'
+  [0006] UGET     r3 uv1
+  [0007] TGETS    r3 r3 'text'
+  [0008] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0009] GGET     r2 'math'
+  [0010] TGETS    r2 r2 'min'
+  [0011] KSHORT   r4 50
+  [0012] GGET     r5 'tonumber'
+  [0013] UGET     r7 uv2
+  [0014] TGETS    r7 r7 'text'
+  [0015] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0016] ADDVN    r5 r5 kn[0]=1
+  [0017] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0018] MULVN    r3 r1 kn[1]=1000
+  [0019] ADDNV    r3 r3 kn[2]=30000
+  [0020] UGET     r4 uv3
+  [0021] MULVN    r4 r4 kn[3]=100
+  [0022] ADDVV    r3 r3 r4
+  [0023] ADDVV    r3 r3 r0
+  [0024] GGET     r4 'D'
+  [0025] TGETS    r4 r4 '_equipConfig'
+  [0026] TGETV    r4 r4 r3
+  [0027] ISF      r4
+  [0028] JMP      r5 -> 54
+  [0029] UGET     r4 uv2
+  [0030] TSETS    r2 r4 'text'
+  [0031] UGET     r4 uv4
+  [0032] TGETS    r4 r4 '_env'
+  [0033] TGETS    r4 r4 'equips'
+  [0034] UGET     r5 uv3
+  [0035] TDUP     r6 <table 0 entries> [tab 10]
+  [0036] TDUP     r7 <table 0 entries> [tab 8]
+  [0037] TSETS    r3 r7 'cid'
+  [0038] TSETS    r7 r6 'meta'
+  [0039] TSETS    r2 r6 'level'
+  [0040] TSETV    r6 r4 r5
+  [0041] UGET     r4 uv4
+  [0042] TGETS    r4 r4 '_equips'
+  [0043] UGET     r5 uv3
+  [0044] UGET     r6 uv5
+  [0045] TGETS    r6 r6 'create'
+  [0046] UGET     r8 uv4
+  [0047] TGETS    r8 r8 '_env'
+  [0048] TGETS    r8 r8 'equips'
+  [0049] UGET     r9 uv3
+  [0050] TGETV    r8 r8 r9
+  [0051] TGETS    r8 r8 'meta'
+  [0052] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0053] TSETV    r6 r4 r5
+  [0054] RET0     r0 1
+
+===== proto #43  1086B flags=0x1 params=1 frame=17 bc=164 uv=1 kgc=26 kn=0
+  kgc[0] CHILD #42
+  kgc[1] CHILD #41
+  kgc[2] CHILD #40
+  kgc[3] CHILD #39
+  kgc[4] CHILD #38
+  kgc[5] = 'plus'
+  kgc[6] CHILD #37
+  kgc[7] = 'Button'
+  kgc[8] = 'minus'
+  kgc[9] = 'setClick'
+  kgc[10] = 'level'
+  kgc[11] = '_quality'
+  kgc[12] = '_grade'
+  kgc[13] = 'cid'
+  kgc[14] = 'meta'
+  kgc[15] = 'equips'
+  kgc[16] = '_env'
+  kgc[17] = '_equipConfig'
+  kgc[18] = 'D'
+  kgc[19] = 'text'
+  kgc[20] = 'TMP_InputField'
+  kgc[21] = 'GetComponent'
+  kgc[22] = 'GetChild'
+  kgc[23] = 'container'
+  kgc[24] = 'Find'
+  kgc[25] = '_tfEquipInput'
+; framesize=17 params=1 uv=1 kgc=26 kn=0 bc=164 children=6
+  [0001] TGETS    r1 r0 '_tfEquipInput'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'Find'
+  [0004] KSTR     r4 'container'
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] KSHORT   r2 1
+  [0007] KSHORT   r3 6
+  [0008] KSHORT   r4 1
+  [0009] FORI     r2 -> 162
+  [0010] MOV      r8 r1
+  [0011] TGETS    r6 r1 'GetChild'
+  [0012] MOV      r9 r5
+  [0013] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0014] MOV      r9 r6
+  [0015] TGETS    r7 r6 'GetChild'
+  [0016] KSHORT   r10 0
+  [0017] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0018] MOV      r9 r7
+  [0019] TGETS    r7 r7 'GetComponent'
+  [0020] KSTR     r10 'TMP_InputField'
+  [0021] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0022] MOV      r10 r6
+  [0023] TGETS    r8 r6 'GetChild'
+  [0024] KSHORT   r11 1
+  [0025] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0026] MOV      r10 r8
+  [0027] TGETS    r8 r8 'GetComponent'
+  [0028] KSTR     r11 'TMP_InputField'
+  [0029] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0030] MOV      r11 r6
+  [0031] TGETS    r9 r6 'GetChild'
+  [0032] KSHORT   r12 2
+  [0033] CALL     r9 r2 3   ; nargs=2 nres=1 args=r11..r12
+  [0034] MOV      r11 r9
+  [0035] TGETS    r9 r9 'GetComponent'
+  [0036] KSTR     r12 'TMP_InputField'
+  [0037] CALL     r9 r2 3   ; nargs=2 nres=1 args=r11..r12
+  [0038] GGET     r10 'D'
+  [0039] TGETS    r10 r10 '_equipConfig'
+  [0040] TGETS    r11 r0 '_env'
+  [0041] TGETS    r11 r11 'equips'
+  [0042] TGETV    r11 r11 r5
+  [0043] TGETS    r11 r11 'meta'
+  [0044] TGETS    r11 r11 'cid'
+  [0045] TGETV    r10 r10 r11
+  [0046] TGETS    r10 r10 '_grade'
+  [0047] TSETS    r10 r7 'text'
+  [0048] GGET     r10 'D'
+  [0049] TGETS    r10 r10 '_equipConfig'
+  [0050] TGETS    r11 r0 '_env'
+  [0051] TGETS    r11 r11 'equips'
+  [0052] TGETV    r11 r11 r5
+  [0053] TGETS    r11 r11 'meta'
+  [0054] TGETS    r11 r11 'cid'
+  [0055] TGETV    r10 r10 r11
+  [0056] TGETS    r10 r10 '_quality'
+  [0057] TSETS    r10 r8 'text'
+  [0058] TGETS    r10 r0 '_env'
+  [0059] TGETS    r10 r10 'equips'
+  [0060] TGETV    r10 r10 r5
+  [0061] TGETS    r10 r10 'level'
+  [0062] TSETS    r10 r9 'text'
+  [0063] MOV      r12 r0
+  [0064] TGETS    r10 r0 'setClick'
+  [0065] MOV      r15 r6
+  [0066] TGETS    r13 r6 'GetChild'
+  [0067] KSHORT   r16 0
+  [0068] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0069] MOV      r15 r13
+  [0070] TGETS    r13 r13 'Find'
+  [0071] KSTR     r16 'minus'
+  [0072] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0073] MOV      r15 r13
+  [0074] TGETS    r13 r13 'GetComponent'
+  [0075] KSTR     r16 'Button'
+  [0076] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0077] FNEW     r14 <child proto #37> [func 19]
+  [0078] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0079] MOV      r12 r0
+  [0080] TGETS    r10 r0 'setClick'
+  [0081] MOV      r15 r6
+  [0082] TGETS    r13 r6 'GetChild'
+  [0083] KSHORT   r16 0
+  [0084] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0085] MOV      r15 r13
+  [0086] TGETS    r13 r13 'Find'
+  [0087] KSTR     r16 'plus'
+  [0088] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0089] MOV      r15 r13
+  [0090] TGETS    r13 r13 'GetComponent'
+  [0091] KSTR     r16 'Button'
+  [0092] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0093] FNEW     r14 <child proto #38> [func 21]
+  [0094] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0095] MOV      r12 r0
+  [0096] TGETS    r10 r0 'setClick'
+  [0097] MOV      r15 r6
+  [0098] TGETS    r13 r6 'GetChild'
+  [0099] KSHORT   r16 1
+  [0100] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0101] MOV      r15 r13
+  [0102] TGETS    r13 r13 'Find'
+  [0103] KSTR     r16 'minus'
+  [0104] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0105] MOV      r15 r13
+  [0106] TGETS    r13 r13 'GetComponent'
+  [0107] KSTR     r16 'Button'
+  [0108] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0109] FNEW     r14 <child proto #39> [func 22]
+  [0110] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0111] MOV      r12 r0
+  [0112] TGETS    r10 r0 'setClick'
+  [0113] MOV      r15 r6
+  [0114] TGETS    r13 r6 'GetChild'
+  [0115] KSHORT   r16 1
+  [0116] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0117] MOV      r15 r13
+  [0118] TGETS    r13 r13 'Find'
+  [0119] KSTR     r16 'plus'
+  [0120] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0121] MOV      r15 r13
+  [0122] TGETS    r13 r13 'GetComponent'
+  [0123] KSTR     r16 'Button'
+  [0124] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0125] FNEW     r14 <child proto #40> [func 23]
+  [0126] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0127] MOV      r12 r0
+  [0128] TGETS    r10 r0 'setClick'
+  [0129] MOV      r15 r6
+  [0130] TGETS    r13 r6 'GetChild'
+  [0131] KSHORT   r16 2
+  [0132] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0133] MOV      r15 r13
+  [0134] TGETS    r13 r13 'Find'
+  [0135] KSTR     r16 'minus'
+  [0136] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0137] MOV      r15 r13
+  [0138] TGETS    r13 r13 'GetComponent'
+  [0139] KSTR     r16 'Button'
+  [0140] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0141] FNEW     r14 <child proto #41> [func 24]
+  [0142] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0143] MOV      r12 r0
+  [0144] TGETS    r10 r0 'setClick'
+  [0145] MOV      r15 r6
+  [0146] TGETS    r13 r6 'GetChild'
+  [0147] KSHORT   r16 2
+  [0148] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0149] MOV      r15 r13
+  [0150] TGETS    r13 r13 'Find'
+  [0151] KSTR     r16 'plus'
+  [0152] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0153] MOV      r15 r13
+  [0154] TGETS    r13 r13 'GetComponent'
+  [0155] KSTR     r16 'Button'
+  [0156] CALL     r13 r2 3   ; nargs=2 nres=1 args=r15..r16
+  [0157] FNEW     r14 <child proto #42> [func 25]
+  [0158] CALL     r10 r1 4   ; nargs=3 nres=0 args=r12..r14
+  [0159] UCLO     r6 -> 160
+  [0160] UCLO     r5 -> 161
+  [0161] FORL     r2 -> 10
+  [0162] UCLO     r0 -> 163
+  [0163] RET0     r0 1
+
+===== proto #44  192B flags=0x0 params=1 frame=8 bc=26 uv=0 kgc=4 kn=0
+  kgc[0] = 'text'
+  kgc[1] = '_inputBuff'
+  kgc[2] = 'buffs'
+  kgc[3] = '_env'
+; framesize=8 params=1 uv=0 kgc=4 kn=0 bc=26 children=0
+  [0001] TGETS    r1 r0 '_env'
+  [0002] TGETS    r1 r1 'buffs'
+  [0003] KSHORT   r2 1
+  [0004] KSHORT   r3 3
+  [0005] KSHORT   r4 1
+  [0006] FORI     r2 -> 25
+  [0007] TGETV    r6 r1 r5
+  [0008] ISF      r6
+  [0009] JMP      r7 -> 18
+  [0010] KSTR     r6 '_inputBuff'
+  [0011] MOV      r7 r5
+  [0012] CAT      r6 r6 r7
+  [0013] TGETV    r6 r0 r6
+  [0014] TGETV    r7 r1 r5
+  [0015] TGETB    r7 r7 1
+  [0016] TSETS    r7 r6 'text'
+  [0017] JMP      r6 -> 24
+  [0018] KSTR     r6 '_inputBuff'
+  [0019] MOV      r7 r5
+  [0020] CAT      r6 r6 r7
+  [0021] TGETV    r6 r0 r6
+  [0022] KSHORT   r7 0
+  [0023] TSETS    r7 r6 'text'
+  [0024] FORL     r2 -> 7
+  [0025] RET0     r0 1
+
+===== proto #45  229B flags=0x0 params=1 frame=9 bc=28 uv=0 kgc=7 kn=0
+  kgc[0] = 'loadUI'
+  kgc[1] TABLE 3 entries
+      1 -> None
+      2 -> None
+      3 -> 1
+  kgc[2] = 'buffs'
+  kgc[3] = '_env'
+  kgc[4] = 'tonumber'
+  kgc[5] = 'text'
+  kgc[6] = '_inputBuff'
+; framesize=9 params=1 uv=0 kgc=7 kn=0 bc=28 children=0
+  [0001] KSHORT   r1 1
+  [0002] KSHORT   r2 3
+  [0003] KSHORT   r3 1
+  [0004] FORI     r1 -> 24
+  [0005] KSTR     r5 '_inputBuff'
+  [0006] MOV      r6 r4
+  [0007] CAT      r5 r5 r6
+  [0008] TGETV    r5 r0 r5
+  [0009] TGETS    r5 r5 'text'
+  [0010] GGET     r6 'tonumber'
+  [0011] MOV      r8 r5
+  [0012] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0013] ISF      r6
+  [0014] JMP      r7 -> 23
+  [0015] KSHORT   r7 0
+  [0016] ISGE     r7 r6
+  [0017] JMP      r7 -> 23
+  [0018] TGETS    r7 r0 '_env'
+  [0019] TGETS    r7 r7 'buffs'
+  [0020] TDUP     r8 <table 3 entries> [tab 5]
+  [0021] TSETB    r6 r8 1
+  [0022] TSETV    r8 r7 r4
+  [0023] FORL     r1 -> 5
+  [0024] MOV      r3 r0
+  [0025] TGETS    r1 r0 'loadUI'
+  [0026] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0027] RET0     r0 1
+
+===== proto #46  1723B flags=0x3 params=0 frame=7 bc=131 uv=0 kgc=85 kn=0
+  kgc[0] CHILD #45
+  kgc[1] = 'updateBuffOverviews'
+  kgc[2] CHILD #44
+  kgc[3] = 'loadBuffInput'
+  kgc[4] CHILD #43
+  kgc[5] = 'loadEquipInput'
+  kgc[6] CHILD #36
+  kgc[7] = 'loadChipInput'
+  kgc[8] CHILD #34
+  kgc[9] = 'loadTechInput'
+  kgc[10] CHILD #30
+  kgc[11] = 'loadWeaponInput'
+  kgc[12] CHILD #26
+  kgc[13] = 'updateEquipOverviews'
+  kgc[14] CHILD #25
+  kgc[15] = 'updateChipOverviews'
+  kgc[16] CHILD #24
+  kgc[17] = 'onBtnDomeLv'
+  kgc[18] CHILD #23
+  kgc[19] = 'onBtnRoleLv'
+  kgc[20] CHILD #22
+  kgc[21] = 'loadUI'
+  kgc[22] CHILD #21
+  kgc[23] = 'initUI'
+  kgc[24] CHILD #20
+  kgc[25] = 'Start'
+  kgc[26] CHILD #0
+  kgc[27] = 'Awake'
+  kgc[28] = 'Equip'
+  kgc[29] = 'btnLoadEnv'
+  kgc[30] = 'btnSaveEnv'
+  kgc[31] = 'inputBuff3'
+  kgc[32] = 'inputBuff2'
+  kgc[33] = 'inputBuff1'
+  kgc[34] = 'closeDomeInput'
+  kgc[35] = 'goDomeInput'
+  kgc[36] = 'imgBuff3'
+  kgc[37] = 'imgBuff2'
+  kgc[38] = 'imgBuff1'
+  kgc[39] = 'Image'
+  kgc[40] = 'tmpEquipTotalAtk'
+  kgc[41] = 'closeEquipInput'
+  kgc[42] = 'openEquipInput'
+  kgc[43] = 'tfEquipInput'
+  kgc[44] = 'equipOverview'
+  kgc[45] = 'closeWeaponInput'
+  kgc[46] = 'tfWeaponInput'
+  kgc[47] = 'tmpWeaponLv'
+  kgc[48] = 'inputChip6'
+  kgc[49] = 'inputChip5'
+  kgc[50] = 'inputChip4'
+  kgc[51] = 'inputChip3'
+  kgc[52] = 'inputChip2'
+  kgc[53] = 'inputChip1'
+  kgc[54] = 'tmpInputChipTitle'
+  kgc[55] = 'closeChipInput'
+  kgc[56] = 'tfChipInput'
+  kgc[57] = 'chipOverview6'
+  kgc[58] = 'chipOverview5'
+  kgc[59] = 'chipOverview4'
+  kgc[60] = 'chipOverview3'
+  kgc[61] = 'chipOverview2'
+  kgc[62] = 'chipOverview1'
+  kgc[63] = 'Transform'
+  kgc[64] = 'closeTechInput'
+  kgc[65] = 'tfTechInput'
+  kgc[66] = 'GameObject'
+  kgc[67] = 'tmpTechLv'
+  kgc[68] = 'TMP_Text'
+  kgc[69] = 'btnDomeLvPlus'
+  kgc[70] = 'btnDomeLvMinus'
+  kgc[71] = 'tmpInputDomeLv'
+  kgc[72] = 'btnRoleLvPlus'
+  kgc[73] = 'btnRoleLvMinus'
+  kgc[74] = 'tmpInputRoleLv'
+  kgc[75] = 'TMP_InputField'
+  kgc[76] = 'btnClose'
+  kgc[77] TABLE 0 entries
+  kgc[78] = 'Button'
+  kgc[79] = 'args'
+  kgc[80] = 'Types'
+  kgc[81] = 'BasePanel'
+  kgc[82] = 'requireLua'
+  kgc[83] = 'BattleLayoutPanel'
+  kgc[84] = 'class'
+; framesize=7 params=0 uv=0 kgc=85 kn=0 bc=131 children=14
+  [0001] GGET     r0 'class'
+  [0002] KSTR     r2 'BattleLayoutPanel'
+  [0003] GGET     r3 'requireLua'
+  [0004] KSTR     r5 'BasePanel'
+  [0005] CALL     r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0006] CALLM    r0 r2 1   ; nargs=0 nres=1
+  [0007] GGET     r1 'Types'
+  [0008] TDUP     r2 <table 0 entries> [tab 7]
+  [0009] TGETS    r3 r1 'Button'
+  [0010] TSETS    r3 r2 'btnClose'
+  [0011] TGETS    r3 r1 'TMP_InputField'
+  [0012] TSETS    r3 r2 'tmpInputRoleLv'
+  [0013] TGETS    r3 r1 'Button'
+  [0014] TSETS    r3 r2 'btnRoleLvMinus'
+  [0015] TGETS    r3 r1 'Button'
+  [0016] TSETS    r3 r2 'btnRoleLvPlus'
+  [0017] TGETS    r3 r1 'TMP_InputField'
+  [0018] TSETS    r3 r2 'tmpInputDomeLv'
+  [0019] TGETS    r3 r1 'Button'
+  [0020] TSETS    r3 r2 'btnDomeLvMinus'
+  [0021] TGETS    r3 r1 'Button'
+  [0022] TSETS    r3 r2 'btnDomeLvPlus'
+  [0023] TGETS    r3 r1 'TMP_Text'
+  [0024] TSETS    r3 r2 'tmpTechLv'
+  [0025] TGETS    r3 r1 'GameObject'
+  [0026] TSETS    r3 r2 'tfTechInput'
+  [0027] TGETS    r3 r1 'Button'
+  [0028] TSETS    r3 r2 'closeTechInput'
+  [0029] TGETS    r3 r1 'Transform'
+  [0030] TSETS    r3 r2 'chipOverview1'
+  [0031] TGETS    r3 r1 'Transform'
+  [0032] TSETS    r3 r2 'chipOverview2'
+  [0033] TGETS    r3 r1 'Transform'
+  [0034] TSETS    r3 r2 'chipOverview3'
+  [0035] TGETS    r3 r1 'Transform'
+  [0036] TSETS    r3 r2 'chipOverview4'
+  [0037] TGETS    r3 r1 'Transform'
+  [0038] TSETS    r3 r2 'chipOverview5'
+  [0039] TGETS    r3 r1 'Transform'
+  [0040] TSETS    r3 r2 'chipOverview6'
+  [0041] TGETS    r3 r1 'GameObject'
+  [0042] TSETS    r3 r2 'tfChipInput'
+  [0043] TGETS    r3 r1 'Button'
+  [0044] TSETS    r3 r2 'closeChipInput'
+  [0045] TGETS    r3 r1 'TMP_Text'
+  [0046] TSETS    r3 r2 'tmpInputChipTitle'
+  [0047] TGETS    r3 r1 'TMP_InputField'
+  [0048] TSETS    r3 r2 'inputChip1'
+  [0049] TGETS    r3 r1 'TMP_InputField'
+  [0050] TSETS    r3 r2 'inputChip2'
+  [0051] TGETS    r3 r1 'TMP_InputField'
+  [0052] TSETS    r3 r2 'inputChip3'
+  [0053] TGETS    r3 r1 'TMP_InputField'
+  [0054] TSETS    r3 r2 'inputChip4'
+  [0055] TGETS    r3 r1 'TMP_InputField'
+  [0056] TSETS    r3 r2 'inputChip5'
+  [0057] TGETS    r3 r1 'TMP_InputField'
+  [0058] TSETS    r3 r2 'inputChip6'
+  [0059] TGETS    r3 r1 'TMP_Text'
+  [0060] TSETS    r3 r2 'tmpWeaponLv'
+  [0061] TGETS    r3 r1 'GameObject'
+  [0062] TSETS    r3 r2 'tfWeaponInput'
+  [0063] TGETS    r3 r1 'Button'
+  [0064] TSETS    r3 r2 'closeWeaponInput'
+  [0065] TGETS    r3 r1 'Transform'
+  [0066] TSETS    r3 r2 'equipOverview'
+  [0067] TGETS    r3 r1 'GameObject'
+  [0068] TSETS    r3 r2 'tfEquipInput'
+  [0069] TGETS    r3 r1 'Button'
+  [0070] TSETS    r3 r2 'openEquipInput'
+  [0071] TGETS    r3 r1 'Button'
+  [0072] TSETS    r3 r2 'closeEquipInput'
+  [0073] TGETS    r3 r1 'TMP_Text'
+  [0074] TSETS    r3 r2 'tmpEquipTotalAtk'
+  [0075] TGETS    r3 r1 'Image'
+  [0076] TSETS    r3 r2 'imgBuff1'
+  [0077] TGETS    r3 r1 'Image'
+  [0078] TSETS    r3 r2 'imgBuff2'
+  [0079] TGETS    r3 r1 'Image'
+  [0080] TSETS    r3 r2 'imgBuff3'
+  [0081] TGETS    r3 r1 'GameObject'
+  [0082] TSETS    r3 r2 'goDomeInput'
+  [0083] TGETS    r3 r1 'Button'
+  [0084] TSETS    r3 r2 'closeDomeInput'
+  [0085] TGETS    r3 r1 'TMP_InputField'
+  [0086] TSETS    r3 r2 'inputBuff1'
+  [0087] TGETS    r3 r1 'TMP_InputField'
+  [0088] TSETS    r3 r2 'inputBuff2'
+  [0089] TGETS    r3 r1 'TMP_InputField'
+  [0090] TSETS    r3 r2 'inputBuff3'
+  [0091] TGETS    r3 r1 'Button'
+  [0092] TSETS    r3 r2 'btnSaveEnv'
+  [0093] TGETS    r3 r1 'Button'
+  [0094] TSETS    r3 r2 'btnLoadEnv'
+  [0095] TSETS    r2 r0 'args'
+  [0096] KSHORT   r2 1
+  [0097] KSHORT   r3 32
+  [0098] GGET     r4 'requireLua'
+  [0099] KSTR     r6 'Equip'
+  [0100] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0101] FNEW     r5 <child proto #0> [func 58]
+  [0102] TSETS    r5 r0 'Awake'
+  [0103] FNEW     r5 <child proto #20> [func 60]
+  [0104] TSETS    r5 r0 'Start'
+  [0105] FNEW     r5 <child proto #21> [func 62]
+  [0106] TSETS    r5 r0 'initUI'
+  [0107] FNEW     r5 <child proto #22> [func 64]
+  [0108] TSETS    r5 r0 'loadUI'
+  [0109] FNEW     r5 <child proto #23> [func 66]
+  [0110] TSETS    r5 r0 'onBtnRoleLv'
+  [0111] FNEW     r5 <child proto #24> [func 68]
+  [0112] TSETS    r5 r0 'onBtnDomeLv'
+  [0113] FNEW     r5 <child proto #25> [func 70]
+  [0114] TSETS    r5 r0 'updateChipOverviews'
+  [0115] FNEW     r5 <child proto #26> [func 72]
+  [0116] TSETS    r5 r0 'updateEquipOverviews'
+  [0117] FNEW     r5 <child proto #30> [func 74]
+  [0118] TSETS    r5 r0 'loadWeaponInput'
+  [0119] FNEW     r5 <child proto #34> [func 76]
+  [0120] TSETS    r5 r0 'loadTechInput'
+  [0121] FNEW     r5 <child proto #36> [func 78]
+  [0122] TSETS    r5 r0 'loadChipInput'
+  [0123] FNEW     r5 <child proto #43> [func 80]
+  [0124] TSETS    r5 r0 'loadEquipInput'
+  [0125] FNEW     r5 <child proto #44> [func 82]
+  [0126] TSETS    r5 r0 'loadBuffInput'
+  [0127] FNEW     r5 <child proto #45> [func 84]
+  [0128] TSETS    r5 r0 'updateBuffOverviews'
+  [0129] UCLO     r0 -> 130
+  [0130] RET1     r0 2

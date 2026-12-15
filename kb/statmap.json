@@ -1,12 +1,12 @@
 {
   "_note": "Schema rule 2 decision file: engine property name -> model stat. Read by recon/emit_kb.py. This is the one place a human opinion enters; 'model': null means the advisor cannot represent the effect and the property is published but dropped from scoring, never guessed.",
-  "version": 1,
+  "version": 2,
   "status": "proposed",
   "decided_by": null,
   "source_of_names": "kb/enums.json -> BattlePropEnum (script.payload.bin:_enums.lua)",
   "source_of_semantics": "the game's own en_us card descriptions (recon/l10n.py), card-by-card",
-  "model_stats": ["damage", "attack_speed", "crit_chance", "crit_mult", "hp", "armor", "regen", "economy"],
-  "model_note": "The advisor model is survival-first and generic. A property is mapped only when its effect is a change to one of those eight numbers. Weapon mechanics (extra projectiles, radius, penetration, cooldown) are deliberately unmapped: representing them needs a weapon-DPS model that does not exist yet.",
+  "model_stats": ["damage", "attack_speed", "crit_chance", "crit_mult", "projectiles", "penetration", "area", "hp", "armor", "regen", "economy"],
+  "model_note": "The advisor model is survival-first and generic. A property is mapped only when its effect is a change to one of those eleven numbers. version 2 adds the three weapon terms: projectiles (hits per shot), penetration (targets per projectile) and area (radius). They are priced as ratios against a base of one projectile, one target and radius 1.0, because the card data states no base counts; the base is labelled in engine/score.py BASE_ASSUMPTION, not hidden. Cooldown, duration, proc chance and the per-weapon escape-hatch properties stay unmapped.",
   "props": {
     "DmgAddPer": {
       "id": 220, "model": {"stat": "damage", "mode": "mul", "scale": 0.01, "offset": 1},
@@ -69,10 +69,10 @@
       "why_unmapped": "travel speed changes hit timing, not damage; the model has no projectile term"
     },
     "DmgRangeAddPer": {
-      "id": 14, "model": null,
-      "confidence": "observed", "semantics": "effect/explosion radius or bullet width +N%",
+      "id": 14, "model": {"stat": "area", "mode": "mul", "scale": 0.01, "offset": 1},
+      "confidence": "derived", "semantics": "effect/explosion radius or bullet width +N%",
       "evidence_local": "11 solo cards: 110 'Bullet Explosion radius +50%', 307 'Flame Missile Explosion radius +30%', 621 'Mortar Explosion area +70%', 1003 'Lightning Bomb Explosion radius +20%'",
-      "why_unmapped": "area coverage, not a stat in the model"
+      "caveat": "Two shapes share this property: a blast radius (area scales as radius squared) and a bullet width (linear). The model multiplies the radius percentage into crowd coverage linearly, the low end of the range, so it cannot overprice an area card."
     },
     "AtkRangeAddPer": {
       "id": 8, "model": null,
@@ -80,9 +80,10 @@
       "evidence_local": "card 625 'Mortar range +70%' (value 70); card 609 pairs it with DmgAddPer 50 as 'penetration DMG +50%, range +70%'"
     },
     "Salvo": {
-      "id": 54, "model": null,
-      "confidence": "observed", "semantics": "extra projectiles / extra effect instances (+N)",
-      "evidence_local": "11 solo cards: 107 'Bullets +1', 309 'Small Flame Missile +3', 405 \"Chain Lightning's target +4\", 541 'Release an additional Distortion Field'"
+      "id": 54, "model": {"stat": "projectiles", "mode": "add", "scale": 1, "offset": 0},
+      "confidence": "derived", "semantics": "extra projectiles / extra effect instances (+N)",
+      "evidence_local": "11 solo cards: 107 'Bullets +1', 309 'Small Flame Missile +3', 405 \"Chain Lightning's target +4\", 541 'Release an additional Distortion Field'",
+      "caveat": "The engine treats one bullet, one chain target and one extra field as the same thing: an extra effect instance. The model prices N as N extra instances on a base of one (engine/score.py BASE_ASSUMPTION), so the value is an upper bound on a weapon that already fires more than one."
     },
     "DamageNum": {
       "id": 52, "model": null,
@@ -96,9 +97,10 @@
       "caveat": "cards 771/871 read 'Automatically gains additional effect bonuses' with value 100/60, which does not fit the duration reading; do not model it"
     },
     "PenetrateNum": {
-      "id": 80, "model": null,
-      "confidence": "observed", "semantics": "penetration +N targets",
-      "evidence_local": "card 104 'All Bullets Penetration +1', 125 'All bullets penetration +2', 641 'Mortar bullet penetration +1', 1004 'Lightning Bomb bounces +1'"
+      "id": 80, "model": {"stat": "penetration", "mode": "add", "scale": 1, "offset": 0},
+      "confidence": "derived", "semantics": "penetration +N targets",
+      "evidence_local": "card 104 'All Bullets Penetration +1', 125 'All bullets penetration +2', 641 'Mortar bullet penetration +1', 1004 'Lightning Bomb bounces +1'",
+      "caveat": "Single-target damage is unchanged: penetration multiplies crowd throughput only (engine/score.py clear()). It assumes every target behind the first is hit at full damage on a clear line."
     },
     "BulletWallBounceNum": {
       "id": 304, "model": null,
@@ -111,9 +113,10 @@
       "evidence_local": "card 206 'Main beam reflection +1', 209 'Deflected Beam reflections +1'"
     },
     "RunningFire": {
-      "id": 53, "model": null,
-      "confidence": "observed", "semantics": "+1 weapon instance/firing line (paired with DmgAddPer -15)",
-      "evidence_local": "card 401 'Thunder Core +1, DMG -15%', 602 'Mortar bullet +1, DMG -15%', 101 'Bullets +1, DMG -15%'"
+      "id": 53, "model": {"stat": "projectiles", "mode": "add", "scale": 1, "offset": 0},
+      "confidence": "derived", "semantics": "+1 weapon instance/firing line (paired with DmgAddPer -15)",
+      "evidence_local": "card 401 'Thunder Core +1, DMG -15%', 602 'Mortar bullet +1, DMG -15%', 101 'Bullets +1, DMG -15%'",
+      "caveat": "Same axis as Salvo: an extra firing line is an extra projectile. Three cards pair it with DmgAddPer -15, and both terms are priced, so the trade shows up in the score instead of being guessed."
     },
     "TriggerProbabilityAddPer": {
       "id": 262, "model": null,

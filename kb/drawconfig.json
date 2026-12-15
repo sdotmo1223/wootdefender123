@@ -1,0 +1,143 @@
+{
+  "source": {
+    "battle_global.lua": "script.payload.bin:battle_global.lua builder proto",
+    "global.lua": "script.payload.bin:global.lua builder proto"
+  },
+  "note": "field names are plaintext in the config; values are table constants",
+  "weapon_enum": {
+    "1": "Turret",
+    "2": "PulsedLaser",
+    "3": "FollowMissile",
+    "4": "Thunderbolt",
+    "5": "SlowField",
+    "6": "Aeroblast",
+    "7": "Plasma",
+    "8": "FireDrone",
+    "9": "Penetrator",
+    "10": "Railgun",
+    "11": "GravityVortex",
+    "12": "BeeColony",
+    "13": "TwinLaser",
+    "100": "Dome"
+  },
+  "tables": {
+    "battle_global.lua": {
+      "_battle_draw_fix_group": {
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 3
+      },
+      "_battle_draw_weight": {
+        "2": 7500,
+        "3": 2000,
+        "4": 500
+      },
+      "_battle_rogue_config10001": {
+        "2": 108,
+        "3": 126,
+        "4": 125,
+        "5": 50
+      },
+      "_battle_rogue_god_weapon_weight": {
+        "2": 1
+      },
+      "_normal_battle_god_weapon": {
+        "2": 1,
+        "3": 1,
+        "4": 3
+      },
+      "_battle_choice_to_god_weapon": {
+        "2": 10004,
+        "3": 3,
+        "4": 10005,
+        "5": 3,
+        "6": 10006,
+        "7": 3,
+        "8": 10007,
+        "9": 3,
+        "10": 10008,
+        "11": 4,
+        "12": 10009,
+        "13": 4,
+        "14": 10010,
+        "15": 4,
+        "16": 10012,
+        "17": 4
+      },
+      "_battle_choice_to_god_fail": {
+        "2": 10,
+        "3": 5,
+        "4": 3
+      }
+    },
+    "global.lua": {
+      "_crisis_zone_lucky_weapon_weight": {
+        "2": 3,
+        "3": 3,
+        "4": 0.3,
+        "5": 0.3
+      },
+      "_crisis_zone_lucky_weapon_list": [
+        {
+          "2": 1,
+          "3": 2
+        },
+        {
+          "2": 3,
+          "3": 11
+        },
+        {
+          "2": 6,
+          "3": 4
+        },
+        {
+          "2": 12,
+          "3": 7
+        },
+        {
+          "2": 13,
+          "3": 1
+        },
+        {
+          "2": 9,
+          "3": 8
+        },
+        {
+          "2": 10,
+          "3": 5
+        }
+      ],
+      "_crisis_zone_unlucky_weapon_list": [
+        {
+          "2": 10,
+          "3": 5
+        },
+        {
+          "2": 1,
+          "3": 2
+        },
+        {
+          "2": 3,
+          "3": 11
+        },
+        {
+          "2": 6,
+          "3": 4
+        },
+        {
+          "2": 12,
+          "3": 7
+        },
+        {
+          "2": 13,
+          "3": 1
+        },
+        {
+          "2": 9,
+          "3": 8
+        }
+      ]
+    }
+  }
+}

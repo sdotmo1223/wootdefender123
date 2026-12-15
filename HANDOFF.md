@@ -1,15 +1,19 @@
 # HANDOFF — Rogue Defender Oracle
 
+> **History only (8.1.1, 2026-12-08).** The current brief is `handoff/NEXT-AGENT-PACKET.md`.
+> Keep this text for the record; its target version, paths and fences are out of date.
+
 Paste the block below into a fresh session. It is self-contained.
 
 ```text
 PROJECT: "Oracle" — decoded upgrade KB + scoring advisor for the Android game
 com.cyberjoy.x3 ("Rogue Defender") v8.1.1. Work lives in D:\rogue-advisor.
 
-OUT OF SCOPE, PERMANENTLY: any ad-reward bypass (free rewards by forging an ad
-completion). Do not build, propose, or partially implement it. Also: no root, no
-Frida, no Play Integrity spoofing, no signature patching. The advisor reads
-extracted files and screen pixels only.
+TECHNICAL LIMITS (measured on this phone): US S918U, locked bootloader, no `su`, so
+no root, no Frida, no Play Integrity spoofing, no signature patching of the Play build
+(a guest repack with a new key is allowed since 2026-12-11). The tooling
+reads extracted files and screen pixels. Display 0 belongs to the owner; an agent
+taps only on a private display, and only when the owner asks.
 
 ENVIRONMENT (verified)
 - Target already resolved: com.cyberjoy.x3, versionCode 126, versionName 8.1.1,
@@ -62,7 +66,7 @@ WHAT IS DONE AND VERIFIED (run each command before trusting any claim)
    every published field. kb/enums.json and kb/statmap.json are inputs;
    statmap.json is the schema-rule-2 human-decision file (status "proposed",
    decided_by null — the owner can veto any entry there and re-run emit_kb).
-7. python engine\test_score.py -> 30 assertions (13 model + 17 real-card), exit 0.
+7. python engine\test_score.py -> 40 assertions (19 model + 21 real-card), exit 0.
    rank_offers() applies the GlobalDefense central-ban rule and breaks exact ties
    with the game's own draw weight.
 8. The draw model is decoded end to end (README + the KB's "draw_model" block).
@@ -73,12 +77,15 @@ WHAT IS DONE AND VERIFIED (run each command before trusting any claim)
    is the consumer: addProp / addAttachBuff on player, weapon or skill.
 
 WHAT IS STILL OPEN (in cost-of-being-wrong order)
-A. THE MODEL CANNOT PRICE 40 OF THE 53 PROPERTIES THE CARDS USE. Names and
-   values are published in props; what is missing is a weapon-DPS model
-   (projectiles/Salvo, radius, penetration, cooldown speed, element damage).
-   44 cards have a priced effect today; 220 score 0 by construction. This is the
-   top item. kb/statmap.json already lists each unmapped property with its
-   evidence and why it is unmapped — start from there, do not re-derive names.
+A. THE MODEL CANNOT PRICE 36 OF THE 53 PROPERTIES THE CARDS USE. statmap v2 now
+   prices salvo (Salvo/RunningFire -> projectiles), penetration (PenetrateNum)
+   and area (DmgRangeAddPer), with a labelled base of 1 projectile / 1 target /
+   radius 1.0 in engine/score.py BASE_ASSUMPTION. Still unpriced: cooldown
+   speed, duration, proc chance, element damage, the per-weapon escape hatches.
+   72 cards have a priced effect today; 192 score 0 by construction. Next item:
+   cooldown and duration, which need a per-skill clock the model does not have.
+   kb/statmap.json already lists each unmapped property with its evidence and why
+   it is unmapped — start from there, do not re-derive names.
 B. max_stacks is null for all 264 cards, DELIBERATE. _selectMax (slot 12) and
    _id (slot 1) are absent from every card table constant, yet
    BattleRougePool.initOriginPool does _rogueCardsOriginPool[card._id] =

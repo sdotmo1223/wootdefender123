@@ -1,0 +1,2237 @@
+== UIManager.lua flags=0x8 protos=54
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/core/ui/UIManager.lua
+
+===== proto #0  336B flags=0x0 params=1 frame=10 bc=45 uv=3 kgc=2 kn=3
+  kgc[0] = 'type'
+  kgc[1] = '__prefabArg'
+  kn[0] = 1
+  kn[1] = 3
+  kn[2] = 2
+; framesize=10 params=1 uv=3 kgc=2 kn=3 bc=45 children=0
+  [0001] UGET     r1 uv0
+  [0002] UGET     r3 uv1
+  [0003] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0004] UGET     r1 uv2
+  [0005] LEN      r1 r1
+  [0006] MOV      r2 r1
+  [0007] KSHORT   r3 1
+  [0008] KSHORT   r4 -1
+  [0009] FORI     r2 -> 43
+  [0010] UGET     r6 uv2
+  [0011] TGETV    r6 r6 r5
+  [0012] ISEQV    r6 r0
+  [0013] JMP      r7 -> 42
+  [0014] TGETS    r7 r6 '__prefabArg'
+  [0015] TGETS    r7 r7 'type'
+  [0016] ISEQN    r7 kn[0]=1
+  [0017] JMP      r7 -> 22
+  [0018] TGETS    r7 r6 '__prefabArg'
+  [0019] TGETS    r7 r7 'type'
+  [0020] ISNEN    r7 kn[1]=3
+  [0021] JMP      r7 -> 31
+  [0022] UGET     r7 uv1
+  [0023] UGET     r8 uv1
+  [0024] LEN      r8 r8
+  [0025] ADDVN    r8 r8 kn[0]=1
+  [0026] UGET     r9 uv2
+  [0027] TGETV    r9 r9 r5
+  [0028] TSETV    r9 r7 r8
+  [0029] JMP      r2 -> 43
+  [0030] JMP      r7 -> 42
+  [0031] TGETS    r7 r6 '__prefabArg'
+  [0032] TGETS    r7 r7 'type'
+  [0033] ISNEN    r7 kn[2]=2
+  [0034] JMP      r7 -> 42
+  [0035] UGET     r7 uv1
+  [0036] UGET     r8 uv1
+  [0037] LEN      r8 r8
+  [0038] ADDVN    r8 r8 kn[0]=1
+  [0039] UGET     r9 uv2
+  [0040] TGETV    r9 r9 r5
+  [0041] TSETV    r9 r7 r8
+  [0042] FORL     r2 -> 10
+  [0043] UGET     r2 uv1
+  [0044] RET1     r2 2
+
+===== proto #1  111B flags=0x0 params=1 frame=5 bc=13 uv=1 kgc=3 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_topMask'
+  kgc[2] = '_lbRoot'
+; framesize=5 params=1 uv=1 kgc=3 kn=0 bc=13 children=0
+  [0001] UGET     r1 uv0
+  [0002] TSETS    r0 r1 '_lbRoot'
+  [0003] UGET     r1 uv0
+  [0004] TGETS    r2 r0 '_topMask'
+  [0005] TSETS    r2 r1 '_topMask'
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 '_topMask'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'SetActive'
+  [0010] KPRI     r4 false
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] RET0     r0 1
+
+===== proto #2  269B flags=0x0 params=1 frame=2 bc=33 uv=1 kgc=6 kn=4
+  kgc[0] = '_currentCanvasTop'
+  kgc[1] = '_currentCanvasModal'
+  kgc[2] = '_currentCanvasFit'
+  kgc[3] = '_lbRoot'
+  kgc[4] = 'type'
+  kgc[5] = 'tfParent'
+  kn[0] = 1
+  kn[1] = 2
+  kn[2] = 3
+  kn[3] = 9
+; framesize=2 params=1 uv=1 kgc=6 kn=4 bc=33 children=0
+  [0001] TGETS    r1 r0 'tfParent'
+  [0002] ISF      r1
+  [0003] JMP      r2 -> 6
+  [0004] TGETS    r1 r0 'tfParent'
+  [0005] RET1     r1 2
+  [0006] TGETS    r1 r0 'type'
+  [0007] ISNEN    r1 kn[0]=1
+  [0008] JMP      r1 -> 14
+  [0009] UGET     r1 uv0
+  [0010] TGETS    r1 r1 '_lbRoot'
+  [0011] TGETS    r1 r1 '_currentCanvasFit'
+  [0012] RET1     r1 2
+  [0013] JMP      r1 -> 32
+  [0014] TGETS    r1 r0 'type'
+  [0015] ISEQN    r1 kn[1]=2
+  [0016] JMP      r1 -> 20
+  [0017] TGETS    r1 r0 'type'
+  [0018] ISNEN    r1 kn[2]=3
+  [0019] JMP      r1 -> 25
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 '_lbRoot'
+  [0022] TGETS    r1 r1 '_currentCanvasModal'
+  [0023] RET1     r1 2
+  [0024] JMP      r1 -> 32
+  [0025] TGETS    r1 r0 'type'
+  [0026] ISNEN    r1 kn[3]=9
+  [0027] JMP      r1 -> 32
+  [0028] UGET     r1 uv0
+  [0029] TGETS    r1 r1 '_lbRoot'
+  [0030] TGETS    r1 r1 '_currentCanvasTop'
+  [0031] RET1     r1 2
+  [0032] RET0     r0 1
+
+===== proto #3  150B flags=0x0 params=1 frame=10 bc=14 uv=1 kgc=1 kn=0
+  kgc[0] = 'onPause'
+; framesize=10 params=1 uv=1 kgc=1 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] MOV      r3 r0
+  [0003] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0004] KSHORT   r2 1
+  [0005] LEN      r3 r1
+  [0006] KSHORT   r4 1
+  [0007] FORI     r2 -> 13
+  [0008] TGETV    r6 r1 r5
+  [0009] MOV      r9 r6
+  [0010] TGETS    r7 r6 'onPause'
+  [0011] CALL     r7 r1 2   ; nargs=1 nres=0 args=r9..r9
+  [0012] FORL     r2 -> 8
+  [0013] RET1     r1 2
+
+===== proto #4  310B flags=0x0 params=1 frame=7 bc=32 uv=4 kgc=5 kn=2
+  kgc[0] = 'showInternal'
+  kgc[1] = 'remove'
+  kgc[2] = 'onShow'
+  kgc[3] = 'type'
+  kgc[4] = '__prefabArg'
+  kn[0] = 1
+  kn[1] = 3
+; framesize=7 params=1 uv=4 kgc=5 kn=2 bc=32 children=0
+  [0001] TGETS    r1 r0 '__prefabArg'
+  [0002] TGETS    r1 r1 'type'
+  [0003] ISEQN    r1 kn[0]=1
+  [0004] JMP      r2 -> 7
+  [0005] ISNEN    r1 kn[1]=3
+  [0006] JMP      r2 -> 10
+  [0007] UGET     r2 uv0
+  [0008] MOV      r4 r0
+  [0009] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0010] MOV      r4 r0
+  [0011] TGETS    r2 r0 'onShow'
+  [0012] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0013] UGET     r2 uv1
+  [0014] LEN      r2 r2
+  [0015] KSHORT   r3 0
+  [0016] ISGE     r3 r2
+  [0017] JMP      r2 -> 31
+  [0018] UGET     r2 uv1
+  [0019] TGETB    r2 r2 1
+  [0020] UGET     r3 uv2
+  [0021] TGETS    r3 r3 'remove'
+  [0022] UGET     r5 uv1
+  [0023] KSHORT   r6 1
+  [0024] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0025] MOV      r5 r2
+  [0026] TGETS    r3 r2 'showInternal'
+  [0027] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0028] UGET     r3 uv3
+  [0029] MOV      r5 r2
+  [0030] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0031] RET0     r0 1
+
+===== proto #5  274B flags=0x0 params=1 frame=11 bc=35 uv=2 kgc=4 kn=2
+  kgc[0] = 'type'
+  kgc[1] = '__prefabArg'
+  kgc[2] = 'remove'
+  kgc[3] = '__pid'
+  kn[0] = 1
+  kn[1] = 3
+; framesize=11 params=1 uv=2 kgc=4 kn=2 bc=35 children=0
+  [0001] KPRI     r1 true
+  [0002] UGET     r2 uv0
+  [0003] LEN      r2 r2
+  [0004] UGET     r3 uv0
+  [0005] LEN      r3 r3
+  [0006] KSHORT   r4 1
+  [0007] KSHORT   r5 -1
+  [0008] FORI     r3 -> 34
+  [0009] UGET     r7 uv0
+  [0010] TGETV    r7 r7 r6
+  [0011] TGETS    r7 r7 '__pid'
+  [0012] ISNEV    r7 r0
+  [0013] JMP      r7 -> 20
+  [0014] UGET     r7 uv1
+  [0015] TGETS    r7 r7 'remove'
+  [0016] UGET     r9 uv0
+  [0017] MOV      r10 r6
+  [0018] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0019] JMP      r3 -> 34
+  [0020] UGET     r7 uv0
+  [0021] TGETV    r7 r7 r6
+  [0022] TGETS    r7 r7 '__prefabArg'
+  [0023] TGETS    r7 r7 'type'
+  [0024] ISEQN    r7 kn[0]=1
+  [0025] JMP      r7 -> 32
+  [0026] UGET     r7 uv0
+  [0027] TGETV    r7 r7 r6
+  [0028] TGETS    r7 r7 '__prefabArg'
+  [0029] TGETS    r7 r7 'type'
+  [0030] ISNEN    r7 kn[1]=3
+  [0031] JMP      r7 -> 33
+  [0032] KPRI     r1 false
+  [0033] FORL     r3 -> 9
+  [0034] RET1     r1 2
+
+===== proto #6  634B flags=0x0 params=0 frame=11 bc=73 uv=7 kgc=17 kn=1
+  kgc[0] = 'maxn'
+  kgc[1] = 'openPanel'
+  kgc[2] = 'LimitTime'
+  kgc[3] = 'GiftType'
+  kgc[4] = 'D'
+  kgc[5] = 'getPushGiftId'
+  kgc[6] = '_playerGift'
+  kgc[7] = 'LimitGiftPanel'
+  kgc[8] = 'remove'
+  kgc[9] = 'onResume'
+  kgc[10] = 'clear'
+  kgc[11] = 'isInGuide'
+  kgc[12] = '_playerGuide'
+  kgc[13] = 'P'
+  kgc[14] = 'id'
+  kgc[15] = 'MainPanel'
+  kgc[16] = '__pid'
+  kn[0] = 1
+; framesize=11 params=0 uv=7 kgc=17 kn=1 bc=73 children=0
+  [0001] UGET     r0 uv0
+  [0002] LEN      r0 r0
+  [0003] ISNEN    r0 kn[0]=1
+  [0004] JMP      r0 -> 72
+  [0005] UGET     r0 uv1
+  [0006] LEN      r0 r0
+  [0007] KSHORT   r1 0
+  [0008] ISGE     r1 r0
+  [0009] JMP      r0 -> 72
+  [0010] UGET     r0 uv0
+  [0011] TGETB    r0 r0 1
+  [0012] TGETS    r1 r0 '__pid'
+  [0013] UGET     r2 uv2
+  [0014] TGETS    r2 r2 'MainPanel'
+  [0015] TGETS    r2 r2 'id'
+  [0016] ISNEV    r1 r2
+  [0017] JMP      r1 -> 72
+  [0018] GGET     r1 'P'
+  [0019] TGETS    r1 r1 '_playerGuide'
+  [0020] MOV      r3 r1
+  [0021] TGETS    r1 r1 'isInGuide'
+  [0022] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0023] ISF      r1
+  [0024] JMP      r2 -> 33
+  [0025] UGET     r1 uv3
+  [0026] TGETS    r1 r1 'clear'
+  [0027] UGET     r3 uv1
+  [0028] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0029] MOV      r3 r0
+  [0030] TGETS    r1 r0 'onResume'
+  [0031] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0032] RET0     r0 1
+  [0033] UGET     r1 uv1
+  [0034] TGETB    r1 r1 1
+  [0035] UGET     r2 uv3
+  [0036] TGETS    r2 r2 'remove'
+  [0037] UGET     r4 uv1
+  [0038] KSHORT   r5 1
+  [0039] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0040] TGETB    r2 r1 1
+  [0041] TGETS    r2 r2 'id'
+  [0042] UGET     r3 uv2
+  [0043] TGETS    r3 r3 'LimitGiftPanel'
+  [0044] TGETS    r3 r3 'id'
+  [0045] ISNEV    r2 r3
+  [0046] JMP      r2 -> 61
+  [0047] GGET     r2 'P'
+  [0048] TGETS    r2 r2 '_playerGift'
+  [0049] MOV      r4 r2
+  [0050] TGETS    r2 r2 'getPushGiftId'
+  [0051] GGET     r5 'D'
+  [0052] TGETS    r5 r5 'GiftType'
+  [0053] TGETS    r5 r5 'LimitTime'
+  [0054] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0055] TGETB    r3 r1 2
+  [0056] ISEQV    r2 r3
+  [0057] JMP      r3 -> 61
+  [0058] UGET     r3 uv4
+  [0059] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0060] RET0     r0 1
+  [0061] UGET     r2 uv5
+  [0062] TGETS    r2 r2 'openPanel'
+  [0063] UGET     r4 uv6
+  [0064] MOV      r6 r1
+  [0065] KSHORT   r7 1
+  [0066] UGET     r8 uv3
+  [0067] TGETS    r8 r8 'maxn'
+  [0068] MOV      r10 r1
+  [0069] CALL     r8 r0 2   ; nargs=1 nres=-1 args=r10..r10
+  [0070] CALLM    r4 r0 2   ; nargs=1 nres=-1 args=r6..r6
+  [0071] CALLM    r2 r1 0   ; nargs=0 nres=0
+  [0072] RET0     r0 1
+
+===== proto #7  242B flags=0x0 params=2 frame=7 bc=26 uv=2 kgc=5 kn=0
+  kgc[0] = 'destroyPanel'
+  kgc[1] = '_isDestroyPending'
+  kgc[2] = 'onExit'
+  kgc[3] = 'blockTouch'
+  kgc[4] = '__pid'
+; framesize=7 params=2 uv=2 kgc=5 kn=0 bc=26 children=0
+  [0001] TGETS    r2 r0 '__pid'
+  [0002] UGET     r3 uv0
+  [0003] TGETS    r3 r3 'blockTouch'
+  [0004] MOV      r5 r0
+  [0005] KPRI     r6 false
+  [0006] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0007] TGETS    r3 r0 'onExit'
+  [0008] ISF      r3
+  [0009] JMP      r4 -> 13
+  [0010] MOV      r5 r0
+  [0011] TGETS    r3 r0 'onExit'
+  [0012] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0013] TGETS    r3 r0 '_isDestroyPending'
+  [0014] ISF      r3
+  [0015] JMP      r4 -> 17
+  [0016] JMP      r3 -> 21
+  [0017] UGET     r3 uv0
+  [0018] TGETS    r3 r3 'destroyPanel'
+  [0019] MOV      r5 r2
+  [0020] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0021] IST      r1
+  [0022] JMP      r3 -> 25
+  [0023] UGET     r3 uv1
+  [0024] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0025] RET0     r0 1
+
+===== proto #8  22B flags=0x0 params=1 frame=1 bc=2 uv=0 kgc=0 kn=0
+; framesize=1 params=1 uv=0 kgc=0 kn=0 bc=2 children=0
+  [0001] RET0     r0 1
+
+===== proto #9  101B flags=0x2 params=1 frame=5 bc=11 uv=1 kgc=0 kn=2
+  kn[0] = 1
+  kn[1] = 4503599627370498.0
+; framesize=5 params=1 uv=1 kgc=0 kn=2 bc=11 children=0
+  [0001] UGET     r1 uv0
+  [0002] UGET     r2 uv0
+  [0003] LEN      r2 r2
+  [0004] ADDVN    r2 r2 kn[0]=1
+  [0005] TNEW     r3 3
+  [0006] TSETB    r0 r3 1
+  [0007] VARG     r4 r0 1
+  [0008] TSETM    r4 kn[1]=4503599627370498.0
+  [0009] TSETV    r3 r1 r2
+  [0010] RET0     r0 1
+
+===== proto #10  72B flags=0x0 params=1 frame=3 bc=9 uv=1 kgc=0 kn=0
+; framesize=3 params=1 uv=1 kgc=0 kn=0 bc=9 children=0
+  [0001] TGETB    r1 r0 1
+  [0002] UGET     r2 uv0
+  [0003] ISEQV    r1 r2
+  [0004] JMP      r1 -> 7
+  [0005] KPRI     r1 false
+  [0006] JMP      r2 -> 8
+  [0007] KPRI     r1 true
+  [0008] RET1     r1 2
+
+===== proto #11  118B flags=0x1 params=1 frame=5 bc=10 uv=2 kgc=2 kn=0
+  kgc[0] CHILD #10
+  kgc[1] = 'findArray'
+; framesize=5 params=1 uv=2 kgc=2 kn=0 bc=10 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'findArray'
+  [0003] UGET     r3 uv1
+  [0004] FNEW     r4 <child proto #10> [func 1]
+  [0005] CALL     r1 r3 3   ; nargs=2 nres=2 args=r3..r4
+  [0006] MOV      r3 r1
+  [0007] MOV      r4 r2
+  [0008] UCLO     r0 -> 9
+  [0009] RET      r3 3
+
+===== proto #12  147B flags=0x0 params=1 frame=7 bc=13 uv=3 kgc=2 kn=0
+  kgc[0] = 'remove'
+  kgc[1] = 'isPanelPushed'
+; framesize=7 params=1 uv=3 kgc=2 kn=0 bc=13 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'isPanelPushed'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r3 2   ; nargs=1 nres=2 args=r3..r3
+  [0005] ISF      r1
+  [0006] JMP      r3 -> 12
+  [0007] UGET     r3 uv1
+  [0008] TGETS    r3 r3 'remove'
+  [0009] UGET     r5 uv2
+  [0010] MOV      r6 r1
+  [0011] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0012] RET0     r0 1
+
+===== proto #13  355B flags=0x0 params=1 frame=8 bc=36 uv=5 kgc=9 kn=0
+  kgc[0] = 'initUI'
+  kgc[1] = 'id'
+  kgc[2] = '__pid'
+  kgc[3] = '__prefabArg'
+  kgc[4] = 'GetLuaBehaviour'
+  kgc[5] = 'path'
+  kgc[6] = 'createGameObject'
+  kgc[7] = 'ToastPanel'
+  kgc[8] = '_lbToast'
+; framesize=8 params=1 uv=5 kgc=9 kn=0 bc=36 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_lbToast'
+  [0003] ISNEP    r1 nil
+  [0004] JMP      r1 -> 27
+  [0005] UGET     r1 uv1
+  [0006] TGETS    r1 r1 'ToastPanel'
+  [0007] UGET     r2 uv2
+  [0008] TGETS    r2 r2 'createGameObject'
+  [0009] TGETS    r4 r1 'path'
+  [0010] UGET     r5 uv3
+  [0011] MOV      r7 r1
+  [0012] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0013] CALLM    r2 r2 1   ; nargs=0 nres=1
+  [0014] UGET     r3 uv0
+  [0015] UGET     r4 uv4
+  [0016] TGETS    r4 r4 'GetLuaBehaviour'
+  [0017] MOV      r6 r2
+  [0018] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0019] TSETS    r4 r3 '_lbToast'
+  [0020] UGET     r3 uv0
+  [0021] TGETS    r3 r3 '_lbToast'
+  [0022] TSETS    r1 r3 '__prefabArg'
+  [0023] UGET     r3 uv0
+  [0024] TGETS    r3 r3 '_lbToast'
+  [0025] TGETS    r4 r1 'id'
+  [0026] TSETS    r4 r3 '__pid'
+  [0027] UGET     r1 uv0
+  [0028] TGETS    r1 r1 '_lbToast'
+  [0029] MOV      r3 r1
+  [0030] TGETS    r1 r1 'initUI'
+  [0031] MOV      r4 r0
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] UGET     r1 uv0
+  [0034] TGETS    r1 r1 '_lbToast'
+  [0035] RET1     r1 2
+
+===== proto #14  439B flags=0x0 params=0 frame=7 bc=44 uv=5 kgc=13 kn=0
+  kgc[0] = 'ui_Toast_bonus'
+  kgc[1] = 'playSound'
+  kgc[2] = 'C'
+  kgc[3] = 'onEnter'
+  kgc[4] = 'initUI'
+  kgc[5] = 'id'
+  kgc[6] = '__pid'
+  kgc[7] = '__prefabArg'
+  kgc[8] = 'GetLuaBehaviour'
+  kgc[9] = 'path'
+  kgc[10] = 'createGameObject'
+  kgc[11] = 'DrawAgainToastPanel'
+  kgc[12] = '_lbDrawAgainToast'
+; framesize=7 params=0 uv=5 kgc=13 kn=0 bc=44 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0003] ISNEP    r0 nil
+  [0004] JMP      r0 -> 27
+  [0005] UGET     r0 uv1
+  [0006] TGETS    r0 r0 'DrawAgainToastPanel'
+  [0007] UGET     r1 uv2
+  [0008] TGETS    r1 r1 'createGameObject'
+  [0009] TGETS    r3 r0 'path'
+  [0010] UGET     r4 uv3
+  [0011] MOV      r6 r0
+  [0012] CALL     r4 r0 2   ; nargs=1 nres=-1 args=r6..r6
+  [0013] CALLM    r1 r2 1   ; nargs=0 nres=1
+  [0014] UGET     r2 uv0
+  [0015] UGET     r3 uv4
+  [0016] TGETS    r3 r3 'GetLuaBehaviour'
+  [0017] MOV      r5 r1
+  [0018] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0019] TSETS    r3 r2 '_lbDrawAgainToast'
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 '_lbDrawAgainToast'
+  [0022] TSETS    r0 r2 '__prefabArg'
+  [0023] UGET     r2 uv0
+  [0024] TGETS    r2 r2 '_lbDrawAgainToast'
+  [0025] TGETS    r3 r0 'id'
+  [0026] TSETS    r3 r2 '__pid'
+  [0027] UGET     r0 uv0
+  [0028] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0029] MOV      r2 r0
+  [0030] TGETS    r0 r0 'initUI'
+  [0031] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0032] UGET     r0 uv0
+  [0033] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0034] MOV      r2 r0
+  [0035] TGETS    r0 r0 'onEnter'
+  [0036] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0037] GGET     r0 'C'
+  [0038] TGETS    r0 r0 'playSound'
+  [0039] KSTR     r2 'ui_Toast_bonus'
+  [0040] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0041] UGET     r0 uv0
+  [0042] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0043] RET1     r0 2
+
+===== proto #15  435B flags=0x0 params=0 frame=7 bc=44 uv=5 kgc=13 kn=0
+  kgc[0] = 'ui_Toast_bonus'
+  kgc[1] = 'playSound'
+  kgc[2] = 'C'
+  kgc[3] = 'onEnter'
+  kgc[4] = 'initUI'
+  kgc[5] = 'id'
+  kgc[6] = '__pid'
+  kgc[7] = '__prefabArg'
+  kgc[8] = 'GetLuaBehaviour'
+  kgc[9] = 'path'
+  kgc[10] = 'createGameObject'
+  kgc[11] = 'DrawAllToastPanel'
+  kgc[12] = '_lbDrawAllToast'
+; framesize=7 params=0 uv=5 kgc=13 kn=0 bc=44 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_lbDrawAllToast'
+  [0003] ISNEP    r0 nil
+  [0004] JMP      r0 -> 27
+  [0005] UGET     r0 uv1
+  [0006] TGETS    r0 r0 'DrawAllToastPanel'
+  [0007] UGET     r1 uv2
+  [0008] TGETS    r1 r1 'createGameObject'
+  [0009] TGETS    r3 r0 'path'
+  [0010] UGET     r4 uv3
+  [0011] MOV      r6 r0
+  [0012] CALL     r4 r0 2   ; nargs=1 nres=-1 args=r6..r6
+  [0013] CALLM    r1 r2 1   ; nargs=0 nres=1
+  [0014] UGET     r2 uv0
+  [0015] UGET     r3 uv4
+  [0016] TGETS    r3 r3 'GetLuaBehaviour'
+  [0017] MOV      r5 r1
+  [0018] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0019] TSETS    r3 r2 '_lbDrawAllToast'
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 '_lbDrawAllToast'
+  [0022] TSETS    r0 r2 '__prefabArg'
+  [0023] UGET     r2 uv0
+  [0024] TGETS    r2 r2 '_lbDrawAllToast'
+  [0025] TGETS    r3 r0 'id'
+  [0026] TSETS    r3 r2 '__pid'
+  [0027] UGET     r0 uv0
+  [0028] TGETS    r0 r0 '_lbDrawAllToast'
+  [0029] MOV      r2 r0
+  [0030] TGETS    r0 r0 'initUI'
+  [0031] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0032] UGET     r0 uv0
+  [0033] TGETS    r0 r0 '_lbDrawAllToast'
+  [0034] MOV      r2 r0
+  [0035] TGETS    r0 r0 'onEnter'
+  [0036] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0037] GGET     r0 'C'
+  [0038] TGETS    r0 r0 'playSound'
+  [0039] KSTR     r2 'ui_Toast_bonus'
+  [0040] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0041] UGET     r0 uv0
+  [0042] TGETS    r0 r0 '_lbDrawAllToast'
+  [0043] RET1     r0 2
+
+===== proto #16  383B flags=0x0 params=2 frame=9 bc=37 uv=5 kgc=9 kn=0
+  kgc[0] = 'initUI'
+  kgc[1] = 'id'
+  kgc[2] = '__pid'
+  kgc[3] = '__prefabArg'
+  kgc[4] = 'GetLuaBehaviour'
+  kgc[5] = 'path'
+  kgc[6] = 'createGameObject'
+  kgc[7] = 'EnhanceToastPanel'
+  kgc[8] = '_lbEnhanceToast'
+; framesize=9 params=2 uv=5 kgc=9 kn=0 bc=37 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 '_lbEnhanceToast'
+  [0003] ISNEP    r2 nil
+  [0004] JMP      r2 -> 27
+  [0005] UGET     r2 uv1
+  [0006] TGETS    r2 r2 'EnhanceToastPanel'
+  [0007] UGET     r3 uv2
+  [0008] TGETS    r3 r3 'createGameObject'
+  [0009] TGETS    r5 r2 'path'
+  [0010] UGET     r6 uv3
+  [0011] MOV      r8 r2
+  [0012] CALL     r6 r0 2   ; nargs=1 nres=-1 args=r8..r8
+  [0013] CALLM    r3 r2 1   ; nargs=0 nres=1
+  [0014] UGET     r4 uv0
+  [0015] UGET     r5 uv4
+  [0016] TGETS    r5 r5 'GetLuaBehaviour'
+  [0017] MOV      r7 r3
+  [0018] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0019] TSETS    r5 r4 '_lbEnhanceToast'
+  [0020] UGET     r4 uv0
+  [0021] TGETS    r4 r4 '_lbEnhanceToast'
+  [0022] TSETS    r2 r4 '__prefabArg'
+  [0023] UGET     r4 uv0
+  [0024] TGETS    r4 r4 '_lbEnhanceToast'
+  [0025] TGETS    r5 r2 'id'
+  [0026] TSETS    r5 r4 '__pid'
+  [0027] UGET     r2 uv0
+  [0028] TGETS    r2 r2 '_lbEnhanceToast'
+  [0029] MOV      r4 r2
+  [0030] TGETS    r2 r2 'initUI'
+  [0031] MOV      r5 r0
+  [0032] MOV      r6 r1
+  [0033] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0034] UGET     r2 uv0
+  [0035] TGETS    r2 r2 '_lbEnhanceToast'
+  [0036] RET1     r2 2
+
+===== proto #17  498B flags=0x0 params=3 frame=10 bc=53 uv=5 kgc=12 kn=0
+  kgc[0] = 'STR_BASE_ATK'
+  kgc[1] = 'STR'
+  kgc[2] = 'setTitle'
+  kgc[3] = 'initUI'
+  kgc[4] = 'id'
+  kgc[5] = '__pid'
+  kgc[6] = '__prefabArg'
+  kgc[7] = 'GetLuaBehaviour'
+  kgc[8] = 'path'
+  kgc[9] = 'createGameObject'
+  kgc[10] = 'ValueToastPanel'
+  kgc[11] = '_lbValueToast'
+; framesize=10 params=3 uv=5 kgc=12 kn=0 bc=53 children=0
+  [0001] ISEQV    r0 r1
+  [0002] JMP      r3 -> 7
+  [0003] ISEQP    r0 nil
+  [0004] JMP      r3 -> 7
+  [0005] ISNEP    r1 nil
+  [0006] JMP      r3 -> 8
+  [0007] RET0     r0 1
+  [0008] UGET     r3 uv0
+  [0009] TGETS    r3 r3 '_lbValueToast'
+  [0010] ISNEP    r3 nil
+  [0011] JMP      r3 -> 34
+  [0012] UGET     r3 uv1
+  [0013] TGETS    r3 r3 'ValueToastPanel'
+  [0014] UGET     r4 uv2
+  [0015] TGETS    r4 r4 'createGameObject'
+  [0016] TGETS    r6 r3 'path'
+  [0017] UGET     r7 uv3
+  [0018] MOV      r9 r3
+  [0019] CALL     r7 r0 2   ; nargs=1 nres=-1 args=r9..r9
+  [0020] CALLM    r4 r2 1   ; nargs=0 nres=1
+  [0021] UGET     r5 uv0
+  [0022] UGET     r6 uv4
+  [0023] TGETS    r6 r6 'GetLuaBehaviour'
+  [0024] MOV      r8 r4
+  [0025] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0026] TSETS    r6 r5 '_lbValueToast'
+  [0027] UGET     r5 uv0
+  [0028] TGETS    r5 r5 '_lbValueToast'
+  [0029] TSETS    r3 r5 '__prefabArg'
+  [0030] UGET     r5 uv0
+  [0031] TGETS    r5 r5 '_lbValueToast'
+  [0032] TGETS    r6 r3 'id'
+  [0033] TSETS    r6 r5 '__pid'
+  [0034] UGET     r3 uv0
+  [0035] TGETS    r3 r3 '_lbValueToast'
+  [0036] MOV      r5 r3
+  [0037] TGETS    r3 r3 'initUI'
+  [0038] MOV      r6 r0
+  [0039] MOV      r7 r1
+  [0040] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0041] UGET     r3 uv0
+  [0042] TGETS    r3 r3 '_lbValueToast'
+  [0043] MOV      r5 r3
+  [0044] TGETS    r3 r3 'setTitle'
+  [0045] ISTC     r6 r2
+  [0046] JMP      r6 -> 49
+  [0047] GGET     r6 'STR'
+  [0048] TGETS    r6 r6 'STR_BASE_ATK'
+  [0049] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0050] UGET     r3 uv0
+  [0051] TGETS    r3 r3 '_lbValueToast'
+  [0052] RET1     r3 2
+
+===== proto #18  374B flags=0x0 params=1 frame=8 bc=36 uv=5 kgc=9 kn=0
+  kgc[0] = 'initUI'
+  kgc[1] = 'id'
+  kgc[2] = '__pid'
+  kgc[3] = '__prefabArg'
+  kgc[4] = 'GetLuaBehaviour'
+  kgc[5] = 'path'
+  kgc[6] = 'createGameObject'
+  kgc[7] = 'SkipStageToastPanel'
+  kgc[8] = '_lbSkipStageToast'
+; framesize=8 params=1 uv=5 kgc=9 kn=0 bc=36 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_lbSkipStageToast'
+  [0003] ISNEP    r1 nil
+  [0004] JMP      r1 -> 27
+  [0005] UGET     r1 uv1
+  [0006] TGETS    r1 r1 'SkipStageToastPanel'
+  [0007] UGET     r2 uv2
+  [0008] TGETS    r2 r2 'createGameObject'
+  [0009] TGETS    r4 r1 'path'
+  [0010] UGET     r5 uv3
+  [0011] MOV      r7 r1
+  [0012] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0013] CALLM    r2 r2 1   ; nargs=0 nres=1
+  [0014] UGET     r3 uv0
+  [0015] UGET     r4 uv4
+  [0016] TGETS    r4 r4 'GetLuaBehaviour'
+  [0017] MOV      r6 r2
+  [0018] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0019] TSETS    r4 r3 '_lbSkipStageToast'
+  [0020] UGET     r3 uv0
+  [0021] TGETS    r3 r3 '_lbSkipStageToast'
+  [0022] TSETS    r1 r3 '__prefabArg'
+  [0023] UGET     r3 uv0
+  [0024] TGETS    r3 r3 '_lbSkipStageToast'
+  [0025] TGETS    r4 r1 'id'
+  [0026] TSETS    r4 r3 '__pid'
+  [0027] UGET     r1 uv0
+  [0028] TGETS    r1 r1 '_lbSkipStageToast'
+  [0029] MOV      r3 r1
+  [0030] TGETS    r1 r1 'initUI'
+  [0031] MOV      r4 r0
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] UGET     r1 uv0
+  [0034] TGETS    r1 r1 '_lbSkipStageToast'
+  [0035] RET1     r1 2
+
+===== proto #19  265B flags=0x0 params=0 frame=3 bc=38 uv=1 kgc=5 kn=0
+  kgc[0] = '_lbEnhanceToast'
+  kgc[1] = '_lbDrawAllToast'
+  kgc[2] = '_lbDrawAgainToast'
+  kgc[3] = 'hide'
+  kgc[4] = '_lbToast'
+; framesize=3 params=0 uv=1 kgc=5 kn=0 bc=38 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_lbToast'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 10
+  [0005] UGET     r0 uv0
+  [0006] TGETS    r0 r0 '_lbToast'
+  [0007] MOV      r2 r0
+  [0008] TGETS    r0 r0 'hide'
+  [0009] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0010] UGET     r0 uv0
+  [0011] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0012] ISF      r0
+  [0013] JMP      r1 -> 19
+  [0014] UGET     r0 uv0
+  [0015] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0016] MOV      r2 r0
+  [0017] TGETS    r0 r0 'hide'
+  [0018] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0019] UGET     r0 uv0
+  [0020] TGETS    r0 r0 '_lbDrawAllToast'
+  [0021] ISF      r0
+  [0022] JMP      r1 -> 28
+  [0023] UGET     r0 uv0
+  [0024] TGETS    r0 r0 '_lbDrawAllToast'
+  [0025] MOV      r2 r0
+  [0026] TGETS    r0 r0 'hide'
+  [0027] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0028] UGET     r0 uv0
+  [0029] TGETS    r0 r0 '_lbEnhanceToast'
+  [0030] ISF      r0
+  [0031] JMP      r1 -> 37
+  [0032] UGET     r0 uv0
+  [0033] TGETS    r0 r0 '_lbEnhanceToast'
+  [0034] MOV      r2 r0
+  [0035] TGETS    r0 r0 'hide'
+  [0036] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0037] RET0     r0 1
+
+===== proto #20  300B flags=0x0 params=0 frame=3 bc=41 uv=2 kgc=5 kn=0
+  kgc[0] = '_lbSkipStageToast'
+  kgc[1] = '_lbDrawAllToast'
+  kgc[2] = 'gameObject'
+  kgc[3] = 'Destroy'
+  kgc[4] = '_lbDrawAgainToast'
+; framesize=3 params=0 uv=2 kgc=5 kn=0 bc=41 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_lbDrawAgainToast'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 14
+  [0005] UGET     r0 uv1
+  [0006] TGETS    r0 r0 'Destroy'
+  [0007] UGET     r2 uv0
+  [0008] TGETS    r2 r2 '_lbDrawAgainToast'
+  [0009] TGETS    r2 r2 'gameObject'
+  [0010] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0011] UGET     r0 uv0
+  [0012] KPRI     r1 nil
+  [0013] TSETS    r1 r0 '_lbDrawAgainToast'
+  [0014] UGET     r0 uv0
+  [0015] TGETS    r0 r0 '_lbDrawAllToast'
+  [0016] ISF      r0
+  [0017] JMP      r1 -> 27
+  [0018] UGET     r0 uv1
+  [0019] TGETS    r0 r0 'Destroy'
+  [0020] UGET     r2 uv0
+  [0021] TGETS    r2 r2 '_lbDrawAllToast'
+  [0022] TGETS    r2 r2 'gameObject'
+  [0023] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0024] UGET     r0 uv0
+  [0025] KPRI     r1 nil
+  [0026] TSETS    r1 r0 '_lbDrawAllToast'
+  [0027] UGET     r0 uv0
+  [0028] TGETS    r0 r0 '_lbSkipStageToast'
+  [0029] ISF      r0
+  [0030] JMP      r1 -> 40
+  [0031] UGET     r0 uv1
+  [0032] TGETS    r0 r0 'Destroy'
+  [0033] UGET     r2 uv0
+  [0034] TGETS    r2 r2 '_lbSkipStageToast'
+  [0035] TGETS    r2 r2 'gameObject'
+  [0036] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0037] UGET     r0 uv0
+  [0038] KPRI     r1 nil
+  [0039] TSETS    r1 r0 '_lbSkipStageToast'
+  [0040] RET0     r0 1
+
+===== proto #21  75B flags=0x0 params=0 frame=4 bc=8 uv=1 kgc=2 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_waitingPanel'
+; framesize=4 params=0 uv=1 kgc=2 kn=0 bc=8 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_waitingPanel'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] KPRI     r3 true
+  [0006] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0007] RET0     r0 1
+
+===== proto #22  460B flags=0x1 params=1 frame=7 bc=51 uv=4 kgc=11 kn=0
+  kgc[0] CHILD #21
+  kgc[1] = 'setTimer'
+  kgc[2] = 'stopTimer'
+  kgc[3] = '_delayShowWaitingTimer'
+  kgc[4] = 'SetActive'
+  kgc[5] = '_currentCanvasDontClearTop'
+  kgc[6] = '_lbRoot'
+  kgc[7] = 'path'
+  kgc[8] = 'createGameObject'
+  kgc[9] = 'WaitingPanel'
+  kgc[10] = '_waitingPanel'
+; framesize=7 params=1 uv=4 kgc=11 kn=0 bc=51 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_waitingPanel'
+  [0003] ISNEP    r1 nil
+  [0004] JMP      r1 -> 17
+  [0005] UGET     r1 uv1
+  [0006] TGETS    r1 r1 'WaitingPanel'
+  [0007] UGET     r2 uv0
+  [0008] UGET     r3 uv2
+  [0009] TGETS    r3 r3 'createGameObject'
+  [0010] TGETS    r5 r1 'path'
+  [0011] UGET     r6 uv0
+  [0012] TGETS    r6 r6 '_lbRoot'
+  [0013] TGETS    r6 r6 '_currentCanvasDontClearTop'
+  [0014] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0015] TSETS    r3 r2 '_waitingPanel'
+  [0016] JMP      r1 -> 23
+  [0017] UGET     r1 uv0
+  [0018] TGETS    r1 r1 '_waitingPanel'
+  [0019] MOV      r3 r1
+  [0020] TGETS    r1 r1 'SetActive'
+  [0021] KPRI     r4 true
+  [0022] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0023] ISF      r0
+  [0024] JMP      r1 -> 47
+  [0025] UGET     r1 uv0
+  [0026] TGETS    r1 r1 '_waitingPanel'
+  [0027] MOV      r3 r1
+  [0028] TGETS    r1 r1 'SetActive'
+  [0029] KPRI     r4 false
+  [0030] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0031] UGET     r1 uv0
+  [0032] TGETS    r1 r1 '_delayShowWaitingTimer'
+  [0033] ISF      r1
+  [0034] JMP      r2 -> 40
+  [0035] UGET     r1 uv3
+  [0036] TGETS    r1 r1 'stopTimer'
+  [0037] UGET     r3 uv0
+  [0038] TGETS    r3 r3 '_delayShowWaitingTimer'
+  [0039] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0040] UGET     r1 uv0
+  [0041] UGET     r2 uv3
+  [0042] TGETS    r2 r2 'setTimer'
+  [0043] FNEW     r4 <child proto #21> [func 10]
+  [0044] MOV      r5 r0
+  [0045] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0046] TSETS    r2 r1 '_delayShowWaitingTimer'
+  [0047] UGET     r1 uv0
+  [0048] TGETS    r1 r1 '_waitingPanel'
+  [0049] UCLO     r0 -> 50
+  [0050] RET1     r1 2
+
+===== proto #23  173B flags=0x0 params=0 frame=4 bc=20 uv=2 kgc=4 kn=0
+  kgc[0] = '_delayShowWaitingTimer'
+  kgc[1] = 'stopTimer'
+  kgc[2] = 'SetActive'
+  kgc[3] = '_waitingPanel'
+; framesize=4 params=0 uv=2 kgc=4 kn=0 bc=20 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_waitingPanel'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 11
+  [0005] UGET     r0 uv0
+  [0006] TGETS    r0 r0 '_waitingPanel'
+  [0007] MOV      r2 r0
+  [0008] TGETS    r0 r0 'SetActive'
+  [0009] KPRI     r3 false
+  [0010] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0011] UGET     r0 uv1
+  [0012] TGETS    r0 r0 'stopTimer'
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 '_delayShowWaitingTimer'
+  [0015] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0016] UGET     r0 uv0
+  [0017] KPRI     r1 nil
+  [0018] TSETS    r1 r0 '_delayShowWaitingTimer'
+  [0019] RET0     r0 1
+
+===== proto #24  216B flags=0x0 params=0 frame=4 bc=26 uv=2 kgc=6 kn=0
+  kgc[0] = 'openPanel'
+  kgc[1] = 'closePanel'
+  kgc[2] = 'id'
+  kgc[3] = 'GMPanel'
+  kgc[4] = 'getPanel'
+  kgc[5] = '_openingPanel'
+; framesize=4 params=0 uv=2 kgc=6 kn=0 bc=26 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_openingPanel'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r0 uv0
+  [0007] TGETS    r0 r0 'getPanel'
+  [0008] UGET     r2 uv1
+  [0009] TGETS    r2 r2 'GMPanel'
+  [0010] TGETS    r2 r2 'id'
+  [0011] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0012] ISF      r0
+  [0013] JMP      r1 -> 20
+  [0014] UGET     r1 uv0
+  [0015] TGETS    r1 r1 'closePanel'
+  [0016] UGET     r3 uv1
+  [0017] TGETS    r3 r3 'GMPanel'
+  [0018] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0019] JMP      r1 -> 25
+  [0020] UGET     r1 uv0
+  [0021] TGETS    r1 r1 'openPanel'
+  [0022] UGET     r3 uv1
+  [0023] TGETS    r3 r3 'GMPanel'
+  [0024] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0025] RET0     r0 1
+
+===== proto #25  843B flags=0x0 params=1 frame=14 bc=91 uv=10 kgc=17 kn=1
+  kgc[0] = 'function'
+  kgc[1] = 'fromBase64'
+  kgc[2] = 'runStringCode'
+  kgc[3] = 'CsvCodeUI'
+  kgc[4] = 'clearPushedPanel'
+  kgc[5] = '__pid'
+  kgc[6] = '__prefabArg'
+  kgc[7] = 'GetLuaBehaviour'
+  kgc[8] = 'path'
+  kgc[9] = 'createGameObject'
+  kgc[10] = 'destroyPanel'
+  kgc[11] = '_isDestroyPending'
+  kgc[12] = 'StopPlayback'
+  kgc[13] = '_ator'
+  kgc[14] = '_animating'
+  kgc[15] = '_rayIgnore'
+  kgc[16] = 'id'
+  kn[0] = 1
+; framesize=14 params=1 uv=10 kgc=17 kn=1 bc=91 children=0
+  [0001] TGETS    r1 r0 'id'
+  [0002] UGET     r2 uv0
+  [0003] TGETV    r2 r2 r1
+  [0004] ISF      r2
+  [0005] JMP      r3 -> 28
+  [0006] TGETS    r3 r2 '_rayIgnore'
+  [0007] ISF      r3
+  [0008] JMP      r4 -> 28
+  [0009] TGETS    r3 r2 '_animating'
+  [0010] ISF      r3
+  [0011] JMP      r4 -> 23
+  [0012] TGETS    r3 r2 '_ator'
+  [0013] MOV      r5 r3
+  [0014] TGETS    r3 r3 'StopPlayback'
+  [0015] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0016] KPRI     r3 nil
+  [0017] TSETS    r3 r2 '_isDestroyPending'
+  [0018] UGET     r3 uv1
+  [0019] MOV      r5 r2
+  [0020] KPRI     r6 true
+  [0021] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0022] JMP      r3 -> 27
+  [0023] UGET     r3 uv2
+  [0024] TGETS    r3 r3 'destroyPanel'
+  [0025] MOV      r5 r1
+  [0026] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0027] KPRI     r2 nil
+  [0028] ISNEP    r2 nil
+  [0029] JMP      r3 -> 45
+  [0030] UGET     r3 uv3
+  [0031] TGETS    r3 r3 'createGameObject'
+  [0032] TGETS    r5 r0 'path'
+  [0033] UGET     r6 uv4
+  [0034] MOV      r8 r0
+  [0035] CALL     r6 r0 2   ; nargs=1 nres=-1 args=r8..r8
+  [0036] CALLM    r3 r2 1   ; nargs=0 nres=1
+  [0037] UGET     r4 uv5
+  [0038] TGETS    r4 r4 'GetLuaBehaviour'
+  [0039] MOV      r6 r3
+  [0040] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0041] MOV      r2 r4
+  [0042] TSETS    r0 r2 '__prefabArg'
+  [0043] TSETS    r1 r2 '__pid'
+  [0044] JMP      r3 -> 48
+  [0045] UGET     r3 uv0
+  [0046] KPRI     r4 nil
+  [0047] TSETV    r4 r3 r1
+  [0048] UGET     r3 uv6
+  [0049] TSETV    r2 r3 r1
+  [0050] UGET     r3 uv7
+  [0051] UGET     r4 uv7
+  [0052] LEN      r4 r4
+  [0053] ADDVN    r4 r4 kn[0]=1
+  [0054] TSETV    r2 r3 r4
+  [0055] UGET     r3 uv2
+  [0056] TGETS    r3 r3 'clearPushedPanel'
+  [0057] MOV      r5 r0
+  [0058] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0059] UGET     r3 uv2
+  [0060] TGETS    r3 r3 'CsvCodeUI'
+  [0061] TGETV    r3 r3 r1
+  [0062] ISF      r3
+  [0063] JMP      r4 -> 90
+  [0064] UGET     r3 uv2
+  [0065] TGETS    r3 r3 'CsvCodeUI'
+  [0066] TGETV    r3 r3 r1
+  [0067] KSHORT   r4 1
+  [0068] LEN      r5 r3
+  [0069] KSHORT   r6 1
+  [0070] FORI     r4 -> 90
+  [0071] TGETV    r8 r3 r7
+  [0072] UGET     r9 uv8
+  [0073] TGETS    r9 r9 'runStringCode'
+  [0074] UGET     r11 uv8
+  [0075] TGETS    r11 r11 'fromBase64'
+  [0076] MOV      r13 r8
+  [0077] CALL     r11 r0 2   ; nargs=1 nres=-1 args=r13..r13
+  [0078] CALLM    r9 r3 0   ; nargs=0 nres=2
+  [0079] ISF      r10
+  [0080] JMP      r11 -> 89
+  [0081] UGET     r11 uv9
+  [0082] MOV      r13 r10
+  [0083] CALL     r11 r2 2   ; nargs=1 nres=1 args=r13..r13
+  [0084] ISNES    r11 'function'
+  [0085] JMP      r11 -> 89
+  [0086] MOV      r11 r10
+  [0087] MOV      r13 r2
+  [0088] CALL     r11 r1 2   ; nargs=1 nres=0 args=r13..r13
+  [0089] FORL     r4 -> 71
+  [0090] RET1     r2 2
+
+===== proto #26  124B flags=0x0 params=0 frame=4 bc=13 uv=3 kgc=2 kn=0
+  kgc[0] = 'blockTouch'
+  kgc[1] = '_openingPanel'
+; framesize=4 params=0 uv=3 kgc=2 kn=0 bc=13 children=0
+  [0001] UGET     r0 uv0
+  [0002] KPRI     r1 nil
+  [0003] TSETS    r1 r0 '_openingPanel'
+  [0004] UGET     r0 uv0
+  [0005] TGETS    r0 r0 'blockTouch'
+  [0006] UGET     r2 uv1
+  [0007] KPRI     r3 false
+  [0008] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0009] UGET     r0 uv2
+  [0010] UGET     r2 uv1
+  [0011] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0012] RET0     r0 1
+
+===== proto #27  270B flags=0x1 params=1 frame=5 bc=28 uv=2 kgc=8 kn=0
+  kgc[0] CHILD #26
+  kgc[1] = 'playShowAnimation'
+  kgc[2] = 'blockTouch'
+  kgc[3] = '_openingPanel'
+  kgc[4] = 'SetAsLastSibling'
+  kgc[5] = 'transform'
+  kgc[6] = '__withoutShowAni'
+  kgc[7] = 'onEnter'
+; framesize=5 params=1 uv=2 kgc=8 kn=0 bc=28 children=1
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'onEnter'
+  [0003] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0004] TGETS    r1 r0 '__withoutShowAni'
+  [0005] ISF      r1
+  [0006] JMP      r2 -> 11
+  [0007] UGET     r1 uv0
+  [0008] MOV      r3 r0
+  [0009] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0010] JMP      r1 -> 26
+  [0011] TGETS    r1 r0 'transform'
+  [0012] MOV      r3 r1
+  [0013] TGETS    r1 r1 'SetAsLastSibling'
+  [0014] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0015] UGET     r1 uv1
+  [0016] TSETS    r0 r1 '_openingPanel'
+  [0017] UGET     r1 uv1
+  [0018] TGETS    r1 r1 'blockTouch'
+  [0019] MOV      r3 r0
+  [0020] KPRI     r4 true
+  [0021] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0022] MOV      r3 r0
+  [0023] TGETS    r1 r0 'playShowAnimation'
+  [0024] FNEW     r4 <child proto #26> [func 7]
+  [0025] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0026] UCLO     r0 -> 27
+  [0027] RET0     r0 1
+
+===== proto #28  670B flags=0x2 params=1 frame=8 bc=76 uv=9 kgc=14 kn=1
+  kgc[0] = 'ui_Open_panel_1'
+  kgc[1] = 'playSound'
+  kgc[2] = 'C'
+  kgc[3] = ''
+  kgc[4] = '_openSound'
+  kgc[5] = 'findArray'
+  kgc[6] = 'hideInternal'
+  kgc[7] = '_forbiddenPanel'
+  kgc[8] = 'V'
+  kgc[9] = '_openingPanel'
+  kgc[10] = 'initUI'
+  kgc[11] = 'LoadoutPanel'
+  kgc[12] = 'id'
+  kgc[13] = 'string'
+  kn[0] = 1
+; framesize=8 params=1 uv=9 kgc=14 kn=1 bc=76 children=0
+  [0001] KPRI     r1 nil
+  [0002] UGET     r2 uv0
+  [0003] MOV      r4 r0
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] ISNES    r2 'string'
+  [0006] JMP      r2 -> 10
+  [0007] UGET     r2 uv1
+  [0008] TGETV    r1 r2 r0
+  [0009] JMP      r2 -> 11
+  [0010] MOV      r1 r0
+  [0011] TGETS    r2 r1 'id'
+  [0012] UGET     r3 uv2
+  [0013] TGETV    r3 r3 r2
+  [0014] ISF      r3
+  [0015] JMP      r4 -> 25
+  [0016] UGET     r4 uv1
+  [0017] TGETS    r4 r4 'LoadoutPanel'
+  [0018] ISEQV    r4 r1
+  [0019] JMP      r4 -> 24
+  [0020] MOV      r6 r3
+  [0021] TGETS    r4 r3 'initUI'
+  [0022] VARG     r7 r0 1
+  [0023] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0024] RET1     r3 2
+  [0025] UGET     r4 uv3
+  [0026] MOV      r6 r1
+  [0027] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0028] MOV      r3 r4
+  [0029] MOV      r6 r3
+  [0030] TGETS    r4 r3 'initUI'
+  [0031] VARG     r7 r0 1
+  [0032] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0033] UGET     r4 uv4
+  [0034] TGETS    r4 r4 '_openingPanel'
+  [0035] IST      r4
+  [0036] JMP      r5 -> 41
+  [0037] GGET     r4 'V'
+  [0038] TGETS    r4 r4 '_forbiddenPanel'
+  [0039] ISF      r4
+  [0040] JMP      r5 -> 50
+  [0041] MOV      r6 r3
+  [0042] TGETS    r4 r3 'hideInternal'
+  [0043] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0044] UGET     r4 uv5
+  [0045] UGET     r5 uv5
+  [0046] LEN      r5 r5
+  [0047] ADDVN    r5 r5 kn[0]=1
+  [0048] TSETV    r3 r4 r5
+  [0049] RET1     r3 2
+  [0050] UGET     r4 uv6
+  [0051] TGETS    r4 r4 'findArray'
+  [0052] UGET     r6 uv7
+  [0053] TGETS    r7 r1 'id'
+  [0054] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0055] IST      r4
+  [0056] JMP      r4 -> 72
+  [0057] TGETS    r4 r3 '_openSound'
+  [0058] ISF      r4
+  [0059] JMP      r5 -> 68
+  [0060] TGETS    r4 r3 '_openSound'
+  [0061] ISEQS    r4 ''
+  [0062] JMP      r4 -> 72
+  [0063] GGET     r4 'C'
+  [0064] TGETS    r4 r4 'playSound'
+  [0065] TGETS    r6 r3 '_openSound'
+  [0066] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0067] JMP      r4 -> 72
+  [0068] GGET     r4 'C'
+  [0069] TGETS    r4 r4 'playSound'
+  [0070] KSTR     r6 'ui_Open_panel_1'
+  [0071] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0072] UGET     r4 uv8
+  [0073] MOV      r6 r3
+  [0074] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0075] RET1     r3 2
+
+===== proto #29  72B flags=0x0 params=0 frame=4 bc=6 uv=3 kgc=0 kn=0
+; framesize=4 params=0 uv=3 kgc=0 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r2 uv1
+  [0003] UGET     r3 uv2
+  [0004] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0005] RET0     r0 1
+
+===== proto #30  901B flags=0x1 params=2 frame=15 bc=99 uv=10 kgc=18 kn=2
+  kgc[0] CHILD #29
+  kgc[1] = 'playHideAnimation'
+  kgc[2] = 'onResume'
+  kgc[3] = 'MainPanel'
+  kgc[4] = 'GMPanel'
+  kgc[5] = '__pid'
+  kgc[6] = '__prefabArg'
+  kgc[7] = '_isPopupPanel'
+  kgc[8] = '_openingPanel'
+  kgc[9] = 'ui_Close_panel_1'
+  kgc[10] = 'playSound'
+  kgc[11] = 'C'
+  kgc[12] = ''
+  kgc[13] = '_closeSound'
+  kgc[14] = 'findArray'
+  kgc[15] = 'blockTouch'
+  kgc[16] = 'type'
+  kgc[17] = 'id'
+  kn[0] = 0
+  kn[1] = 9
+; framesize=15 params=2 uv=10 kgc=18 kn=2 bc=99 children=1
+  [0001] TGETS    r2 r0 'id'
+  [0002] UGET     r3 uv0
+  [0003] TGETV    r3 r3 r2
+  [0004] ISNEP    r3 nil
+  [0005] JMP      r4 -> 7
+  [0006] UCLO     r0 -> 98
+  [0007] UGET     r4 uv1
+  [0008] MOV      r6 r2
+  [0009] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0010] UGET     r5 uv0
+  [0011] KPRI     r6 nil
+  [0012] TSETV    r6 r5 r2
+  [0013] UGET     r5 uv2
+  [0014] TSETV    r3 r5 r2
+  [0015] TGETS    r5 r0 'type'
+  [0016] UGET     r6 uv3
+  [0017] TGETS    r6 r6 'blockTouch'
+  [0018] MOV      r8 r3
+  [0019] KPRI     r9 true
+  [0020] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0021] UGET     r6 uv4
+  [0022] TGETS    r6 r6 'findArray'
+  [0023] UGET     r8 uv5
+  [0024] TGETS    r9 r0 'id'
+  [0025] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0026] IST      r6
+  [0027] JMP      r6 -> 43
+  [0028] TGETS    r6 r3 '_closeSound'
+  [0029] ISF      r6
+  [0030] JMP      r7 -> 39
+  [0031] TGETS    r6 r3 '_closeSound'
+  [0032] ISEQS    r6 ''
+  [0033] JMP      r6 -> 43
+  [0034] GGET     r6 'C'
+  [0035] TGETS    r6 r6 'playSound'
+  [0036] TGETS    r8 r3 '_closeSound'
+  [0037] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0038] JMP      r6 -> 43
+  [0039] GGET     r6 'C'
+  [0040] TGETS    r6 r6 'playSound'
+  [0041] KSTR     r8 'ui_Close_panel_1'
+  [0042] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0043] UGET     r6 uv3
+  [0044] TGETS    r6 r6 '_openingPanel'
+  [0045] ISNEV    r3 r6
+  [0046] JMP      r6 -> 50
+  [0047] UGET     r6 uv3
+  [0048] KPRI     r7 nil
+  [0049] TSETS    r7 r6 '_openingPanel'
+  [0050] ISF      r4
+  [0051] JMP      r6 -> 92
+  [0052] ISEQN    r5 kn[0]=0
+  [0053] JMP      r6 -> 92
+  [0054] ISEQN    r5 kn[1]=9
+  [0055] JMP      r6 -> 92
+  [0056] TGETS    r6 r3 '_isPopupPanel'
+  [0057] IST      r6
+  [0058] JMP      r6 -> 92
+  [0059] UGET     r6 uv6
+  [0060] LEN      r7 r6
+  [0061] KSHORT   r8 1
+  [0062] KSHORT   r9 -1
+  [0063] FORI     r7 -> 92
+  [0064] TGETV    r11 r6 r10
+  [0065] ISEQV    r11 r3
+  [0066] JMP      r12 -> 91
+  [0067] TGETS    r12 r11 '__prefabArg'
+  [0068] TGETS    r12 r12 'type'
+  [0069] ISEQN    r12 kn[0]=0
+  [0070] JMP      r12 -> 91
+  [0071] TGETS    r12 r11 '__pid'
+  [0072] UGET     r13 uv7
+  [0073] TGETS    r13 r13 'GMPanel'
+  [0074] TGETS    r13 r13 'id'
+  [0075] ISEQV    r12 r13
+  [0076] JMP      r12 -> 91
+  [0077] TGETS    r12 r11 '__pid'
+  [0078] UGET     r13 uv7
+  [0079] TGETS    r13 r13 'MainPanel'
+  [0080] TGETS    r13 r13 'id'
+  [0081] ISNEV    r12 r13
+  [0082] JMP      r12 -> 87
+  [0083] UGET     r12 uv8
+  [0084] LEN      r12 r12
+  [0085] ISNEN    r12 kn[0]=0
+  [0086] JMP      r12 -> 92
+  [0087] MOV      r14 r11
+  [0088] TGETS    r12 r11 'onResume'
+  [0089] CALL     r12 r1 2   ; nargs=1 nres=0 args=r14..r14
+  [0090] JMP      r7 -> 92
+  [0091] FORL     r7 -> 64
+  [0092] MOV      r8 r3
+  [0093] TGETS    r6 r3 'playHideAnimation'
+  [0094] FNEW     r9 <child proto #29> [func 17]
+  [0095] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0096] UCLO     r0 -> 97
+  [0097] RET0     r0 1
+  [0098] RET0     r0 1
+
+===== proto #31  184B flags=0x0 params=2 frame=8 bc=18 uv=1 kgc=5 kn=0
+  kgc[0] = 'closePanel'
+  kgc[1] = 'gameObject'
+  kgc[2] = 'id'
+  kgc[3] = 'getPanel'
+  kgc[4] = 'UIManager'
+; framesize=8 params=2 uv=1 kgc=5 kn=0 bc=18 children=0
+  [0001] GGET     r2 'UIManager'
+  [0002] TGETS    r2 r2 'getPanel'
+  [0003] TGETS    r4 r0 'id'
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] ISF      r2
+  [0006] JMP      r3 -> 17
+  [0007] UGET     r3 uv0
+  [0008] TGETS    r5 r2 'gameObject'
+  [0009] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0010] IST      r3
+  [0011] JMP      r3 -> 17
+  [0012] MOV      r5 r2
+  [0013] TGETS    r3 r2 'closePanel'
+  [0014] KPRI     r6 true
+  [0015] MOV      r7 r1
+  [0016] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0017] RET0     r0 1
+
+===== proto #32  177B flags=0x0 params=1 frame=5 bc=18 uv=3 kgc=3 kn=0
+  kgc[0] = 'gameObject'
+  kgc[1] = 'Destroy'
+  kgc[2] = 'releaseBlockTouch'
+; framesize=5 params=1 uv=3 kgc=3 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETV    r1 r1 r0
+  [0003] UGET     r2 uv0
+  [0004] KPRI     r3 nil
+  [0005] TSETV    r3 r2 r0
+  [0006] ISNEP    r1 nil
+  [0007] JMP      r2 -> 9
+  [0008] RET0     r0 1
+  [0009] UGET     r2 uv1
+  [0010] TGETS    r2 r2 'releaseBlockTouch'
+  [0011] MOV      r4 r1
+  [0012] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0013] UGET     r2 uv2
+  [0014] TGETS    r2 r2 'Destroy'
+  [0015] TGETS    r4 r1 'gameObject'
+  [0016] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0017] RET0     r0 1
+
+===== proto #33  174B flags=0x0 params=1 frame=6 bc=20 uv=3 kgc=2 kn=0
+  kgc[0] = 'gameObject'
+  kgc[1] = 'get'
+; framesize=6 params=1 uv=3 kgc=2 kn=0 bc=20 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'get'
+  [0003] UGET     r3 uv1
+  [0004] MOV      r4 r0
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] LEN      r2 r1
+  [0007] TGETV    r2 r1 r2
+  [0008] ISF      r2
+  [0009] JMP      r3 -> 19
+  [0010] UGET     r3 uv2
+  [0011] TGETS    r5 r2 'gameObject'
+  [0012] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0013] IST      r3
+  [0014] JMP      r3 -> 19
+  [0015] LEN      r3 r1
+  [0016] KPRI     r4 nil
+  [0017] TSETV    r4 r1 r3
+  [0018] RET1     r2 2
+  [0019] RET0     r0 1
+
+===== proto #34  151B flags=0x0 params=1 frame=6 bc=18 uv=3 kgc=1 kn=0
+  kgc[0] = 'get'
+; framesize=6 params=1 uv=3 kgc=1 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'get'
+  [0003] UGET     r3 uv1
+  [0004] MOV      r4 r0
+  [0005] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0006] LEN      r2 r1
+  [0007] TGETV    r2 r1 r2
+  [0008] UGET     r3 uv2
+  [0009] MOV      r5 r2
+  [0010] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0011] IST      r3
+  [0012] JMP      r3 -> 17
+  [0013] LEN      r3 r1
+  [0014] KPRI     r4 nil
+  [0015] TSETV    r4 r1 r3
+  [0016] RET1     r2 2
+  [0017] RET0     r0 1
+
+===== proto #35  434B flags=0x2 params=2 frame=12 bc=46 uv=4 kgc=11 kn=0
+  kgc[0] = 'onEnter'
+  kgc[1] = 'setRecycled'
+  kgc[2] = 'SetActive'
+  kgc[3] = 'gameObject'
+  kgc[4] = 'setPanel'
+  kgc[5] = 'attachWidget'
+  kgc[6] = 'path'
+  kgc[7] = 'createGameObject'
+  kgc[8] = 'id'
+  kgc[9] = '__cname'
+  kgc[10] = '__prefabArg'
+; framesize=12 params=2 uv=4 kgc=11 kn=0 bc=46 children=0
+  [0001] TGETS    r2 r0 '__prefabArg'
+  [0002] IST      r2
+  [0003] JMP      r3 -> 7
+  [0004] UGET     r2 uv0
+  [0005] TGETS    r3 r0 '__cname'
+  [0006] TGETV    r2 r2 r3
+  [0007] TGETS    r3 r2 'id'
+  [0008] UGET     r4 uv1
+  [0009] MOV      r6 r3
+  [0010] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0011] ISNEP    r4 nil
+  [0012] JMP      r5 -> 26
+  [0013] UGET     r5 uv2
+  [0014] TGETS    r5 r5 'createGameObject'
+  [0015] TGETS    r7 r2 'path'
+  [0016] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0017] UGET     r6 uv3
+  [0018] TGETS    r6 r6 'attachWidget'
+  [0019] MOV      r8 r0
+  [0020] MOV      r9 r1
+  [0021] MOV      r10 r5
+  [0022] VARG     r11 r0 2
+  [0023] CALLM    r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0024] MOV      r4 r6
+  [0025] JMP      r5 -> 45
+  [0026] MOV      r7 r4
+  [0027] TGETS    r5 r4 'setPanel'
+  [0028] MOV      r8 r1
+  [0029] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0030] TGETS    r5 r4 'gameObject'
+  [0031] MOV      r7 r5
+  [0032] TGETS    r5 r5 'SetActive'
+  [0033] KPRI     r8 true
+  [0034] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0035] MOV      r7 r4
+  [0036] TGETS    r5 r4 'setRecycled'
+  [0037] KPRI     r8 false
+  [0038] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0039] TGETS    r5 r4 'onEnter'
+  [0040] ISF      r5
+  [0041] JMP      r6 -> 45
+  [0042] MOV      r7 r4
+  [0043] TGETS    r5 r4 'onEnter'
+  [0044] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0045] RET1     r4 2
+
+===== proto #36  356B flags=0x2 params=3 frame=9 bc=42 uv=1 kgc=13 kn=0
+  kgc[0] = 'onEnter'
+  kgc[1] = 'initUI'
+  kgc[2] = 'Awake'
+  kgc[3] TABLE 0 entries
+  kgc[4] = 'gameObject'
+  kgc[5] = 'args'
+  kgc[6] = 'setPanel'
+  kgc[7] = 'id'
+  kgc[8] = '__pid'
+  kgc[9] = 'new'
+  kgc[10] = 'class'
+  kgc[11] = '__cname'
+  kgc[12] = '__prefabArg'
+; framesize=9 params=3 uv=1 kgc=13 kn=0 bc=42 children=0
+  [0001] TGETS    r3 r0 '__prefabArg'
+  [0002] IST      r3
+  [0003] JMP      r4 -> 7
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r4 r0 '__cname'
+  [0006] TGETV    r3 r3 r4
+  [0007] TGETS    r4 r0 'class'
+  [0008] ISF      r4
+  [0009] JMP      r5 -> 12
+  [0010] ISTC     r4 r0
+  [0011] JMP      r4 -> 14
+  [0012] TGETS    r4 r0 'new'
+  [0013] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0014] TSETS    r3 r4 '__prefabArg'
+  [0015] TGETS    r5 r3 'id'
+  [0016] TSETS    r5 r4 '__pid'
+  [0017] MOV      r7 r4
+  [0018] TGETS    r5 r4 'setPanel'
+  [0019] MOV      r8 r1
+  [0020] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0021] TDUP     r5 <table 0 entries> [tab 9]
+  [0022] TGETS    r6 r2 'gameObject'
+  [0023] TSETS    r6 r5 'gameObject'
+  [0024] TSETS    r5 r4 'args'
+  [0025] MOV      r7 r4
+  [0026] TGETS    r5 r4 'Awake'
+  [0027] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0028] TGETS    r5 r4 'initUI'
+  [0029] ISF      r5
+  [0030] JMP      r6 -> 35
+  [0031] MOV      r7 r4
+  [0032] TGETS    r5 r4 'initUI'
+  [0033] VARG     r8 r0 3
+  [0034] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0035] TGETS    r5 r4 'onEnter'
+  [0036] ISF      r5
+  [0037] JMP      r6 -> 41
+  [0038] MOV      r7 r4
+  [0039] TGETS    r5 r4 'onEnter'
+  [0040] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0041] RET1     r4 2
+
+===== proto #37  424B flags=0x0 params=1 frame=6 bc=52 uv=4 kgc=12 kn=1
+  kgc[0] = 'id'
+  kgc[1] = '__prefabArg'
+  kgc[2] = 'get'
+  kgc[3] = 'SetParent'
+  kgc[4] = 'SetActive'
+  kgc[5] = 'setRecycled'
+  kgc[6] = 'onExit'
+  kgc[7] = '_widgetPool'
+  kgc[8] = '_lbRoot'
+  kgc[9] = 'parent'
+  kgc[10] = 'transform'
+  kgc[11] = 'gameObject'
+  kn[0] = 1
+; framesize=6 params=1 uv=4 kgc=12 kn=1 bc=52 children=0
+  [0001] ISEQP    r0 nil
+  [0002] JMP      r1 -> 8
+  [0003] UGET     r1 uv0
+  [0004] TGETS    r3 r0 'gameObject'
+  [0005] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0006] ISF      r1
+  [0007] JMP      r2 -> 9
+  [0008] RET0     r0 1
+  [0009] TGETS    r1 r0 'transform'
+  [0010] TGETS    r1 r1 'parent'
+  [0011] UGET     r2 uv1
+  [0012] TGETS    r2 r2 '_lbRoot'
+  [0013] TGETS    r2 r2 '_widgetPool'
+  [0014] TGETS    r2 r2 'transform'
+  [0015] ISNEV    r1 r2
+  [0016] JMP      r1 -> 18
+  [0017] RET0     r0 1
+  [0018] TGETS    r1 r0 'onExit'
+  [0019] ISF      r1
+  [0020] JMP      r2 -> 24
+  [0021] MOV      r3 r0
+  [0022] TGETS    r1 r0 'onExit'
+  [0023] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0024] MOV      r3 r0
+  [0025] TGETS    r1 r0 'setRecycled'
+  [0026] KPRI     r4 true
+  [0027] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0028] TGETS    r1 r0 'gameObject'
+  [0029] MOV      r3 r1
+  [0030] TGETS    r1 r1 'SetActive'
+  [0031] KPRI     r4 false
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] TGETS    r1 r0 'transform'
+  [0034] MOV      r3 r1
+  [0035] TGETS    r1 r1 'SetParent'
+  [0036] UGET     r4 uv1
+  [0037] TGETS    r4 r4 '_lbRoot'
+  [0038] TGETS    r4 r4 '_widgetPool'
+  [0039] TGETS    r4 r4 'transform'
+  [0040] KPRI     r5 false
+  [0041] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0042] UGET     r1 uv2
+  [0043] TGETS    r1 r1 'get'
+  [0044] UGET     r3 uv3
+  [0045] TGETS    r4 r0 '__prefabArg'
+  [0046] TGETS    r4 r4 'id'
+  [0047] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0048] LEN      r2 r1
+  [0049] ADDVN    r2 r2 kn[0]=1
+  [0050] TSETV    r0 r1 r2
+  [0051] RET0     r0 1
+
+===== proto #38  103B flags=0x0 params=2 frame=6 bc=11 uv=1 kgc=1 kn=0
+  kgc[0] = 'recycleWidget'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=11 children=0
+  [0001] TGETV    r2 r0 r1
+  [0002] ISF      r2
+  [0003] JMP      r3 -> 10
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r3 r3 'recycleWidget'
+  [0006] MOV      r5 r2
+  [0007] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0008] KPRI     r3 nil
+  [0009] TSETV    r3 r0 r1
+  [0010] RET0     r0 1
+
+===== proto #39  233B flags=0x0 params=2 frame=11 bc=28 uv=3 kgc=2 kn=0
+  kgc[0] = 'clear'
+  kgc[1] = 'recycleWidget'
+; framesize=11 params=2 uv=3 kgc=2 kn=0 bc=28 children=0
+  [0001] KPRI     r2 nil
+  [0002] ISF      r1
+  [0003] JMP      r3 -> 6
+  [0004] TGETV    r2 r0 r1
+  [0005] JMP      r3 -> 7
+  [0006] MOV      r2 r0
+  [0007] ISF      r2
+  [0008] JMP      r3 -> 27
+  [0009] UGET     r3 uv0
+  [0010] MOV      r5 r2
+  [0011] CALL     r3 r4 2   ; nargs=1 nres=3 args=r5..r5
+  [0012] ISNEXT   r6 -> 17
+  [0013] UGET     r8 uv1
+  [0014] TGETS    r8 r8 'recycleWidget'
+  [0015] MOV      r10 r7
+  [0016] CALL     r8 r1 2   ; nargs=1 nres=0 args=r10..r10
+  [0017] ITERN    r6 r3 3   ; nargs=2 nres=2 args=r8..r9
+  [0018] ITERL    r6 -> 13
+  [0019] UGET     r3 uv2
+  [0020] TGETS    r3 r3 'clear'
+  [0021] MOV      r5 r2
+  [0022] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0023] ISF      r1
+  [0024] JMP      r3 -> 27
+  [0025] KPRI     r3 nil
+  [0026] TSETV    r3 r0 r1
+  [0027] RET0     r0 1
+
+===== proto #40  291B flags=0x0 params=2 frame=8 bc=29 uv=3 kgc=6 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = 'SetParent'
+  kgc[2] = 'transform'
+  kgc[3] = '__pid'
+  kgc[4] = 'path'
+  kgc[5] = 'createGameObjectWithPeer'
+; framesize=8 params=2 uv=3 kgc=6 kn=0 bc=29 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r0
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] ISNEP    r2 nil
+  [0005] JMP      r3 -> 16
+  [0006] UGET     r3 uv1
+  [0007] TGETV    r3 r3 r0
+  [0008] UGET     r4 uv2
+  [0009] TGETS    r4 r4 'createGameObjectWithPeer'
+  [0010] TGETS    r6 r3 'path'
+  [0011] MOV      r7 r1
+  [0012] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0013] MOV      r2 r4
+  [0014] TSETS    r0 r2 '__pid'
+  [0015] JMP      r3 -> 28
+  [0016] ISF      r1
+  [0017] JMP      r3 -> 24
+  [0018] TGETS    r3 r2 'transform'
+  [0019] MOV      r5 r3
+  [0020] TGETS    r3 r3 'SetParent'
+  [0021] TGETS    r6 r1 'transform'
+  [0022] KPRI     r7 false
+  [0023] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0024] MOV      r5 r2
+  [0025] TGETS    r3 r2 'SetActive'
+  [0026] KPRI     r6 true
+  [0027] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0028] RET1     r2 2
+
+===== proto #41  334B flags=0x0 params=1 frame=6 bc=42 uv=4 kgc=8 kn=1
+  kgc[0] = 'get'
+  kgc[1] = 'SetParent'
+  kgc[2] = 'SetActive'
+  kgc[3] = '_elementPool'
+  kgc[4] = '_lbRoot'
+  kgc[5] = 'parent'
+  kgc[6] = 'transform'
+  kgc[7] = '__pid'
+  kn[0] = 1
+; framesize=6 params=1 uv=4 kgc=8 kn=1 bc=42 children=0
+  [0001] UGET     r1 uv0
+  [0002] MOV      r3 r0
+  [0003] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 7
+  [0006] RET0     r0 1
+  [0007] TGETS    r1 r0 '__pid'
+  [0008] ISNEP    r1 nil
+  [0009] JMP      r1 -> 11
+  [0010] RET0     r0 1
+  [0011] TGETS    r1 r0 'transform'
+  [0012] TGETS    r1 r1 'parent'
+  [0013] UGET     r2 uv1
+  [0014] TGETS    r2 r2 '_lbRoot'
+  [0015] TGETS    r2 r2 '_elementPool'
+  [0016] TGETS    r2 r2 'transform'
+  [0017] ISNEV    r1 r2
+  [0018] JMP      r1 -> 20
+  [0019] RET0     r0 1
+  [0020] MOV      r3 r0
+  [0021] TGETS    r1 r0 'SetActive'
+  [0022] KPRI     r4 false
+  [0023] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0024] TGETS    r1 r0 'transform'
+  [0025] MOV      r3 r1
+  [0026] TGETS    r1 r1 'SetParent'
+  [0027] UGET     r4 uv1
+  [0028] TGETS    r4 r4 '_lbRoot'
+  [0029] TGETS    r4 r4 '_elementPool'
+  [0030] TGETS    r4 r4 'transform'
+  [0031] KPRI     r5 false
+  [0032] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0033] UGET     r1 uv2
+  [0034] TGETS    r1 r1 'get'
+  [0035] UGET     r3 uv3
+  [0036] TGETS    r4 r0 '__pid'
+  [0037] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0038] LEN      r2 r1
+  [0039] ADDVN    r2 r2 kn[0]=1
+  [0040] TSETV    r0 r1 r2
+  [0041] RET0     r0 1
+
+===== proto #42  100B flags=0x0 params=2 frame=6 bc=11 uv=1 kgc=1 kn=0
+  kgc[0] = 'recycleElement'
+; framesize=6 params=2 uv=1 kgc=1 kn=0 bc=11 children=0
+  [0001] TGETV    r2 r0 r1
+  [0002] ISF      r2
+  [0003] JMP      r3 -> 10
+  [0004] UGET     r3 uv0
+  [0005] TGETS    r3 r3 'recycleElement'
+  [0006] MOV      r5 r2
+  [0007] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0008] KPRI     r3 nil
+  [0009] TSETV    r3 r0 r1
+  [0010] RET0     r0 1
+
+===== proto #43  152B flags=0x0 params=0 frame=3 bc=17 uv=2 kgc=3 kn=1
+  kgc[0] = 'id'
+  kgc[1] = 'MainPanel'
+  kgc[2] = '__pid'
+  kn[0] = 1
+; framesize=3 params=0 uv=2 kgc=3 kn=1 bc=17 children=0
+  [0001] UGET     r0 uv0
+  [0002] LEN      r0 r0
+  [0003] ISNEN    r0 kn[0]=1
+  [0004] JMP      r0 -> 15
+  [0005] UGET     r0 uv0
+  [0006] TGETB    r0 r0 1
+  [0007] TGETS    r1 r0 '__pid'
+  [0008] UGET     r2 uv1
+  [0009] TGETS    r2 r2 'MainPanel'
+  [0010] TGETS    r2 r2 'id'
+  [0011] ISNEV    r1 r2
+  [0012] JMP      r1 -> 15
+  [0013] KPRI     r1 true
+  [0014] RET1     r1 2
+  [0015] KPRI     r0 false
+  [0016] RET1     r0 2
+
+===== proto #44  115B flags=0x0 params=1 frame=3 bc=14 uv=1 kgc=1 kn=0
+  kgc[0] = '__pid'
+; framesize=3 params=1 uv=1 kgc=1 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] UGET     r2 uv0
+  [0003] LEN      r2 r2
+  [0004] TGETV    r1 r1 r2
+  [0005] ISFC     r2 r1
+  [0006] JMP      r2 -> 13
+  [0007] TGETS    r2 r1 '__pid'
+  [0008] ISEQV    r2 r0
+  [0009] JMP      r2 -> 12
+  [0010] KPRI     r2 false
+  [0011] JMP      r3 -> 13
+  [0012] KPRI     r2 true
+  [0013] RET1     r2 2
+
+===== proto #45  85B flags=0x0 params=0 frame=2 bc=7 uv=2 kgc=2 kn=0
+  kgc[0] = 'id'
+  kgc[1] = 'MainPanel'
+; framesize=2 params=0 uv=2 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r1 uv1
+  [0003] TGETS    r1 r1 'MainPanel'
+  [0004] TGETS    r1 r1 'id'
+  [0005] TGETV    r0 r0 r1
+  [0006] RET1     r0 2
+
+===== proto #46  48B flags=0x0 params=1 frame=2 bc=4 uv=1 kgc=0 kn=0
+; framesize=2 params=1 uv=1 kgc=0 kn=0 bc=4 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETV    r1 r1 r0
+  [0003] RET1     r1 2
+
+===== proto #47  92B flags=0x0 params=0 frame=2 bc=14 uv=1 kgc=0 kn=0
+; framesize=2 params=0 uv=1 kgc=0 kn=0 bc=14 children=0
+  [0001] UGET     r0 uv0
+  [0002] LEN      r0 r0
+  [0003] KSHORT   r1 0
+  [0004] ISGE     r1 r0
+  [0005] JMP      r0 -> 12
+  [0006] UGET     r0 uv0
+  [0007] UGET     r1 uv0
+  [0008] LEN      r1 r1
+  [0009] TGETV    r0 r0 r1
+  [0010] IST      r0
+  [0011] JMP      r1 -> 13
+  [0012] KPRI     r0 nil
+  [0013] RET1     r0 2
+
+===== proto #48  244B flags=0x0 params=1 frame=6 bc=29 uv=2 kgc=6 kn=0
+  kgc[0] = 'closePanel'
+  kgc[1] = '_ator'
+  kgc[2] = 'id'
+  kgc[3] = 'MainPanel'
+  kgc[4] = '__prefabArg'
+  kgc[5] = 'getTopPanel'
+; framesize=6 params=1 uv=2 kgc=6 kn=0 bc=29 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'getTopPanel'
+  [0003] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 28
+  [0006] TGETS    r2 r1 '__prefabArg'
+  [0007] UGET     r3 uv1
+  [0008] TGETS    r3 r3 'MainPanel'
+  [0009] ISEQV    r2 r3
+  [0010] JMP      r2 -> 28
+  [0011] TGETS    r2 r1 '__prefabArg'
+  [0012] TGETS    r2 r2 'id'
+  [0013] ISEQV    r2 r0
+  [0014] JMP      r2 -> 28
+  [0015] LOOP     r2 -> 28
+  [0016] KPRI     r2 nil
+  [0017] TSETS    r2 r1 '_ator'
+  [0018] UGET     r2 uv0
+  [0019] TGETS    r2 r2 'closePanel'
+  [0020] TGETS    r4 r1 '__prefabArg'
+  [0021] KPRI     r5 true
+  [0022] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0023] UGET     r2 uv0
+  [0024] TGETS    r2 r2 'getTopPanel'
+  [0025] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0026] MOV      r1 r2
+  [0027] JMP      r2 -> 4
+  [0028] RET0     r0 1
+
+===== proto #49  125B flags=0x0 params=0 frame=6 bc=15 uv=2 kgc=3 kn=0
+  kgc[0] = 'next'
+  kgc[1] = 'SetActive'
+  kgc[2] = '_topMask'
+; framesize=6 params=0 uv=2 kgc=3 kn=0 bc=15 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_topMask'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'SetActive'
+  [0005] GGET     r3 'next'
+  [0006] UGET     r5 uv1
+  [0007] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0008] ISNEP    r3 nil
+  [0009] JMP      r3 -> 12
+  [0010] KPRI     r3 false
+  [0011] JMP      r4 -> 13
+  [0012] KPRI     r3 true
+  [0013] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0014] RET0     r0 1
+
+===== proto #50  214B flags=0x0 params=2 frame=5 bc=24 uv=4 kgc=1 kn=0
+  kgc[0] = 'boolean'
+; framesize=5 params=2 uv=4 kgc=1 kn=0 bc=24 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r0
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] ISNES    r2 'boolean'
+  [0005] JMP      r2 -> 9
+  [0006] MOV      r2 r0
+  [0007] UGET     r0 uv1
+  [0008] MOV      r1 r2
+  [0009] ISNEP    r0 nil
+  [0010] JMP      r2 -> 12
+  [0011] RET0     r0 1
+  [0012] ISF      r1
+  [0013] JMP      r2 -> 18
+  [0014] UGET     r2 uv2
+  [0015] KPRI     r3 true
+  [0016] TSETV    r3 r2 r0
+  [0017] JMP      r2 -> 21
+  [0018] UGET     r2 uv2
+  [0019] KPRI     r3 nil
+  [0020] TSETV    r3 r2 r0
+  [0021] UGET     r2 uv3
+  [0022] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0023] RET0     r0 1
+
+===== proto #51  113B flags=0x0 params=1 frame=3 bc=13 uv=2 kgc=0 kn=0
+; framesize=3 params=1 uv=2 kgc=0 kn=0 bc=13 children=0
+  [0001] ISEQP    r0 nil
+  [0002] JMP      r1 -> 12
+  [0003] UGET     r1 uv0
+  [0004] TGETV    r1 r1 r0
+  [0005] ISF      r1
+  [0006] JMP      r2 -> 12
+  [0007] UGET     r1 uv0
+  [0008] KPRI     r2 nil
+  [0009] TSETV    r2 r1 r0
+  [0010] UGET     r1 uv1
+  [0011] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0012] RET0     r0 1
+
+===== proto #52  114B flags=0x0 params=0 frame=4 bc=11 uv=3 kgc=2 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_topMask'
+; framesize=4 params=0 uv=3 kgc=2 kn=0 bc=11 children=0
+  [0001] UGET     r0 uv0
+  [0002] UGET     r2 uv1
+  [0003] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0004] UGET     r0 uv2
+  [0005] TGETS    r0 r0 '_topMask'
+  [0006] MOV      r2 r0
+  [0007] TGETS    r0 r0 'SetActive'
+  [0008] KPRI     r3 false
+  [0009] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0010] RET0     r0 1
+
+===== proto #53  2425B flags=0x3 params=0 frame=43 bc=153 uv=0 kgc=110 kn=0
+  kgc[0] = 'CsvCodeUI'
+  kgc[1] CHILD #52
+  kgc[2] = 'resetBlockTouch'
+  kgc[3] CHILD #51
+  kgc[4] = 'releaseBlockTouch'
+  kgc[5] CHILD #50
+  kgc[6] = 'blockTouch'
+  kgc[7] CHILD #49
+  kgc[8] = 'legacy'
+  kgc[9] CHILD #48
+  kgc[10] = 'closeToPanelOrMain'
+  kgc[11] CHILD #47
+  kgc[12] = 'getTopPanel'
+  kgc[13] CHILD #46
+  kgc[14] = 'getPanel'
+  kgc[15] CHILD #45
+  kgc[16] = 'getMainPanel'
+  kgc[17] CHILD #44
+  kgc[18] = 'isTopPanel'
+  kgc[19] CHILD #43
+  kgc[20] = 'isInMain'
+  kgc[21] CHILD #42
+  kgc[22] = 'safeRecycleElement'
+  kgc[23] CHILD #41
+  kgc[24] = 'recycleElement'
+  kgc[25] CHILD #40
+  kgc[26] = 'getElement'
+  kgc[27] CHILD #39
+  kgc[28] = 'safeRecycleWidgets'
+  kgc[29] CHILD #38
+  kgc[30] = 'safeRecycleWidget'
+  kgc[31] CHILD #37
+  kgc[32] = 'recycleWidget'
+  kgc[33] CHILD #36
+  kgc[34] = 'attachWidget'
+  kgc[35] CHILD #35
+  kgc[36] = 'getWidget'
+  kgc[37] CHILD #34
+  kgc[38] CHILD #33
+  kgc[39] CHILD #32
+  kgc[40] = 'destroyPanel'
+  kgc[41] CHILD #31
+  kgc[42] = 'safeClosePanel'
+  kgc[43] CHILD #30
+  kgc[44] = 'closePanel'
+  kgc[45] CHILD #28
+  kgc[46] = 'openPanel'
+  kgc[47] CHILD #27
+  kgc[48] CHILD #25
+  kgc[49] CHILD #24
+  kgc[50] = 'openGM'
+  kgc[51] CHILD #23
+  kgc[52] = 'hideWaiting'
+  kgc[53] CHILD #22
+  kgc[54] = 'showWaiting'
+  kgc[55] CHILD #20
+  kgc[56] = 'closeBattleToastPanels'
+  kgc[57] CHILD #19
+  kgc[58] = 'hideToastPanels'
+  kgc[59] CHILD #18
+  kgc[60] = 'showSkipStageToast'
+  kgc[61] CHILD #17
+  kgc[62] = 'showValueToast'
+  kgc[63] CHILD #16
+  kgc[64] = 'showEnhanceToast'
+  kgc[65] CHILD #15
+  kgc[66] = 'showDrawAllToast'
+  kgc[67] CHILD #14
+  kgc[68] = 'showDrawAgainToast'
+  kgc[69] CHILD #13
+  kgc[70] = 'showToast'
+  kgc[71] CHILD #12
+  kgc[72] = 'clearPushedPanel'
+  kgc[73] CHILD #11
+  kgc[74] = 'isPanelPushed'
+  kgc[75] CHILD #9
+  kgc[76] = 'pushPanel'
+  kgc[77] CHILD #8
+  kgc[78] = 'Image'
+  kgc[79] = 'UI'
+  kgc[80] = 'UnityEngine'
+  kgc[81] = 'typeof'
+  kgc[82] CHILD #7
+  kgc[83] CHILD #6
+  kgc[84] CHILD #5
+  kgc[85] CHILD #4
+  kgc[86] CHILD #3
+  kgc[87] CHILD #2
+  kgc[88] CHILD #1
+  kgc[89] = 'initCanvas'
+  kgc[90] CHILD #0
+  kgc[91] TABLE 4 entries
+      1 -> None
+      2 -> 'MainPanel'
+      3 -> 'CrossScreenPanel'
+      4 -> 'BattlePanel'
+  kgc[92] = '_lbRoot'
+  kgc[93] = 'clear'
+  kgc[94] = 'new'
+  kgc[95] TABLE 6 entries
+      'panel_modal' -> 2
+      'panel_top' -> 9
+      'pool' -> 101
+      'panel_full' -> 1
+      'panel_modal_full' -> 3
+      'normal' -> 0
+  kgc[96] = 'Type'
+  kgc[97] = 'UIManager'
+  kgc[98] = 'CNull'
+  kgc[99] = 'PrefabDefine'
+  kgc[100] = 'requireLua'
+  kgc[101] = 'lc'
+  kgc[102] = 'GameObject'
+  kgc[103] = 'LuaHelper'
+  kgc[104] = 'LuaUnity'
+  kgc[105] = 'type'
+  kgc[106] = 'unpack'
+  kgc[107] = 'pairs'
+  kgc[108] = 'math'
+  kgc[109] = 'table'
+; framesize=43 params=0 uv=0 kgc=110 kn=0 bc=153 children=49
+  [0001] GGET     r0 'table'
+  [0002] GGET     r1 'math'
+  [0003] GGET     r2 'pairs'
+  [0004] GGET     r3 'unpack'
+  [0005] GGET     r4 'type'
+  [0006] GGET     r5 'LuaUnity'
+  [0007] GGET     r6 'LuaHelper'
+  [0008] GGET     r7 'GameObject'
+  [0009] GGET     r8 'lc'
+  [0010] GGET     r9 'requireLua'
+  [0011] GGET     r10 'PrefabDefine'
+  [0012] GGET     r11 'CNull'
+  [0013] TNEW     r12 0
+  [0014] GSET     r12 'UIManager'
+  [0015] KSHORT   r13 180
+  [0016] TDUP     r14 <table 6 entries> [tab 14]
+  [0017] TSETS    r14 r12 'Type'
+  [0018] TGETS    r14 r0 'new'
+  [0019] TGETS    r15 r0 'clear'
+  [0020] KPRI     r16 nil
+  [0021] TSETS    r16 r12 '_lbRoot'
+  [0022] MOV      r16 r14
+  [0023] KSHORT   r18 0
+  [0024] KSHORT   r19 8
+  [0025] CALL     r16 r2 3   ; nargs=2 nres=1 args=r18..r19
+  [0026] MOV      r17 r14
+  [0027] KSHORT   r19 8
+  [0028] KSHORT   r20 0
+  [0029] CALL     r17 r2 3   ; nargs=2 nres=1 args=r19..r20
+  [0030] MOV      r18 r14
+  [0031] KSHORT   r20 8
+  [0032] KSHORT   r21 0
+  [0033] CALL     r18 r2 3   ; nargs=2 nres=1 args=r20..r21
+  [0034] MOV      r19 r14
+  [0035] KSHORT   r21 4
+  [0036] KSHORT   r22 0
+  [0037] CALL     r19 r2 3   ; nargs=2 nres=1 args=r21..r22
+  [0038] MOV      r20 r14
+  [0039] KSHORT   r22 0
+  [0040] KSHORT   r23 8
+  [0041] CALL     r20 r2 3   ; nargs=2 nres=1 args=r22..r23
+  [0042] MOV      r21 r14
+  [0043] KSHORT   r23 8
+  [0044] KSHORT   r24 0
+  [0045] CALL     r21 r2 3   ; nargs=2 nres=1 args=r23..r24
+  [0046] MOV      r22 r14
+  [0047] KSHORT   r24 0
+  [0048] KSHORT   r25 8
+  [0049] CALL     r22 r2 3   ; nargs=2 nres=1 args=r24..r25
+  [0050] TNEW     r23 0
+  [0051] TNEW     r24 0
+  [0052] KPRI     r25 nil
+  [0053] TDUP     r26 <table 4 entries> [tab 18]
+  [0054] FNEW     r27 <child proto #0> [func 19]
+  [0055] FNEW     r28 <child proto #1> [func 21]
+  [0056] TSETS    r28 r12 'initCanvas'
+  [0057] FNEW     r28 <child proto #2> [func 22]
+  [0058] FNEW     r29 <child proto #3> [func 23]
+  [0059] FNEW     r30 <child proto #4> [func 24]
+  [0060] FNEW     r31 <child proto #5> [func 25]
+  [0061] FNEW     r32 <child proto #6> [func 26]
+  [0062] FNEW     r33 <child proto #7> [func 27]
+  [0063] GGET     r34 'typeof'
+  [0064] GGET     r36 'UnityEngine'
+  [0065] TGETS    r36 r36 'UI'
+  [0066] TGETS    r36 r36 'Image'
+  [0067] CALL     r34 r2 2   ; nargs=1 nres=1 args=r36..r36
+  [0068] FNEW     r35 <child proto #8> [func 32]
+  [0069] FNEW     r36 <child proto #9> [func 34]
+  [0070] TSETS    r36 r12 'pushPanel'
+  [0071] FNEW     r36 <child proto #11> [func 36]
+  [0072] TSETS    r36 r12 'isPanelPushed'
+  [0073] FNEW     r36 <child proto #12> [func 38]
+  [0074] TSETS    r36 r12 'clearPushedPanel'
+  [0075] FNEW     r36 <child proto #13> [func 40]
+  [0076] TSETS    r36 r12 'showToast'
+  [0077] FNEW     r36 <child proto #14> [func 42]
+  [0078] TSETS    r36 r12 'showDrawAgainToast'
+  [0079] FNEW     r36 <child proto #15> [func 44]
+  [0080] TSETS    r36 r12 'showDrawAllToast'
+  [0081] FNEW     r36 <child proto #16> [func 46]
+  [0082] TSETS    r36 r12 'showEnhanceToast'
+  [0083] FNEW     r36 <child proto #17> [func 48]
+  [0084] TSETS    r36 r12 'showValueToast'
+  [0085] FNEW     r36 <child proto #18> [func 50]
+  [0086] TSETS    r36 r12 'showSkipStageToast'
+  [0087] FNEW     r36 <child proto #19> [func 52]
+  [0088] TSETS    r36 r12 'hideToastPanels'
+  [0089] FNEW     r36 <child proto #20> [func 54]
+  [0090] TSETS    r36 r12 'closeBattleToastPanels'
+  [0091] FNEW     r36 <child proto #22> [func 56]
+  [0092] TSETS    r36 r12 'showWaiting'
+  [0093] FNEW     r36 <child proto #23> [func 58]
+  [0094] TSETS    r36 r12 'hideWaiting'
+  [0095] FNEW     r36 <child proto #24> [func 60]
+  [0096] TSETS    r36 r12 'openGM'
+  [0097] FNEW     r36 <child proto #25> [func 61]
+  [0098] FNEW     r25 <child proto #27> [func 62]
+  [0099] FNEW     r37 <child proto #28> [func 64]
+  [0100] TSETS    r37 r12 'openPanel'
+  [0101] FNEW     r37 <child proto #30> [func 66]
+  [0102] TSETS    r37 r12 'closePanel'
+  [0103] FNEW     r37 <child proto #31> [func 68]
+  [0104] TSETS    r37 r12 'safeClosePanel'
+  [0105] FNEW     r37 <child proto #32> [func 70]
+  [0106] TSETS    r37 r12 'destroyPanel'
+  [0107] FNEW     r37 <child proto #33> [func 71]
+  [0108] FNEW     r38 <child proto #34> [func 72]
+  [0109] FNEW     r39 <child proto #35> [func 74]
+  [0110] TSETS    r39 r12 'getWidget'
+  [0111] FNEW     r39 <child proto #36> [func 76]
+  [0112] TSETS    r39 r12 'attachWidget'
+  [0113] FNEW     r39 <child proto #37> [func 78]
+  [0114] TSETS    r39 r12 'recycleWidget'
+  [0115] FNEW     r39 <child proto #38> [func 80]
+  [0116] TSETS    r39 r12 'safeRecycleWidget'
+  [0117] FNEW     r39 <child proto #39> [func 82]
+  [0118] TSETS    r39 r12 'safeRecycleWidgets'
+  [0119] FNEW     r39 <child proto #40> [func 84]
+  [0120] TSETS    r39 r12 'getElement'
+  [0121] FNEW     r39 <child proto #41> [func 86]
+  [0122] TSETS    r39 r12 'recycleElement'
+  [0123] FNEW     r39 <child proto #42> [func 88]
+  [0124] TSETS    r39 r12 'safeRecycleElement'
+  [0125] FNEW     r39 <child proto #43> [func 90]
+  [0126] TSETS    r39 r12 'isInMain'
+  [0127] FNEW     r39 <child proto #44> [func 92]
+  [0128] TSETS    r39 r12 'isTopPanel'
+  [0129] FNEW     r39 <child proto #45> [func 94]
+  [0130] TSETS    r39 r12 'getMainPanel'
+  [0131] FNEW     r39 <child proto #46> [func 96]
+  [0132] TSETS    r39 r12 'getPanel'
+  [0133] FNEW     r39 <child proto #47> [func 98]
+  [0134] TSETS    r39 r12 'getTopPanel'
+  [0135] FNEW     r39 <child proto #48> [func 100]
+  [0136] TSETS    r39 r12 'closeToPanelOrMain'
+  [0137] MOV      r39 r14
+  [0138] KSHORT   r41 0
+  [0139] KSHORT   r42 4
+  [0140] CALL     r39 r2 3   ; nargs=2 nres=1 args=r41..r42
+  [0141] KSTR     r40 'legacy'
+  [0142] FNEW     r41 <child proto #49> [func 102]
+  [0143] FNEW     r42 <child proto #50> [func 104]
+  [0144] TSETS    r42 r12 'blockTouch'
+  [0145] FNEW     r42 <child proto #51> [func 106]
+  [0146] TSETS    r42 r12 'releaseBlockTouch'
+  [0147] FNEW     r42 <child proto #52> [func 108]
+  [0148] TSETS    r42 r12 'resetBlockTouch'
+  [0149] TNEW     r42 0
+  [0150] TSETS    r42 r12 'CsvCodeUI'
+  [0151] UCLO     r0 -> 152
+  [0152] RET1     r12 2

@@ -1,0 +1,2096 @@
+== MainPanel.lua flags=0x8 protos=39
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/city/MainPanel.lua
+
+===== proto #0  38B flags=0x0 params=1 frame=2 bc=3 uv=1 kgc=0 kn=0
+; framesize=2 params=1 uv=1 kgc=0 kn=0 bc=3 children=0
+  [0001] UGET     r1 uv0
+  [0002] RET1     r1 2
+
+===== proto #1  473B flags=0x0 params=1 frame=6 bc=44 uv=5 kgc=16 kn=0
+  kgc[0] = 'recordPlayTime'
+  kgc[1] = '_playerActivityArkRebuild'
+  kgc[2] = '_inArkRebuild'
+  kgc[3] = 'P'
+  kgc[4] = '_goPlayerInfoWidget'
+  kgc[5] = 'PlayerInfoWidget'
+  kgc[6] = 'attachWidget'
+  kgc[7] = '_playerInfoWidget'
+  kgc[8] = '_isListenMode'
+  kgc[9] = 'SetActive'
+  kgc[10] = '_goBackDoorVfx'
+  kgc[11] = 'Init'
+  kgc[12] = 'IAP'
+  kgc[13] = '_iapIsInitialized'
+  kgc[14] = 'Awake'
+  kgc[15] = 'super'
+; framesize=6 params=1 uv=5 kgc=16 kn=0 bc=44 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'Awake'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 '_iapIsInitialized'
+  [0008] ISNEP    r1 nil
+  [0009] JMP      r1 -> 17
+  [0010] UGET     r1 uv1
+  [0011] KPRI     r2 true
+  [0012] TSETS    r2 r1 '_iapIsInitialized'
+  [0013] GGET     r1 'IAP'
+  [0014] MOV      r3 r1
+  [0015] TGETS    r1 r1 'Init'
+  [0016] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0017] TGETS    r1 r0 '_goBackDoorVfx'
+  [0018] MOV      r3 r1
+  [0019] TGETS    r1 r1 'SetActive'
+  [0020] UGET     r4 uv1
+  [0021] TGETS    r4 r4 '_isListenMode'
+  [0022] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0023] UGET     r1 uv2
+  [0024] TGETS    r1 r1 'attachWidget'
+  [0025] UGET     r3 uv3
+  [0026] KSTR     r5 'PlayerInfoWidget'
+  [0027] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0028] MOV      r4 r0
+  [0029] TGETS    r5 r0 '_goPlayerInfoWidget'
+  [0030] CALL     r1 r2 4   ; nargs=3 nres=1 args=r3..r5
+  [0031] TSETS    r1 r0 '_playerInfoWidget'
+  [0032] UGET     r1 uv4
+  [0033] TGETS    r2 r0 '_playerInfoWidget'
+  [0034] TSETS    r2 r1 '_playerInfoWidget'
+  [0035] GGET     r1 'P'
+  [0036] KPRI     r2 false
+  [0037] TSETS    r2 r1 '_inArkRebuild'
+  [0038] GGET     r1 'P'
+  [0039] TGETS    r1 r1 '_playerActivityArkRebuild'
+  [0040] MOV      r3 r1
+  [0041] TGETS    r1 r1 'recordPlayTime'
+  [0042] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0043] RET0     r0 1
+
+===== proto #2  105B flags=0x0 params=1 frame=4 bc=10 uv=2 kgc=3 kn=0
+  kgc[0] = 'OnDestroy'
+  kgc[1] = 'super'
+  kgc[2] = '_playerInfoWidget'
+; framesize=4 params=1 uv=2 kgc=3 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] KPRI     r2 nil
+  [0003] TSETS    r2 r1 '_playerInfoWidget'
+  [0004] UGET     r1 uv1
+  [0005] TGETS    r1 r1 'super'
+  [0006] TGETS    r1 r1 'OnDestroy'
+  [0007] MOV      r3 r0
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] RET0     r0 1
+
+===== proto #3  86B flags=0x0 params=2 frame=3 bc=8 uv=0 kgc=3 kn=0
+  kgc[0] = '_loginPopped'
+  kgc[1] = 'battle'
+  kgc[2] = '_from'
+; framesize=3 params=2 uv=0 kgc=3 kn=0 bc=8 children=0
+  [0001] TSETS    r1 r0 '_from'
+  [0002] TGETS    r2 r0 '_from'
+  [0003] ISNES    r2 'battle'
+  [0004] JMP      r2 -> 7
+  [0005] KPRI     r2 true
+  [0006] TSETS    r2 r0 '_loginPopped'
+  [0007] RET0     r0 1
+
+===== proto #4  93B flags=0x0 params=0 frame=3 bc=7 uv=2 kgc=2 kn=0
+  kgc[0] = 'DomeTrialPanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=2 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] UGET     r2 uv1
+  [0004] TGETS    r2 r2 'DomeTrialPanel'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #5  97B flags=0x0 params=0 frame=3 bc=7 uv=2 kgc=2 kn=0
+  kgc[0] = 'GlobalDefensePanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=2 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] UGET     r2 uv1
+  [0004] TGETS    r2 r2 'GlobalDefensePanel'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #6  176B flags=0x0 params=0 frame=4 bc=15 uv=2 kgc=5 kn=0
+  kgc[0] = 'ArkRebuildMainPanel'
+  kgc[1] = 'openPanel'
+  kgc[2] = 'isOpening'
+  kgc[3] = '_playerActivityArkRebuild'
+  kgc[4] = 'P'
+; framesize=4 params=0 uv=2 kgc=5 kn=0 bc=15 children=0
+  [0001] GGET     r0 'P'
+  [0002] TGETS    r0 r0 '_playerActivityArkRebuild'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'isOpening'
+  [0005] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0006] ISF      r0
+  [0007] JMP      r1 -> 14
+  [0008] UGET     r0 uv0
+  [0009] TGETS    r0 r0 'openPanel'
+  [0010] UGET     r2 uv1
+  [0011] TGETS    r2 r2 'ArkRebuildMainPanel'
+  [0012] KPRI     r3 true
+  [0013] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0014] RET0     r0 1
+
+===== proto #7  78B flags=0x0 params=0 frame=3 bc=6 uv=1 kgc=2 kn=0
+  kgc[0] = 'CrisisZoneHomePanel'
+  kgc[1] = 'openPanel'
+; framesize=3 params=0 uv=1 kgc=2 kn=0 bc=6 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'openPanel'
+  [0003] KSTR     r2 'CrisisZoneHomePanel'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] RET0     r0 1
+
+===== proto #8  302B flags=0x0 params=0 frame=4 bc=27 uv=2 kgc=8 kn=0
+  kgc[0] = 'GridBattleChallengePanel'
+  kgc[1] = '_playerActivityGridBattle'
+  kgc[2] = 'ActivityFlipboardPage'
+  kgc[3] = 'ActivityPanel'
+  kgc[4] = 'openPanel'
+  kgc[5] = 'isExpired'
+  kgc[6] = '_playerActivityFlipboard'
+  kgc[7] = 'P'
+; framesize=4 params=0 uv=2 kgc=8 kn=0 bc=27 children=0
+  [0001] GGET     r0 'P'
+  [0002] TGETS    r0 r0 '_playerActivityFlipboard'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'isExpired'
+  [0005] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0006] IST      r0
+  [0007] JMP      r0 -> 14
+  [0008] UGET     r0 uv0
+  [0009] TGETS    r0 r0 'openPanel'
+  [0010] UGET     r2 uv1
+  [0011] TGETS    r2 r2 'ActivityPanel'
+  [0012] KSTR     r3 'ActivityFlipboardPage'
+  [0013] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0014] GGET     r0 'P'
+  [0015] TGETS    r0 r0 '_playerActivityGridBattle'
+  [0016] MOV      r2 r0
+  [0017] TGETS    r0 r0 'isExpired'
+  [0018] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0019] IST      r0
+  [0020] JMP      r0 -> 26
+  [0021] UGET     r0 uv0
+  [0022] TGETS    r0 r0 'openPanel'
+  [0023] UGET     r2 uv1
+  [0024] TGETS    r2 r2 'GridBattleChallengePanel'
+  [0025] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0026] RET0     r0 1
+
+===== proto #9  995B flags=0x1 params=1 frame=6 bc=137 uv=6 kgc=27 kn=1
+  kgc[0] = 'startTimer'
+  kgc[1] = 'music_city'
+  kgc[2] = 'playMusic'
+  kgc[3] CHILD #8
+  kgc[4] = 'Grid'
+  kgc[5] = 'update'
+  kgc[6] = 'RedDotManager'
+  kgc[7] CHILD #7
+  kgc[8] = 'setTimer'
+  kgc[9] = 'CrisisZone'
+  kgc[10] CHILD #6
+  kgc[11] = 'ArkRebuild'
+  kgc[12] CHILD #5
+  kgc[13] = 'GlobalDefense'
+  kgc[14] = 'city.challenge'
+  kgc[15] = 'updateRedDotPath'
+  kgc[16] CHILD #4
+  kgc[17] = 'delayFunc'
+  kgc[18] = 'setMsType'
+  kgc[19] = 'changePage'
+  kgc[20] = 'Dome'
+  kgc[21] = 'MissionType'
+  kgc[22] = 'getLastMsType'
+  kgc[23] = 'P'
+  kgc[24] = 'updateUI'
+  kgc[25] = 'onEnter'
+  kgc[26] = 'super'
+  kn[0] = 0.1
+; framesize=6 params=1 uv=6 kgc=27 kn=1 bc=137 children=5
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onEnter'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'updateUI'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] GGET     r1 'P'
+  [0010] MOV      r3 r1
+  [0011] TGETS    r1 r1 'getLastMsType'
+  [0012] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0013] UGET     r2 uv1
+  [0014] TGETS    r2 r2 'MissionType'
+  [0015] TGETS    r2 r2 'Dome'
+  [0016] ISNEV    r1 r2
+  [0017] JMP      r2 -> 37
+  [0018] MOV      r4 r0
+  [0019] TGETS    r2 r0 'changePage'
+  [0020] KSHORT   r5 5
+  [0021] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0022] GGET     r2 'P'
+  [0023] MOV      r4 r2
+  [0024] TGETS    r2 r2 'setMsType'
+  [0025] KPRI     r5 nil
+  [0026] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0027] UGET     r2 uv2
+  [0028] TGETS    r2 r2 'delayFunc'
+  [0029] KNUM     r4 kn[0]=0.1
+  [0030] FNEW     r5 <child proto #4> [func 10]
+  [0031] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0032] MOV      r4 r0
+  [0033] TGETS    r2 r0 'updateRedDotPath'
+  [0034] KSTR     r5 'city.challenge'
+  [0035] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0036] JMP      r2 -> 129
+  [0037] UGET     r2 uv1
+  [0038] TGETS    r2 r2 'MissionType'
+  [0039] TGETS    r2 r2 'GlobalDefense'
+  [0040] ISNEV    r1 r2
+  [0041] JMP      r2 -> 61
+  [0042] MOV      r4 r0
+  [0043] TGETS    r2 r0 'changePage'
+  [0044] KSHORT   r5 5
+  [0045] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0046] GGET     r2 'P'
+  [0047] MOV      r4 r2
+  [0048] TGETS    r2 r2 'setMsType'
+  [0049] KPRI     r5 nil
+  [0050] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0051] UGET     r2 uv2
+  [0052] TGETS    r2 r2 'delayFunc'
+  [0053] KNUM     r4 kn[0]=0.1
+  [0054] FNEW     r5 <child proto #5> [func 14]
+  [0055] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0056] MOV      r4 r0
+  [0057] TGETS    r2 r0 'updateRedDotPath'
+  [0058] KSTR     r5 'city.challenge'
+  [0059] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0060] JMP      r2 -> 129
+  [0061] UGET     r2 uv1
+  [0062] TGETS    r2 r2 'MissionType'
+  [0063] TGETS    r2 r2 'ArkRebuild'
+  [0064] ISNEV    r1 r2
+  [0065] JMP      r2 -> 81
+  [0066] MOV      r4 r0
+  [0067] TGETS    r2 r0 'changePage'
+  [0068] KSHORT   r5 5
+  [0069] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0070] GGET     r2 'P'
+  [0071] MOV      r4 r2
+  [0072] TGETS    r2 r2 'setMsType'
+  [0073] KPRI     r5 nil
+  [0074] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0075] UGET     r2 uv2
+  [0076] TGETS    r2 r2 'delayFunc'
+  [0077] KNUM     r4 kn[0]=0.1
+  [0078] FNEW     r5 <child proto #6> [func 16]
+  [0079] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0080] JMP      r2 -> 129
+  [0081] UGET     r2 uv1
+  [0082] TGETS    r2 r2 'MissionType'
+  [0083] TGETS    r2 r2 'CrisisZone'
+  [0084] ISNEV    r1 r2
+  [0085] JMP      r2 -> 105
+  [0086] MOV      r4 r0
+  [0087] TGETS    r2 r0 'changePage'
+  [0088] KSHORT   r5 5
+  [0089] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0090] GGET     r2 'P'
+  [0091] MOV      r4 r2
+  [0092] TGETS    r2 r2 'setMsType'
+  [0093] KPRI     r5 nil
+  [0094] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0095] UGET     r2 uv2
+  [0096] TGETS    r2 r2 'setTimer'
+  [0097] FNEW     r4 <child proto #7> [func 19]
+  [0098] KNUM     r5 kn[0]=0.1
+  [0099] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0100] GGET     r2 'RedDotManager'
+  [0101] TGETS    r2 r2 'update'
+  [0102] KSTR     r4 'city.challenge'
+  [0103] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0104] JMP      r2 -> 129
+  [0105] UGET     r2 uv1
+  [0106] TGETS    r2 r2 'MissionType'
+  [0107] TGETS    r2 r2 'Grid'
+  [0108] ISNEV    r1 r2
+  [0109] JMP      r2 -> 125
+  [0110] MOV      r4 r0
+  [0111] TGETS    r2 r0 'changePage'
+  [0112] KSHORT   r5 3
+  [0113] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0114] GGET     r2 'P'
+  [0115] MOV      r4 r2
+  [0116] TGETS    r2 r2 'setMsType'
+  [0117] KPRI     r5 nil
+  [0118] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0119] UGET     r2 uv2
+  [0120] TGETS    r2 r2 'delayFunc'
+  [0121] KNUM     r4 kn[0]=0.1
+  [0122] FNEW     r5 <child proto #8> [func 23]
+  [0123] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0124] JMP      r2 -> 129
+  [0125] MOV      r4 r0
+  [0126] TGETS    r2 r0 'changePage'
+  [0127] KSHORT   r5 3
+  [0128] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0129] UGET     r2 uv5
+  [0130] TGETS    r2 r2 'playMusic'
+  [0131] KSTR     r4 'music_city'
+  [0132] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0133] MOV      r4 r0
+  [0134] TGETS    r2 r0 'startTimer'
+  [0135] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0136] RET0     r0 1
+
+===== proto #10  256B flags=0x0 params=1 frame=7 bc=29 uv=0 kgc=8 kn=0
+  kgc[0] = 'SetActive'
+  kgc[1] = '_imgDot'
+  kgc[2] = 'city.challenge'
+  kgc[3] = 'city.weapon'
+  kgc[4] = 'city.role'
+  kgc[5] = 'city.shop'
+  kgc[6] = 'setRedDotPath'
+  kgc[7] = '_tabButtons'
+; framesize=7 params=1 uv=0 kgc=8 kn=0 bc=29 children=0
+  [0001] TGETS    r1 r0 '_tabButtons'
+  [0002] MOV      r4 r0
+  [0003] TGETS    r2 r0 'setRedDotPath'
+  [0004] KSTR     r5 'city.shop'
+  [0005] TGETB    r6 r1 1
+  [0006] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0007] MOV      r4 r0
+  [0008] TGETS    r2 r0 'setRedDotPath'
+  [0009] KSTR     r5 'city.role'
+  [0010] TGETB    r6 r1 2
+  [0011] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0012] MOV      r4 r0
+  [0013] TGETS    r2 r0 'setRedDotPath'
+  [0014] KSTR     r5 'city.weapon'
+  [0015] TGETB    r6 r1 4
+  [0016] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0017] MOV      r4 r0
+  [0018] TGETS    r2 r0 'setRedDotPath'
+  [0019] KSTR     r5 'city.challenge'
+  [0020] TGETB    r6 r1 5
+  [0021] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0022] TGETB    r2 r1 3
+  [0023] TGETS    r2 r2 '_imgDot'
+  [0024] MOV      r4 r2
+  [0025] TGETS    r2 r2 'SetActive'
+  [0026] KPRI     r5 false
+  [0027] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0028] RET0     r0 1
+
+===== proto #11  490B flags=0x0 params=3 frame=8 bc=51 uv=1 kgc=14 kn=0
+  kgc[0] = 'PurchaseRetryPanel'
+  kgc[1] = 'openPanel'
+  kgc[2] = 'CustomVerify'
+  kgc[3] = 'PURCHASE_UNAVAILABLE'
+  kgc[4] = 'ProductUnavailable'
+  kgc[5] = 'PURCHASE_WRONG'
+  kgc[6] = 'Unknown'
+  kgc[7] = 'PURCHASE_FAIL'
+  kgc[8] = 'invalid pay'
+  kgc[9] = 'PURCHASE_CANCEL'
+  kgc[10] = 'SID'
+  kgc[11] = 'showToast'
+  kgc[12] = 'UserCancelled'
+  kgc[13] = 'hideWaiting'
+; framesize=8 params=3 uv=1 kgc=14 kn=0 bc=51 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'hideWaiting'
+  [0003] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0004] ISNES    r0 'UserCancelled'
+  [0005] JMP      r3 -> 12
+  [0006] UGET     r3 uv0
+  [0007] TGETS    r3 r3 'showToast'
+  [0008] GGET     r5 'SID'
+  [0009] TGETS    r5 r5 'PURCHASE_CANCEL'
+  [0010] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0011] JMP      r3 -> 50
+  [0012] ISNES    r0 'invalid pay'
+  [0013] JMP      r3 -> 20
+  [0014] UGET     r3 uv0
+  [0015] TGETS    r3 r3 'showToast'
+  [0016] GGET     r5 'SID'
+  [0017] TGETS    r5 r5 'PURCHASE_FAIL'
+  [0018] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0019] JMP      r3 -> 50
+  [0020] ISNES    r0 'Unknown'
+  [0021] JMP      r3 -> 28
+  [0022] UGET     r3 uv0
+  [0023] TGETS    r3 r3 'showToast'
+  [0024] GGET     r5 'SID'
+  [0025] TGETS    r5 r5 'PURCHASE_WRONG'
+  [0026] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0027] JMP      r3 -> 50
+  [0028] ISNES    r0 'ProductUnavailable'
+  [0029] JMP      r3 -> 36
+  [0030] UGET     r3 uv0
+  [0031] TGETS    r3 r3 'showToast'
+  [0032] GGET     r5 'SID'
+  [0033] TGETS    r5 r5 'PURCHASE_UNAVAILABLE'
+  [0034] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0035] JMP      r3 -> 50
+  [0036] ISNES    r0 'CustomVerify'
+  [0037] JMP      r3 -> 45
+  [0038] UGET     r3 uv0
+  [0039] TGETS    r3 r3 'openPanel'
+  [0040] KSTR     r5 'PurchaseRetryPanel'
+  [0041] MOV      r6 r1
+  [0042] MOV      r7 r2
+  [0043] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0044] JMP      r3 -> 50
+  [0045] UGET     r3 uv0
+  [0046] TGETS    r3 r3 'showToast'
+  [0047] GGET     r5 'SID'
+  [0048] TGETS    r5 r5 'PURCHASE_FAIL'
+  [0049] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0050] RET0     r0 1
+
+===== proto #12  98B flags=0x0 params=1 frame=5 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'city.home.firstcharge'
+  kgc[1] = 'updateRedDotPath'
+; framesize=5 params=1 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r1 uv0
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'updateRedDotPath'
+  [0004] KSTR     r4 'city.home.firstcharge'
+  [0005] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0006] RET0     r0 1
+
+===== proto #13  81B flags=0x0 params=0 frame=3 bc=7 uv=1 kgc=3 kn=0
+  kgc[0] = 'AD_NOT_READY'
+  kgc[1] = 'SID'
+  kgc[2] = 'showToast'
+; framesize=3 params=0 uv=1 kgc=3 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'showToast'
+  [0003] GGET     r2 'SID'
+  [0004] TGETS    r2 r2 'AD_NOT_READY'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #14  118B flags=0x0 params=0 frame=4 bc=12 uv=2 kgc=3 kn=0
+  kgc[0] = 'city.shop'
+  kgc[1] = 'updateRedDotPath'
+  kgc[2] = 'canShowAdDot'
+; framesize=4 params=0 uv=2 kgc=3 kn=0 bc=12 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'canShowAdDot'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 11
+  [0006] UGET     r0 uv1
+  [0007] MOV      r2 r0
+  [0008] TGETS    r0 r0 'updateRedDotPath'
+  [0009] KSTR     r3 'city.shop'
+  [0010] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0011] RET0     r0 1
+
+===== proto #15  76B flags=0x0 params=0 frame=3 bc=7 uv=1 kgc=3 kn=0
+  kgc[0] = 'AD_FAIL'
+  kgc[1] = 'SID'
+  kgc[2] = 'showToast'
+; framesize=3 params=0 uv=1 kgc=3 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'showToast'
+  [0003] GGET     r2 'SID'
+  [0004] TGETS    r2 r2 'AD_FAIL'
+  [0005] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0006] RET0     r0 1
+
+===== proto #16  335B flags=0x0 params=1 frame=5 bc=32 uv=4 kgc=11 kn=0
+  kgc[0] = 'city.shop'
+  kgc[1] = 'updateRedDotPath'
+  kgc[2] = 'Shop_Ad_Draw_Purple'
+  kgc[3] = 'Shop_Ad_Draw_Gold'
+  kgc[4] = 'Shop_Ad_Gold'
+  kgc[5] = 'AdType'
+  kgc[6] = 'AD_TEST_JUMP'
+  kgc[7] = 'SID'
+  kgc[8] = 'showToast'
+  kgc[9] = 'skipAdVideo'
+  kgc[10] = '_config'
+; framesize=5 params=1 uv=4 kgc=11 kn=0 bc=32 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_config'
+  [0003] TGETS    r1 r1 'skipAdVideo'
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 11
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 'showToast'
+  [0008] GGET     r3 'SID'
+  [0009] TGETS    r3 r3 'AD_TEST_JUMP'
+  [0010] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0011] UGET     r1 uv2
+  [0012] TGETS    r1 r1 'AdType'
+  [0013] TGETS    r1 r1 'Shop_Ad_Gold'
+  [0014] ISEQV    r0 r1
+  [0015] JMP      r1 -> 26
+  [0016] UGET     r1 uv2
+  [0017] TGETS    r1 r1 'AdType'
+  [0018] TGETS    r1 r1 'Shop_Ad_Draw_Gold'
+  [0019] ISEQV    r0 r1
+  [0020] JMP      r1 -> 26
+  [0021] UGET     r1 uv2
+  [0022] TGETS    r1 r1 'AdType'
+  [0023] TGETS    r1 r1 'Shop_Ad_Draw_Purple'
+  [0024] ISNEV    r0 r1
+  [0025] JMP      r1 -> 31
+  [0026] UGET     r1 uv3
+  [0027] MOV      r3 r1
+  [0028] TGETS    r1 r1 'updateRedDotPath'
+  [0029] KSTR     r4 'city.shop'
+  [0030] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0031] RET0     r0 1
+
+===== proto #17  106B flags=0x0 params=1 frame=5 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'city.challenge.ark.store.shop'
+  kgc[1] = 'updateRedDotPath'
+; framesize=5 params=1 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r1 uv0
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'updateRedDotPath'
+  [0004] KSTR     r4 'city.challenge.ark.store.shop'
+  [0005] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0006] RET0     r0 1
+
+===== proto #18  189B flags=0x0 params=0 frame=6 bc=19 uv=1 kgc=5 kn=0
+  kgc[0] = 'showValueToast'
+  kgc[1] = 'getLastPlayerAtk'
+  kgc[2] = 'getPlayerAtk'
+  kgc[3] = '_playerRole'
+  kgc[4] = 'P'
+; framesize=6 params=0 uv=1 kgc=5 kn=0 bc=19 children=0
+  [0001] GGET     r0 'P'
+  [0002] TGETS    r0 r0 '_playerRole'
+  [0003] MOV      r2 r0
+  [0004] TGETS    r0 r0 'getPlayerAtk'
+  [0005] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0006] GGET     r1 'P'
+  [0007] TGETS    r1 r1 '_playerRole'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'getLastPlayerAtk'
+  [0010] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0011] ISGE     r1 r0
+  [0012] JMP      r2 -> 18
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 'showValueToast'
+  [0015] MOV      r4 r1
+  [0016] MOV      r5 r0
+  [0017] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0018] RET0     r0 1
+
+===== proto #19  317B flags=0x0 params=0 frame=4 bc=32 uv=1 kgc=7 kn=0
+  kgc[0] = 'city.challenge'
+  kgc[1] = 'city.home.special.specialoffergift'
+  kgc[2] = 'city.home.limittime'
+  kgc[3] = 'city.home.rightcard'
+  kgc[4] = 'city.home.newbie'
+  kgc[5] = 'city.shop.freegold'
+  kgc[6] = 'updateRedDotPath'
+; framesize=4 params=0 uv=1 kgc=7 kn=0 bc=32 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateRedDotPath'
+  [0004] KSTR     r3 'city.shop.freegold'
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] UGET     r0 uv0
+  [0007] MOV      r2 r0
+  [0008] TGETS    r0 r0 'updateRedDotPath'
+  [0009] KSTR     r3 'city.home.newbie'
+  [0010] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0011] UGET     r0 uv0
+  [0012] MOV      r2 r0
+  [0013] TGETS    r0 r0 'updateRedDotPath'
+  [0014] KSTR     r3 'city.home.rightcard'
+  [0015] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0016] UGET     r0 uv0
+  [0017] MOV      r2 r0
+  [0018] TGETS    r0 r0 'updateRedDotPath'
+  [0019] KSTR     r3 'city.home.limittime'
+  [0020] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0021] UGET     r0 uv0
+  [0022] MOV      r2 r0
+  [0023] TGETS    r0 r0 'updateRedDotPath'
+  [0024] KSTR     r3 'city.home.special.specialoffergift'
+  [0025] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0026] UGET     r0 uv0
+  [0027] MOV      r2 r0
+  [0028] TGETS    r0 r0 'updateRedDotPath'
+  [0029] KSTR     r3 'city.challenge'
+  [0030] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0031] RET0     r0 1
+
+===== proto #20  445B flags=0x0 params=0 frame=6 bc=37 uv=3 kgc=13 kn=0
+  kgc[0] = 'tryTriggerCustomGuide'
+  kgc[1] = 'LevelUpPanel'
+  kgc[2] = 'openPanel'
+  kgc[3] = 'hasStashedLevelUpgrade'
+  kgc[4] = '_playerProfile'
+  kgc[5] = 'getMainMissionRankValue'
+  kgc[6] = '_playerMission'
+  kgc[7] = 'uploadMainMissionRankData'
+  kgc[8] = '_playerRanker'
+  kgc[9] = 'uploadPlayerPool'
+  kgc[10] = '_playerGlobalDefense'
+  kgc[11] = 'P'
+  kgc[12] = 'updateTabButtons'
+; framesize=6 params=0 uv=3 kgc=13 kn=0 bc=37 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateTabButtons'
+  [0004] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0005] GGET     r0 'P'
+  [0006] TGETS    r0 r0 '_playerGlobalDefense'
+  [0007] MOV      r2 r0
+  [0008] TGETS    r0 r0 'uploadPlayerPool'
+  [0009] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0010] GGET     r0 'P'
+  [0011] TGETS    r0 r0 '_playerRanker'
+  [0012] MOV      r2 r0
+  [0013] TGETS    r0 r0 'uploadMainMissionRankData'
+  [0014] GGET     r3 'P'
+  [0015] TGETS    r3 r3 '_playerMission'
+  [0016] MOV      r5 r3
+  [0017] TGETS    r3 r3 'getMainMissionRankValue'
+  [0018] CALL     r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0019] CALLM    r0 r1 1   ; nargs=0 nres=0
+  [0020] GGET     r0 'P'
+  [0021] TGETS    r0 r0 '_playerProfile'
+  [0022] MOV      r2 r0
+  [0023] TGETS    r0 r0 'hasStashedLevelUpgrade'
+  [0024] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0025] ISF      r0
+  [0026] JMP      r1 -> 32
+  [0027] UGET     r0 uv1
+  [0028] TGETS    r0 r0 'openPanel'
+  [0029] UGET     r2 uv2
+  [0030] TGETS    r2 r2 'LevelUpPanel'
+  [0031] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0032] UGET     r0 uv0
+  [0033] MOV      r2 r0
+  [0034] TGETS    r0 r0 'tryTriggerCustomGuide'
+  [0035] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0036] RET0     r0 1
+
+===== proto #21  233B flags=0x0 params=2 frame=6 bc=27 uv=2 kgc=5 kn=0
+  kgc[0] = 'city.weapon.core.skin'
+  kgc[1] = 'city.role'
+  kgc[2] = 'updateRedDotPath'
+  kgc[3] = 'isSkinToken'
+  kgc[4] = 'isSkin'
+; framesize=6 params=2 uv=2 kgc=5 kn=0 bc=27 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'isSkin'
+  [0003] MOV      r4 r0
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] IST      r2
+  [0006] JMP      r3 -> 13
+  [0007] UGET     r2 uv0
+  [0008] TGETS    r2 r2 'isSkinToken'
+  [0009] MOV      r4 r0
+  [0010] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0011] ISF      r2
+  [0012] JMP      r3 -> 26
+  [0013] KSHORT   r2 0
+  [0014] ISGE     r2 r1
+  [0015] JMP      r2 -> 26
+  [0016] UGET     r2 uv1
+  [0017] MOV      r4 r2
+  [0018] TGETS    r2 r2 'updateRedDotPath'
+  [0019] KSTR     r5 'city.role'
+  [0020] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0021] UGET     r2 uv1
+  [0022] MOV      r4 r2
+  [0023] TGETS    r2 r2 'updateRedDotPath'
+  [0024] KSTR     r5 'city.weapon.core.skin'
+  [0025] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0026] RET0     r0 1
+
+===== proto #22  86B flags=0x0 params=0 frame=4 bc=7 uv=1 kgc=2 kn=0
+  kgc[0] = 'city.home.limittime'
+  kgc[1] = 'updateRedDotPath'
+; framesize=4 params=0 uv=1 kgc=2 kn=0 bc=7 children=0
+  [0001] UGET     r0 uv0
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'updateRedDotPath'
+  [0004] KSTR     r3 'city.home.limittime'
+  [0005] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0006] RET0     r0 1
+
+===== proto #23  313B flags=0x0 params=1 frame=5 bc=34 uv=2 kgc=8 kn=0
+  kgc[0] = 'city.home.limittime'
+  kgc[1] = 'LimitTime'
+  kgc[2] = 'city.home.firstcharge'
+  kgc[3] = 'FirstCharge'
+  kgc[4] = 'city.home.newbie'
+  kgc[5] = 'updateRedDotPath'
+  kgc[6] = 'Newbie'
+  kgc[7] = 'GiftType'
+; framesize=5 params=1 uv=2 kgc=8 kn=0 bc=34 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'GiftType'
+  [0003] TGETS    r1 r1 'Newbie'
+  [0004] ISNEV    r0 r1
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r1 uv1
+  [0007] MOV      r3 r1
+  [0008] TGETS    r1 r1 'updateRedDotPath'
+  [0009] KSTR     r4 'city.home.newbie'
+  [0010] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0011] JMP      r1 -> 33
+  [0012] UGET     r1 uv0
+  [0013] TGETS    r1 r1 'GiftType'
+  [0014] TGETS    r1 r1 'FirstCharge'
+  [0015] ISNEV    r0 r1
+  [0016] JMP      r1 -> 23
+  [0017] UGET     r1 uv1
+  [0018] MOV      r3 r1
+  [0019] TGETS    r1 r1 'updateRedDotPath'
+  [0020] KSTR     r4 'city.home.firstcharge'
+  [0021] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0022] JMP      r1 -> 33
+  [0023] UGET     r1 uv0
+  [0024] TGETS    r1 r1 'GiftType'
+  [0025] TGETS    r1 r1 'LimitTime'
+  [0026] ISNEV    r0 r1
+  [0027] JMP      r1 -> 33
+  [0028] UGET     r1 uv1
+  [0029] MOV      r3 r1
+  [0030] TGETS    r1 r1 'updateRedDotPath'
+  [0031] KSTR     r4 'city.home.limittime'
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] RET0     r0 1
+
+===== proto #24  313B flags=0x0 params=1 frame=5 bc=34 uv=2 kgc=8 kn=0
+  kgc[0] = 'city.home.limittime'
+  kgc[1] = 'LimitTime'
+  kgc[2] = 'city.home.firstcharge'
+  kgc[3] = 'FirstCharge'
+  kgc[4] = 'city.home.newbie'
+  kgc[5] = 'updateRedDotPath'
+  kgc[6] = 'Newbie'
+  kgc[7] = 'GiftType'
+; framesize=5 params=1 uv=2 kgc=8 kn=0 bc=34 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'GiftType'
+  [0003] TGETS    r1 r1 'Newbie'
+  [0004] ISNEV    r0 r1
+  [0005] JMP      r1 -> 12
+  [0006] UGET     r1 uv1
+  [0007] MOV      r3 r1
+  [0008] TGETS    r1 r1 'updateRedDotPath'
+  [0009] KSTR     r4 'city.home.newbie'
+  [0010] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0011] JMP      r1 -> 33
+  [0012] UGET     r1 uv0
+  [0013] TGETS    r1 r1 'GiftType'
+  [0014] TGETS    r1 r1 'FirstCharge'
+  [0015] ISNEV    r0 r1
+  [0016] JMP      r1 -> 23
+  [0017] UGET     r1 uv1
+  [0018] MOV      r3 r1
+  [0019] TGETS    r1 r1 'updateRedDotPath'
+  [0020] KSTR     r4 'city.home.firstcharge'
+  [0021] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0022] JMP      r1 -> 33
+  [0023] UGET     r1 uv0
+  [0024] TGETS    r1 r1 'GiftType'
+  [0025] TGETS    r1 r1 'LimitTime'
+  [0026] ISNEV    r0 r1
+  [0027] JMP      r1 -> 33
+  [0028] UGET     r1 uv1
+  [0029] MOV      r3 r1
+  [0030] TGETS    r1 r1 'updateRedDotPath'
+  [0031] KSTR     r4 'city.home.limittime'
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] RET0     r0 1
+
+===== proto #25  190B flags=0x0 params=1 frame=8 bc=18 uv=2 kgc=7 kn=0
+  kgc[0] = 'playMusic'
+  kgc[1] = 'SVIP'
+  kgc[2] = 'RightCardType'
+  kgc[3] = 'isForever'
+  kgc[4] = '_playerRight'
+  kgc[5] = 'P'
+  kgc[6] = 'getBattleMusicName'
+; framesize=8 params=1 uv=2 kgc=7 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'getBattleMusicName'
+  [0003] MOV      r3 r0
+  [0004] GGET     r4 'P'
+  [0005] TGETS    r4 r4 '_playerRight'
+  [0006] MOV      r6 r4
+  [0007] TGETS    r4 r4 'isForever'
+  [0008] UGET     r7 uv0
+  [0009] TGETS    r7 r7 'RightCardType'
+  [0010] TGETS    r7 r7 'SVIP'
+  [0011] CALL     r4 r0 3   ; nargs=2 nres=-1 args=r6..r7
+  [0012] CALLM    r1 r2 1   ; nargs=0 nres=1
+  [0013] UGET     r2 uv1
+  [0014] TGETS    r2 r2 'playMusic'
+  [0015] MOV      r4 r1
+  [0016] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0017] RET0     r0 1
+
+===== proto #26  780B flags=0x1 params=1 frame=7 bc=89 uv=5 kgc=34 kn=0
+  kgc[0] = 'battle.music.set'
+  kgc[1] = 'battle.music.play'
+  kgc[2] CHILD #25
+  kgc[3] CHILD #24
+  kgc[4] = 'gift.claim'
+  kgc[5] CHILD #23
+  kgc[6] = 'gift.trigger'
+  kgc[7] CHILD #22
+  kgc[8] = 'gift.limit.update'
+  kgc[9] CHILD #21
+  kgc[10] = 'prop.dirty'
+  kgc[11] CHILD #20
+  kgc[12] = 'level.dirty'
+  kgc[13] CHILD #19
+  kgc[14] = 'day.cross'
+  kgc[15] CHILD #18
+  kgc[16] = 'atk.dirty'
+  kgc[17] CHILD #17
+  kgc[18] = 'ark_rebuild.shop.ad.recover'
+  kgc[19] CHILD #16
+  kgc[20] = 'finished.ad'
+  kgc[21] CHILD #15
+  kgc[22] = 'ad.fail'
+  kgc[23] CHILD #14
+  kgc[24] = 'ad.ready'
+  kgc[25] CHILD #13
+  kgc[26] = 'ad.notready'
+  kgc[27] CHILD #12
+  kgc[28] = 'iap.purchase.success'
+  kgc[29] CHILD #11
+  kgc[30] = 'iap.purchase.fail'
+  kgc[31] = 'on'
+  kgc[32] = 'addEvents'
+  kgc[33] = 'super'
+; framesize=7 params=1 uv=5 kgc=34 kn=0 bc=89 children=15
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'addEvents'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'on'
+  [0008] KSTR     r4 'iap.purchase.fail'
+  [0009] FNEW     r5 <child proto #11> [func 4]
+  [0010] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'on'
+  [0013] KSTR     r4 'iap.purchase.success'
+  [0014] FNEW     r5 <child proto #12> [func 6]
+  [0015] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0016] MOV      r3 r0
+  [0017] TGETS    r1 r0 'on'
+  [0018] KSTR     r4 'ad.notready'
+  [0019] FNEW     r5 <child proto #13> [func 8]
+  [0020] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0021] MOV      r3 r0
+  [0022] TGETS    r1 r0 'on'
+  [0023] KSTR     r4 'ad.ready'
+  [0024] FNEW     r5 <child proto #14> [func 10]
+  [0025] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0026] MOV      r3 r0
+  [0027] TGETS    r1 r0 'on'
+  [0028] KSTR     r4 'ad.fail'
+  [0029] FNEW     r5 <child proto #15> [func 12]
+  [0030] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0031] MOV      r3 r0
+  [0032] TGETS    r1 r0 'on'
+  [0033] KSTR     r4 'finished.ad'
+  [0034] FNEW     r5 <child proto #16> [func 14]
+  [0035] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0036] MOV      r3 r0
+  [0037] TGETS    r1 r0 'on'
+  [0038] KSTR     r4 'ark_rebuild.shop.ad.recover'
+  [0039] FNEW     r5 <child proto #17> [func 16]
+  [0040] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0041] MOV      r3 r0
+  [0042] TGETS    r1 r0 'on'
+  [0043] KSTR     r4 'atk.dirty'
+  [0044] FNEW     r5 <child proto #18> [func 18]
+  [0045] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0046] MOV      r3 r0
+  [0047] TGETS    r1 r0 'on'
+  [0048] KSTR     r4 'day.cross'
+  [0049] FNEW     r5 <child proto #19> [func 20]
+  [0050] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0051] MOV      r3 r0
+  [0052] TGETS    r1 r0 'on'
+  [0053] KSTR     r4 'level.dirty'
+  [0054] FNEW     r5 <child proto #20> [func 22]
+  [0055] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0056] MOV      r3 r0
+  [0057] TGETS    r1 r0 'on'
+  [0058] KSTR     r4 'prop.dirty'
+  [0059] FNEW     r5 <child proto #21> [func 24]
+  [0060] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0061] MOV      r3 r0
+  [0062] TGETS    r1 r0 'on'
+  [0063] KSTR     r4 'gift.limit.update'
+  [0064] FNEW     r5 <child proto #22> [func 26]
+  [0065] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0066] MOV      r3 r0
+  [0067] TGETS    r1 r0 'on'
+  [0068] KSTR     r4 'gift.trigger'
+  [0069] FNEW     r5 <child proto #23> [func 28]
+  [0070] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0071] MOV      r3 r0
+  [0072] TGETS    r1 r0 'on'
+  [0073] KSTR     r4 'gift.claim'
+  [0074] FNEW     r5 <child proto #24> [func 30]
+  [0075] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0076] FNEW     r1 <child proto #25> [func 31]
+  [0077] MOV      r4 r0
+  [0078] TGETS    r2 r0 'on'
+  [0079] KSTR     r5 'battle.music.play'
+  [0080] MOV      r6 r1
+  [0081] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0082] MOV      r4 r0
+  [0083] TGETS    r2 r0 'on'
+  [0084] KSTR     r5 'battle.music.set'
+  [0085] MOV      r6 r1
+  [0086] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0087] UCLO     r0 -> 88
+  [0088] RET0     r0 1
+
+===== proto #27  602B flags=0x0 params=1 frame=10 bc=52 uv=2 kgc=21 kn=1
+  kgc[0] = 'onShow'
+  kgc[1] = 'super'
+  kgc[2] = 'getMainMissionRankValue'
+  kgc[3] = 'uploadMainMissionRankData'
+  kgc[4] = '_playerRanker'
+  kgc[5] = 'uploadPlayerPool'
+  kgc[6] = '_playerGlobalDefense'
+  kgc[7] = 'tryTriggerCustomGuide'
+  kgc[8] = 'getDisplayMissionIdByType'
+  kgc[9] = 'CompleteMission'
+  kgc[10] = 'GuideTriggerType'
+  kgc[11] = 'guide.trigger'
+  kgc[12] = 'emit'
+  kgc[13] = 'SimpleEvent'
+  kgc[14] = 'getLastMissionType'
+  kgc[15] = '_playerMission'
+  kgc[16] = 'P'
+  kgc[17] = '_loginPopped'
+  kgc[18] = 'handleBackMainPop'
+  kgc[19] = 'login'
+  kgc[20] = '_from'
+  kn[0] = 1
+; framesize=10 params=1 uv=2 kgc=21 kn=1 bc=52 children=0
+  [0001] TGETS    r1 r0 '_from'
+  [0002] ISNES    r1 'login'
+  [0003] JMP      r1 -> 46
+  [0004] MOV      r3 r0
+  [0005] TGETS    r1 r0 'handleBackMainPop'
+  [0006] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0007] KPRI     r1 true
+  [0008] TSETS    r1 r0 '_loginPopped'
+  [0009] GGET     r1 'P'
+  [0010] TGETS    r1 r1 '_playerMission'
+  [0011] MOV      r3 r1
+  [0012] TGETS    r1 r1 'getLastMissionType'
+  [0013] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0014] GGET     r2 'SimpleEvent'
+  [0015] TGETS    r2 r2 'emit'
+  [0016] KSTR     r4 'guide.trigger'
+  [0017] UGET     r5 uv0
+  [0018] TGETS    r5 r5 'GuideTriggerType'
+  [0019] TGETS    r5 r5 'CompleteMission'
+  [0020] GGET     r6 'P'
+  [0021] TGETS    r6 r6 '_playerMission'
+  [0022] MOV      r8 r6
+  [0023] TGETS    r6 r6 'getDisplayMissionIdByType'
+  [0024] MOV      r9 r1
+  [0025] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0026] SUBVN    r6 r6 kn[0]=1
+  [0027] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0028] MOV      r4 r0
+  [0029] TGETS    r2 r0 'tryTriggerCustomGuide'
+  [0030] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0031] GGET     r2 'P'
+  [0032] TGETS    r2 r2 '_playerGlobalDefense'
+  [0033] MOV      r4 r2
+  [0034] TGETS    r2 r2 'uploadPlayerPool'
+  [0035] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0036] GGET     r2 'P'
+  [0037] TGETS    r2 r2 '_playerRanker'
+  [0038] MOV      r4 r2
+  [0039] TGETS    r2 r2 'uploadMainMissionRankData'
+  [0040] GGET     r5 'P'
+  [0041] TGETS    r5 r5 '_playerMission'
+  [0042] MOV      r7 r5
+  [0043] TGETS    r5 r5 'getMainMissionRankValue'
+  [0044] CALL     r5 r0 2   ; nargs=1 nres=-1 args=r7..r7
+  [0045] CALLM    r2 r1 1   ; nargs=0 nres=0
+  [0046] UGET     r1 uv1
+  [0047] TGETS    r1 r1 'super'
+  [0048] TGETS    r1 r1 'onShow'
+  [0049] MOV      r3 r0
+  [0050] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0051] RET0     r0 1
+
+===== proto #28  468B flags=0x0 params=1 frame=10 bc=44 uv=1 kgc=15 kn=1
+  kgc[0] = 'tryShowAction'
+  kgc[1] = 'GuideManager'
+  kgc[2] = '_lastPage'
+  kgc[3] = 'tryTriggerCustomGuide'
+  kgc[4] = 'getDisplayMissionIdByType'
+  kgc[5] = 'CompleteMission'
+  kgc[6] = 'GuideTriggerType'
+  kgc[7] = 'guide.trigger'
+  kgc[8] = 'emit'
+  kgc[9] = 'SimpleEvent'
+  kgc[10] = 'getLastMissionType'
+  kgc[11] = '_playerMission'
+  kgc[12] = 'P'
+  kgc[13] = 'handleBackMainPop'
+  kgc[14] = '_loginPopped'
+  kn[0] = 1
+; framesize=10 params=1 uv=1 kgc=15 kn=1 bc=44 children=0
+  [0001] KPRI     r1 true
+  [0002] TSETS    r1 r0 '_loginPopped'
+  [0003] MOV      r3 r0
+  [0004] TGETS    r1 r0 'handleBackMainPop'
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] GGET     r1 'P'
+  [0007] TGETS    r1 r1 '_playerMission'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'getLastMissionType'
+  [0010] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0011] GGET     r2 'SimpleEvent'
+  [0012] TGETS    r2 r2 'emit'
+  [0013] KSTR     r4 'guide.trigger'
+  [0014] UGET     r5 uv0
+  [0015] TGETS    r5 r5 'GuideTriggerType'
+  [0016] TGETS    r5 r5 'CompleteMission'
+  [0017] GGET     r6 'P'
+  [0018] TGETS    r6 r6 '_playerMission'
+  [0019] MOV      r8 r6
+  [0020] TGETS    r6 r6 'getDisplayMissionIdByType'
+  [0021] MOV      r9 r1
+  [0022] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0023] SUBVN    r6 r6 kn[0]=1
+  [0024] CALL     r2 r1 4   ; nargs=3 nres=0 args=r4..r6
+  [0025] MOV      r4 r0
+  [0026] TGETS    r2 r0 'tryTriggerCustomGuide'
+  [0027] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0028] TGETS    r2 r0 '_lastPage'
+  [0029] ISF      r2
+  [0030] JMP      r3 -> 39
+  [0031] TGETS    r2 r0 '_lastPage'
+  [0032] TGETS    r2 r2 'handleBackMainPop'
+  [0033] ISF      r2
+  [0034] JMP      r3 -> 39
+  [0035] TGETS    r2 r0 '_lastPage'
+  [0036] MOV      r4 r2
+  [0037] TGETS    r2 r2 'handleBackMainPop'
+  [0038] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0039] GGET     r2 'GuideManager'
+  [0040] MOV      r4 r2
+  [0041] TGETS    r2 r2 'tryShowAction'
+  [0042] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0043] RET0     r0 1
+
+===== proto #29  135B flags=0x0 params=1 frame=5 bc=13 uv=2 kgc=4 kn=0
+  kgc[0] = 'setParentPanel'
+  kgc[1] = '_playerInfoWidget'
+  kgc[2] = 'onResume'
+  kgc[3] = 'super'
+; framesize=5 params=1 uv=2 kgc=4 kn=0 bc=13 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onResume'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 '_playerInfoWidget'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'setParentPanel'
+  [0010] MOV      r4 r0
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] RET0     r0 1
+
+===== proto #30  248B flags=0x0 params=1 frame=10 bc=27 uv=3 kgc=5 kn=0
+  kgc[0] = '_pages'
+  kgc[1] = 'updateCountdown'
+  kgc[2] = '_playerInfoWidget'
+  kgc[3] = 'onTimer'
+  kgc[4] = 'super'
+; framesize=10 params=1 uv=3 kgc=5 kn=0 bc=27 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onTimer'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 '_playerInfoWidget'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'updateCountdown'
+  [0010] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0011] TGETS    r1 r0 '_pages'
+  [0012] UGET     r2 uv2
+  [0013] MOV      r4 r1
+  [0014] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0015] ISNEXT   r5 -> 24
+  [0016] ISF      r6
+  [0017] JMP      r7 -> 24
+  [0018] TGETS    r7 r6 'onTimer'
+  [0019] ISF      r7
+  [0020] JMP      r8 -> 24
+  [0021] MOV      r9 r6
+  [0022] TGETS    r7 r6 'onTimer'
+  [0023] CALL     r7 r1 2   ; nargs=1 nres=0 args=r9..r9
+  [0024] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0025] ITERL    r5 -> 16
+  [0026] RET0     r0 1
+
+===== proto #31  56B flags=0x0 params=1 frame=4 bc=5 uv=0 kgc=1 kn=0
+  kgc[0] = 'updateTabButtons'
+; framesize=4 params=1 uv=0 kgc=1 kn=0 bc=5 children=0
+  [0001] MOV      r3 r0
+  [0002] TGETS    r1 r0 'updateTabButtons'
+  [0003] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0004] RET0     r0 1
+
+===== proto #32  479B flags=0x0 params=1 frame=12 bc=54 uv=2 kgc=14 kn=0
+  kgc[0] = 'setTabHighlight'
+  kgc[1] = '_lastIndex'
+  kgc[2] = 'nameSid'
+  kgc[3] = 'STR'
+  kgc[4] = 'name'
+  kgc[5] = 'updateRedDotPath'
+  kgc[6] = 'reddot'
+  kgc[7] = '_goLock'
+  kgc[8] = 'SetActive'
+  kgc[9] = 'gameObject'
+  kgc[10] = '_imgIcon'
+  kgc[11] = 'system'
+  kgc[12] = 'isSystemUnlocked'
+  kgc[13] = '_tabButtons'
+; framesize=12 params=1 uv=2 kgc=14 kn=0 bc=54 children=0
+  [0001] TGETS    r1 r0 '_tabButtons'
+  [0002] KSHORT   r2 1
+  [0003] LEN      r3 r1
+  [0004] KSHORT   r4 1
+  [0005] FORI     r2 -> 46
+  [0006] TGETV    r6 r1 r5
+  [0007] UGET     r7 uv0
+  [0008] TGETS    r7 r7 'isSystemUnlocked'
+  [0009] UGET     r9 uv1
+  [0010] TGETV    r9 r9 r5
+  [0011] TGETS    r9 r9 'system'
+  [0012] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0013] TGETS    r8 r6 '_imgIcon'
+  [0014] TGETS    r8 r8 'gameObject'
+  [0015] MOV      r10 r8
+  [0016] TGETS    r8 r8 'SetActive'
+  [0017] MOV      r11 r7
+  [0018] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0019] TGETS    r8 r6 '_goLock'
+  [0020] MOV      r10 r8
+  [0021] TGETS    r8 r8 'SetActive'
+  [0022] NOT      r11 r7
+  [0023] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0024] ISF      r7
+  [0025] JMP      r8 -> 37
+  [0026] UGET     r8 uv1
+  [0027] TGETV    r8 r8 r5
+  [0028] TGETS    r8 r8 'reddot'
+  [0029] ISF      r8
+  [0030] JMP      r9 -> 37
+  [0031] MOV      r10 r0
+  [0032] TGETS    r8 r0 'updateRedDotPath'
+  [0033] UGET     r11 uv1
+  [0034] TGETV    r11 r11 r5
+  [0035] TGETS    r11 r11 'reddot'
+  [0036] CALL     r8 r1 3   ; nargs=2 nres=0 args=r10..r11
+  [0037] UGET     r8 uv1
+  [0038] TGETV    r8 r8 r5
+  [0039] GGET     r9 'STR'
+  [0040] UGET     r10 uv1
+  [0041] TGETV    r10 r10 r5
+  [0042] TGETS    r10 r10 'nameSid'
+  [0043] TGETV    r9 r9 r10
+  [0044] TSETS    r9 r8 'name'
+  [0045] FORL     r2 -> 6
+  [0046] TGETS    r2 r0 '_lastIndex'
+  [0047] ISF      r2
+  [0048] JMP      r3 -> 53
+  [0049] MOV      r4 r0
+  [0050] TGETS    r2 r0 'setTabHighlight'
+  [0051] TGETS    r5 r0 '_lastIndex'
+  [0052] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0053] RET0     r0 1
+
+===== proto #33  92B flags=0x0 params=1 frame=3 bc=10 uv=1 kgc=1 kn=0
+  kgc[0] = 'NewbieGiftPanel'
+; framesize=3 params=1 uv=1 kgc=1 kn=0 bc=10 children=0
+  [0001] TGETB    r1 r0 1
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'NewbieGiftPanel'
+  [0004] ISEQV    r1 r2
+  [0005] JMP      r1 -> 8
+  [0006] KPRI     r1 false
+  [0007] JMP      r2 -> 9
+  [0008] KPRI     r1 true
+  [0009] RET1     r1 2
+
+===== proto #34  153B flags=0x0 params=2 frame=5 bc=21 uv=1 kgc=1 kn=0
+  kgc[0] = 'id'
+; framesize=5 params=2 uv=1 kgc=1 kn=0 bc=21 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETB    r3 r0 1
+  [0003] TGETS    r3 r3 'id'
+  [0004] TGETV    r2 r2 r3
+  [0005] IST      r2
+  [0006] JMP      r3 -> 8
+  [0007] KSHORT   r2 1
+  [0008] UGET     r3 uv0
+  [0009] TGETB    r4 r1 1
+  [0010] TGETS    r4 r4 'id'
+  [0011] TGETV    r3 r3 r4
+  [0012] IST      r3
+  [0013] JMP      r4 -> 15
+  [0014] KSHORT   r3 1
+  [0015] ISLT     r3 r2
+  [0016] JMP      r4 -> 19
+  [0017] KPRI     r4 false
+  [0018] JMP      r5 -> 20
+  [0019] KPRI     r4 true
+  [0020] RET1     r4 2
+
+===== proto #35  2796B flags=0x1 params=1 frame=12 bc=358 uv=7 kgc=63 kn=3
+  kgc[0] = 'pushPanel'
+  kgc[1] = 'unpack'
+  kgc[2] = 'openPanel'
+  kgc[3] CHILD #34
+  kgc[4] = 'sort'
+  kgc[5] = 'AnniversaryRechargeResetPanel'
+  kgc[6] = 'canTriggerDiamondRefreshPop'
+  kgc[7] = '_playerStore'
+  kgc[8] = 'isOfflineTimeFull'
+  kgc[9] = 'isPoped'
+  kgc[10] = 'ReviewPanel'
+  kgc[11] = 'isReviewed'
+  kgc[12] = 'remove'
+  kgc[13] CHILD #33
+  kgc[14] = 'findArray'
+  kgc[15] TABLE 4 entries
+      1 -> None
+      2 -> None
+      3 -> None
+      4 -> True
+  kgc[16] = 'AnniversaryRechargePanel'
+  kgc[17] = 'getPopStage'
+  kgc[18] = '_moduleRecharge'
+  kgc[19] = '_persistentUid'
+  kgc[20] = '_playerActivityAnniversary'
+  kgc[21] = 'isOpeningByUid'
+  kgc[22] = '_playerActivity'
+  kgc[23] = 'OfflineRewardPanel'
+  kgc[24] = 'getCurTime'
+  kgc[25] = 'readOfflineShowTime'
+  kgc[26] = 'getRecordOfflineTime'
+  kgc[27] = '_playerOffline'
+  kgc[28] = 'Offline'
+  kgc[29] = 'Afk'
+  kgc[30] = 'SystemType'
+  kgc[31] = 'isSystemUnlocked'
+  kgc[32] = 'LevelUpPanel'
+  kgc[33] = 'hasStashedLevelUpgrade'
+  kgc[34] = '_playerProfile'
+  kgc[35] = 'Pop'
+  kgc[36] = 'PurchaseChannel'
+  kgc[37] = 'NewbieGiftPanel'
+  kgc[38] = 'Newbie'
+  kgc[39] = 'LimitGiftPanel'
+  kgc[40] = 'getPushGiftId'
+  kgc[41] = 'LimitTime'
+  kgc[42] = 'FirstChargePanel'
+  kgc[43] = 'FirstCharge'
+  kgc[44] = 'GiftType'
+  kgc[45] = '_playerGift'
+  kgc[46] = 'GoldenPigPanel'
+  kgc[47] = 'insert'
+  kgc[48] = 'canPushPanel'
+  kgc[49] = '_playerGoldenPig'
+  kgc[50] = '_loginPopped'
+  kgc[51] = 'EnhanceWeapon'
+  kgc[52] = 'GuideGroupId'
+  kgc[53] = 'isGroupFinished'
+  kgc[54] = '_lastIndex'
+  kgc[55] = 'getMissionId'
+  kgc[56] = '_playerMission'
+  kgc[57] = 'noPopFacePanel'
+  kgc[58] = '_config'
+  kgc[59] = 'clear'
+  kgc[60] = 'isInGuide'
+  kgc[61] = '_playerGuide'
+  kgc[62] = 'P'
+  kn[0] = 3
+  kn[1] = 0
+  kn[2] = 1
+; framesize=12 params=1 uv=7 kgc=63 kn=3 bc=358 children=2
+  [0001] GGET     r1 'P'
+  [0002] TGETS    r1 r1 '_playerGuide'
+  [0003] MOV      r3 r1
+  [0004] TGETS    r1 r1 'isInGuide'
+  [0005] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0006] ISF      r1
+  [0007] JMP      r2 -> 9
+  [0008] UCLO     r0 -> 356
+  [0009] UGET     r1 uv0
+  [0010] TGETS    r1 r1 'clear'
+  [0011] UGET     r3 uv1
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] UGET     r1 uv2
+  [0014] TGETS    r1 r1 '_config'
+  [0015] TGETS    r1 r1 'noPopFacePanel'
+  [0016] ISF      r1
+  [0017] JMP      r2 -> 19
+  [0018] UCLO     r0 -> 357
+  [0019] GGET     r1 'P'
+  [0020] TGETS    r1 r1 '_playerMission'
+  [0021] MOV      r3 r1
+  [0022] TGETS    r1 r1 'getMissionId'
+  [0023] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0024] TGETS    r2 r0 '_lastIndex'
+  [0025] ISNEN    r2 kn[0]=3
+  [0026] JMP      r2 -> 137
+  [0027] KSHORT   r2 10001
+  [0028] ISGE     r2 r1
+  [0029] JMP      r2 -> 137
+  [0030] GGET     r2 'P'
+  [0031] TGETS    r2 r2 '_playerGuide'
+  [0032] MOV      r4 r2
+  [0033] TGETS    r2 r2 'isGroupFinished'
+  [0034] UGET     r5 uv3
+  [0035] TGETS    r5 r5 'GuideGroupId'
+  [0036] TGETS    r5 r5 'EnhanceWeapon'
+  [0037] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0038] ISF      r2
+  [0039] JMP      r3 -> 137
+  [0040] TGETS    r2 r0 '_loginPopped'
+  [0041] IST      r2
+  [0042] JMP      r2 -> 58
+  [0043] GGET     r2 'P'
+  [0044] TGETS    r2 r2 '_playerGoldenPig'
+  [0045] MOV      r4 r2
+  [0046] TGETS    r2 r2 'canPushPanel'
+  [0047] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0048] ISF      r2
+  [0049] JMP      r3 -> 58
+  [0050] UGET     r2 uv0
+  [0051] TGETS    r2 r2 'insert'
+  [0052] UGET     r4 uv1
+  [0053] TNEW     r5 3
+  [0054] UGET     r6 uv4
+  [0055] TGETS    r6 r6 'GoldenPigPanel'
+  [0056] TSETB    r6 r5 1
+  [0057] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0058] GGET     r2 'P'
+  [0059] TGETS    r2 r2 '_playerGift'
+  [0060] MOV      r4 r2
+  [0061] TGETS    r2 r2 'canPushPanel'
+  [0062] UGET     r5 uv3
+  [0063] TGETS    r5 r5 'GiftType'
+  [0064] TGETS    r5 r5 'FirstCharge'
+  [0065] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0066] ISF      r2
+  [0067] JMP      r3 -> 76
+  [0068] UGET     r2 uv0
+  [0069] TGETS    r2 r2 'insert'
+  [0070] UGET     r4 uv1
+  [0071] TNEW     r5 3
+  [0072] UGET     r6 uv4
+  [0073] TGETS    r6 r6 'FirstChargePanel'
+  [0074] TSETB    r6 r5 1
+  [0075] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0076] GGET     r2 'P'
+  [0077] TGETS    r2 r2 '_playerGift'
+  [0078] MOV      r4 r2
+  [0079] TGETS    r2 r2 'canPushPanel'
+  [0080] UGET     r5 uv3
+  [0081] TGETS    r5 r5 'GiftType'
+  [0082] TGETS    r5 r5 'LimitTime'
+  [0083] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0084] ISF      r2
+  [0085] JMP      r3 -> 105
+  [0086] GGET     r2 'P'
+  [0087] TGETS    r2 r2 '_playerGift'
+  [0088] MOV      r4 r2
+  [0089] TGETS    r2 r2 'getPushGiftId'
+  [0090] UGET     r5 uv3
+  [0091] TGETS    r5 r5 'GiftType'
+  [0092] TGETS    r5 r5 'LimitTime'
+  [0093] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0094] ISF      r2
+  [0095] JMP      r3 -> 105
+  [0096] UGET     r3 uv0
+  [0097] TGETS    r3 r3 'insert'
+  [0098] UGET     r5 uv1
+  [0099] TNEW     r6 3
+  [0100] UGET     r7 uv4
+  [0101] TGETS    r7 r7 'LimitGiftPanel'
+  [0102] TSETB    r7 r6 1
+  [0103] TSETB    r2 r6 2
+  [0104] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0105] GGET     r2 'P'
+  [0106] TGETS    r2 r2 '_playerGift'
+  [0107] MOV      r4 r2
+  [0108] TGETS    r2 r2 'canPushPanel'
+  [0109] UGET     r5 uv3
+  [0110] TGETS    r5 r5 'GiftType'
+  [0111] TGETS    r5 r5 'Newbie'
+  [0112] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0113] ISF      r2
+  [0114] JMP      r3 -> 137
+  [0115] GGET     r2 'P'
+  [0116] TGETS    r2 r2 '_playerGift'
+  [0117] MOV      r4 r2
+  [0118] TGETS    r2 r2 'getPushGiftId'
+  [0119] UGET     r5 uv3
+  [0120] TGETS    r5 r5 'GiftType'
+  [0121] TGETS    r5 r5 'Newbie'
+  [0122] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0123] ISF      r2
+  [0124] JMP      r3 -> 137
+  [0125] UGET     r3 uv0
+  [0126] TGETS    r3 r3 'insert'
+  [0127] UGET     r5 uv1
+  [0128] TNEW     r6 3
+  [0129] UGET     r7 uv4
+  [0130] TGETS    r7 r7 'NewbieGiftPanel'
+  [0131] TSETB    r7 r6 1
+  [0132] UGET     r7 uv3
+  [0133] TGETS    r7 r7 'PurchaseChannel'
+  [0134] TGETS    r7 r7 'Pop'
+  [0135] TSETB    r7 r6 2
+  [0136] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0137] GGET     r2 'P'
+  [0138] TGETS    r2 r2 '_playerProfile'
+  [0139] MOV      r4 r2
+  [0140] TGETS    r2 r2 'hasStashedLevelUpgrade'
+  [0141] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0142] ISF      r2
+  [0143] JMP      r3 -> 152
+  [0144] UGET     r2 uv0
+  [0145] TGETS    r2 r2 'insert'
+  [0146] UGET     r4 uv1
+  [0147] TNEW     r5 3
+  [0148] UGET     r6 uv4
+  [0149] TGETS    r6 r6 'LevelUpPanel'
+  [0150] TSETB    r6 r5 1
+  [0151] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0152] TGETS    r2 r0 '_loginPopped'
+  [0153] IST      r2
+  [0154] JMP      r2 -> 246
+  [0155] UGET     r2 uv3
+  [0156] TGETS    r2 r2 'isSystemUnlocked'
+  [0157] UGET     r4 uv3
+  [0158] TGETS    r4 r4 'SystemType'
+  [0159] TGETS    r4 r4 'Afk'
+  [0160] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0161] ISF      r2
+  [0162] JMP      r3 -> 171
+  [0163] GGET     r2 'P'
+  [0164] TGETS    r2 r2 '_playerGuide'
+  [0165] MOV      r4 r2
+  [0166] TGETS    r2 r2 'isGroupFinished'
+  [0167] UGET     r5 uv3
+  [0168] TGETS    r5 r5 'GuideGroupId'
+  [0169] TGETS    r5 r5 'Offline'
+  [0170] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0171] GGET     r3 'P'
+  [0172] TGETS    r3 r3 '_playerOffline'
+  [0173] MOV      r5 r3
+  [0174] TGETS    r3 r3 'getRecordOfflineTime'
+  [0175] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0176] GGET     r4 'P'
+  [0177] TGETS    r4 r4 '_playerOffline'
+  [0178] MOV      r6 r4
+  [0179] TGETS    r4 r4 'readOfflineShowTime'
+  [0180] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0181] ADDVV    r3 r3 r4
+  [0182] ISF      r2
+  [0183] JMP      r4 -> 197
+  [0184] UGET     r4 uv2
+  [0185] TGETS    r4 r4 'getCurTime'
+  [0186] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0187] ISGE     r3 r4
+  [0188] JMP      r4 -> 197
+  [0189] UGET     r4 uv0
+  [0190] TGETS    r4 r4 'insert'
+  [0191] UGET     r6 uv1
+  [0192] TNEW     r7 3
+  [0193] UGET     r8 uv4
+  [0194] TGETS    r8 r8 'OfflineRewardPanel'
+  [0195] TSETB    r8 r7 1
+  [0196] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0197] GGET     r4 'P'
+  [0198] TGETS    r4 r4 '_playerActivity'
+  [0199] MOV      r6 r4
+  [0200] TGETS    r4 r4 'isOpeningByUid'
+  [0201] GGET     r7 'P'
+  [0202] TGETS    r7 r7 '_playerActivityAnniversary'
+  [0203] TGETS    r7 r7 '_persistentUid'
+  [0204] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0205] ISF      r4
+  [0206] JMP      r5 -> 306
+  [0207] GGET     r5 'P'
+  [0208] TGETS    r5 r5 '_playerActivityAnniversary'
+  [0209] ISF      r5
+  [0210] JMP      r6 -> 306
+  [0211] GGET     r5 'P'
+  [0212] TGETS    r5 r5 '_playerActivityAnniversary'
+  [0213] TGETS    r5 r5 '_moduleRecharge'
+  [0214] ISF      r5
+  [0215] JMP      r6 -> 306
+  [0216] GGET     r5 'P'
+  [0217] TGETS    r5 r5 '_playerActivityAnniversary'
+  [0218] TGETS    r5 r5 '_moduleRecharge'
+  [0219] MOV      r7 r5
+  [0220] TGETS    r5 r5 'getPopStage'
+  [0221] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0222] ISF      r5
+  [0223] JMP      r6 -> 306
+  [0224] UGET     r6 uv0
+  [0225] TGETS    r6 r6 'insert'
+  [0226] UGET     r8 uv1
+  [0227] TDUP     r9 <table 4 entries> [tab 47]
+  [0228] UGET     r10 uv4
+  [0229] TGETS    r10 r10 'AnniversaryRechargePanel'
+  [0230] TSETB    r10 r9 1
+  [0231] TSETB    r5 r9 2
+  [0232] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0233] UGET     r6 uv0
+  [0234] TGETS    r6 r6 'findArray'
+  [0235] UGET     r8 uv1
+  [0236] FNEW     r9 <child proto #33> [func 49]
+  [0237] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0238] ISF      r6
+  [0239] JMP      r7 -> 306
+  [0240] UGET     r7 uv0
+  [0241] TGETS    r7 r7 'remove'
+  [0242] UGET     r9 uv1
+  [0243] MOV      r10 r6
+  [0244] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0245] JMP      r2 -> 306
+  [0246] TGETS    r2 r0 '_lastIndex'
+  [0247] ISNEN    r2 kn[0]=3
+  [0248] JMP      r2 -> 306
+  [0249] KSHORT   r2 10005
+  [0250] ISGE     r2 r1
+  [0251] JMP      r2 -> 266
+  [0252] GGET     r2 'P'
+  [0253] MOV      r4 r2
+  [0254] TGETS    r2 r2 'isReviewed'
+  [0255] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0256] IST      r2
+  [0257] JMP      r2 -> 266
+  [0258] UGET     r2 uv0
+  [0259] TGETS    r2 r2 'insert'
+  [0260] UGET     r4 uv1
+  [0261] TNEW     r5 3
+  [0262] UGET     r6 uv4
+  [0263] TGETS    r6 r6 'ReviewPanel'
+  [0264] TSETB    r6 r5 1
+  [0265] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0266] UGET     r2 uv3
+  [0267] TGETS    r2 r2 'isSystemUnlocked'
+  [0268] UGET     r4 uv3
+  [0269] TGETS    r4 r4 'SystemType'
+  [0270] TGETS    r4 r4 'Afk'
+  [0271] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0272] ISF      r2
+  [0273] JMP      r3 -> 282
+  [0274] GGET     r2 'P'
+  [0275] TGETS    r2 r2 '_playerGuide'
+  [0276] MOV      r4 r2
+  [0277] TGETS    r2 r2 'isGroupFinished'
+  [0278] UGET     r5 uv3
+  [0279] TGETS    r5 r5 'GuideGroupId'
+  [0280] TGETS    r5 r5 'Offline'
+  [0281] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0282] ISF      r2
+  [0283] JMP      r3 -> 306
+  [0284] GGET     r3 'P'
+  [0285] TGETS    r3 r3 '_playerOffline'
+  [0286] MOV      r5 r3
+  [0287] TGETS    r3 r3 'isPoped'
+  [0288] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0289] IST      r3
+  [0290] JMP      r3 -> 306
+  [0291] GGET     r3 'P'
+  [0292] TGETS    r3 r3 '_playerOffline'
+  [0293] MOV      r5 r3
+  [0294] TGETS    r3 r3 'isOfflineTimeFull'
+  [0295] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0296] ISF      r3
+  [0297] JMP      r4 -> 306
+  [0298] UGET     r3 uv0
+  [0299] TGETS    r3 r3 'insert'
+  [0300] UGET     r5 uv1
+  [0301] TNEW     r6 3
+  [0302] UGET     r7 uv4
+  [0303] TGETS    r7 r7 'OfflineRewardPanel'
+  [0304] TSETB    r7 r6 1
+  [0305] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0306] GGET     r2 'P'
+  [0307] TGETS    r2 r2 '_playerStore'
+  [0308] MOV      r4 r2
+  [0309] TGETS    r2 r2 'canTriggerDiamondRefreshPop'
+  [0310] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0311] ISF      r2
+  [0312] JMP      r3 -> 321
+  [0313] UGET     r2 uv0
+  [0314] TGETS    r2 r2 'insert'
+  [0315] UGET     r4 uv1
+  [0316] TNEW     r5 3
+  [0317] UGET     r6 uv4
+  [0318] TGETS    r6 r6 'AnniversaryRechargeResetPanel'
+  [0319] TSETB    r6 r5 1
+  [0320] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0321] UGET     r2 uv1
+  [0322] LEN      r2 r2
+  [0323] ISNEN    r2 kn[1]=0
+  [0324] JMP      r2 -> 327
+  [0325] UCLO     r0 -> 326
+  [0326] RET0     r0 1
+  [0327] UGET     r2 uv0
+  [0328] TGETS    r2 r2 'sort'
+  [0329] UGET     r4 uv1
+  [0330] FNEW     r5 <child proto #34> [func 59]
+  [0331] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0332] KSHORT   r2 1
+  [0333] UGET     r3 uv1
+  [0334] LEN      r3 r3
+  [0335] KSHORT   r4 1
+  [0336] FORI     r2 -> 355
+  [0337] UGET     r6 uv1
+  [0338] TGETV    r6 r6 r5
+  [0339] ISNEN    r5 kn[2]=1
+  [0340] JMP      r7 -> 348
+  [0341] UGET     r7 uv6
+  [0342] TGETS    r7 r7 'openPanel'
+  [0343] GGET     r9 'unpack'
+  [0344] MOV      r11 r6
+  [0345] CALL     r9 r0 2   ; nargs=1 nres=-1 args=r11..r11
+  [0346] CALLM    r7 r1 0   ; nargs=0 nres=0
+  [0347] JMP      r7 -> 354
+  [0348] UGET     r7 uv6
+  [0349] TGETS    r7 r7 'pushPanel'
+  [0350] GGET     r9 'unpack'
+  [0351] MOV      r11 r6
+  [0352] CALL     r9 r0 2   ; nargs=1 nres=-1 args=r11..r11
+  [0353] CALLM    r7 r1 0   ; nargs=0 nres=0
+  [0354] FORL     r2 -> 337
+  [0355] RET0     r0 1
+  [0356] RET0     r0 1
+  [0357] RET0     r0 1
+
+===== proto #36  966B flags=0x0 params=1 frame=6 bc=140 uv=1 kgc=20 kn=0
+  kgc[0] = 'CrisisZone'
+  kgc[1] = 'Ranger'
+  kgc[2] = 'SystemType'
+  kgc[3] = 'isSystemUnlocked'
+  kgc[4] = 'GlobalDefense'
+  kgc[5] = 'canUpgradeEquip'
+  kgc[6] = '_playerRole'
+  kgc[7] = 'EnhanceEquip'
+  kgc[8] = 'Custom'
+  kgc[9] = 'GuideTriggerType'
+  kgc[10] = 'guide.trigger'
+  kgc[11] = 'emit'
+  kgc[12] = 'SimpleEvent'
+  kgc[13] = 'canUpgradeWeapon'
+  kgc[14] = '_playerArmory'
+  kgc[15] = 'EnhanceWeapon'
+  kgc[16] = 'GuideGroupId'
+  kgc[17] = 'isGroupFinished'
+  kgc[18] = '_playerGuide'
+  kgc[19] = 'P'
+; framesize=6 params=1 uv=1 kgc=20 kn=0 bc=140 children=0
+  [0001] GGET     r1 'P'
+  [0002] TGETS    r1 r1 '_playerGuide'
+  [0003] MOV      r3 r1
+  [0004] TGETS    r1 r1 'isGroupFinished'
+  [0005] UGET     r4 uv0
+  [0006] TGETS    r4 r4 'GuideGroupId'
+  [0007] TGETS    r4 r4 'EnhanceWeapon'
+  [0008] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0009] IST      r1
+  [0010] JMP      r1 -> 28
+  [0011] GGET     r1 'P'
+  [0012] TGETS    r1 r1 '_playerArmory'
+  [0013] MOV      r3 r1
+  [0014] TGETS    r1 r1 'canUpgradeWeapon'
+  [0015] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0016] ISF      r1
+  [0017] JMP      r2 -> 28
+  [0018] GGET     r1 'SimpleEvent'
+  [0019] TGETS    r1 r1 'emit'
+  [0020] KSTR     r3 'guide.trigger'
+  [0021] UGET     r4 uv0
+  [0022] TGETS    r4 r4 'GuideTriggerType'
+  [0023] TGETS    r4 r4 'Custom'
+  [0024] UGET     r5 uv0
+  [0025] TGETS    r5 r5 'GuideGroupId'
+  [0026] TGETS    r5 r5 'EnhanceWeapon'
+  [0027] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0028] GGET     r1 'P'
+  [0029] TGETS    r1 r1 '_playerGuide'
+  [0030] MOV      r3 r1
+  [0031] TGETS    r1 r1 'isGroupFinished'
+  [0032] UGET     r4 uv0
+  [0033] TGETS    r4 r4 'GuideGroupId'
+  [0034] TGETS    r4 r4 'EnhanceEquip'
+  [0035] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0036] IST      r1
+  [0037] JMP      r1 -> 55
+  [0038] GGET     r1 'P'
+  [0039] TGETS    r1 r1 '_playerRole'
+  [0040] MOV      r3 r1
+  [0041] TGETS    r1 r1 'canUpgradeEquip'
+  [0042] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0043] ISF      r1
+  [0044] JMP      r2 -> 55
+  [0045] GGET     r1 'SimpleEvent'
+  [0046] TGETS    r1 r1 'emit'
+  [0047] KSTR     r3 'guide.trigger'
+  [0048] UGET     r4 uv0
+  [0049] TGETS    r4 r4 'GuideTriggerType'
+  [0050] TGETS    r4 r4 'Custom'
+  [0051] UGET     r5 uv0
+  [0052] TGETS    r5 r5 'GuideGroupId'
+  [0053] TGETS    r5 r5 'EnhanceEquip'
+  [0054] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0055] GGET     r1 'P'
+  [0056] TGETS    r1 r1 '_playerGuide'
+  [0057] MOV      r3 r1
+  [0058] TGETS    r1 r1 'isGroupFinished'
+  [0059] UGET     r4 uv0
+  [0060] TGETS    r4 r4 'GuideGroupId'
+  [0061] TGETS    r4 r4 'GlobalDefense'
+  [0062] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0063] IST      r1
+  [0064] JMP      r1 -> 83
+  [0065] UGET     r1 uv0
+  [0066] TGETS    r1 r1 'isSystemUnlocked'
+  [0067] UGET     r3 uv0
+  [0068] TGETS    r3 r3 'SystemType'
+  [0069] TGETS    r3 r3 'GlobalDefense'
+  [0070] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0071] ISF      r1
+  [0072] JMP      r2 -> 83
+  [0073] GGET     r1 'SimpleEvent'
+  [0074] TGETS    r1 r1 'emit'
+  [0075] KSTR     r3 'guide.trigger'
+  [0076] UGET     r4 uv0
+  [0077] TGETS    r4 r4 'GuideTriggerType'
+  [0078] TGETS    r4 r4 'Custom'
+  [0079] UGET     r5 uv0
+  [0080] TGETS    r5 r5 'GuideGroupId'
+  [0081] TGETS    r5 r5 'GlobalDefense'
+  [0082] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0083] GGET     r1 'P'
+  [0084] TGETS    r1 r1 '_playerGuide'
+  [0085] MOV      r3 r1
+  [0086] TGETS    r1 r1 'isGroupFinished'
+  [0087] UGET     r4 uv0
+  [0088] TGETS    r4 r4 'GuideGroupId'
+  [0089] TGETS    r4 r4 'Ranger'
+  [0090] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0091] IST      r1
+  [0092] JMP      r1 -> 111
+  [0093] UGET     r1 uv0
+  [0094] TGETS    r1 r1 'isSystemUnlocked'
+  [0095] UGET     r3 uv0
+  [0096] TGETS    r3 r3 'SystemType'
+  [0097] TGETS    r3 r3 'Ranger'
+  [0098] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0099] ISF      r1
+  [0100] JMP      r2 -> 111
+  [0101] GGET     r1 'SimpleEvent'
+  [0102] TGETS    r1 r1 'emit'
+  [0103] KSTR     r3 'guide.trigger'
+  [0104] UGET     r4 uv0
+  [0105] TGETS    r4 r4 'GuideTriggerType'
+  [0106] TGETS    r4 r4 'Custom'
+  [0107] UGET     r5 uv0
+  [0108] TGETS    r5 r5 'GuideGroupId'
+  [0109] TGETS    r5 r5 'Ranger'
+  [0110] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0111] GGET     r1 'P'
+  [0112] TGETS    r1 r1 '_playerGuide'
+  [0113] MOV      r3 r1
+  [0114] TGETS    r1 r1 'isGroupFinished'
+  [0115] UGET     r4 uv0
+  [0116] TGETS    r4 r4 'GuideGroupId'
+  [0117] TGETS    r4 r4 'CrisisZone'
+  [0118] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0119] IST      r1
+  [0120] JMP      r1 -> 139
+  [0121] UGET     r1 uv0
+  [0122] TGETS    r1 r1 'isSystemUnlocked'
+  [0123] UGET     r3 uv0
+  [0124] TGETS    r3 r3 'SystemType'
+  [0125] TGETS    r3 r3 'Ranger'
+  [0126] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0127] ISF      r1
+  [0128] JMP      r2 -> 139
+  [0129] GGET     r1 'SimpleEvent'
+  [0130] TGETS    r1 r1 'emit'
+  [0131] KSTR     r3 'guide.trigger'
+  [0132] UGET     r4 uv0
+  [0133] TGETS    r4 r4 'GuideTriggerType'
+  [0134] TGETS    r4 r4 'Custom'
+  [0135] UGET     r5 uv0
+  [0136] TGETS    r5 r5 'GuideGroupId'
+  [0137] TGETS    r5 r5 'CrisisZone'
+  [0138] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0139] RET0     r0 1
+
+===== proto #37  97B flags=0x0 params=1 frame=4 bc=10 uv=1 kgc=3 kn=0
+  kgc[0] = 'updateUI'
+  kgc[1] = 'onLangChanged'
+  kgc[2] = 'super'
+; framesize=4 params=1 uv=1 kgc=3 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'super'
+  [0003] TGETS    r1 r1 'onLangChanged'
+  [0004] MOV      r3 r0
+  [0005] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0006] MOV      r3 r0
+  [0007] TGETS    r1 r0 'updateUI'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] RET0     r0 1
+
+===== proto #38  1653B flags=0x3 params=0 frame=16 bc=123 uv=0 kgc=73 kn=0
+  kgc[0] CHILD #37
+  kgc[1] = 'onLangChanged'
+  kgc[2] CHILD #36
+  kgc[3] = 'tryTriggerCustomGuide'
+  kgc[4] CHILD #35
+  kgc[5] = 'handleBackMainPop'
+  kgc[6] = 'GoldenPigPanel'
+  kgc[7] = 'OfflineRewardPanel'
+  kgc[8] = 'NewbieGiftPanel'
+  kgc[9] = 'FirstChargePanel'
+  kgc[10] = 'LimitGiftPanel'
+  kgc[11] = 'LevelUpPanel'
+  kgc[12] = 'id'
+  kgc[13] = 'AnniversaryRechargeResetPanel'
+  kgc[14] CHILD #32
+  kgc[15] = 'updateTabButtons'
+  kgc[16] CHILD #31
+  kgc[17] = 'updateUI'
+  kgc[18] CHILD #30
+  kgc[19] = 'onTimer'
+  kgc[20] CHILD #29
+  kgc[21] = 'onResume'
+  kgc[22] CHILD #28
+  kgc[23] = 'onShowAfterLoading'
+  kgc[24] CHILD #27
+  kgc[25] = 'onShow'
+  kgc[26] CHILD #26
+  kgc[27] = 'addEvents'
+  kgc[28] CHILD #10
+  kgc[29] = 'addRedDots'
+  kgc[30] CHILD #9
+  kgc[31] = 'onEnter'
+  kgc[32] CHILD #3
+  kgc[33] = 'initUI'
+  kgc[34] CHILD #2
+  kgc[35] = 'OnDestroy'
+  kgc[36] CHILD #1
+  kgc[37] = 'Awake'
+  kgc[38] CHILD #0
+  kgc[39] = 'getPageDefines'
+  kgc[40] = 'DomeMission'
+  kgc[41] = 'STR_DUNGEON'
+  kgc[42] TABLE 3 entries
+      'prefab' -> 'ChallengePage'
+      'showLockTab' -> True
+      'reddot' -> 'city.challenge'
+  kgc[43] = 'Weapon'
+  kgc[44] = 'SKILL'
+  kgc[45] TABLE 3 entries
+      'prefab' -> 'ArmoryAndRangerPage'
+      'showLockTab' -> True
+      'reddot' -> 'city.weapon'
+  kgc[46] = 'CommonMission'
+  kgc[47] = 'STR_BATTLE'
+  kgc[48] TABLE 2 entries
+      'prefab' -> 'HomePage'
+      'showLockTab' -> True
+  kgc[49] = 'Chip'
+  kgc[50] = 'STR_GROWTH'
+  kgc[51] TABLE 2 entries
+      'prefab' -> 'RolePage'
+      'showLockTab' -> True
+  kgc[52] = 'system'
+  kgc[53] = 'Store'
+  kgc[54] = 'SystemType'
+  kgc[55] = 'nameSid'
+  kgc[56] = 'STR_SHOP'
+  kgc[57] = 'SID'
+  kgc[58] TABLE 2 entries
+      'prefab' -> 'ShopPage'
+      'showLockTab' -> True
+  kgc[59] = 'V'
+  kgc[60] = 'D'
+  kgc[61] = 'C'
+  kgc[62] = 'BasePagesPanel'
+  kgc[63] = 'MainPanel'
+  kgc[64] = 'class'
+  kgc[65] = 'requireLua'
+  kgc[66] = 'lc'
+  kgc[67] = 'LuaHelper'
+  kgc[68] = 'PrefabDefine'
+  kgc[69] = 'UIManager'
+  kgc[70] = 'pairs'
+  kgc[71] = 'string'
+  kgc[72] = 'table'
+; framesize=16 params=0 uv=0 kgc=73 kn=0 bc=123 children=16
+  [0001] GGET     r0 'table'
+  [0002] GGET     r1 'string'
+  [0003] GGET     r2 'pairs'
+  [0004] GGET     r3 'UIManager'
+  [0005] GGET     r4 'PrefabDefine'
+  [0006] GGET     r5 'LuaHelper'
+  [0007] GGET     r6 'lc'
+  [0008] GGET     r7 'requireLua'
+  [0009] GGET     r8 'class'
+  [0010] KSTR     r10 'MainPanel'
+  [0011] MOV      r11 r7
+  [0012] KSTR     r13 'BasePagesPanel'
+  [0013] CALL     r11 r0 2   ; nargs=1 nres=-1 args=r13..r13
+  [0014] CALLM    r8 r2 1   ; nargs=0 nres=1
+  [0015] GGET     r9 'C'
+  [0016] GGET     r10 'D'
+  [0017] GGET     r11 'V'
+  [0018] TNEW     r12 6
+  [0019] TDUP     r13 <table 2 entries> [tab 14]
+  [0020] GGET     r14 'SID'
+  [0021] TGETS    r14 r14 'STR_SHOP'
+  [0022] TSETS    r14 r13 'nameSid'
+  [0023] TGETS    r14 r10 'SystemType'
+  [0024] TGETS    r14 r14 'Store'
+  [0025] TSETS    r14 r13 'system'
+  [0026] TSETB    r13 r12 1
+  [0027] TDUP     r13 <table 2 entries> [tab 21]
+  [0028] GGET     r14 'SID'
+  [0029] TGETS    r14 r14 'STR_GROWTH'
+  [0030] TSETS    r14 r13 'nameSid'
+  [0031] TGETS    r14 r10 'SystemType'
+  [0032] TGETS    r14 r14 'Chip'
+  [0033] TSETS    r14 r13 'system'
+  [0034] TSETB    r13 r12 2
+  [0035] TDUP     r13 <table 2 entries> [tab 24]
+  [0036] GGET     r14 'SID'
+  [0037] TGETS    r14 r14 'STR_BATTLE'
+  [0038] TSETS    r14 r13 'nameSid'
+  [0039] TGETS    r14 r10 'SystemType'
+  [0040] TGETS    r14 r14 'CommonMission'
+  [0041] TSETS    r14 r13 'system'
+  [0042] TSETB    r13 r12 3
+  [0043] TDUP     r13 <table 3 entries> [tab 27]
+  [0044] GGET     r14 'SID'
+  [0045] TGETS    r14 r14 'SKILL'
+  [0046] TSETS    r14 r13 'nameSid'
+  [0047] TGETS    r14 r10 'SystemType'
+  [0048] TGETS    r14 r14 'Weapon'
+  [0049] TSETS    r14 r13 'system'
+  [0050] TSETB    r13 r12 4
+  [0051] TDUP     r13 <table 3 entries> [tab 30]
+  [0052] GGET     r14 'SID'
+  [0053] TGETS    r14 r14 'STR_DUNGEON'
+  [0054] TSETS    r14 r13 'nameSid'
+  [0055] TGETS    r14 r10 'SystemType'
+  [0056] TGETS    r14 r14 'DomeMission'
+  [0057] TSETS    r14 r13 'system'
+  [0058] TSETB    r13 r12 5
+  [0059] FNEW     r13 <child proto #0> [func 34]
+  [0060] TSETS    r13 r8 'getPageDefines'
+  [0061] FNEW     r13 <child proto #1> [func 36]
+  [0062] TSETS    r13 r8 'Awake'
+  [0063] FNEW     r13 <child proto #2> [func 38]
+  [0064] TSETS    r13 r8 'OnDestroy'
+  [0065] FNEW     r13 <child proto #3> [func 40]
+  [0066] TSETS    r13 r8 'initUI'
+  [0067] FNEW     r13 <child proto #9> [func 42]
+  [0068] TSETS    r13 r8 'onEnter'
+  [0069] FNEW     r13 <child proto #10> [func 44]
+  [0070] TSETS    r13 r8 'addRedDots'
+  [0071] FNEW     r13 <child proto #26> [func 46]
+  [0072] TSETS    r13 r8 'addEvents'
+  [0073] FNEW     r13 <child proto #27> [func 48]
+  [0074] TSETS    r13 r8 'onShow'
+  [0075] FNEW     r13 <child proto #28> [func 50]
+  [0076] TSETS    r13 r8 'onShowAfterLoading'
+  [0077] FNEW     r13 <child proto #29> [func 52]
+  [0078] TSETS    r13 r8 'onResume'
+  [0079] FNEW     r13 <child proto #30> [func 54]
+  [0080] TSETS    r13 r8 'onTimer'
+  [0081] FNEW     r13 <child proto #31> [func 56]
+  [0082] TSETS    r13 r8 'updateUI'
+  [0083] FNEW     r13 <child proto #32> [func 58]
+  [0084] TSETS    r13 r8 'updateTabButtons'
+  [0085] TNEW     r13 6144
+  [0086] TGETS    r14 r4 'AnniversaryRechargeResetPanel'
+  [0087] TGETS    r14 r14 'id'
+  [0088] KSHORT   r15 100
+  [0089] TSETV    r15 r13 r14
+  [0090] TGETS    r14 r4 'LevelUpPanel'
+  [0091] TGETS    r14 r14 'id'
+  [0092] KSHORT   r15 10
+  [0093] TSETV    r15 r13 r14
+  [0094] TGETS    r14 r4 'LimitGiftPanel'
+  [0095] TGETS    r14 r14 'id'
+  [0096] KSHORT   r15 3
+  [0097] TSETV    r15 r13 r14
+  [0098] TGETS    r14 r4 'FirstChargePanel'
+  [0099] TGETS    r14 r14 'id'
+  [0100] KSHORT   r15 2
+  [0101] TSETV    r15 r13 r14
+  [0102] TGETS    r14 r4 'NewbieGiftPanel'
+  [0103] TGETS    r14 r14 'id'
+  [0104] KSHORT   r15 1
+  [0105] TSETV    r15 r13 r14
+  [0106] TGETS    r14 r4 'OfflineRewardPanel'
+  [0107] TGETS    r14 r14 'id'
+  [0108] KSHORT   r15 4
+  [0109] TSETV    r15 r13 r14
+  [0110] TGETS    r14 r4 'GoldenPigPanel'
+  [0111] TGETS    r14 r14 'id'
+  [0112] KSHORT   r15 -1
+  [0113] TSETV    r15 r13 r14
+  [0114] TNEW     r14 0
+  [0115] FNEW     r15 <child proto #35> [func 68]
+  [0116] TSETS    r15 r8 'handleBackMainPop'
+  [0117] FNEW     r15 <child proto #36> [func 70]
+  [0118] TSETS    r15 r8 'tryTriggerCustomGuide'
+  [0119] FNEW     r15 <child proto #37> [func 72]
+  [0120] TSETS    r15 r8 'onLangChanged'
+  [0121] UCLO     r0 -> 122
+  [0122] RET1     r8 2

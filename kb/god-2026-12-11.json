@@ -1,0 +1,948 @@
+{
+  "date": "2026-12-11",
+  "source": {
+    "sample": "kb/draw-sample-2026-12-11.json",
+    "card_table": "kb/upgrades.json",
+    "config": "kb/drawconfig.json"
+  },
+  "question": "does the god-weapon multiplier explain the late weight-3 tilt?",
+  "decoded_rule": {
+    "weight": "ceil(_weight * (originMax - taken) * mult)",
+    "mult_god": "getWeaponMultiply(weapon), default 1",
+    "mult_other": "getWeaponMultiply(weapon) / (getWeaponStage(weapon) + 1)",
+    "stage": "ceil((stars + 1) / 4); stars = cards of that weapon taken",
+    "evidence": [
+      "BattleRougePool.dump.txt proto #46 [0078]-[0118]",
+      "BattleRougePool.dump.txt proto #41 (getWeaponStage)",
+      "BattleRougePool.dump.txt proto #13 (getWeaponMultiply default 1)",
+      "BattleRougePool.dump.txt proto #24 [0055]-[0059] (stars +1 per take)",
+      "extract/lua/index.json line 211384 (_rogue_upgrade_star_num = 4)"
+    ],
+    "god_config": {
+      "2": 1,
+      "3": 1,
+      "4": 3
+    },
+    "god_config_note": "the config maps three keys to weapon ids; the key meaning is not decoded, so every weapon is tested as the god"
+  },
+  "observed": {
+    "late_offers": 78,
+    "late_w3": 0.731,
+    "by_weapon": {
+      "Turret": {
+        "offers": 15,
+        "weight3": 9,
+        "share_of_late_offers": 0.192,
+        "w3_within": 0.6,
+        "w3_without": 0.762
+      },
+      "Distortion Field": {
+        "offers": 13,
+        "weight3": 10,
+        "share_of_late_offers": 0.167,
+        "w3_within": 0.769,
+        "w3_without": 0.723
+      },
+      "Beam": {
+        "offers": 9,
+        "weight3": 6,
+        "share_of_late_offers": 0.115,
+        "w3_within": 0.667,
+        "w3_without": 0.739
+      },
+      "Matrix Drone": {
+        "offers": 8,
+        "weight3": 6,
+        "share_of_late_offers": 0.103,
+        "w3_within": 0.75,
+        "w3_without": 0.729
+      },
+      "Power Singularity": {
+        "offers": 8,
+        "weight3": 6,
+        "share_of_late_offers": 0.103,
+        "w3_within": 0.75,
+        "w3_without": 0.729
+      },
+      "Phantom Dart": {
+        "offers": 7,
+        "weight3": 7,
+        "share_of_late_offers": 0.09,
+        "w3_within": 1.0,
+        "w3_without": 0.704
+      },
+      "Flame Missile": {
+        "offers": 6,
+        "weight3": 5,
+        "share_of_late_offers": 0.077,
+        "w3_within": 0.833,
+        "w3_without": 0.722
+      },
+      "Mortar": {
+        "offers": 5,
+        "weight3": 4,
+        "share_of_late_offers": 0.064,
+        "w3_within": 0.8,
+        "w3_without": 0.726
+      },
+      "Traction Field": {
+        "offers": 4,
+        "weight3": 3,
+        "share_of_late_offers": 0.051,
+        "w3_within": 0.75,
+        "w3_without": 0.73
+      },
+      "Focus Laser": {
+        "offers": 2,
+        "weight3": 1,
+        "share_of_late_offers": 0.026,
+        "w3_within": 0.5,
+        "w3_without": 0.737
+      },
+      "Lightning Bomb": {
+        "offers": 1,
+        "weight3": 0,
+        "share_of_late_offers": 0.013,
+        "w3_within": 0.0,
+        "w3_without": 0.74
+      }
+    }
+  },
+  "observed_curve": {
+    "1": 0.2778,
+    "2": 0.2222,
+    "3": 0.1667,
+    "4": 0.2778,
+    "5": 0.4444,
+    "6": 0.6667,
+    "7": 0.5556,
+    "8": 0.7778,
+    "9": 0.8667,
+    "10": 0.8889
+  },
+  "results": {
+    "cap3|none (all 1/(s+1))": {
+      "mae": 0.2668011388428768,
+      "pred_overall": 0.27225514419791247,
+      "pred_late": 0.2840280852929862,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.0,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.20438200472581064,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.227,
+        0.242,
+        0.267,
+        0.281,
+        0.285,
+        0.287,
+        0.282,
+        0.286,
+        0.284,
+        0.281
+      ]
+    },
+    "cap3|Turret": {
+      "mae": 0.277845376953486,
+      "pred_overall": 0.25431989916718384,
+      "pred_late": 0.2635879687884525,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.35742299042831754,
+      "obs_god_late": 0.19230769230769232,
+      "pred_df_late": 0.1674404502956565,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.221,
+        0.229,
+        0.249,
+        0.261,
+        0.266,
+        0.267,
+        0.262,
+        0.266,
+        0.263,
+        0.26
+      ]
+    },
+    "cap3|Beam": {
+      "mae": 0.26596169469995734,
+      "pred_overall": 0.27266513045137,
+      "pred_late": 0.28561536813176003,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.14439743173509706,
+      "obs_god_late": 0.11538461538461539,
+      "pred_df_late": 0.19034133879567428,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.264,
+        0.285,
+        0.287,
+        0.29,
+        0.285,
+        0.289,
+        0.284,
+        0.281
+      ]
+    },
+    "cap3|Flame Missile": {
+      "mae": 0.2656102114691091,
+      "pred_overall": 0.27248217458485124,
+      "pred_late": 0.28632304890742105,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.14495172706959433,
+      "obs_god_late": 0.07692307692307693,
+      "pred_df_late": 0.19004621234444788,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.266,
+        0.28,
+        0.284,
+        0.288,
+        0.283,
+        0.287,
+        0.287,
+        0.286
+      ]
+    },
+    "cap3|Thunder Core": {
+      "mae": 0.26764695591096044,
+      "pred_overall": 0.26972612721777545,
+      "pred_late": 0.28181158524520133,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.01572860942150457,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.20274815315251252,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.264,
+        0.279,
+        0.283,
+        0.284,
+        0.28,
+        0.284,
+        0.282,
+        0.279
+      ]
+    },
+    "cap3|Distortion Field": {
+      "mae": 0.2631034633403674,
+      "pred_overall": 0.28775927346278046,
+      "pred_late": 0.29418684096104386,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.33871058034673285,
+      "obs_god_late": 0.16666666666666666,
+      "pred_df_late": 0.33871058034673285,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.261,
+        0.269,
+        0.285,
+        0.294,
+        0.297,
+        0.296,
+        0.293,
+        0.295,
+        0.294,
+        0.292
+      ]
+    },
+    "cap3|Mortar": {
+      "mae": 0.2675948567835285,
+      "pred_overall": 0.27139693929877917,
+      "pred_late": 0.2831581986796877,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.056597592574404734,
+      "obs_god_late": 0.0641025641025641,
+      "pred_df_late": 0.1987766842128599,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.243,
+        0.266,
+        0.28,
+        0.285,
+        0.286,
+        0.281,
+        0.285,
+        0.284,
+        0.279
+      ]
+    },
+    "cap3|Focus Laser": {
+      "mae": 0.2673175326460533,
+      "pred_overall": 0.2700555504826826,
+      "pred_late": 0.28247043177501563,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.027509645589637515,
+      "obs_god_late": 0.02564102564102564,
+      "pred_df_late": 0.20162400847998074,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.264,
+        0.279,
+        0.283,
+        0.284,
+        0.28,
+        0.284,
+        0.286,
+        0.279
+      ]
+    },
+    "cap3|Firewheel": {
+      "mae": 0.26764695591096044,
+      "pred_overall": 0.26972612721777545,
+      "pred_late": 0.28181158524520133,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.01572860942150457,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.20274815315251252,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.264,
+        0.279,
+        0.283,
+        0.284,
+        0.28,
+        0.284,
+        0.282,
+        0.279
+      ]
+    },
+    "cap3|Phantom Dart": {
+      "mae": 0.2648625877380934,
+      "pred_overall": 0.2754275769340272,
+      "pred_late": 0.28901182354410543,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.1762221357834919,
+      "obs_god_late": 0.08974358974358974,
+      "pred_df_late": 0.18668687396299705,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.271,
+        0.286,
+        0.289,
+        0.291,
+        0.285,
+        0.29,
+        0.29,
+        0.289
+      ]
+    },
+    "cap3|Lightning Bomb": {
+      "mae": 0.26764695591096044,
+      "pred_overall": 0.26972612721777545,
+      "pred_late": 0.28181158524520133,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.01572860942150457,
+      "obs_god_late": 0.01282051282051282,
+      "pred_df_late": 0.20274815315251252,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.264,
+        0.279,
+        0.283,
+        0.284,
+        0.28,
+        0.284,
+        0.282,
+        0.279
+      ]
+    },
+    "cap3|Traction Field": {
+      "mae": 0.2655698809873963,
+      "pred_overall": 0.27363487013191884,
+      "pred_late": 0.2868991156163347,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.12700893444587377,
+      "obs_god_late": 0.05128205128205128,
+      "pred_df_late": 0.19151448701139986,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.243,
+        0.267,
+        0.281,
+        0.288,
+        0.288,
+        0.284,
+        0.291,
+        0.288,
+        0.283
+      ]
+    },
+    "cap3|Matrix Drone": {
+      "mae": 0.2646257056164628,
+      "pred_overall": 0.2750265676144407,
+      "pred_late": 0.2884236482989152,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.18681474940694986,
+      "obs_god_late": 0.10256410256410256,
+      "pred_df_late": 0.18380424267071832,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.239,
+        0.268,
+        0.286,
+        0.292,
+        0.292,
+        0.288,
+        0.29,
+        0.288,
+        0.284
+      ]
+    },
+    "cap3|Power Singularity": {
+      "mae": 0.26678088747102496,
+      "pred_overall": 0.2735908605020706,
+      "pred_late": 0.2856438411110288,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.09986702816856165,
+      "obs_god_late": 0.10256410256410256,
+      "pred_df_late": 0.19295248821248837,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.224,
+        0.243,
+        0.269,
+        0.284,
+        0.288,
+        0.288,
+        0.283,
+        0.287,
+        0.285,
+        0.285
+      ]
+    },
+    "cap3|ceiling": {
+      "Turret": {
+        "pred_late": 0.1688,
+        "pred_hand10": 0.16,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Beam": {
+        "pred_late": 0.1482,
+        "pred_hand10": 0.101,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Flame Missile": {
+        "pred_late": 0.1413,
+        "pred_hand10": 0.222,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Thunder Core": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Distortion Field": {
+        "pred_late": 0.3431,
+        "pred_hand10": 0.348,
+        "pred_god_late": 1.0,
+        "pred_df_late": 1.0
+      },
+      "Mortar": {
+        "pred_late": 0.0476,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Focus Laser": {
+        "pred_late": 0.015,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Firewheel": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Phantom Dart": {
+        "pred_late": 0.199,
+        "pred_hand10": 0.241,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Lightning Bomb": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Traction Field": {
+        "pred_late": 0.136,
+        "pred_hand10": 0.116,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Matrix Drone": {
+        "pred_late": 0.1848,
+        "pred_hand10": 0.211,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Power Singularity": {
+        "pred_late": 0.1084,
+        "pred_hand10": 0.119,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      }
+    },
+    "cap3|df_best": {
+      "boost": 1000,
+      "mae": 0.2578692499180246,
+      "pred_overall": 0.3444960006583284,
+      "pred_late": 0.3429778229073574,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.9980293357976981,
+      "obs_god_late": 0.16666666666666666,
+      "pred_df_late": 0.9980293357976981,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.346,
+        0.346,
+        0.346,
+        0.346,
+        0.346,
+        0.342,
+        0.342,
+        0.342,
+        0.342,
+        0.347
+      ]
+    },
+    "weight|none (all 1/(s+1))": {
+      "mae": 0.21860380975146088,
+      "pred_overall": 0.515378934058149,
+      "pred_late": 0.5334417909733549,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.0,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.21577941451602617,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.45,
+        0.471,
+        0.506,
+        0.527,
+        0.533,
+        0.535,
+        0.53,
+        0.536,
+        0.535,
+        0.532
+      ]
+    },
+    "weight|Turret": {
+      "mae": 0.2211261353719017,
+      "pred_overall": 0.4861128416143293,
+      "pred_late": 0.5016533729090943,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.33499896531521595,
+      "obs_god_late": 0.19230769230769232,
+      "pred_df_late": 0.17915126986272817,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.434,
+        0.447,
+        0.476,
+        0.495,
+        0.502,
+        0.504,
+        0.498,
+        0.505,
+        0.502,
+        0.499
+      ]
+    },
+    "weight|Beam": {
+      "mae": 0.21703716140090573,
+      "pred_overall": 0.5162173706291563,
+      "pred_late": 0.5358468758949173,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.1452682960236036,
+      "obs_god_late": 0.11538461538461539,
+      "pred_df_late": 0.200967798664814,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.502,
+        0.532,
+        0.536,
+        0.539,
+        0.533,
+        0.54,
+        0.535,
+        0.531
+      ]
+    },
+    "weight|Flame Missile": {
+      "mae": 0.21586542383698806,
+      "pred_overall": 0.515906970923991,
+      "pred_late": 0.5367082137536696,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.14727442350903214,
+      "obs_god_late": 0.07692307692307693,
+      "pred_df_late": 0.20046236045743923,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.505,
+        0.526,
+        0.532,
+        0.537,
+        0.532,
+        0.539,
+        0.538,
+        0.538
+      ]
+    },
+    "weight|Thunder Core": {
+      "mae": 0.2181506780029415,
+      "pred_overall": 0.5123002808744632,
+      "pred_late": 0.5308162695381883,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.009911211935448718,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.21468696849769783,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.502,
+        0.524,
+        0.53,
+        0.532,
+        0.527,
+        0.534,
+        0.532,
+        0.529
+      ]
+    },
+    "weight|Distortion Field": {
+      "mae": 0.22676781658405512,
+      "pred_overall": 0.5376663811004707,
+      "pred_late": 0.5475652311830823,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.3540542353126144,
+      "obs_god_late": 0.16666666666666666,
+      "pred_df_late": 0.3540542353126144,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.5,
+        0.512,
+        0.533,
+        0.545,
+        0.549,
+        0.549,
+        0.545,
+        0.549,
+        0.548,
+        0.547
+      ]
+    },
+    "weight|Mortar": {
+      "mae": 0.21857684732203006,
+      "pred_overall": 0.5145060750516552,
+      "pred_late": 0.532595894396292,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.053130804672511966,
+      "obs_god_late": 0.0641025641025641,
+      "pred_df_late": 0.2102713270251469,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.472,
+        0.506,
+        0.526,
+        0.533,
+        0.535,
+        0.529,
+        0.536,
+        0.535,
+        0.529
+      ]
+    },
+    "weight|Focus Laser": {
+      "mae": 0.2177260906381151,
+      "pred_overall": 0.5127248682392895,
+      "pred_late": 0.5316654442678412,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.02291671373776327,
+      "obs_god_late": 0.02564102564102564,
+      "pred_df_late": 0.21341130923000673,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.502,
+        0.524,
+        0.53,
+        0.532,
+        0.527,
+        0.534,
+        0.536,
+        0.529
+      ]
+    },
+    "weight|Firewheel": {
+      "mae": 0.2181506780029415,
+      "pred_overall": 0.5123002808744632,
+      "pred_late": 0.5308162695381883,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.009911211935448718,
+      "obs_god_late": 0.0,
+      "pred_df_late": 0.21468696849769783,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.502,
+        0.524,
+        0.53,
+        0.532,
+        0.527,
+        0.534,
+        0.532,
+        0.529
+      ]
+    },
+    "weight|Phantom Dart": {
+      "mae": 0.2162077472382388,
+      "pred_overall": 0.5196320746954733,
+      "pred_late": 0.5400909941239013,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.18360060481894144,
+      "obs_god_late": 0.08974358974358974,
+      "pred_df_late": 0.19635913674650823,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.512,
+        0.533,
+        0.538,
+        0.54,
+        0.534,
+        0.541,
+        0.542,
+        0.542
+      ]
+    },
+    "weight|Lightning Bomb": {
+      "mae": 0.2181506780029415,
+      "pred_overall": 0.5123002808744632,
+      "pred_late": 0.5308162695381883,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.009911211935448718,
+      "obs_god_late": 0.01282051282051282,
+      "pred_df_late": 0.21468696849769783,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.502,
+        0.524,
+        0.53,
+        0.532,
+        0.527,
+        0.534,
+        0.532,
+        0.529
+      ]
+    },
+    "weight|Traction Field": {
+      "mae": 0.21662190110222052,
+      "pred_overall": 0.5174168443654867,
+      "pred_late": 0.537461609929933,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.13043155773423623,
+      "obs_god_late": 0.05128205128205128,
+      "pred_df_late": 0.20189758904588956,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.473,
+        0.506,
+        0.527,
+        0.536,
+        0.537,
+        0.532,
+        0.543,
+        0.539,
+        0.535
+      ]
+    },
+    "weight|Matrix Drone": {
+      "mae": 0.21632102880305176,
+      "pred_overall": 0.5195933112523204,
+      "pred_late": 0.5399389491159353,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.19256862731318894,
+      "obs_god_late": 0.10256410256410256,
+      "pred_df_late": 0.19323353455474493,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.467,
+        0.508,
+        0.534,
+        0.542,
+        0.543,
+        0.538,
+        0.542,
+        0.54,
+        0.536
+      ]
+    },
+    "weight|Power Singularity": {
+      "mae": 0.21791600301847552,
+      "pred_overall": 0.5176251185293468,
+      "pred_late": 0.536375782177538,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.09867302727024974,
+      "obs_god_late": 0.10256410256410256,
+      "pred_df_late": 0.20385714199441618,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.446,
+        0.473,
+        0.51,
+        0.53,
+        0.536,
+        0.537,
+        0.531,
+        0.539,
+        0.537,
+        0.538
+      ]
+    },
+    "weight|ceiling": {
+      "Turret": {
+        "pred_late": 0.3419,
+        "pred_hand10": 0.33,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Beam": {
+        "pred_late": 0.267,
+        "pred_hand10": 0.189,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Flame Missile": {
+        "pred_late": 0.2518,
+        "pred_hand10": 0.4,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Thunder Core": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Distortion Field": {
+        "pred_late": 0.6117,
+        "pred_hand10": 0.618,
+        "pred_god_late": 1.0,
+        "pred_df_late": 1.0
+      },
+      "Mortar": {
+        "pred_late": 0.0849,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Focus Laser": {
+        "pred_late": 0.0257,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Firewheel": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Phantom Dart": {
+        "pred_late": 0.3471,
+        "pred_hand10": 0.419,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Lightning Bomb": {
+        "pred_late": 0.0,
+        "pred_hand10": 0.0,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Traction Field": {
+        "pred_late": 0.2377,
+        "pred_hand10": 0.205,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Matrix Drone": {
+        "pred_late": 0.3318,
+        "pred_hand10": 0.386,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      },
+      "Power Singularity": {
+        "pred_late": 0.1943,
+        "pred_hand10": 0.216,
+        "pred_god_late": 1.0,
+        "pred_df_late": 0.0
+      }
+    },
+    "weight|df_best": {
+      "boost": 1,
+      "mae": 0.22676781658405512,
+      "pred_overall": 0.5376663811004707,
+      "pred_late": 0.5475652311830823,
+      "obs_late": 0.7307692307692307,
+      "pred_god_late": 0.3540542353126144,
+      "obs_god_late": 0.16666666666666666,
+      "pred_df_late": 0.3540542353126144,
+      "obs_df_late": 0.16666666666666666,
+      "curve": [
+        0.5,
+        0.512,
+        0.533,
+        0.545,
+        0.549,
+        0.549,
+        0.545,
+        0.549,
+        0.548,
+        0.547
+      ]
+    }
+  },
+  "verdict": "A per-weapon multiplier changes which weapon is offered, not how many weight-3 cards that weapon holds. The late tilt is inside almost every weapon, so no single god weapon explains it. With Distortion Field as god the best finite boost still leaves the curve flat and far below 89% at hand 10; the infinite-boost ceiling is Distortion Field's own weight-3 share."
+}

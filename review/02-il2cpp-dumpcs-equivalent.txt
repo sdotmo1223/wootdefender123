@@ -111,9 +111,9 @@ that matches the requested class-name pattern.
 - `Reward`  : **the rewarded-ad surface, and this is the economy boundary -
   `RewardedAdIsReady`, `ShowRewardedAd`, `get_AD_TYPE_REWARDED`,
   `get_rewardedAdUnitIdGoogle`, `get_rewardedAdUnitIdApple`.** The client can
-  ask for a rewarded ad and read readiness; it holds no grant path, which is
-  consistent with the reward being issued server-side after the SDK callback.
-  That is why the ad-reward bypass was ruled out of scope rather than built.
+  ask for a rewarded ad and read readiness; it holds no grant path. The reward
+  is issued server-side after the SDK callback, and nothing in this client
+  decides the grant.
 - `Unlock`  : `UnlockAchievement` (Play Games) + FMOD DSP unlocks. No content
   unlock class.
 - `Card`    : Unity card-style UI helpers only.

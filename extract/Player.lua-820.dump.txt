@@ -1,0 +1,3825 @@
+== Player.lua flags=0x8 protos=36
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/module/player/Player.lua
+
+===== proto #0  3331B flags=0x0 params=1 frame=4 bc=304 uv=1 kgc=103 kn=0
+  kgc[0] = 'PlayerAdLottery'
+  kgc[1] = '_playerAdLottery'
+  kgc[2] = 'PlayerActivityAnniversary'
+  kgc[3] = '_playerActivityAnniversary'
+  kgc[4] = 'PlayerBattlePassRanger'
+  kgc[5] = '_playerBPRanger'
+  kgc[6] = 'PlayerCrisisZone'
+  kgc[7] = '_playerCrisisZone'
+  kgc[8] = 'PlayerRanger'
+  kgc[9] = '_playerRanger'
+  kgc[10] = 'PlayerActivityGridBattle'
+  kgc[11] = '_playerActivityGridBattle'
+  kgc[12] = 'PlayerGoldenPig'
+  kgc[13] = '_playerGoldenPig'
+  kgc[14] = 'PlayerMonthlyCheckin'
+  kgc[15] = '_playerMonthlyCheckin'
+  kgc[16] = 'PlayerArkRebuildLottery'
+  kgc[17] = '_playerArkRebuildLottery'
+  kgc[18] = 'PlayerArkRebuildOffline'
+  kgc[19] = '_playerArkRebuildOffline'
+  kgc[20] = 'PlayerBattlePassArkRebuild'
+  kgc[21] = '_playerBPArkRebuild'
+  kgc[22] = 'PlayerActivityArkRebuild'
+  kgc[23] = '_playerActivityArkRebuild'
+  kgc[24] = 'PlayerBattlePassFlipboard'
+  kgc[25] = '_playerBPFlipboard'
+  kgc[26] = 'PlayerActivityFlipboard'
+  kgc[27] = '_playerActivityFlipboard'
+  kgc[28] = 'PlayerBattlePassMonopoly'
+  kgc[29] = '_playerBPMonopoly'
+  kgc[30] = 'PlayerActivityMonopoly'
+  kgc[31] = '_playerActivityMonopoly'
+  kgc[32] = 'PlayerBattlePassWeekLottery'
+  kgc[33] = '_playerBPWeekLottery'
+  kgc[34] = 'PlayerBattlePassWeekLottery3'
+  kgc[35] = '_playerBPWeekLottery3'
+  kgc[36] = 'PlayerBattlePassWeekLottery2'
+  kgc[37] = '_playerBPWeekLottery2'
+  kgc[38] = 'PlayerWeekLottery3'
+  kgc[39] = '_playerWeekLottery3'
+  kgc[40] = 'PlayerWeekLottery2'
+  kgc[41] = '_playerWeekLottery2'
+  kgc[42] = 'PlayerWeekLottery'
+  kgc[43] = '_playerWeekLottery'
+  kgc[44] = 'PlayerActivity'
+  kgc[45] = '_playerActivity'
+  kgc[46] = 'PlayerMail'
+  kgc[47] = '_playerMail'
+  kgc[48] = 'PlayerRanker'
+  kgc[49] = '_playerRanker'
+  kgc[50] = 'PlayerSkin'
+  kgc[51] = '_playerSkin'
+  kgc[52] = 'PlayerGlobalDefense'
+  kgc[53] = '_playerGlobalDefense'
+  kgc[54] = 'PlayerOffline'
+  kgc[55] = '_playerOffline'
+  kgc[56] = 'PlayerRight'
+  kgc[57] = '_playerRight'
+  kgc[58] = 'PlayerShop'
+  kgc[59] = '_playerShop'
+  kgc[60] = 'PlayerTask'
+  kgc[61] = '_playerTask'
+  kgc[62] = 'PlayerDome'
+  kgc[63] = '_playerDome'
+  kgc[64] = 'PlayerRecord'
+  kgc[65] = '_playerRecord'
+  kgc[66] = 'PlayerMission'
+  kgc[67] = '_playerMission'
+  kgc[68] = 'PlayerArmory'
+  kgc[69] = '_playerArmory'
+  kgc[70] = 'PlayerRole'
+  kgc[71] = '_playerRole'
+  kgc[72] = 'PlayerSevenDay'
+  kgc[73] = '_playerSevenDay'
+  kgc[74] = 'PlayerStaminaProducer'
+  kgc[75] = '_playerStaminaProducer'
+  kgc[76] = 'PlayerLevelFund'
+  kgc[77] = '_playerLevelFund'
+  kgc[78] = 'PlayerBattlePassSkin'
+  kgc[79] = '_playerSkinBP'
+  kgc[80] = 'PlayerGlobalDefenseBattlePass'
+  kgc[81] = '_playerGlobalDefenseBP'
+  kgc[82] = 'PlayerDomeBattlePass'
+  kgc[83] = '_playerDomeBP'
+  kgc[84] = 'PlayerBattlePass'
+  kgc[85] = '_playerBP'
+  kgc[86] = 'PlayerExchange'
+  kgc[87] = '_playerExchange'
+  kgc[88] = 'PlayerGift'
+  kgc[89] = '_playerGift'
+  kgc[90] = 'PlayerAd'
+  kgc[91] = '_playerAd'
+  kgc[92] = 'PlayerStore'
+  kgc[93] = '_playerStore'
+  kgc[94] = 'PlayerGuide'
+  kgc[95] = '_playerGuide'
+  kgc[96] = 'PlayerAsset'
+  kgc[97] = '_playerAsset'
+  kgc[98] = 'create'
+  kgc[99] = 'PlayerProfile'
+  kgc[100] = '_playerProfile'
+  kgc[101] = 'P'
+  kgc[102] = '_G'
+; framesize=4 params=1 uv=1 kgc=103 kn=0 bc=304 children=0
+  [0001] GGET     r1 '_G'
+  [0002] TSETS    r0 r1 'P'
+  [0003] UGET     r1 uv0
+  [0004] KSTR     r3 'PlayerProfile'
+  [0005] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0006] TGETS    r1 r1 'create'
+  [0007] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0008] TSETS    r1 r0 '_playerProfile'
+  [0009] UGET     r1 uv0
+  [0010] KSTR     r3 'PlayerAsset'
+  [0011] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0012] TGETS    r1 r1 'create'
+  [0013] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0014] TSETS    r1 r0 '_playerAsset'
+  [0015] UGET     r1 uv0
+  [0016] KSTR     r3 'PlayerGuide'
+  [0017] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0018] TGETS    r1 r1 'create'
+  [0019] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0020] TSETS    r1 r0 '_playerGuide'
+  [0021] UGET     r1 uv0
+  [0022] KSTR     r3 'PlayerStore'
+  [0023] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0024] TGETS    r1 r1 'create'
+  [0025] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0026] TSETS    r1 r0 '_playerStore'
+  [0027] UGET     r1 uv0
+  [0028] KSTR     r3 'PlayerAd'
+  [0029] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0030] TGETS    r1 r1 'create'
+  [0031] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0032] TSETS    r1 r0 '_playerAd'
+  [0033] UGET     r1 uv0
+  [0034] KSTR     r3 'PlayerGift'
+  [0035] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0036] TGETS    r1 r1 'create'
+  [0037] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0038] TSETS    r1 r0 '_playerGift'
+  [0039] UGET     r1 uv0
+  [0040] KSTR     r3 'PlayerExchange'
+  [0041] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0042] TGETS    r1 r1 'create'
+  [0043] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0044] TSETS    r1 r0 '_playerExchange'
+  [0045] UGET     r1 uv0
+  [0046] KSTR     r3 'PlayerBattlePass'
+  [0047] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0048] TGETS    r1 r1 'create'
+  [0049] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0050] TSETS    r1 r0 '_playerBP'
+  [0051] UGET     r1 uv0
+  [0052] KSTR     r3 'PlayerDomeBattlePass'
+  [0053] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0054] TGETS    r1 r1 'create'
+  [0055] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0056] TSETS    r1 r0 '_playerDomeBP'
+  [0057] UGET     r1 uv0
+  [0058] KSTR     r3 'PlayerGlobalDefenseBattlePass'
+  [0059] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0060] TGETS    r1 r1 'create'
+  [0061] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0062] TSETS    r1 r0 '_playerGlobalDefenseBP'
+  [0063] UGET     r1 uv0
+  [0064] KSTR     r3 'PlayerBattlePassSkin'
+  [0065] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0066] TGETS    r1 r1 'create'
+  [0067] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0068] TSETS    r1 r0 '_playerSkinBP'
+  [0069] UGET     r1 uv0
+  [0070] KSTR     r3 'PlayerLevelFund'
+  [0071] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0072] TGETS    r1 r1 'create'
+  [0073] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0074] TSETS    r1 r0 '_playerLevelFund'
+  [0075] UGET     r1 uv0
+  [0076] KSTR     r3 'PlayerStaminaProducer'
+  [0077] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0078] TGETS    r1 r1 'create'
+  [0079] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0080] TSETS    r1 r0 '_playerStaminaProducer'
+  [0081] UGET     r1 uv0
+  [0082] KSTR     r3 'PlayerSevenDay'
+  [0083] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0084] TGETS    r1 r1 'create'
+  [0085] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0086] TSETS    r1 r0 '_playerSevenDay'
+  [0087] UGET     r1 uv0
+  [0088] KSTR     r3 'PlayerRole'
+  [0089] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0090] TGETS    r1 r1 'create'
+  [0091] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0092] TSETS    r1 r0 '_playerRole'
+  [0093] UGET     r1 uv0
+  [0094] KSTR     r3 'PlayerArmory'
+  [0095] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0096] TGETS    r1 r1 'create'
+  [0097] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0098] TSETS    r1 r0 '_playerArmory'
+  [0099] UGET     r1 uv0
+  [0100] KSTR     r3 'PlayerMission'
+  [0101] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0102] TGETS    r1 r1 'create'
+  [0103] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0104] TSETS    r1 r0 '_playerMission'
+  [0105] UGET     r1 uv0
+  [0106] KSTR     r3 'PlayerRecord'
+  [0107] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0108] TGETS    r1 r1 'create'
+  [0109] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0110] TSETS    r1 r0 '_playerRecord'
+  [0111] UGET     r1 uv0
+  [0112] KSTR     r3 'PlayerDome'
+  [0113] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0114] TGETS    r1 r1 'create'
+  [0115] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0116] TSETS    r1 r0 '_playerDome'
+  [0117] UGET     r1 uv0
+  [0118] KSTR     r3 'PlayerTask'
+  [0119] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0120] TGETS    r1 r1 'create'
+  [0121] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0122] TSETS    r1 r0 '_playerTask'
+  [0123] UGET     r1 uv0
+  [0124] KSTR     r3 'PlayerShop'
+  [0125] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0126] TGETS    r1 r1 'create'
+  [0127] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0128] TSETS    r1 r0 '_playerShop'
+  [0129] UGET     r1 uv0
+  [0130] KSTR     r3 'PlayerRight'
+  [0131] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0132] TGETS    r1 r1 'create'
+  [0133] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0134] TSETS    r1 r0 '_playerRight'
+  [0135] UGET     r1 uv0
+  [0136] KSTR     r3 'PlayerOffline'
+  [0137] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0138] TGETS    r1 r1 'create'
+  [0139] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0140] TSETS    r1 r0 '_playerOffline'
+  [0141] UGET     r1 uv0
+  [0142] KSTR     r3 'PlayerGlobalDefense'
+  [0143] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0144] TGETS    r1 r1 'create'
+  [0145] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0146] TSETS    r1 r0 '_playerGlobalDefense'
+  [0147] UGET     r1 uv0
+  [0148] KSTR     r3 'PlayerSkin'
+  [0149] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0150] TGETS    r1 r1 'create'
+  [0151] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0152] TSETS    r1 r0 '_playerSkin'
+  [0153] UGET     r1 uv0
+  [0154] KSTR     r3 'PlayerRanker'
+  [0155] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0156] TGETS    r1 r1 'create'
+  [0157] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0158] TSETS    r1 r0 '_playerRanker'
+  [0159] UGET     r1 uv0
+  [0160] KSTR     r3 'PlayerMail'
+  [0161] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0162] TGETS    r1 r1 'create'
+  [0163] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0164] TSETS    r1 r0 '_playerMail'
+  [0165] UGET     r1 uv0
+  [0166] KSTR     r3 'PlayerActivity'
+  [0167] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0168] TGETS    r1 r1 'create'
+  [0169] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0170] TSETS    r1 r0 '_playerActivity'
+  [0171] UGET     r1 uv0
+  [0172] KSTR     r3 'PlayerWeekLottery'
+  [0173] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0174] TGETS    r1 r1 'create'
+  [0175] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0176] TSETS    r1 r0 '_playerWeekLottery'
+  [0177] UGET     r1 uv0
+  [0178] KSTR     r3 'PlayerWeekLottery2'
+  [0179] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0180] TGETS    r1 r1 'create'
+  [0181] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0182] TSETS    r1 r0 '_playerWeekLottery2'
+  [0183] UGET     r1 uv0
+  [0184] KSTR     r3 'PlayerWeekLottery3'
+  [0185] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0186] TGETS    r1 r1 'create'
+  [0187] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0188] TSETS    r1 r0 '_playerWeekLottery3'
+  [0189] UGET     r1 uv0
+  [0190] KSTR     r3 'PlayerBattlePassWeekLottery2'
+  [0191] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0192] TGETS    r1 r1 'create'
+  [0193] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0194] TSETS    r1 r0 '_playerBPWeekLottery2'
+  [0195] UGET     r1 uv0
+  [0196] KSTR     r3 'PlayerBattlePassWeekLottery3'
+  [0197] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0198] TGETS    r1 r1 'create'
+  [0199] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0200] TSETS    r1 r0 '_playerBPWeekLottery3'
+  [0201] UGET     r1 uv0
+  [0202] KSTR     r3 'PlayerBattlePassWeekLottery'
+  [0203] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0204] TGETS    r1 r1 'create'
+  [0205] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0206] TSETS    r1 r0 '_playerBPWeekLottery'
+  [0207] UGET     r1 uv0
+  [0208] KSTR     r3 'PlayerActivityMonopoly'
+  [0209] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0210] TGETS    r1 r1 'create'
+  [0211] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0212] TSETS    r1 r0 '_playerActivityMonopoly'
+  [0213] UGET     r1 uv0
+  [0214] KSTR     r3 'PlayerBattlePassMonopoly'
+  [0215] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0216] TGETS    r1 r1 'create'
+  [0217] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0218] TSETS    r1 r0 '_playerBPMonopoly'
+  [0219] UGET     r1 uv0
+  [0220] KSTR     r3 'PlayerActivityFlipboard'
+  [0221] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0222] TGETS    r1 r1 'create'
+  [0223] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0224] TSETS    r1 r0 '_playerActivityFlipboard'
+  [0225] UGET     r1 uv0
+  [0226] KSTR     r3 'PlayerBattlePassFlipboard'
+  [0227] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0228] TGETS    r1 r1 'create'
+  [0229] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0230] TSETS    r1 r0 '_playerBPFlipboard'
+  [0231] UGET     r1 uv0
+  [0232] KSTR     r3 'PlayerActivityArkRebuild'
+  [0233] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0234] TGETS    r1 r1 'create'
+  [0235] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0236] TSETS    r1 r0 '_playerActivityArkRebuild'
+  [0237] UGET     r1 uv0
+  [0238] KSTR     r3 'PlayerBattlePassArkRebuild'
+  [0239] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0240] TGETS    r1 r1 'create'
+  [0241] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0242] TSETS    r1 r0 '_playerBPArkRebuild'
+  [0243] UGET     r1 uv0
+  [0244] KSTR     r3 'PlayerArkRebuildOffline'
+  [0245] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0246] TGETS    r1 r1 'create'
+  [0247] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0248] TSETS    r1 r0 '_playerArkRebuildOffline'
+  [0249] UGET     r1 uv0
+  [0250] KSTR     r3 'PlayerArkRebuildLottery'
+  [0251] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0252] TGETS    r1 r1 'create'
+  [0253] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0254] TSETS    r1 r0 '_playerArkRebuildLottery'
+  [0255] UGET     r1 uv0
+  [0256] KSTR     r3 'PlayerMonthlyCheckin'
+  [0257] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0258] TGETS    r1 r1 'create'
+  [0259] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0260] TSETS    r1 r0 '_playerMonthlyCheckin'
+  [0261] UGET     r1 uv0
+  [0262] KSTR     r3 'PlayerGoldenPig'
+  [0263] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0264] TGETS    r1 r1 'create'
+  [0265] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0266] TSETS    r1 r0 '_playerGoldenPig'
+  [0267] UGET     r1 uv0
+  [0268] KSTR     r3 'PlayerActivityGridBattle'
+  [0269] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0270] TGETS    r1 r1 'create'
+  [0271] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0272] TSETS    r1 r0 '_playerActivityGridBattle'
+  [0273] UGET     r1 uv0
+  [0274] KSTR     r3 'PlayerRanger'
+  [0275] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0276] TGETS    r1 r1 'create'
+  [0277] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0278] TSETS    r1 r0 '_playerRanger'
+  [0279] UGET     r1 uv0
+  [0280] KSTR     r3 'PlayerCrisisZone'
+  [0281] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0282] TGETS    r1 r1 'create'
+  [0283] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0284] TSETS    r1 r0 '_playerCrisisZone'
+  [0285] UGET     r1 uv0
+  [0286] KSTR     r3 'PlayerBattlePassRanger'
+  [0287] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0288] TGETS    r1 r1 'create'
+  [0289] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0290] TSETS    r1 r0 '_playerBPRanger'
+  [0291] UGET     r1 uv0
+  [0292] KSTR     r3 'PlayerActivityAnniversary'
+  [0293] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0294] TGETS    r1 r1 'create'
+  [0295] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0296] TSETS    r1 r0 '_playerActivityAnniversary'
+  [0297] UGET     r1 uv0
+  [0298] KSTR     r3 'PlayerAdLottery'
+  [0299] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0300] TGETS    r1 r1 'create'
+  [0301] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0302] TSETS    r1 r0 '_playerAdLottery'
+  [0303] RET0     r0 1
+
+===== proto #1  69B flags=0x0 params=3 frame=4 bc=8 uv=0 kgc=0 kn=0
+; framesize=4 params=3 uv=0 kgc=0 kn=0 bc=8 children=0
+  [0001] TGETV    r3 r1 r2
+  [0002] ISNEP    r3 nil
+  [0003] JMP      r3 -> 6
+  [0004] TNEW     r3 0
+  [0005] TSETV    r3 r1 r2
+  [0006] TGETV    r3 r1 r2
+  [0007] RET1     r3 2
+
+===== proto #2  5674B flags=0x0 params=2 frame=16 bc=734 uv=1 kgc=148 kn=2
+  kgc[0] = 'updateMissionConfigByTestB'
+  kgc[1] = 'afterPlayer'
+  kgc[2] = 'traceReturnPlayer'
+  kgc[3] = 'getOfflineDay'
+  kgc[4] = 'checkBattleMusic'
+  kgc[5] = 'fixVersion'
+  kgc[6] = '_firebaseEmails'
+  kgc[7] = 'emails'
+  kgc[8] = 'popStashedMail'
+  kgc[9] = 'NewbieWelcome'
+  kgc[10] = 'MailId'
+  kgc[11] = 'addMail'
+  kgc[12] = 'tryClaimLinkReward'
+  kgc[13] = 'P'
+  kgc[14] = 'isGuest'
+  kgc[15] = 'research_item'
+  kgc[16] = 'traceStageFirstPass'
+  kgc[17] = 'Trace'
+  kgc[18] = 'PLAYER_LEVELUP'
+  kgc[19] = 'updateTaskValue'
+  kgc[20] = 'LOGIN_DAY'
+  kgc[21] = 'TaskType'
+  kgc[22] = 'increaseTaskValue'
+  kgc[23] = 'TaskHelper'
+  kgc[24] = '_init_items'
+  kgc[25] = 'readEnergyRecoverMaxNum'
+  kgc[26] = 'energy'
+  kgc[27] = 'init_account'
+  kgc[28] = 'LogWay'
+  kgc[29] = '_init_coin'
+  kgc[30] = '_globalConfig'
+  kgc[31] = 'coin'
+  kgc[32] = 'ResType'
+  kgc[33] = 'increaseAssetNum'
+  kgc[34] = 'dailyLoginReset'
+  kgc[35] = 'launchTimestamp'
+  kgc[36] = 'lastLaunchTimestamp'
+  kgc[37] = 'getMonthFirstDayTimestamp'
+  kgc[38] = 'monthReset'
+  kgc[39] = 'getMonthResetTime'
+  kgc[40] = 'getMondayTimestamp'
+  kgc[41] = 'weekReset'
+  kgc[42] = 'getWeekResetTime'
+  kgc[43] = 'dailyReset'
+  kgc[44] = 'start'
+  kgc[45] = 'getDailyResetTime'
+  kgc[46] = '_willDailyReset'
+  kgc[47] = 'anniversary'
+  kgc[48] = '_playerActivityAnniversary'
+  kgc[49] = 'activityGridBattle'
+  kgc[50] = '_playerActivityGridBattle'
+  kgc[51] = 'arkRebuildLottery'
+  kgc[52] = '_playerArkRebuildLottery'
+  kgc[53] = '_playerActivityArkRebuild'
+  kgc[54] = 'arkBuild'
+  kgc[55] = 'adLottery'
+  kgc[56] = '_playerAdLottery'
+  kgc[57] = 'bpRanger'
+  kgc[58] = '_playerBPRanger'
+  kgc[59] = 'crisisZone'
+  kgc[60] = '_playerCrisisZone'
+  kgc[61] = 'ranger'
+  kgc[62] = '_playerRanger'
+  kgc[63] = 'flipboard'
+  kgc[64] = '_playerActivityFlipboard'
+  kgc[65] = 'goldenPig'
+  kgc[66] = '_playerGoldenPig'
+  kgc[67] = 'monthlyCheckin'
+  kgc[68] = '_playerMonthlyCheckin'
+  kgc[69] = 'monopoly'
+  kgc[70] = '_playerActivityMonopoly'
+  kgc[71] = 'weekLottery3'
+  kgc[72] = '_playerWeekLottery3'
+  kgc[73] = 'weekLottery2'
+  kgc[74] = '_playerWeekLottery2'
+  kgc[75] = 'weekLottery'
+  kgc[76] = '_playerWeekLottery'
+  kgc[77] = 'activity'
+  kgc[78] = '_playerActivity'
+  kgc[79] = 'mail'
+  kgc[80] = '_playerMail'
+  kgc[81] = 'ranker'
+  kgc[82] = '_playerRanker'
+  kgc[83] = 'skin'
+  kgc[84] = '_playerSkin'
+  kgc[85] = 'globalDefense'
+  kgc[86] = '_playerGlobalDefense'
+  kgc[87] = 'sevenday'
+  kgc[88] = '_playerSevenDay'
+  kgc[89] = 'staminaproducer'
+  kgc[90] = '_playerStaminaProducer'
+  kgc[91] = 'levelfund'
+  kgc[92] = '_playerLevelFund'
+  kgc[93] = 'globalDefenseBp'
+  kgc[94] = '_playerGlobalDefenseBP'
+  kgc[95] = 'domeBp'
+  kgc[96] = '_playerDomeBP'
+  kgc[97] = 'bpSkin'
+  kgc[98] = '_playerSkinBP'
+  kgc[99] = 'bp'
+  kgc[100] = '_playerBP'
+  kgc[101] = 'gift'
+  kgc[102] = '_playerGift'
+  kgc[103] = 'right'
+  kgc[104] = '_playerRight'
+  kgc[105] = 'offline'
+  kgc[106] = '_playerOffline'
+  kgc[107] = 'shop'
+  kgc[108] = '_playerShop'
+  kgc[109] = 'task'
+  kgc[110] = '_playerTask'
+  kgc[111] = 'dome'
+  kgc[112] = '_playerDome'
+  kgc[113] = 'record'
+  kgc[114] = '_playerRecord'
+  kgc[115] = 'mission'
+  kgc[116] = '_playerMission'
+  kgc[117] = 'armory'
+  kgc[118] = '_playerArmory'
+  kgc[119] = 'role'
+  kgc[120] = '_playerRole'
+  kgc[121] = 'exchange'
+  kgc[122] = '_playerExchange'
+  kgc[123] = 'guide'
+  kgc[124] = '_playerGuide'
+  kgc[125] = 'ad'
+  kgc[126] = '_playerAd'
+  kgc[127] = 'store'
+  kgc[128] = '_playerStore'
+  kgc[129] = 'asset'
+  kgc[130] = '_playerAsset'
+  kgc[131] = 'profile'
+  kgc[132] = 'getModuleData'
+  kgc[133] = 'init'
+  kgc[134] = '_playerProfile'
+  kgc[135] = 'main'
+  kgc[136] = 'setABTest'
+  kgc[137] = '_gameData'
+  kgc[138] = 'DAY_SECONDS'
+  kgc[139] = '_tomorrowZeroTimestamp'
+  kgc[140] = 'getZeroTimestamp'
+  kgc[141] = '_todayZeroTimestamp'
+  kgc[142] = 'getCurTime'
+  kgc[143] = 'first'
+  kgc[144] = '_isFirst'
+  kgc[145] = 'beforePlayer'
+  kgc[146] = 'checkRunCode'
+  kgc[147] = 'C'
+  kn[0] = 2
+  kn[1] = 1
+; framesize=16 params=2 uv=1 kgc=148 kn=2 bc=734 children=0
+  [0001] GGET     r2 'C'
+  [0002] TGETS    r2 r2 'checkRunCode'
+  [0003] KSTR     r4 'beforePlayer'
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] TGETS    r2 r1 'first'
+  [0006] TSETS    r2 r0 '_isFirst'
+  [0007] KPRI     r2 false
+  [0008] TSETS    r2 r1 'first'
+  [0009] GGET     r2 'C'
+  [0010] TGETS    r2 r2 'getCurTime'
+  [0011] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0012] GGET     r3 'C'
+  [0013] TGETS    r3 r3 'getZeroTimestamp'
+  [0014] MOV      r5 r2
+  [0015] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0016] TSETS    r3 r0 '_todayZeroTimestamp'
+  [0017] TGETS    r3 r0 '_todayZeroTimestamp'
+  [0018] UGET     r4 uv0
+  [0019] TGETS    r4 r4 'DAY_SECONDS'
+  [0020] ADDVV    r3 r3 r4
+  [0021] TSETS    r3 r0 '_tomorrowZeroTimestamp'
+  [0022] TSETS    r1 r0 '_gameData'
+  [0023] MOV      r5 r0
+  [0024] TGETS    r3 r0 'setABTest'
+  [0025] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0026] TGETS    r3 r1 'main'
+  [0027] TGETS    r4 r0 '_playerProfile'
+  [0028] MOV      r6 r4
+  [0029] TGETS    r4 r4 'init'
+  [0030] MOV      r9 r0
+  [0031] TGETS    r7 r0 'getModuleData'
+  [0032] MOV      r10 r3
+  [0033] KSTR     r11 'profile'
+  [0034] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0035] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0036] TGETS    r4 r0 '_playerAsset'
+  [0037] MOV      r6 r4
+  [0038] TGETS    r4 r4 'init'
+  [0039] MOV      r9 r0
+  [0040] TGETS    r7 r0 'getModuleData'
+  [0041] MOV      r10 r3
+  [0042] KSTR     r11 'asset'
+  [0043] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0044] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0045] TGETS    r4 r0 '_playerStore'
+  [0046] MOV      r6 r4
+  [0047] TGETS    r4 r4 'init'
+  [0048] MOV      r9 r0
+  [0049] TGETS    r7 r0 'getModuleData'
+  [0050] MOV      r10 r3
+  [0051] KSTR     r11 'store'
+  [0052] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0053] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0054] TGETS    r4 r0 '_playerAd'
+  [0055] MOV      r6 r4
+  [0056] TGETS    r4 r4 'init'
+  [0057] MOV      r9 r0
+  [0058] TGETS    r7 r0 'getModuleData'
+  [0059] MOV      r10 r3
+  [0060] KSTR     r11 'ad'
+  [0061] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0062] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0063] TGETS    r4 r0 '_playerGuide'
+  [0064] MOV      r6 r4
+  [0065] TGETS    r4 r4 'init'
+  [0066] MOV      r9 r0
+  [0067] TGETS    r7 r0 'getModuleData'
+  [0068] MOV      r10 r3
+  [0069] KSTR     r11 'guide'
+  [0070] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0071] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0072] TGETS    r4 r0 '_playerExchange'
+  [0073] MOV      r6 r4
+  [0074] TGETS    r4 r4 'init'
+  [0075] MOV      r9 r0
+  [0076] TGETS    r7 r0 'getModuleData'
+  [0077] MOV      r10 r3
+  [0078] KSTR     r11 'exchange'
+  [0079] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0080] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0081] TGETS    r4 r0 '_playerRole'
+  [0082] MOV      r6 r4
+  [0083] TGETS    r4 r4 'init'
+  [0084] MOV      r9 r0
+  [0085] TGETS    r7 r0 'getModuleData'
+  [0086] MOV      r10 r3
+  [0087] KSTR     r11 'role'
+  [0088] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0089] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0090] TGETS    r4 r0 '_playerArmory'
+  [0091] MOV      r6 r4
+  [0092] TGETS    r4 r4 'init'
+  [0093] MOV      r9 r0
+  [0094] TGETS    r7 r0 'getModuleData'
+  [0095] MOV      r10 r3
+  [0096] KSTR     r11 'armory'
+  [0097] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0098] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0099] TGETS    r4 r0 '_playerMission'
+  [0100] MOV      r6 r4
+  [0101] TGETS    r4 r4 'init'
+  [0102] MOV      r9 r0
+  [0103] TGETS    r7 r0 'getModuleData'
+  [0104] MOV      r10 r3
+  [0105] KSTR     r11 'mission'
+  [0106] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0107] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0108] TGETS    r4 r0 '_playerRecord'
+  [0109] MOV      r6 r4
+  [0110] TGETS    r4 r4 'init'
+  [0111] MOV      r9 r0
+  [0112] TGETS    r7 r0 'getModuleData'
+  [0113] MOV      r10 r3
+  [0114] KSTR     r11 'record'
+  [0115] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0116] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0117] TGETS    r4 r0 '_playerDome'
+  [0118] MOV      r6 r4
+  [0119] TGETS    r4 r4 'init'
+  [0120] MOV      r9 r0
+  [0121] TGETS    r7 r0 'getModuleData'
+  [0122] MOV      r10 r3
+  [0123] KSTR     r11 'dome'
+  [0124] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0125] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0126] TGETS    r4 r0 '_playerTask'
+  [0127] MOV      r6 r4
+  [0128] TGETS    r4 r4 'init'
+  [0129] MOV      r9 r0
+  [0130] TGETS    r7 r0 'getModuleData'
+  [0131] MOV      r10 r3
+  [0132] KSTR     r11 'task'
+  [0133] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0134] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0135] TGETS    r4 r0 '_playerShop'
+  [0136] MOV      r6 r4
+  [0137] TGETS    r4 r4 'init'
+  [0138] MOV      r9 r0
+  [0139] TGETS    r7 r0 'getModuleData'
+  [0140] MOV      r10 r3
+  [0141] KSTR     r11 'shop'
+  [0142] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0143] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0144] TGETS    r4 r0 '_playerOffline'
+  [0145] MOV      r6 r4
+  [0146] TGETS    r4 r4 'init'
+  [0147] MOV      r9 r0
+  [0148] TGETS    r7 r0 'getModuleData'
+  [0149] MOV      r10 r3
+  [0150] KSTR     r11 'offline'
+  [0151] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0152] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0153] TGETS    r4 r0 '_playerRight'
+  [0154] MOV      r6 r4
+  [0155] TGETS    r4 r4 'init'
+  [0156] MOV      r9 r0
+  [0157] TGETS    r7 r0 'getModuleData'
+  [0158] MOV      r10 r3
+  [0159] KSTR     r11 'right'
+  [0160] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0161] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0162] TGETS    r4 r0 '_playerGift'
+  [0163] MOV      r6 r4
+  [0164] TGETS    r4 r4 'init'
+  [0165] MOV      r9 r0
+  [0166] TGETS    r7 r0 'getModuleData'
+  [0167] MOV      r10 r3
+  [0168] KSTR     r11 'gift'
+  [0169] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0170] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0171] TGETS    r4 r0 '_playerBP'
+  [0172] MOV      r6 r4
+  [0173] TGETS    r4 r4 'init'
+  [0174] MOV      r9 r0
+  [0175] TGETS    r7 r0 'getModuleData'
+  [0176] MOV      r10 r3
+  [0177] KSTR     r11 'bp'
+  [0178] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0179] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0180] TGETS    r4 r0 '_playerSkinBP'
+  [0181] MOV      r6 r4
+  [0182] TGETS    r4 r4 'init'
+  [0183] MOV      r9 r0
+  [0184] TGETS    r7 r0 'getModuleData'
+  [0185] MOV      r10 r3
+  [0186] KSTR     r11 'bpSkin'
+  [0187] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0188] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0189] TGETS    r4 r0 '_playerDomeBP'
+  [0190] MOV      r6 r4
+  [0191] TGETS    r4 r4 'init'
+  [0192] MOV      r9 r0
+  [0193] TGETS    r7 r0 'getModuleData'
+  [0194] MOV      r10 r3
+  [0195] KSTR     r11 'domeBp'
+  [0196] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0197] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0198] TGETS    r4 r0 '_playerGlobalDefenseBP'
+  [0199] MOV      r6 r4
+  [0200] TGETS    r4 r4 'init'
+  [0201] MOV      r9 r0
+  [0202] TGETS    r7 r0 'getModuleData'
+  [0203] MOV      r10 r3
+  [0204] KSTR     r11 'globalDefenseBp'
+  [0205] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0206] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0207] TGETS    r4 r0 '_playerLevelFund'
+  [0208] MOV      r6 r4
+  [0209] TGETS    r4 r4 'init'
+  [0210] MOV      r9 r0
+  [0211] TGETS    r7 r0 'getModuleData'
+  [0212] MOV      r10 r3
+  [0213] KSTR     r11 'levelfund'
+  [0214] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0215] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0216] TGETS    r4 r0 '_playerStaminaProducer'
+  [0217] MOV      r6 r4
+  [0218] TGETS    r4 r4 'init'
+  [0219] MOV      r9 r0
+  [0220] TGETS    r7 r0 'getModuleData'
+  [0221] MOV      r10 r3
+  [0222] KSTR     r11 'staminaproducer'
+  [0223] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0224] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0225] TGETS    r4 r0 '_playerSevenDay'
+  [0226] MOV      r6 r4
+  [0227] TGETS    r4 r4 'init'
+  [0228] MOV      r9 r0
+  [0229] TGETS    r7 r0 'getModuleData'
+  [0230] MOV      r10 r3
+  [0231] KSTR     r11 'sevenday'
+  [0232] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0233] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0234] TGETS    r4 r0 '_playerGlobalDefense'
+  [0235] MOV      r6 r4
+  [0236] TGETS    r4 r4 'init'
+  [0237] MOV      r9 r0
+  [0238] TGETS    r7 r0 'getModuleData'
+  [0239] MOV      r10 r3
+  [0240] KSTR     r11 'globalDefense'
+  [0241] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0242] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0243] TGETS    r4 r0 '_playerSkin'
+  [0244] MOV      r6 r4
+  [0245] TGETS    r4 r4 'init'
+  [0246] MOV      r9 r0
+  [0247] TGETS    r7 r0 'getModuleData'
+  [0248] MOV      r10 r3
+  [0249] KSTR     r11 'skin'
+  [0250] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0251] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0252] TGETS    r4 r0 '_playerRanker'
+  [0253] MOV      r6 r4
+  [0254] TGETS    r4 r4 'init'
+  [0255] MOV      r9 r0
+  [0256] TGETS    r7 r0 'getModuleData'
+  [0257] MOV      r10 r3
+  [0258] KSTR     r11 'ranker'
+  [0259] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0260] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0261] TGETS    r4 r0 '_playerMail'
+  [0262] MOV      r6 r4
+  [0263] TGETS    r4 r4 'init'
+  [0264] MOV      r9 r0
+  [0265] TGETS    r7 r0 'getModuleData'
+  [0266] MOV      r10 r3
+  [0267] KSTR     r11 'mail'
+  [0268] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0269] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0270] TGETS    r4 r0 '_playerActivity'
+  [0271] MOV      r6 r4
+  [0272] TGETS    r4 r4 'init'
+  [0273] MOV      r9 r0
+  [0274] TGETS    r7 r0 'getModuleData'
+  [0275] MOV      r10 r3
+  [0276] KSTR     r11 'activity'
+  [0277] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0278] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0279] TGETS    r4 r0 '_playerWeekLottery'
+  [0280] MOV      r6 r4
+  [0281] TGETS    r4 r4 'init'
+  [0282] MOV      r9 r0
+  [0283] TGETS    r7 r0 'getModuleData'
+  [0284] MOV      r10 r3
+  [0285] KSTR     r11 'weekLottery'
+  [0286] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0287] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0288] TGETS    r4 r0 '_playerWeekLottery2'
+  [0289] MOV      r6 r4
+  [0290] TGETS    r4 r4 'init'
+  [0291] MOV      r9 r0
+  [0292] TGETS    r7 r0 'getModuleData'
+  [0293] MOV      r10 r3
+  [0294] KSTR     r11 'weekLottery2'
+  [0295] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0296] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0297] TGETS    r4 r0 '_playerWeekLottery3'
+  [0298] MOV      r6 r4
+  [0299] TGETS    r4 r4 'init'
+  [0300] MOV      r9 r0
+  [0301] TGETS    r7 r0 'getModuleData'
+  [0302] MOV      r10 r3
+  [0303] KSTR     r11 'weekLottery3'
+  [0304] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0305] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0306] TGETS    r4 r0 '_playerActivityMonopoly'
+  [0307] MOV      r6 r4
+  [0308] TGETS    r4 r4 'init'
+  [0309] MOV      r9 r0
+  [0310] TGETS    r7 r0 'getModuleData'
+  [0311] MOV      r10 r3
+  [0312] KSTR     r11 'monopoly'
+  [0313] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0314] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0315] TGETS    r4 r0 '_playerMonthlyCheckin'
+  [0316] MOV      r6 r4
+  [0317] TGETS    r4 r4 'init'
+  [0318] MOV      r9 r0
+  [0319] TGETS    r7 r0 'getModuleData'
+  [0320] MOV      r10 r3
+  [0321] KSTR     r11 'monthlyCheckin'
+  [0322] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0323] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0324] TGETS    r4 r0 '_playerGoldenPig'
+  [0325] MOV      r6 r4
+  [0326] TGETS    r4 r4 'init'
+  [0327] MOV      r9 r0
+  [0328] TGETS    r7 r0 'getModuleData'
+  [0329] MOV      r10 r3
+  [0330] KSTR     r11 'goldenPig'
+  [0331] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0332] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0333] TGETS    r4 r0 '_playerActivityFlipboard'
+  [0334] MOV      r6 r4
+  [0335] TGETS    r4 r4 'init'
+  [0336] MOV      r9 r0
+  [0337] TGETS    r7 r0 'getModuleData'
+  [0338] MOV      r10 r3
+  [0339] KSTR     r11 'flipboard'
+  [0340] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0341] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0342] TGETS    r4 r0 '_playerRanger'
+  [0343] MOV      r6 r4
+  [0344] TGETS    r4 r4 'init'
+  [0345] MOV      r9 r0
+  [0346] TGETS    r7 r0 'getModuleData'
+  [0347] MOV      r10 r3
+  [0348] KSTR     r11 'ranger'
+  [0349] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0350] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0351] TGETS    r4 r0 '_playerCrisisZone'
+  [0352] MOV      r6 r4
+  [0353] TGETS    r4 r4 'init'
+  [0354] MOV      r9 r0
+  [0355] TGETS    r7 r0 'getModuleData'
+  [0356] MOV      r10 r3
+  [0357] KSTR     r11 'crisisZone'
+  [0358] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0359] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0360] TGETS    r4 r0 '_playerBPRanger'
+  [0361] MOV      r6 r4
+  [0362] TGETS    r4 r4 'init'
+  [0363] MOV      r9 r0
+  [0364] TGETS    r7 r0 'getModuleData'
+  [0365] MOV      r10 r3
+  [0366] KSTR     r11 'bpRanger'
+  [0367] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0368] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0369] TGETS    r4 r0 '_playerAdLottery'
+  [0370] MOV      r6 r4
+  [0371] TGETS    r4 r4 'init'
+  [0372] MOV      r9 r0
+  [0373] TGETS    r7 r0 'getModuleData'
+  [0374] MOV      r10 r3
+  [0375] KSTR     r11 'adLottery'
+  [0376] CALL     r7 r0 4   ; nargs=3 nres=-1 args=r9..r11
+  [0377] CALLM    r4 r1 1   ; nargs=0 nres=0
+  [0378] MOV      r6 r0
+  [0379] TGETS    r4 r0 'getModuleData'
+  [0380] MOV      r7 r1
+  [0381] KSTR     r8 'arkBuild'
+  [0382] CALL     r4 r2 4   ; nargs=3 nres=1 args=r6..r8
+  [0383] TGETS    r5 r0 '_playerActivityArkRebuild'
+  [0384] MOV      r7 r5
+  [0385] TGETS    r5 r5 'init'
+  [0386] MOV      r8 r4
+  [0387] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0388] TGETS    r5 r0 '_playerArkRebuildLottery'
+  [0389] MOV      r7 r5
+  [0390] TGETS    r5 r5 'init'
+  [0391] MOV      r10 r0
+  [0392] TGETS    r8 r0 'getModuleData'
+  [0393] MOV      r11 r3
+  [0394] KSTR     r12 'arkRebuildLottery'
+  [0395] CALL     r8 r0 4   ; nargs=3 nres=-1 args=r10..r12
+  [0396] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0397] TGETS    r5 r0 '_playerActivityGridBattle'
+  [0398] MOV      r7 r5
+  [0399] TGETS    r5 r5 'init'
+  [0400] MOV      r10 r0
+  [0401] TGETS    r8 r0 'getModuleData'
+  [0402] MOV      r11 r3
+  [0403] KSTR     r12 'activityGridBattle'
+  [0404] CALL     r8 r0 4   ; nargs=3 nres=-1 args=r10..r12
+  [0405] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0406] TGETS    r5 r0 '_playerActivityAnniversary'
+  [0407] MOV      r7 r5
+  [0408] TGETS    r5 r5 'init'
+  [0409] MOV      r10 r0
+  [0410] TGETS    r8 r0 'getModuleData'
+  [0411] MOV      r11 r1
+  [0412] KSTR     r12 'anniversary'
+  [0413] CALL     r8 r0 4   ; nargs=3 nres=-1 args=r10..r12
+  [0414] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0415] TGETS    r5 r0 '_playerRecord'
+  [0416] MOV      r7 r5
+  [0417] TGETS    r5 r5 'getDailyResetTime'
+  [0418] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0419] ISLT     r5 r2
+  [0420] JMP      r5 -> 423
+  [0421] KPRI     r5 false
+  [0422] JMP      r6 -> 424
+  [0423] KPRI     r5 true
+  [0424] TSETS    r5 r0 '_willDailyReset'
+  [0425] TGETS    r5 r0 '_playerStore'
+  [0426] MOV      r7 r5
+  [0427] TGETS    r5 r5 'start'
+  [0428] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0429] TGETS    r5 r0 '_playerOffline'
+  [0430] MOV      r7 r5
+  [0431] TGETS    r5 r5 'start'
+  [0432] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0433] TGETS    r5 r0 '_playerRecord'
+  [0434] MOV      r7 r5
+  [0435] TGETS    r5 r5 'start'
+  [0436] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0437] TGETS    r5 r0 '_playerAsset'
+  [0438] MOV      r7 r5
+  [0439] TGETS    r5 r5 'start'
+  [0440] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0441] TGETS    r5 r0 '_playerTask'
+  [0442] MOV      r7 r5
+  [0443] TGETS    r5 r5 'start'
+  [0444] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0445] TGETS    r5 r0 '_playerProfile'
+  [0446] MOV      r7 r5
+  [0447] TGETS    r5 r5 'start'
+  [0448] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0449] TGETS    r5 r0 '_playerGuide'
+  [0450] MOV      r7 r5
+  [0451] TGETS    r5 r5 'start'
+  [0452] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0453] TGETS    r5 r0 '_playerRole'
+  [0454] MOV      r7 r5
+  [0455] TGETS    r5 r5 'start'
+  [0456] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0457] TGETS    r5 r0 '_playerRight'
+  [0458] MOV      r7 r5
+  [0459] TGETS    r5 r5 'start'
+  [0460] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0461] TGETS    r5 r0 '_playerGift'
+  [0462] MOV      r7 r5
+  [0463] TGETS    r5 r5 'start'
+  [0464] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0465] TGETS    r5 r0 '_playerLevelFund'
+  [0466] MOV      r7 r5
+  [0467] TGETS    r5 r5 'start'
+  [0468] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0469] TGETS    r5 r0 '_playerBP'
+  [0470] MOV      r7 r5
+  [0471] TGETS    r5 r5 'start'
+  [0472] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0473] TGETS    r5 r0 '_playerSkinBP'
+  [0474] MOV      r7 r5
+  [0475] TGETS    r5 r5 'start'
+  [0476] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0477] TGETS    r5 r0 '_playerDomeBP'
+  [0478] MOV      r7 r5
+  [0479] TGETS    r5 r5 'start'
+  [0480] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0481] TGETS    r5 r0 '_playerGlobalDefenseBP'
+  [0482] MOV      r7 r5
+  [0483] TGETS    r5 r5 'start'
+  [0484] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0485] TGETS    r5 r0 '_playerStaminaProducer'
+  [0486] MOV      r7 r5
+  [0487] TGETS    r5 r5 'start'
+  [0488] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0489] TGETS    r5 r0 '_playerSevenDay'
+  [0490] MOV      r7 r5
+  [0491] TGETS    r5 r5 'start'
+  [0492] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0493] TGETS    r5 r0 '_playerRanker'
+  [0494] MOV      r7 r5
+  [0495] TGETS    r5 r5 'start'
+  [0496] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0497] TGETS    r5 r0 '_playerMail'
+  [0498] MOV      r7 r5
+  [0499] TGETS    r5 r5 'start'
+  [0500] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0501] TGETS    r5 r0 '_playerWeekLottery'
+  [0502] MOV      r7 r5
+  [0503] TGETS    r5 r5 'start'
+  [0504] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0505] TGETS    r5 r0 '_playerWeekLottery2'
+  [0506] MOV      r7 r5
+  [0507] TGETS    r5 r5 'start'
+  [0508] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0509] TGETS    r5 r0 '_playerWeekLottery3'
+  [0510] MOV      r7 r5
+  [0511] TGETS    r5 r5 'start'
+  [0512] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0513] TGETS    r5 r0 '_playerActivityMonopoly'
+  [0514] MOV      r7 r5
+  [0515] TGETS    r5 r5 'start'
+  [0516] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0517] TGETS    r5 r0 '_playerArkRebuildLottery'
+  [0518] MOV      r7 r5
+  [0519] TGETS    r5 r5 'start'
+  [0520] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0521] TGETS    r5 r0 '_playerActivityFlipboard'
+  [0522] MOV      r7 r5
+  [0523] TGETS    r5 r5 'start'
+  [0524] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0525] TGETS    r5 r0 '_playerActivityGridBattle'
+  [0526] MOV      r7 r5
+  [0527] TGETS    r5 r5 'start'
+  [0528] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0529] TGETS    r5 r0 '_playerActivityAnniversary'
+  [0530] MOV      r7 r5
+  [0531] TGETS    r5 r5 'start'
+  [0532] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0533] TGETS    r5 r0 '_playerRanger'
+  [0534] MOV      r7 r5
+  [0535] TGETS    r5 r5 'start'
+  [0536] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0537] TGETS    r5 r0 '_playerCrisisZone'
+  [0538] MOV      r7 r5
+  [0539] TGETS    r5 r5 'start'
+  [0540] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0541] TGETS    r5 r0 '_playerBPRanger'
+  [0542] MOV      r7 r5
+  [0543] TGETS    r5 r5 'start'
+  [0544] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0545] TGETS    r5 r0 '_playerAdLottery'
+  [0546] MOV      r7 r5
+  [0547] TGETS    r5 r5 'start'
+  [0548] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0549] TGETS    r5 r0 '_playerActivity'
+  [0550] MOV      r7 r5
+  [0551] TGETS    r5 r5 'start'
+  [0552] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0553] TGETS    r5 r0 '_playerRecord'
+  [0554] MOV      r7 r5
+  [0555] TGETS    r5 r5 'getDailyResetTime'
+  [0556] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0557] ISGE     r5 r2
+  [0558] JMP      r5 -> 563
+  [0559] MOV      r7 r0
+  [0560] TGETS    r5 r0 'dailyReset'
+  [0561] TGETS    r8 r0 '_tomorrowZeroTimestamp'
+  [0562] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0563] KPRI     r5 false
+  [0564] TSETS    r5 r0 '_willDailyReset'
+  [0565] TGETS    r5 r0 '_playerRecord'
+  [0566] MOV      r7 r5
+  [0567] TGETS    r5 r5 'getWeekResetTime'
+  [0568] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0569] ISGE     r5 r2
+  [0570] JMP      r5 -> 579
+  [0571] MOV      r7 r0
+  [0572] TGETS    r5 r0 'weekReset'
+  [0573] GGET     r8 'C'
+  [0574] TGETS    r8 r8 'getMondayTimestamp'
+  [0575] TGETS    r10 r0 '_todayZeroTimestamp'
+  [0576] KSHORT   r11 1
+  [0577] CALL     r8 r0 3   ; nargs=2 nres=-1 args=r10..r11
+  [0578] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0579] TGETS    r5 r0 '_playerRecord'
+  [0580] MOV      r7 r5
+  [0581] TGETS    r5 r5 'getMonthResetTime'
+  [0582] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0583] ISGE     r5 r2
+  [0584] JMP      r5 -> 593
+  [0585] MOV      r7 r0
+  [0586] TGETS    r5 r0 'monthReset'
+  [0587] GGET     r8 'C'
+  [0588] TGETS    r8 r8 'getMonthFirstDayTimestamp'
+  [0589] TGETS    r10 r0 '_todayZeroTimestamp'
+  [0590] KSHORT   r11 1
+  [0591] CALL     r8 r0 3   ; nargs=2 nres=-1 args=r10..r11
+  [0592] CALLM    r5 r1 1   ; nargs=0 nres=0
+  [0593] TGETS    r5 r1 'lastLaunchTimestamp'
+  [0594] TGETS    r6 r0 '_todayZeroTimestamp'
+  [0595] ISGE     r5 r6
+  [0596] JMP      r5 -> 604
+  [0597] TGETS    r5 r1 'launchTimestamp'
+  [0598] TGETS    r6 r0 '_todayZeroTimestamp'
+  [0599] ISGE     r6 r5
+  [0600] JMP      r5 -> 604
+  [0601] MOV      r7 r0
+  [0602] TGETS    r5 r0 'dailyLoginReset'
+  [0603] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0604] TGETS    r5 r0 '_isFirst'
+  [0605] ISF      r5
+  [0606] JMP      r6 -> 702
+  [0607] TGETS    r5 r0 '_playerAsset'
+  [0608] MOV      r7 r5
+  [0609] TGETS    r5 r5 'increaseAssetNum'
+  [0610] UGET     r8 uv0
+  [0611] TGETS    r8 r8 'ResType'
+  [0612] TGETS    r8 r8 'coin'
+  [0613] UGET     r9 uv0
+  [0614] TGETS    r9 r9 '_globalConfig'
+  [0615] TGETS    r9 r9 '_init_coin'
+  [0616] UGET     r10 uv0
+  [0617] TGETS    r10 r10 'LogWay'
+  [0618] TGETS    r10 r10 'init_account'
+  [0619] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0620] TGETS    r5 r0 '_playerAsset'
+  [0621] MOV      r7 r5
+  [0622] TGETS    r5 r5 'increaseAssetNum'
+  [0623] UGET     r8 uv0
+  [0624] TGETS    r8 r8 'ResType'
+  [0625] TGETS    r8 r8 'energy'
+  [0626] TGETS    r9 r0 '_playerRecord'
+  [0627] MOV      r11 r9
+  [0628] TGETS    r9 r9 'readEnergyRecoverMaxNum'
+  [0629] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0630] UGET     r10 uv0
+  [0631] TGETS    r10 r10 'LogWay'
+  [0632] TGETS    r10 r10 'init_account'
+  [0633] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0634] UGET     r5 uv0
+  [0635] TGETS    r5 r5 '_globalConfig'
+  [0636] TGETS    r5 r5 '_init_items'
+  [0637] KSHORT   r6 1
+  [0638] LEN      r7 r5
+  [0639] DIVVN    r7 r7 kn[0]=2
+  [0640] KSHORT   r8 1
+  [0641] FORI     r6 -> 655
+  [0642] TGETS    r10 r0 '_playerAsset'
+  [0643] MOV      r12 r10
+  [0644] TGETS    r10 r10 'increaseAssetNum'
+  [0645] MULVN    r13 r9 kn[0]=2
+  [0646] SUBVN    r13 r13 kn[1]=1
+  [0647] TGETV    r13 r5 r13
+  [0648] MULVN    r14 r9 kn[0]=2
+  [0649] TGETV    r14 r5 r14
+  [0650] UGET     r15 uv0
+  [0651] TGETS    r15 r15 'LogWay'
+  [0652] TGETS    r15 r15 'init_account'
+  [0653] CALL     r10 r1 5   ; nargs=4 nres=0 args=r12..r15
+  [0654] FORL     r6 -> 642
+  [0655] GGET     r6 'TaskHelper'
+  [0656] MOV      r8 r6
+  [0657] TGETS    r6 r6 'increaseTaskValue'
+  [0658] UGET     r9 uv0
+  [0659] TGETS    r9 r9 'TaskType'
+  [0660] TGETS    r9 r9 'LOGIN_DAY'
+  [0661] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0662] GGET     r6 'TaskHelper'
+  [0663] MOV      r8 r6
+  [0664] TGETS    r6 r6 'updateTaskValue'
+  [0665] UGET     r9 uv0
+  [0666] TGETS    r9 r9 'TaskType'
+  [0667] TGETS    r9 r9 'PLAYER_LEVELUP'
+  [0668] KSHORT   r10 1
+  [0669] CALL     r6 r1 4   ; nargs=3 nres=0 args=r8..r10
+  [0670] GGET     r6 'Trace'
+  [0671] TGETS    r6 r6 'traceStageFirstPass'
+  [0672] KSHORT   r8 0
+  [0673] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0674] TGETS    r6 r0 '_playerAsset'
+  [0675] MOV      r8 r6
+  [0676] TGETS    r6 r6 'increaseAssetNum'
+  [0677] UGET     r9 uv0
+  [0678] TGETS    r9 r9 'ResType'
+  [0679] TGETS    r9 r9 'research_item'
+  [0680] KSHORT   r10 10
+  [0681] UGET     r11 uv0
+  [0682] TGETS    r11 r11 'LogWay'
+  [0683] TGETS    r11 r11 'init_account'
+  [0684] CALL     r6 r1 5   ; nargs=4 nres=0 args=r8..r11
+  [0685] GGET     r6 'C'
+  [0686] TGETS    r6 r6 'isGuest'
+  [0687] CALL     r6 r2 1   ; nargs=0 nres=1
+  [0688] IST      r6
+  [0689] JMP      r6 -> 694
+  [0690] GGET     r6 'P'
+  [0691] MOV      r8 r6
+  [0692] TGETS    r6 r6 'tryClaimLinkReward'
+  [0693] CALL     r6 r1 2   ; nargs=1 nres=0 args=r8..r8
+  [0694] GGET     r6 'P'
+  [0695] TGETS    r6 r6 '_playerMail'
+  [0696] MOV      r8 r6
+  [0697] TGETS    r6 r6 'addMail'
+  [0698] UGET     r9 uv0
+  [0699] TGETS    r9 r9 'MailId'
+  [0700] TGETS    r9 r9 'NewbieWelcome'
+  [0701] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0702] KPRI     r5 false
+  [0703] TSETS    r5 r0 '_isFirst'
+  [0704] TGETS    r5 r0 '_playerMail'
+  [0705] MOV      r7 r5
+  [0706] TGETS    r5 r5 'popStashedMail'
+  [0707] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0708] GGET     r5 'C'
+  [0709] TGETS    r5 r5 '_firebaseEmails'
+  [0710] TSETS    r5 r1 'emails'
+  [0711] MOV      r7 r0
+  [0712] TGETS    r5 r0 'fixVersion'
+  [0713] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0714] MOV      r7 r0
+  [0715] TGETS    r5 r0 'checkBattleMusic'
+  [0716] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0717] MOV      r7 r0
+  [0718] TGETS    r5 r0 'getOfflineDay'
+  [0719] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0720] KSHORT   r6 10
+  [0721] ISGT     r6 r5
+  [0722] JMP      r5 -> 726
+  [0723] GGET     r5 'Trace'
+  [0724] TGETS    r5 r5 'traceReturnPlayer'
+  [0725] CALL     r5 r1 1   ; nargs=0 nres=0
+  [0726] GGET     r5 'C'
+  [0727] TGETS    r5 r5 'checkRunCode'
+  [0728] KSTR     r7 'afterPlayer'
+  [0729] CALL     r5 r1 2   ; nargs=1 nres=0 args=r7..r7
+  [0730] UGET     r5 uv0
+  [0731] TGETS    r5 r5 'updateMissionConfigByTestB'
+  [0732] CALL     r5 r1 1   ; nargs=0 nres=0
+  [0733] RET0     r0 1
+
+===== proto #3  188B flags=0x0 params=1 frame=4 bc=24 uv=0 kgc=4 kn=2
+  kgc[0] = 'getLastNumbeFromAppsFlyerId'
+  kgc[1] = 'C'
+  kgc[2] = 'isTestA'
+  kgc[3] = '_gameData'
+  kn[0] = 2
+  kn[1] = 1
+; framesize=4 params=1 uv=0 kgc=4 kn=2 bc=24 children=0
+  [0001] TGETS    r1 r0 '_gameData'
+  [0002] TGETS    r1 r1 'isTestA'
+  [0003] ISEQP    r1 nil
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] GGET     r1 'C'
+  [0007] TGETS    r1 r1 'getLastNumbeFromAppsFlyerId'
+  [0008] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0009] KSHORT   r2 0
+  [0010] ISGE     r1 r2
+  [0011] JMP      r2 -> 13
+  [0012] RET0     r0 1
+  [0013] MODVN    r2 r1 kn[0]=2
+  [0014] ISNEN    r2 kn[1]=1
+  [0015] JMP      r2 -> 20
+  [0016] TGETS    r2 r0 '_gameData'
+  [0017] KPRI     r3 true
+  [0018] TSETS    r3 r2 'isTestA'
+  [0019] JMP      r2 -> 23
+  [0020] TGETS    r2 r0 '_gameData'
+  [0021] KPRI     r3 false
+  [0022] TSETS    r3 r2 'isTestA'
+  [0023] RET0     r0 1
+
+===== proto #4  52B flags=0x0 params=1 frame=2 bc=4 uv=0 kgc=2 kn=0
+  kgc[0] = 'isTestA'
+  kgc[1] = '_gameData'
+; framesize=2 params=1 uv=0 kgc=2 kn=0 bc=4 children=0
+  [0001] TGETS    r1 r0 '_gameData'
+  [0002] TGETS    r1 r1 'isTestA'
+  [0003] RET1     r1 2
+
+===== proto #5  2090B flags=0x0 params=1 frame=16 bc=245 uv=4 kgc=44 kn=11
+  kgc[0] = 'currentVersion'
+  kgc[1] = '_saveData'
+  kgc[2] = 'NewSkill13'
+  kgc[3] = 'ceil'
+  kgc[4] = '_exp'
+  kgc[5] = '_playerLevelConfig'
+  kgc[6] = '_unlockLevel'
+  kgc[7] = '_weaponConfig'
+  kgc[8] TABLE 2 entries
+      1 -> None
+      2 -> 11013
+  kgc[9] = 'NewVersionRewards720'
+  kgc[10] = '_global_defense_rewards_mail_num'
+  kgc[11] = '_global_defense_mail_rewards'
+  kgc[12] = 'append'
+  kgc[13] = 'min'
+  kgc[14] = 'coin'
+  kgc[15] = '_level'
+  kgc[16] = '_playerProfile'
+  kgc[17] = '_fixOldPlayerPgsAchievements'
+  kgc[18] = 'EquipUpgrade'
+  kgc[19] = '_gear_upgrade_mail_reward_2'
+  kgc[20] = 'equip_evolve_mat'
+  kgc[21] = 'equip_refine_mat'
+  kgc[22] = '_gear_upgrade_mail_reward_1'
+  kgc[23] = 'GlobalDefenseMissionIdBase'
+  kgc[24] = 'getLastUnlockMissionId'
+  kgc[25] = '_playerGlobalDefense'
+  kgc[26] = '_gear_upgrade_mail_reward_3'
+  kgc[27] = '_globalConfig'
+  kgc[28] = 'global_defense_ticket'
+  kgc[29] = 'ResType'
+  kgc[30] = 'GlobalDefense'
+  kgc[31] = 'SystemType'
+  kgc[32] = 'isSystemUnlocked'
+  kgc[33] = 'VersionUpdate'
+  kgc[34] = 'MailId'
+  kgc[35] = 'addMail'
+  kgc[36] = '_playerMail'
+  kgc[37] = 'P'
+  kgc[38] = 'floor'
+  kgc[39] = '_archiveVersion'
+  kgc[40] = 'C'
+  kgc[41] = 'version'
+  kgc[42] = 'Application'
+  kgc[43] = 'versionStr2Number'
+  kn[0] = 100
+  kn[1] = 60100
+  kn[2] = 1
+  kn[3] = 10
+  kn[4] = 70100
+  kn[5] = 70200
+  kn[6] = 2
+  kn[7] = 70600
+  kn[8] = 4
+  kn[9] = 11
+  kn[10] = 6.667
+; framesize=16 params=1 uv=4 kgc=44 kn=11 bc=245 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'versionStr2Number'
+  [0003] GGET     r3 'Application'
+  [0004] TGETS    r3 r3 'version'
+  [0005] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0006] GGET     r2 'C'
+  [0007] TGETS    r2 r2 '_archiveVersion'
+  [0008] UGET     r3 uv1
+  [0009] TGETS    r3 r3 'floor'
+  [0010] DIVVN    r5 r2 kn[0]=100
+  [0011] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0012] UGET     r4 uv1
+  [0013] TGETS    r4 r4 'floor'
+  [0014] DIVVN    r6 r1 kn[0]=100
+  [0015] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0016] ISGE     r3 r4
+  [0017] JMP      r3 -> 26
+  [0018] GGET     r3 'P'
+  [0019] TGETS    r3 r3 '_playerMail'
+  [0020] MOV      r5 r3
+  [0021] TGETS    r3 r3 'addMail'
+  [0022] UGET     r6 uv2
+  [0023] TGETS    r6 r6 'MailId'
+  [0024] TGETS    r6 r6 'VersionUpdate'
+  [0025] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0026] KNUM     r3 kn[1]=60100
+  [0027] ISGE     r2 r3
+  [0028] JMP      r3 -> 109
+  [0029] TNEW     r3 0
+  [0030] TNEW     r4 0
+  [0031] UGET     r5 uv2
+  [0032] TGETS    r5 r5 'isSystemUnlocked'
+  [0033] UGET     r7 uv2
+  [0034] TGETS    r7 r7 'SystemType'
+  [0035] TGETS    r7 r7 'GlobalDefense'
+  [0036] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0037] ISF      r5
+  [0038] JMP      r6 -> 51
+  [0039] LEN      r5 r3
+  [0040] ADDVN    r5 r5 kn[2]=1
+  [0041] UGET     r6 uv2
+  [0042] TGETS    r6 r6 'ResType'
+  [0043] TGETS    r6 r6 'global_defense_ticket'
+  [0044] TSETV    r6 r3 r5
+  [0045] LEN      r5 r4
+  [0046] ADDVN    r5 r5 kn[2]=1
+  [0047] UGET     r6 uv2
+  [0048] TGETS    r6 r6 '_globalConfig'
+  [0049] TGETS    r6 r6 '_gear_upgrade_mail_reward_3'
+  [0050] TSETV    r6 r4 r5
+  [0051] GGET     r5 'P'
+  [0052] TGETS    r5 r5 '_playerGlobalDefense'
+  [0053] MOV      r7 r5
+  [0054] TGETS    r5 r5 'getLastUnlockMissionId'
+  [0055] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0056] UGET     r6 uv2
+  [0057] TGETS    r6 r6 'GlobalDefenseMissionIdBase'
+  [0058] SUBVV    r5 r5 r6
+  [0059] UGET     r6 uv2
+  [0060] TGETS    r6 r6 '_globalConfig'
+  [0061] TGETS    r6 r6 '_gear_upgrade_mail_reward_1'
+  [0062] LEN      r6 r6
+  [0063] SUBNV    r6 r6 kn[3]=10
+  [0064] ISGE     r6 r5
+  [0065] JMP      r7 -> 94
+  [0066] LEN      r7 r3
+  [0067] ADDVN    r7 r7 kn[2]=1
+  [0068] UGET     r8 uv2
+  [0069] TGETS    r8 r8 'ResType'
+  [0070] TGETS    r8 r8 'equip_refine_mat'
+  [0071] TSETV    r8 r3 r7
+  [0072] LEN      r7 r4
+  [0073] ADDVN    r7 r7 kn[2]=1
+  [0074] UGET     r8 uv2
+  [0075] TGETS    r8 r8 '_globalConfig'
+  [0076] TGETS    r8 r8 '_gear_upgrade_mail_reward_1'
+  [0077] SUBVV    r9 r5 r6
+  [0078] TGETV    r8 r8 r9
+  [0079] TSETV    r8 r4 r7
+  [0080] LEN      r7 r3
+  [0081] ADDVN    r7 r7 kn[2]=1
+  [0082] UGET     r8 uv2
+  [0083] TGETS    r8 r8 'ResType'
+  [0084] TGETS    r8 r8 'equip_evolve_mat'
+  [0085] TSETV    r8 r3 r7
+  [0086] LEN      r7 r4
+  [0087] ADDVN    r7 r7 kn[2]=1
+  [0088] UGET     r8 uv2
+  [0089] TGETS    r8 r8 '_globalConfig'
+  [0090] TGETS    r8 r8 '_gear_upgrade_mail_reward_2'
+  [0091] SUBVV    r9 r5 r6
+  [0092] TGETV    r8 r8 r9
+  [0093] TSETV    r8 r4 r7
+  [0094] LEN      r7 r3
+  [0095] KSHORT   r8 0
+  [0096] ISGE     r8 r7
+  [0097] JMP      r7 -> 109
+  [0098] GGET     r7 'P'
+  [0099] TGETS    r7 r7 '_playerMail'
+  [0100] MOV      r9 r7
+  [0101] TGETS    r7 r7 'addMail'
+  [0102] UGET     r10 uv2
+  [0103] TGETS    r10 r10 'MailId'
+  [0104] TGETS    r10 r10 'EquipUpgrade'
+  [0105] KPRI     r11 nil
+  [0106] MOV      r12 r3
+  [0107] MOV      r13 r4
+  [0108] CALL     r7 r1 6   ; nargs=5 nres=0 args=r9..r13
+  [0109] KNUM     r3 kn[4]=70100
+  [0110] ISGE     r2 r3
+  [0111] JMP      r3 -> 114
+  [0112] GGET     r3 '_fixOldPlayerPgsAchievements'
+  [0113] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0114] KNUM     r3 kn[5]=70200
+  [0115] ISGE     r2 r3
+  [0116] JMP      r3 -> 188
+  [0117] TNEW     r3 0
+  [0118] TNEW     r4 0
+  [0119] TGETS    r5 r0 '_playerProfile'
+  [0120] TGETS    r5 r5 '_level'
+  [0121] KSHORT   r6 1
+  [0122] ISGE     r6 r5
+  [0123] JMP      r6 -> 138
+  [0124] UGET     r6 uv2
+  [0125] TGETS    r6 r6 'ResType'
+  [0126] TGETS    r6 r6 'coin'
+  [0127] TSETB    r6 r3 1
+  [0128] UGET     r6 uv1
+  [0129] TGETS    r6 r6 'floor'
+  [0130] SUBVN    r8 r5 kn[2]=1
+  [0131] MULNV    r8 r8 kn[3]=10
+  [0132] ADDNV    r8 r8 kn[3]=10
+  [0133] SUBVN    r9 r5 kn[2]=1
+  [0134] MULVV    r8 r8 r9
+  [0135] DIVVN    r8 r8 kn[6]=2
+  [0136] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0137] TSETB    r6 r4 1
+  [0138] UGET     r6 uv2
+  [0139] TGETS    r6 r6 'isSystemUnlocked'
+  [0140] UGET     r8 uv2
+  [0141] TGETS    r8 r8 'SystemType'
+  [0142] TGETS    r8 r8 'GlobalDefense'
+  [0143] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0144] ISF      r6
+  [0145] JMP      r7 -> 173
+  [0146] UGET     r6 uv1
+  [0147] TGETS    r6 r6 'min'
+  [0148] TGETS    r8 r0 '_playerGlobalDefense'
+  [0149] MOV      r10 r8
+  [0150] TGETS    r8 r8 'getLastUnlockMissionId'
+  [0151] CALL     r8 r2 2   ; nargs=1 nres=1 args=r10..r10
+  [0152] UGET     r9 uv2
+  [0153] TGETS    r9 r9 'GlobalDefenseMissionIdBase'
+  [0154] SUBVV    r8 r8 r9
+  [0155] KSHORT   r9 10
+  [0156] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0157] UGET     r7 uv3
+  [0158] TGETS    r7 r7 'append'
+  [0159] MOV      r9 r3
+  [0160] UGET     r10 uv2
+  [0161] TGETS    r10 r10 '_globalConfig'
+  [0162] TGETS    r10 r10 '_global_defense_mail_rewards'
+  [0163] TGETV    r10 r10 r6
+  [0164] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0165] UGET     r7 uv3
+  [0166] TGETS    r7 r7 'append'
+  [0167] MOV      r9 r4
+  [0168] UGET     r10 uv2
+  [0169] TGETS    r10 r10 '_globalConfig'
+  [0170] TGETS    r10 r10 '_global_defense_rewards_mail_num'
+  [0171] TGETV    r10 r10 r6
+  [0172] CALL     r7 r1 3   ; nargs=2 nres=0 args=r9..r10
+  [0173] LEN      r6 r3
+  [0174] KSHORT   r7 0
+  [0175] ISGE     r7 r6
+  [0176] JMP      r6 -> 188
+  [0177] GGET     r6 'P'
+  [0178] TGETS    r6 r6 '_playerMail'
+  [0179] MOV      r8 r6
+  [0180] TGETS    r6 r6 'addMail'
+  [0181] UGET     r9 uv2
+  [0182] TGETS    r9 r9 'MailId'
+  [0183] TGETS    r9 r9 'NewVersionRewards720'
+  [0184] KPRI     r10 nil
+  [0185] MOV      r11 r3
+  [0186] MOV      r12 r4
+  [0187] CALL     r6 r1 6   ; nargs=5 nres=0 args=r8..r12
+  [0188] KNUM     r3 kn[7]=70600
+  [0189] ISGE     r2 r3
+  [0190] JMP      r3 -> 239
+  [0191] TDUP     r3 <table 2 entries> [tab 35]
+  [0192] UGET     r4 uv2
+  [0193] TGETS    r4 r4 'ResType'
+  [0194] TGETS    r4 r4 'coin'
+  [0195] TSETB    r4 r3 2
+  [0196] TNEW     r4 0
+  [0197] UGET     r5 uv2
+  [0198] TGETS    r5 r5 '_weaponConfig'
+  [0199] TGETB    r5 r5 13
+  [0200] TGETS    r5 r5 '_unlockLevel'
+  [0201] TGETS    r6 r0 '_playerProfile'
+  [0202] TGETS    r6 r6 '_level'
+  [0203] ISGE     r5 r6
+  [0204] JMP      r7 -> 239
+  [0205] UGET     r7 uv2
+  [0206] TGETS    r7 r7 '_playerLevelConfig'
+  [0207] KSHORT   r8 0
+  [0208] MOV      r9 r5
+  [0209] SUBVN    r10 r6 kn[2]=1
+  [0210] KSHORT   r11 1
+  [0211] FORI     r9 -> 216
+  [0212] TGETV    r13 r7 r12
+  [0213] TGETS    r13 r13 '_exp'
+  [0214] ADDVV    r8 r8 r13
+  [0215] FORL     r9 -> 212
+  [0216] UGET     r9 uv1
+  [0217] TGETS    r9 r9 'ceil'
+  [0218] MULVN    r11 r8 kn[8]=4
+  [0219] DIVVN    r11 r11 kn[9]=11
+  [0220] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0221] TSETB    r9 r4 1
+  [0222] UGET     r9 uv1
+  [0223] TGETS    r9 r9 'ceil'
+  [0224] TGETB    r11 r4 1
+  [0225] MULVN    r11 r11 kn[10]=6.667
+  [0226] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0227] TSETB    r9 r4 2
+  [0228] GGET     r9 'P'
+  [0229] TGETS    r9 r9 '_playerMail'
+  [0230] MOV      r11 r9
+  [0231] TGETS    r9 r9 'addMail'
+  [0232] UGET     r12 uv2
+  [0233] TGETS    r12 r12 'MailId'
+  [0234] TGETS    r12 r12 'NewSkill13'
+  [0235] KPRI     r13 nil
+  [0236] MOV      r14 r3
+  [0237] MOV      r15 r4
+  [0238] CALL     r9 r1 6   ; nargs=5 nres=0 args=r11..r15
+  [0239] GGET     r3 'C'
+  [0240] TGETS    r3 r3 '_saveData'
+  [0241] GGET     r4 'Application'
+  [0242] TGETS    r4 r4 'version'
+  [0243] TSETS    r4 r3 'currentVersion'
+  [0244] RET0     r0 1
+
+===== proto #6  131B flags=0x0 params=0 frame=4 bc=16 uv=1 kgc=3 kn=0
+  kgc[0] = 'isBattleMusicUnlock'
+  kgc[1] = '_battleMusic'
+  kgc[2] = 'C'
+; framesize=4 params=0 uv=1 kgc=3 kn=0 bc=16 children=0
+  [0001] GGET     r0 'C'
+  [0002] TGETS    r0 r0 '_battleMusic'
+  [0003] KSHORT   r1 0
+  [0004] ISGE     r1 r0
+  [0005] JMP      r1 -> 15
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 'isBattleMusicUnlock'
+  [0008] MOV      r3 r0
+  [0009] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0010] IST      r1
+  [0011] JMP      r1 -> 15
+  [0012] GGET     r1 'C'
+  [0013] KSHORT   r2 0
+  [0014] TSETS    r2 r1 '_battleMusic'
+  [0015] RET0     r0 1
+
+===== proto #7  171B flags=0x0 params=2 frame=5 bc=20 uv=1 kgc=4 kn=0
+  kgc[0] = 'isArkRebuildVIP'
+  kgc[1] = 'isArkAd'
+  kgc[2] = 'isSVIP'
+  kgc[3] = '_playerRight'
+; framesize=5 params=2 uv=1 kgc=4 kn=0 bc=20 children=0
+  [0001] TGETS    r2 r0 '_playerRight'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'isSVIP'
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] IST      r2
+  [0006] JMP      r3 -> 19
+  [0007] ISFC     r2 r1
+  [0008] JMP      r2 -> 19
+  [0009] UGET     r2 uv0
+  [0010] TGETS    r2 r2 'isArkAd'
+  [0011] MOV      r4 r1
+  [0012] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0013] ISF      r2
+  [0014] JMP      r3 -> 19
+  [0015] TGETS    r2 r0 '_playerRight'
+  [0016] MOV      r4 r2
+  [0017] TGETS    r2 r2 'isArkRebuildVIP'
+  [0018] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0019] RET1     r2 2
+
+===== proto #8  430B flags=0x0 params=1 frame=4 bc=42 uv=0 kgc=12 kn=0
+  kgc[0] = '_playerGlobalDefense'
+  kgc[1] = 'tryUnlock'
+  kgc[2] = '_playerActivityArkRebuild'
+  kgc[3] = '_playerGoldenPig'
+  kgc[4] = '_playerMonthlyCheckin'
+  kgc[5] = '_playerBPRanger'
+  kgc[6] = '_playerSkinBP'
+  kgc[7] = '_playerGlobalDefenseBP'
+  kgc[8] = '_playerDomeBP'
+  kgc[9] = '_playerLevelFund'
+  kgc[10] = 'tryUnlockSystem'
+  kgc[11] = '_playerBP'
+; framesize=4 params=1 uv=0 kgc=12 kn=0 bc=42 children=0
+  [0001] TGETS    r1 r0 '_playerBP'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'tryUnlockSystem'
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] TGETS    r1 r0 '_playerLevelFund'
+  [0006] MOV      r3 r1
+  [0007] TGETS    r1 r1 'tryUnlockSystem'
+  [0008] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0009] TGETS    r1 r0 '_playerDomeBP'
+  [0010] MOV      r3 r1
+  [0011] TGETS    r1 r1 'tryUnlockSystem'
+  [0012] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0013] TGETS    r1 r0 '_playerGlobalDefenseBP'
+  [0014] MOV      r3 r1
+  [0015] TGETS    r1 r1 'tryUnlockSystem'
+  [0016] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0017] TGETS    r1 r0 '_playerSkinBP'
+  [0018] MOV      r3 r1
+  [0019] TGETS    r1 r1 'tryUnlockSystem'
+  [0020] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0021] TGETS    r1 r0 '_playerBPRanger'
+  [0022] MOV      r3 r1
+  [0023] TGETS    r1 r1 'tryUnlockSystem'
+  [0024] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0025] TGETS    r1 r0 '_playerMonthlyCheckin'
+  [0026] MOV      r3 r1
+  [0027] TGETS    r1 r1 'tryUnlockSystem'
+  [0028] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0029] TGETS    r1 r0 '_playerGoldenPig'
+  [0030] MOV      r3 r1
+  [0031] TGETS    r1 r1 'tryUnlockSystem'
+  [0032] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0033] TGETS    r1 r0 '_playerActivityArkRebuild'
+  [0034] MOV      r3 r1
+  [0035] TGETS    r1 r1 'tryUnlock'
+  [0036] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0037] TGETS    r1 r0 '_playerGlobalDefense'
+  [0038] MOV      r3 r1
+  [0039] TGETS    r1 r1 'tryUnlockSystem'
+  [0040] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0041] RET0     r0 1
+
+===== proto #9  132B flags=0x0 params=1 frame=5 bc=15 uv=1 kgc=4 kn=1
+  kgc[0] = '_firebaseId'
+  kgc[1] = 'C'
+  kgc[2] = 'review_'
+  kgc[3] = 'getIntKeyValue'
+  kn[0] = 1
+; framesize=5 params=1 uv=1 kgc=4 kn=1 bc=15 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'getIntKeyValue'
+  [0003] KSTR     r3 'review_'
+  [0004] GGET     r4 'C'
+  [0005] TGETS    r4 r4 '_firebaseId'
+  [0006] CAT      r3 r3 r4
+  [0007] KSHORT   r4 0
+  [0008] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0009] ISEQN    r1 kn[0]=1
+  [0010] JMP      r1 -> 13
+  [0011] KPRI     r1 false
+  [0012] JMP      r2 -> 14
+  [0013] KPRI     r1 true
+  [0014] RET1     r1 2
+
+===== proto #10  106B flags=0x0 params=1 frame=5 bc=10 uv=1 kgc=4 kn=0
+  kgc[0] = '_firebaseId'
+  kgc[1] = 'C'
+  kgc[2] = 'review_'
+  kgc[3] = 'setIntKeyValue'
+; framesize=5 params=1 uv=1 kgc=4 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'setIntKeyValue'
+  [0003] KSTR     r3 'review_'
+  [0004] GGET     r4 'C'
+  [0005] TGETS    r4 r4 '_firebaseId'
+  [0006] CAT      r3 r3 r4
+  [0007] KSHORT   r4 1
+  [0008] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0009] RET0     r0 1
+
+===== proto #11  2394B flags=0x0 params=2 frame=10 bc=258 uv=3 kgc=67 kn=0
+  kgc[0] = 'Login365days'
+  kgc[1] = 'Login90days'
+  kgc[2] = 'Login30days'
+  kgc[3] = 'GoogleAchievement'
+  kgc[4] = 'PGSUnlockAchievement'
+  kgc[5] = 'onlineDay'
+  kgc[6] = '_meta'
+  kgc[7] = 'day.cross'
+  kgc[8] = 'emit'
+  kgc[9] = 'SimpleEvent'
+  kgc[10] = 'ranger_egg_draw'
+  kgc[11] = 'ark_lottery_draw'
+  kgc[12] = 'skin_lottery_draw_3'
+  kgc[13] = 'skin_lottery_draw_2'
+  kgc[14] = 'skin_lottery_draw_1'
+  kgc[15] = 'chip_chest_open'
+  kgc[16] = 'ark_draw_skip_anim'
+  kgc[17] = 'PrefKey'
+  kgc[18] = 'C'
+  kgc[19] = 'daily_login_count'
+  kgc[20] = 'daily_multi_device_login_count'
+  kgc[21] = 'setIntKeyValue'
+  kgc[22] = 'recordUnclaimedEnergy'
+  kgc[23] = 'energy'
+  kgc[24] = 'ResType'
+  kgc[25] = 'StaminaReturn'
+  kgc[26] = 'MailId'
+  kgc[27] = 'addMail'
+  kgc[28] = '_energy_recover_mail_max'
+  kgc[29] = '_globalConfig'
+  kgc[30] = 'min'
+  kgc[31] = 'getUnclaimedEnergy'
+  kgc[32] = 'P'
+  kgc[33] = 'setDailyResetTime'
+  kgc[34] = 'LOGIN_DAY'
+  kgc[35] = 'TaskType'
+  kgc[36] = 'increaseTaskValue'
+  kgc[37] = 'TaskHelper'
+  kgc[38] = '_playerAdLottery'
+  kgc[39] = '_playerCrisisZone'
+  kgc[40] = '_playerActivityGridBattle'
+  kgc[41] = '_playerGoldenPig'
+  kgc[42] = '_playerMonthlyCheckin'
+  kgc[43] = '_playerSkinBP'
+  kgc[44] = '_playerRanger'
+  kgc[45] = '_playerMail'
+  kgc[46] = '_playerRanker'
+  kgc[47] = '_playerActivityAnniversary'
+  kgc[48] = '_playerActivityFlipboard'
+  kgc[49] = '_playerArkRebuildLottery'
+  kgc[50] = '_playerActivityArkRebuild'
+  kgc[51] = '_playerActivityMonopoly'
+  kgc[52] = '_playerWeekLottery3'
+  kgc[53] = '_playerWeekLottery2'
+  kgc[54] = '_playerWeekLottery'
+  kgc[55] = '_playerActivity'
+  kgc[56] = '_playerGlobalDefense'
+  kgc[57] = '_playerSevenDay'
+  kgc[58] = '_playerExchange'
+  kgc[59] = '_playerGift'
+  kgc[60] = '_playerRight'
+  kgc[61] = '_playerShop'
+  kgc[62] = '_playerTask'
+  kgc[63] = '_playerDome'
+  kgc[64] = '_playerArmory'
+  kgc[65] = 'dailyReset'
+  kgc[66] = '_playerRecord'
+; framesize=10 params=2 uv=3 kgc=67 kn=0 bc=258 children=0
+  [0001] TGETS    r2 r0 '_playerRecord'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'dailyReset'
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] TGETS    r2 r0 '_playerArmory'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'dailyReset'
+  [0008] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0009] TGETS    r2 r0 '_playerDome'
+  [0010] MOV      r4 r2
+  [0011] TGETS    r2 r2 'dailyReset'
+  [0012] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0013] TGETS    r2 r0 '_playerTask'
+  [0014] MOV      r4 r2
+  [0015] TGETS    r2 r2 'dailyReset'
+  [0016] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0017] TGETS    r2 r0 '_playerShop'
+  [0018] MOV      r4 r2
+  [0019] TGETS    r2 r2 'dailyReset'
+  [0020] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0021] TGETS    r2 r0 '_playerRight'
+  [0022] MOV      r4 r2
+  [0023] TGETS    r2 r2 'dailyReset'
+  [0024] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0025] TGETS    r2 r0 '_playerGift'
+  [0026] MOV      r4 r2
+  [0027] TGETS    r2 r2 'dailyReset'
+  [0028] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0029] TGETS    r2 r0 '_playerExchange'
+  [0030] MOV      r4 r2
+  [0031] TGETS    r2 r2 'dailyReset'
+  [0032] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0033] TGETS    r2 r0 '_playerSevenDay'
+  [0034] MOV      r4 r2
+  [0035] TGETS    r2 r2 'dailyReset'
+  [0036] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0037] TGETS    r2 r0 '_playerGlobalDefense'
+  [0038] MOV      r4 r2
+  [0039] TGETS    r2 r2 'dailyReset'
+  [0040] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0041] TGETS    r2 r0 '_playerActivity'
+  [0042] MOV      r4 r2
+  [0043] TGETS    r2 r2 'dailyReset'
+  [0044] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0045] TGETS    r2 r0 '_playerWeekLottery'
+  [0046] MOV      r4 r2
+  [0047] TGETS    r2 r2 'dailyReset'
+  [0048] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0049] TGETS    r2 r0 '_playerWeekLottery2'
+  [0050] MOV      r4 r2
+  [0051] TGETS    r2 r2 'dailyReset'
+  [0052] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0053] TGETS    r2 r0 '_playerWeekLottery3'
+  [0054] MOV      r4 r2
+  [0055] TGETS    r2 r2 'dailyReset'
+  [0056] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0057] TGETS    r2 r0 '_playerActivityMonopoly'
+  [0058] MOV      r4 r2
+  [0059] TGETS    r2 r2 'dailyReset'
+  [0060] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0061] TGETS    r2 r0 '_playerActivityArkRebuild'
+  [0062] MOV      r4 r2
+  [0063] TGETS    r2 r2 'dailyReset'
+  [0064] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0065] TGETS    r2 r0 '_playerArkRebuildLottery'
+  [0066] MOV      r4 r2
+  [0067] TGETS    r2 r2 'dailyReset'
+  [0068] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0069] TGETS    r2 r0 '_playerActivityFlipboard'
+  [0070] MOV      r4 r2
+  [0071] TGETS    r2 r2 'dailyReset'
+  [0072] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0073] TGETS    r2 r0 '_playerActivityAnniversary'
+  [0074] MOV      r4 r2
+  [0075] TGETS    r2 r2 'dailyReset'
+  [0076] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0077] TGETS    r2 r0 '_playerRanker'
+  [0078] MOV      r4 r2
+  [0079] TGETS    r2 r2 'dailyReset'
+  [0080] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0081] TGETS    r2 r0 '_playerMail'
+  [0082] MOV      r4 r2
+  [0083] TGETS    r2 r2 'dailyReset'
+  [0084] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0085] TGETS    r2 r0 '_playerRanger'
+  [0086] MOV      r4 r2
+  [0087] TGETS    r2 r2 'dailyReset'
+  [0088] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0089] TGETS    r2 r0 '_playerSkinBP'
+  [0090] MOV      r4 r2
+  [0091] TGETS    r2 r2 'dailyReset'
+  [0092] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0093] TGETS    r2 r0 '_playerMonthlyCheckin'
+  [0094] MOV      r4 r2
+  [0095] TGETS    r2 r2 'dailyReset'
+  [0096] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0097] TGETS    r2 r0 '_playerGoldenPig'
+  [0098] MOV      r4 r2
+  [0099] TGETS    r2 r2 'dailyReset'
+  [0100] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0101] TGETS    r2 r0 '_playerActivityGridBattle'
+  [0102] MOV      r4 r2
+  [0103] TGETS    r2 r2 'dailyReset'
+  [0104] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0105] TGETS    r2 r0 '_playerCrisisZone'
+  [0106] MOV      r4 r2
+  [0107] TGETS    r2 r2 'dailyReset'
+  [0108] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0109] TGETS    r2 r0 '_playerAdLottery'
+  [0110] MOV      r4 r2
+  [0111] TGETS    r2 r2 'dailyReset'
+  [0112] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0113] GGET     r2 'TaskHelper'
+  [0114] MOV      r4 r2
+  [0115] TGETS    r2 r2 'increaseTaskValue'
+  [0116] UGET     r5 uv0
+  [0117] TGETS    r5 r5 'TaskType'
+  [0118] TGETS    r5 r5 'LOGIN_DAY'
+  [0119] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0120] TGETS    r2 r0 '_playerRecord'
+  [0121] MOV      r4 r2
+  [0122] TGETS    r2 r2 'setDailyResetTime'
+  [0123] MOV      r5 r1
+  [0124] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0125] GGET     r2 'P'
+  [0126] TGETS    r2 r2 '_playerRecord'
+  [0127] MOV      r4 r2
+  [0128] TGETS    r2 r2 'getUnclaimedEnergy'
+  [0129] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0130] KSHORT   r3 0
+  [0131] ISGE     r3 r2
+  [0132] JMP      r3 -> 163
+  [0133] UGET     r3 uv1
+  [0134] TGETS    r3 r3 'min'
+  [0135] MOV      r5 r2
+  [0136] UGET     r6 uv0
+  [0137] TGETS    r6 r6 '_globalConfig'
+  [0138] TGETS    r6 r6 '_energy_recover_mail_max'
+  [0139] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0140] MOV      r2 r3
+  [0141] GGET     r3 'P'
+  [0142] TGETS    r3 r3 '_playerMail'
+  [0143] MOV      r5 r3
+  [0144] TGETS    r3 r3 'addMail'
+  [0145] UGET     r6 uv0
+  [0146] TGETS    r6 r6 'MailId'
+  [0147] TGETS    r6 r6 'StaminaReturn'
+  [0148] KPRI     r7 nil
+  [0149] TNEW     r8 3
+  [0150] UGET     r9 uv0
+  [0151] TGETS    r9 r9 'ResType'
+  [0152] TGETS    r9 r9 'energy'
+  [0153] TSETB    r9 r8 1
+  [0154] TNEW     r9 3
+  [0155] TSETB    r2 r9 1
+  [0156] CALL     r3 r1 6   ; nargs=5 nres=0 args=r5..r9
+  [0157] GGET     r3 'P'
+  [0158] TGETS    r3 r3 '_playerRecord'
+  [0159] MOV      r5 r3
+  [0160] TGETS    r3 r3 'recordUnclaimedEnergy'
+  [0161] KSHORT   r6 0
+  [0162] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0163] UGET     r3 uv2
+  [0164] TGETS    r3 r3 'setIntKeyValue'
+  [0165] KSTR     r5 'daily_multi_device_login_count'
+  [0166] KSHORT   r6 0
+  [0167] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0168] UGET     r3 uv2
+  [0169] TGETS    r3 r3 'setIntKeyValue'
+  [0170] KSTR     r5 'daily_login_count'
+  [0171] KSHORT   r6 0
+  [0172] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0173] UGET     r3 uv2
+  [0174] TGETS    r3 r3 'setIntKeyValue'
+  [0175] GGET     r5 'C'
+  [0176] TGETS    r5 r5 'PrefKey'
+  [0177] TGETS    r5 r5 'ark_draw_skip_anim'
+  [0178] KSHORT   r6 0
+  [0179] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0180] UGET     r3 uv2
+  [0181] TGETS    r3 r3 'setIntKeyValue'
+  [0182] GGET     r5 'C'
+  [0183] TGETS    r5 r5 'PrefKey'
+  [0184] TGETS    r5 r5 'chip_chest_open'
+  [0185] KSHORT   r6 0
+  [0186] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0187] UGET     r3 uv2
+  [0188] TGETS    r3 r3 'setIntKeyValue'
+  [0189] GGET     r5 'C'
+  [0190] TGETS    r5 r5 'PrefKey'
+  [0191] TGETS    r5 r5 'skin_lottery_draw_1'
+  [0192] KSHORT   r6 0
+  [0193] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0194] UGET     r3 uv2
+  [0195] TGETS    r3 r3 'setIntKeyValue'
+  [0196] GGET     r5 'C'
+  [0197] TGETS    r5 r5 'PrefKey'
+  [0198] TGETS    r5 r5 'skin_lottery_draw_2'
+  [0199] KSHORT   r6 0
+  [0200] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0201] UGET     r3 uv2
+  [0202] TGETS    r3 r3 'setIntKeyValue'
+  [0203] GGET     r5 'C'
+  [0204] TGETS    r5 r5 'PrefKey'
+  [0205] TGETS    r5 r5 'skin_lottery_draw_3'
+  [0206] KSHORT   r6 0
+  [0207] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0208] UGET     r3 uv2
+  [0209] TGETS    r3 r3 'setIntKeyValue'
+  [0210] GGET     r5 'C'
+  [0211] TGETS    r5 r5 'PrefKey'
+  [0212] TGETS    r5 r5 'ark_lottery_draw'
+  [0213] KSHORT   r6 0
+  [0214] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0215] UGET     r3 uv2
+  [0216] TGETS    r3 r3 'setIntKeyValue'
+  [0217] GGET     r5 'C'
+  [0218] TGETS    r5 r5 'PrefKey'
+  [0219] TGETS    r5 r5 'ranger_egg_draw'
+  [0220] KSHORT   r6 0
+  [0221] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0222] GGET     r3 'SimpleEvent'
+  [0223] TGETS    r3 r3 'emit'
+  [0224] KSTR     r5 'day.cross'
+  [0225] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0226] GGET     r3 'P'
+  [0227] TGETS    r3 r3 '_playerRecord'
+  [0228] TGETS    r3 r3 '_meta'
+  [0229] TGETS    r3 r3 'onlineDay'
+  [0230] KSHORT   r4 30
+  [0231] ISGT     r4 r3
+  [0232] JMP      r4 -> 239
+  [0233] GGET     r4 'C'
+  [0234] TGETS    r4 r4 'PGSUnlockAchievement'
+  [0235] UGET     r6 uv0
+  [0236] TGETS    r6 r6 'GoogleAchievement'
+  [0237] TGETS    r6 r6 'Login30days'
+  [0238] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0239] KSHORT   r4 90
+  [0240] ISGT     r4 r3
+  [0241] JMP      r4 -> 248
+  [0242] GGET     r4 'C'
+  [0243] TGETS    r4 r4 'PGSUnlockAchievement'
+  [0244] UGET     r6 uv0
+  [0245] TGETS    r6 r6 'GoogleAchievement'
+  [0246] TGETS    r6 r6 'Login90days'
+  [0247] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0248] KSHORT   r4 365
+  [0249] ISGT     r4 r3
+  [0250] JMP      r4 -> 257
+  [0251] GGET     r4 'C'
+  [0252] TGETS    r4 r4 'PGSUnlockAchievement'
+  [0253] UGET     r6 uv0
+  [0254] TGETS    r6 r6 'GoogleAchievement'
+  [0255] TGETS    r6 r6 'Login365days'
+  [0256] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0257] RET0     r0 1
+
+===== proto #12  227B flags=0x0 params=2 frame=6 bc=19 uv=0 kgc=8 kn=0
+  kgc[0] = 'week.cross'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+  kgc[3] = 'setWeekResetTime'
+  kgc[4] = '_playerRecord'
+  kgc[5] = '_playerGlobalDefense'
+  kgc[6] = 'weekReset'
+  kgc[7] = '_playerExchange'
+; framesize=6 params=2 uv=0 kgc=8 kn=0 bc=19 children=0
+  [0001] TGETS    r2 r0 '_playerExchange'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'weekReset'
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] TGETS    r2 r0 '_playerGlobalDefense'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'weekReset'
+  [0008] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0009] TGETS    r2 r0 '_playerRecord'
+  [0010] MOV      r4 r2
+  [0011] TGETS    r2 r2 'setWeekResetTime'
+  [0012] MOV      r5 r1
+  [0013] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0014] GGET     r2 'SimpleEvent'
+  [0015] TGETS    r2 r2 'emit'
+  [0016] KSTR     r4 'week.cross'
+  [0017] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0018] RET0     r0 1
+
+===== proto #13  189B flags=0x0 params=2 frame=6 bc=15 uv=0 kgc=7 kn=0
+  kgc[0] = 'month.cross'
+  kgc[1] = 'emit'
+  kgc[2] = 'SimpleEvent'
+  kgc[3] = 'setMonthResetTime'
+  kgc[4] = '_playerRecord'
+  kgc[5] = 'monthReset'
+  kgc[6] = '_playerExchange'
+; framesize=6 params=2 uv=0 kgc=7 kn=0 bc=15 children=0
+  [0001] TGETS    r2 r0 '_playerExchange'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'monthReset'
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] TGETS    r2 r0 '_playerRecord'
+  [0006] MOV      r4 r2
+  [0007] TGETS    r2 r2 'setMonthResetTime'
+  [0008] MOV      r5 r1
+  [0009] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0010] GGET     r2 'SimpleEvent'
+  [0011] TGETS    r2 r2 'emit'
+  [0012] KSTR     r4 'month.cross'
+  [0013] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0014] RET0     r0 1
+
+===== proto #14  72B flags=0x0 params=1 frame=4 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'dailyLoginReset'
+  kgc[1] = '_playerGift'
+; framesize=4 params=1 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] TGETS    r1 r0 '_playerGift'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'dailyLoginReset'
+  [0004] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0005] RET0     r0 1
+
+===== proto #15  37B flags=0x0 params=1 frame=2 bc=3 uv=0 kgc=1 kn=0
+  kgc[0] = '_msType'
+; framesize=2 params=1 uv=0 kgc=1 kn=0 bc=3 children=0
+  [0001] TGETS    r1 r0 '_msType'
+  [0002] RET1     r1 2
+
+===== proto #16  46B flags=0x0 params=2 frame=2 bc=3 uv=0 kgc=1 kn=0
+  kgc[0] = '_msType'
+; framesize=2 params=2 uv=0 kgc=1 kn=0 bc=3 children=0
+  [0001] TSETS    r1 r0 '_msType'
+  [0002] RET0     r0 1
+
+===== proto #17  56B flags=0x0 params=1 frame=2 bc=4 uv=0 kgc=2 kn=0
+  kgc[0] = '_level'
+  kgc[1] = '_playerProfile'
+; framesize=2 params=1 uv=0 kgc=2 kn=0 bc=4 children=0
+  [0001] TGETS    r1 r0 '_playerProfile'
+  [0002] TGETS    r1 r1 '_level'
+  [0003] RET1     r1 2
+
+===== proto #18  55B flags=0x0 params=1 frame=2 bc=4 uv=0 kgc=2 kn=0
+  kgc[0] = '_name'
+  kgc[1] = '_playerProfile'
+; framesize=2 params=1 uv=0 kgc=2 kn=0 bc=4 children=0
+  [0001] TGETS    r1 r0 '_playerProfile'
+  [0002] TGETS    r1 r1 '_name'
+  [0003] RET1     r1 2
+
+===== proto #19  116B flags=0x0 params=1 frame=2 bc=11 uv=0 kgc=3 kn=0
+  kgc[0] = 'createTimestamp'
+  kgc[1] = 'createTimestampReset'
+  kgc[2] = '_gameData'
+; framesize=2 params=1 uv=0 kgc=3 kn=0 bc=11 children=0
+  [0001] TGETS    r1 r0 '_gameData'
+  [0002] TGETS    r1 r1 'createTimestampReset'
+  [0003] IST      r1
+  [0004] JMP      r2 -> 10
+  [0005] TGETS    r1 r0 '_gameData'
+  [0006] TGETS    r1 r1 'createTimestamp'
+  [0007] IST      r1
+  [0008] JMP      r2 -> 10
+  [0009] KSHORT   r1 0
+  [0010] RET1     r1 2
+
+===== proto #20  185B flags=0x0 params=2 frame=10 bc=19 uv=2 kgc=6 kn=0
+  kgc[0] = 'DAY_SECONDS'
+  kgc[1] = 'getCreateTime'
+  kgc[2] = 'getZeroTimestamp'
+  kgc[3] = 'getCurTime'
+  kgc[4] = 'C'
+  kgc[5] = 'ceil'
+; framesize=10 params=2 uv=2 kgc=6 kn=0 bc=19 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'ceil'
+  [0003] ISTC     r4 r1
+  [0004] JMP      r4 -> 8
+  [0005] GGET     r4 'C'
+  [0006] TGETS    r4 r4 'getCurTime'
+  [0007] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0008] GGET     r5 'C'
+  [0009] TGETS    r5 r5 'getZeroTimestamp'
+  [0010] MOV      r9 r0
+  [0011] TGETS    r7 r0 'getCreateTime'
+  [0012] CALL     r7 r0 2   ; nargs=1 nres=-1 args=r9..r9
+  [0013] CALLM    r5 r2 0   ; nargs=0 nres=1
+  [0014] SUBVV    r4 r4 r5
+  [0015] UGET     r5 uv1
+  [0016] TGETS    r5 r5 'DAY_SECONDS'
+  [0017] DIVVV    r4 r4 r5
+  [0018] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+
+===== proto #21  275B flags=0x0 params=1 frame=10 bc=31 uv=2 kgc=8 kn=1
+  kgc[0] = 'DAY_SECONDS'
+  kgc[1] = 'getZeroTimestamp'
+  kgc[2] = 'getCurTime'
+  kgc[3] = 'C'
+  kgc[4] = 'floor'
+  kgc[5] = 'max'
+  kgc[6] = 'lastLaunchTimestamp'
+  kgc[7] = '_gameData'
+  kn[0] = 1
+; framesize=10 params=1 uv=2 kgc=8 kn=1 bc=31 children=0
+  [0001] TGETS    r1 r0 '_gameData'
+  [0002] TGETS    r1 r1 'lastLaunchTimestamp'
+  [0003] ISF      r1
+  [0004] JMP      r2 -> 28
+  [0005] KSHORT   r2 0
+  [0006] ISGE     r2 r1
+  [0007] JMP      r2 -> 28
+  [0008] UGET     r2 uv0
+  [0009] TGETS    r2 r2 'max'
+  [0010] UGET     r4 uv0
+  [0011] TGETS    r4 r4 'floor'
+  [0012] GGET     r6 'C'
+  [0013] TGETS    r6 r6 'getCurTime'
+  [0014] CALL     r6 r2 1   ; nargs=0 nres=1
+  [0015] GGET     r7 'C'
+  [0016] TGETS    r7 r7 'getZeroTimestamp'
+  [0017] MOV      r9 r1
+  [0018] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0019] SUBVV    r6 r6 r7
+  [0020] UGET     r7 uv1
+  [0021] TGETS    r7 r7 'DAY_SECONDS'
+  [0022] DIVVV    r6 r6 r7
+  [0023] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0024] SUBVN    r4 r4 kn[0]=1
+  [0025] KSHORT   r5 0
+  [0026] CALLT    r2 3   ; nargs=2 nres=-1 args=r4..r5
+  [0027] JMP      r2 -> 30
+  [0028] KSHORT   r2 0
+  [0029] RET1     r2 2
+  [0030] RET0     r0 1
+
+===== proto #22  1789B flags=0x0 params=2 frame=22 bc=187 uv=3 kgc=65 kn=1
+  kgc[0] TABLE 0 entries
+  kgc[1] TABLE 1 entries
+      'cid' -> 0
+  kgc[2] = 'rangers'
+  kgc[3] TABLE 0 entries
+  kgc[4] = 'set'
+  kgc[5] = 'extraPropId'
+  kgc[6] = 'basePropId'
+  kgc[7] TABLE 0 entries
+  kgc[8] = 'getRangerEquipById'
+  kgc[9] = 'equips'
+  kgc[10] = 'star'
+  kgc[11] = '_rangers'
+  kgc[12] = '_playerRanger'
+  kgc[13] = '_currentGemGroup'
+  kgc[14] = '_gemSlots'
+  kgc[15] = 'gemSlots'
+  kgc[16] = '_gemSlotUnlocks'
+  kgc[17] = 'gemSlotUnlocks'
+  kgc[18] = '_activeSkins'
+  kgc[19] = 'skins'
+  kgc[20] = 'equipSlots'
+  kgc[21] = 'extra'
+  kgc[22] TABLE 0 entries
+  kgc[23] = 'cid'
+  kgc[24] = 'equip'
+  kgc[25] = '_meta'
+  kgc[26] = 'getCurrentEquips'
+  kgc[27] = 'P'
+  kgc[28] = 'getEquipById'
+  kgc[29] = '_equipSlots'
+  kgc[30] = 'timestamp'
+  kgc[31] = 'getCurTime'
+  kgc[32] = 'floor'
+  kgc[33] = 'nameColor'
+  kgc[34] = 'getPlayerNameColorType'
+  kgc[35] = 'atk'
+  kgc[36] = 'getPlayerAtk'
+  kgc[37] = '_playerRole'
+  kgc[38] = 'eliteMissionId'
+  kgc[39] = 'Elite'
+  kgc[40] = 'MissionType'
+  kgc[41] = 'getMissionIdByType'
+  kgc[42] = 'missionId'
+  kgc[43] = 'getMissionId'
+  kgc[44] = '_playerMission'
+  kgc[45] = 'firebaseId'
+  kgc[46] = '_firebaseId'
+  kgc[47] = 'C'
+  kgc[48] = 'level'
+  kgc[49] = 'getLevel'
+  kgc[50] = 'weaponSkin'
+  kgc[51] = 'Turret'
+  kgc[52] = 'roleSkin'
+  kgc[53] = 'Role'
+  kgc[54] = 'SkinType'
+  kgc[55] = 'getEquippedSkin'
+  kgc[56] = '_playerSkin'
+  kgc[57] = 'frame'
+  kgc[58] = 'getAvatarFrame'
+  kgc[59] = 'avatar'
+  kgc[60] = 'getAvatar'
+  kgc[61] = '_playerProfile'
+  kgc[62] = 'name'
+  kgc[63] TABLE 0 entries
+  kgc[64] = 'getName'
+  kn[0] = 1000
+; framesize=22 params=2 uv=3 kgc=65 kn=1 bc=187 children=0
+  [0001] TDUP     r2 <table 0 entries> [tab 1]
+  [0002] MOV      r5 r0
+  [0003] TGETS    r3 r0 'getName'
+  [0004] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0005] TSETS    r3 r2 'name'
+  [0006] TGETS    r3 r0 '_playerProfile'
+  [0007] MOV      r5 r3
+  [0008] TGETS    r3 r3 'getAvatar'
+  [0009] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0010] TSETS    r3 r2 'avatar'
+  [0011] TGETS    r3 r0 '_playerProfile'
+  [0012] MOV      r5 r3
+  [0013] TGETS    r3 r3 'getAvatarFrame'
+  [0014] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0015] TSETS    r3 r2 'frame'
+  [0016] TGETS    r3 r0 '_playerSkin'
+  [0017] MOV      r5 r3
+  [0018] TGETS    r3 r3 'getEquippedSkin'
+  [0019] UGET     r6 uv0
+  [0020] TGETS    r6 r6 'SkinType'
+  [0021] TGETS    r6 r6 'Role'
+  [0022] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0023] TSETS    r3 r2 'roleSkin'
+  [0024] TGETS    r3 r0 '_playerSkin'
+  [0025] MOV      r5 r3
+  [0026] TGETS    r3 r3 'getEquippedSkin'
+  [0027] UGET     r6 uv0
+  [0028] TGETS    r6 r6 'SkinType'
+  [0029] TGETS    r6 r6 'Turret'
+  [0030] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0031] TSETS    r3 r2 'weaponSkin'
+  [0032] MOV      r5 r0
+  [0033] TGETS    r3 r0 'getLevel'
+  [0034] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0035] TSETS    r3 r2 'level'
+  [0036] GGET     r3 'C'
+  [0037] TGETS    r3 r3 '_firebaseId'
+  [0038] TSETS    r3 r2 'firebaseId'
+  [0039] TGETS    r3 r0 '_playerMission'
+  [0040] MOV      r5 r3
+  [0041] TGETS    r3 r3 'getMissionId'
+  [0042] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0043] TSETS    r3 r2 'missionId'
+  [0044] TGETS    r3 r0 '_playerMission'
+  [0045] MOV      r5 r3
+  [0046] TGETS    r3 r3 'getMissionIdByType'
+  [0047] UGET     r6 uv0
+  [0048] TGETS    r6 r6 'MissionType'
+  [0049] TGETS    r6 r6 'Elite'
+  [0050] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0051] TSETS    r3 r2 'eliteMissionId'
+  [0052] TGETS    r3 r0 '_playerRole'
+  [0053] MOV      r5 r3
+  [0054] TGETS    r3 r3 'getPlayerAtk'
+  [0055] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0056] TSETS    r3 r2 'atk'
+  [0057] MOV      r5 r0
+  [0058] TGETS    r3 r0 'getPlayerNameColorType'
+  [0059] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0060] TSETS    r3 r2 'nameColor'
+  [0061] UGET     r3 uv1
+  [0062] TGETS    r3 r3 'floor'
+  [0063] GGET     r5 'C'
+  [0064] TGETS    r5 r5 'getCurTime'
+  [0065] CALL     r5 r2 1   ; nargs=0 nres=1
+  [0066] MULVN    r5 r5 kn[0]=1000
+  [0067] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0068] TSETS    r3 r2 'timestamp'
+  [0069] ISF      r1
+  [0070] JMP      r3 -> 163
+  [0071] TNEW     r3 0
+  [0072] TGETS    r4 r0 '_playerRole'
+  [0073] TGETS    r4 r4 '_equipSlots'
+  [0074] KSHORT   r5 1
+  [0075] TGETS    r6 r0 '_playerRole'
+  [0076] TGETS    r6 r6 '_equipSlots'
+  [0077] LEN      r6 r6
+  [0078] KSHORT   r7 1
+  [0079] FORI     r5 -> 106
+  [0080] TNEW     r9 0
+  [0081] TSETV    r9 r3 r8
+  [0082] TGETV    r9 r3 r8
+  [0083] TGETV    r10 r4 r8
+  [0084] TGETS    r10 r10 'level'
+  [0085] CALL     r10 r2 1   ; nargs=0 nres=1
+  [0086] TSETS    r10 r9 'level'
+  [0087] TGETS    r9 r0 '_playerRole'
+  [0088] MOV      r11 r9
+  [0089] TGETS    r9 r9 'getEquipById'
+  [0090] GGET     r12 'P'
+  [0091] TGETS    r12 r12 '_playerRole'
+  [0092] MOV      r14 r12
+  [0093] TGETS    r12 r12 'getCurrentEquips'
+  [0094] CALL     r12 r2 2   ; nargs=1 nres=1 args=r14..r14
+  [0095] TGETV    r12 r12 r8
+  [0096] CALL     r9 r2 3   ; nargs=2 nres=1 args=r11..r12
+  [0097] TGETS    r9 r9 '_meta'
+  [0098] TGETV    r10 r3 r8
+  [0099] TDUP     r11 <table 0 entries> [tab 42]
+  [0100] TGETS    r12 r9 'cid'
+  [0101] TSETS    r12 r11 'cid'
+  [0102] TGETS    r12 r9 'extra'
+  [0103] TSETS    r12 r11 'extra'
+  [0104] TSETS    r11 r10 'equip'
+  [0105] FORL     r5 -> 80
+  [0106] TSETS    r3 r2 'equipSlots'
+  [0107] TGETS    r5 r0 '_playerSkin'
+  [0108] TGETS    r5 r5 '_activeSkins'
+  [0109] TSETS    r5 r2 'skins'
+  [0110] TGETS    r5 r0 '_playerRole'
+  [0111] TGETS    r5 r5 '_gemSlotUnlocks'
+  [0112] TSETS    r5 r2 'gemSlotUnlocks'
+  [0113] TGETS    r5 r0 '_playerRole'
+  [0114] TGETS    r5 r5 '_gemSlots'
+  [0115] TGETS    r6 r0 '_playerRole'
+  [0116] TGETS    r6 r6 '_currentGemGroup'
+  [0117] TGETV    r5 r5 r6
+  [0118] TSETS    r5 r2 'gemSlots'
+  [0119] TNEW     r5 0
+  [0120] TGETS    r6 r0 '_playerRanger'
+  [0121] TGETS    r6 r6 '_rangers'
+  [0122] UGET     r7 uv2
+  [0123] MOV      r9 r6
+  [0124] CALL     r7 r4 2   ; nargs=1 nres=3 args=r9..r9
+  [0125] ISNEXT   r10 -> 159
+  [0126] TGETS    r12 r11 'star'
+  [0127] KSHORT   r13 0
+  [0128] ISGE     r13 r12
+  [0129] JMP      r12 -> 159
+  [0130] TNEW     r12 0
+  [0131] UGET     r13 uv2
+  [0132] TGETS    r15 r11 'equips'
+  [0133] CALL     r13 r4 2   ; nargs=1 nres=3 args=r15..r15
+  [0134] ISNEXT   r16 -> 152
+  [0135] TGETS    r18 r0 '_playerRanger'
+  [0136] MOV      r20 r18
+  [0137] TGETS    r18 r18 'getRangerEquipById'
+  [0138] MOV      r21 r17
+  [0139] CALL     r18 r2 3   ; nargs=2 nres=1 args=r20..r21
+  [0140] TDUP     r19 <table 0 entries> [tab 57]
+  [0141] TGETS    r20 r18 'cid'
+  [0142] TSETS    r20 r19 'cid'
+  [0143] TGETS    r20 r18 'level'
+  [0144] TSETS    r20 r19 'level'
+  [0145] TGETS    r20 r18 'basePropId'
+  [0146] TSETS    r20 r19 'basePropId'
+  [0147] TGETS    r20 r18 'extraPropId'
+  [0148] TSETS    r20 r19 'extraPropId'
+  [0149] TGETS    r20 r18 'set'
+  [0150] TSETS    r20 r19 'set'
+  [0151] TSETV    r19 r12 r16
+  [0152] ITERN    r16 r3 3   ; nargs=2 nres=2 args=r18..r19
+  [0153] ITERL    r16 -> 135
+  [0154] TDUP     r13 <table 0 entries> [tab 61]
+  [0155] TGETS    r14 r11 'star'
+  [0156] TSETS    r14 r13 'star'
+  [0157] TSETS    r12 r13 'equips'
+  [0158] TSETV    r13 r5 r10
+  [0159] ITERN    r10 r3 3   ; nargs=2 nres=2 args=r12..r13
+  [0160] ITERL    r10 -> 126
+  [0161] TSETS    r5 r2 'rangers'
+  [0162] JMP      r3 -> 186
+  [0163] TDUP     r3 <table 0 entries> [tab 64]
+  [0164] TDUP     r4 <table 1 entries> [tab 63]
+  [0165] TSETS    r4 r3 'equip'
+  [0166] TNEW     r4 7
+  [0167] TSETB    r3 r4 1
+  [0168] TSETB    r3 r4 2
+  [0169] TSETB    r3 r4 3
+  [0170] TSETB    r3 r4 4
+  [0171] TSETB    r3 r4 5
+  [0172] TSETB    r3 r4 6
+  [0173] TSETS    r4 r2 'equipSlots'
+  [0174] TNEW     r4 0
+  [0175] TSETS    r4 r2 'skins'
+  [0176] TSETS    r4 r2 'gemSlotUnlocks'
+  [0177] TNEW     r5 7
+  [0178] TSETB    r4 r5 1
+  [0179] TSETB    r4 r5 2
+  [0180] TSETB    r4 r5 3
+  [0181] TSETB    r4 r5 4
+  [0182] TSETB    r4 r5 5
+  [0183] TSETB    r4 r5 6
+  [0184] TSETS    r5 r2 'gemSlots'
+  [0185] TSETS    r4 r2 'rangers'
+  [0186] RET1     r2 2
+
+===== proto #23  272B flags=0x0 params=1 frame=5 bc=24 uv=0 kgc=13 kn=0
+  kgc[0] = 'nameColor'
+  kgc[1] = 'getPlayerNameColorType'
+  kgc[2] = 'firebaseId'
+  kgc[3] = '_firebaseId'
+  kgc[4] = 'C'
+  kgc[5] = 'frame'
+  kgc[6] = 'getAvatarFrame'
+  kgc[7] = 'avatar'
+  kgc[8] = 'getAvatar'
+  kgc[9] = '_playerProfile'
+  kgc[10] = 'name'
+  kgc[11] TABLE 0 entries
+  kgc[12] = 'getName'
+; framesize=5 params=1 uv=0 kgc=13 kn=0 bc=24 children=0
+  [0001] TDUP     r1 <table 0 entries> [tab 1]
+  [0002] MOV      r4 r0
+  [0003] TGETS    r2 r0 'getName'
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] TSETS    r2 r1 'name'
+  [0006] TGETS    r2 r0 '_playerProfile'
+  [0007] MOV      r4 r2
+  [0008] TGETS    r2 r2 'getAvatar'
+  [0009] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0010] TSETS    r2 r1 'avatar'
+  [0011] TGETS    r2 r0 '_playerProfile'
+  [0012] MOV      r4 r2
+  [0013] TGETS    r2 r2 'getAvatarFrame'
+  [0014] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0015] TSETS    r2 r1 'frame'
+  [0016] GGET     r2 'C'
+  [0017] TGETS    r2 r2 '_firebaseId'
+  [0018] TSETS    r2 r1 'firebaseId'
+  [0019] MOV      r4 r0
+  [0020] TGETS    r2 r0 'getPlayerNameColorType'
+  [0021] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0022] TSETS    r2 r1 'nameColor'
+  [0023] RET1     r1 2
+
+===== proto #24  441B flags=0x0 params=2 frame=7 bc=44 uv=0 kgc=13 kn=0
+  kgc[0] = 'genBattleRangerInput'
+  kgc[1] = '_playerRanger'
+  kgc[2] = 'genBattleSkinInput'
+  kgc[3] = '_playerSkin'
+  kgc[4] = 'genBattleWeaponInput'
+  kgc[5] = '_playerArmory'
+  kgc[6] = 'genBattleEquipInput'
+  kgc[7] = 'genBattleGemInput'
+  kgc[8] = '_playerRole'
+  kgc[9] = 'getLevel'
+  kgc[10] = 'level'
+  kgc[11] = 'playerSelf'
+  kgc[12] = 'genRankData'
+; framesize=7 params=2 uv=0 kgc=13 kn=0 bc=44 children=0
+  [0001] KPRI     r2 nil
+  [0002] ISF      r1
+  [0003] JMP      r3 -> 6
+  [0004] TNEW     r2 0
+  [0005] JMP      r3 -> 11
+  [0006] MOV      r5 r0
+  [0007] TGETS    r3 r0 'genRankData'
+  [0008] KPRI     r6 true
+  [0009] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0010] MOV      r2 r3
+  [0011] TNEW     r3 0
+  [0012] TSETS    r3 r2 'playerSelf'
+  [0013] TGETS    r3 r2 'playerSelf'
+  [0014] MOV      r6 r0
+  [0015] TGETS    r4 r0 'getLevel'
+  [0016] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0017] TSETS    r4 r3 'level'
+  [0018] TGETS    r3 r0 '_playerRole'
+  [0019] MOV      r5 r3
+  [0020] TGETS    r3 r3 'genBattleGemInput'
+  [0021] TGETS    r6 r2 'playerSelf'
+  [0022] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0023] TGETS    r3 r0 '_playerRole'
+  [0024] MOV      r5 r3
+  [0025] TGETS    r3 r3 'genBattleEquipInput'
+  [0026] TGETS    r6 r2 'playerSelf'
+  [0027] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0028] TGETS    r3 r0 '_playerArmory'
+  [0029] MOV      r5 r3
+  [0030] TGETS    r3 r3 'genBattleWeaponInput'
+  [0031] TGETS    r6 r2 'playerSelf'
+  [0032] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0033] TGETS    r3 r0 '_playerSkin'
+  [0034] MOV      r5 r3
+  [0035] TGETS    r3 r3 'genBattleSkinInput'
+  [0036] TGETS    r6 r2 'playerSelf'
+  [0037] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0038] TGETS    r3 r0 '_playerRanger'
+  [0039] MOV      r5 r3
+  [0040] TGETS    r3 r3 'genBattleRangerInput'
+  [0041] TGETS    r6 r2 'playerSelf'
+  [0042] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0043] RET1     r2 2
+
+===== proto #25  217B flags=0x0 params=2 frame=7 bc=19 uv=1 kgc=9 kn=1
+  kgc[0] = 'getCurTime'
+  kgc[1] = 'C'
+  kgc[2] = 'floor'
+  kgc[3] = 'time'
+  kgc[4] = 'getPlayerAtk'
+  kgc[5] = '_playerRole'
+  kgc[6] = 'atk'
+  kgc[7] = 'battleInfo'
+  kgc[8] = 'genRankDataMin'
+  kn[0] = 1000
+; framesize=7 params=2 uv=1 kgc=9 kn=1 bc=19 children=0
+  [0001] MOV      r4 r0
+  [0002] TGETS    r2 r0 'genRankDataMin'
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] TSETS    r1 r2 'battleInfo'
+  [0005] TGETS    r3 r0 '_playerRole'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'getPlayerAtk'
+  [0008] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0009] TSETS    r3 r2 'atk'
+  [0010] UGET     r3 uv0
+  [0011] TGETS    r3 r3 'floor'
+  [0012] GGET     r5 'C'
+  [0013] TGETS    r5 r5 'getCurTime'
+  [0014] CALL     r5 r2 1   ; nargs=0 nres=1
+  [0015] MULVN    r5 r5 kn[0]=1000
+  [0016] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0017] TSETS    r3 r2 'time'
+  [0018] RET1     r2 2
+
+===== proto #26  2586B flags=0x0 params=2 frame=22 bc=328 uv=5 kgc=49 kn=6
+  kgc[0] TABLE 2 entries
+      '_key' -> 'cheatWay'
+      '_value' -> 'Level'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[2] = '_level'
+  kgc[3] = '_playerProfile'
+  kgc[4] TABLE 2 entries
+      '_key' -> 'cheatWay'
+      '_value' -> 'Skin'
+  kgc[5] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[6] = 'forbidMoney'
+  kgc[7] = '_appConfig'
+  kgc[8] = 'floor'
+  kgc[9] = '_activeSkins'
+  kgc[10] = '_playerSkin'
+  kgc[11] = 'addBlacklist'
+  kgc[12] TABLE 2 entries
+      '_key' -> 'cheatWay'
+      '_value' -> 'ColorChip'
+  kgc[13] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[14] TABLE 1 entries
+      '_key' -> 'cheatWay'
+  kgc[15] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[16] = 'ColorChip'
+  kgc[17] = 'RedChip'
+  kgc[18] = ''
+  kgc[19] = 'Resource'
+  kgc[20] TABLE 1 entries
+      '_key' -> 'cheatWay'
+  kgc[21] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[22] = 'tostring'
+  kgc[23] = 'number'
+  kgc[24] = '_checkVal'
+  kgc[25] = '_props'
+  kgc[26] = '_playerAsset'
+  kgc[27] = '_check_resource_day'
+  kgc[28] = 'getOnlineDay'
+  kgc[29] = '_playerRecord'
+  kgc[30] = '_monopoly_recharge_limit'
+  kgc[31] = 'isHolidayItem'
+  kgc[32] = '_rebuild_recharge_limit'
+  kgc[33] = '_globalConfig'
+  kgc[34] = 'isArkRebuildItem'
+  kgc[35] = '_itemConfig'
+  kgc[36] = 'MonthCard'
+  kgc[37] = 'forbidLogin'
+  kgc[38] = 'C'
+  kgc[39] TABLE 2 entries
+      '_key' -> 'cheatWay'
+      '_value' -> 'monthcard'
+  kgc[40] = '_value'
+  kgc[41] TABLE 1 entries
+      '_key' -> 'num'
+  kgc[42] = 'e_cheat'
+  kgc[43] = 'AF_traceEvent'
+  kgc[44] = 'Trace'
+  kgc[45] = 'getPlayerNameColorType'
+  kgc[46] = 'P'
+  kgc[47] = 'getPayMoney'
+  kgc[48] = '_playerStore'
+  kn[0] = 0
+  kn[1] = 3600000
+  kn[2] = 3700000
+  kn[3] = 10000
+  kn[4] = 11
+  kn[5] = 1
+; framesize=22 params=2 uv=5 kgc=49 kn=6 bc=328 children=0
+  [0001] TGETS    r2 r0 '_playerStore'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'getPayMoney'
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] GGET     r3 'P'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'getPlayerNameColorType'
+  [0008] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0009] ISEQN    r3 kn[0]=0
+  [0010] JMP      r4 -> 29
+  [0011] KSHORT   r4 5
+  [0012] ISGE     r2 r4
+  [0013] JMP      r4 -> 29
+  [0014] GGET     r4 'Trace'
+  [0015] TGETS    r4 r4 'AF_traceEvent'
+  [0016] KSTR     r6 'e_cheat'
+  [0017] TNEW     r7 3
+  [0018] TDUP     r8 <table 1 entries> [tab 7]
+  [0019] TSETS    r3 r8 '_value'
+  [0020] TSETB    r8 r7 1
+  [0021] TDUP     r8 <table 2 entries> [tab 9]
+  [0022] TSETB    r8 r7 2
+  [0023] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0024] GGET     r4 'C'
+  [0025] TGETS    r4 r4 'forbidLogin'
+  [0026] KSTR     r6 'MonthCard'
+  [0027] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0028] RET0     r0 1
+  [0029] UGET     r4 uv0
+  [0030] ISNEP    r4 nil
+  [0031] JMP      r4 -> 64
+  [0032] TNEW     r4 0
+  [0033] USETV    r0 r4
+  [0034] UGET     r4 uv1
+  [0035] UGET     r6 uv2
+  [0036] TGETS    r6 r6 '_itemConfig'
+  [0037] CALL     r4 r4 2   ; nargs=1 nres=3 args=r6..r6
+  [0038] ISNEXT   r7 -> 62
+  [0039] UGET     r8 uv2
+  [0040] TGETS    r8 r8 'isArkRebuildItem'
+  [0041] MOV      r10 r7
+  [0042] CALL     r8 r2 2   ; nargs=1 nres=1 args=r10..r10
+  [0043] ISF      r8
+  [0044] JMP      r9 -> 51
+  [0045] UGET     r8 uv0
+  [0046] UGET     r9 uv2
+  [0047] TGETS    r9 r9 '_globalConfig'
+  [0048] TGETS    r9 r9 '_rebuild_recharge_limit'
+  [0049] TSETV    r9 r8 r7
+  [0050] JMP      r8 -> 62
+  [0051] UGET     r8 uv2
+  [0052] TGETS    r8 r8 'isHolidayItem'
+  [0053] MOV      r10 r7
+  [0054] CALL     r8 r2 2   ; nargs=1 nres=1 args=r10..r10
+  [0055] ISF      r8
+  [0056] JMP      r9 -> 62
+  [0057] UGET     r8 uv0
+  [0058] UGET     r9 uv2
+  [0059] TGETS    r9 r9 '_globalConfig'
+  [0060] TGETS    r9 r9 '_monopoly_recharge_limit'
+  [0061] TSETV    r9 r8 r7
+  [0062] ITERN    r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0063] ITERL    r7 -> 39
+  [0064] TGETS    r4 r0 '_playerRecord'
+  [0065] MOV      r6 r4
+  [0066] TGETS    r4 r4 'getOnlineDay'
+  [0067] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0068] IST      r1
+  [0069] JMP      r5 -> 74
+  [0070] KSHORT   r5 60
+  [0071] ISGE     r5 r4
+  [0072] JMP      r5 -> 74
+  [0073] RET0     r0 1
+  [0074] KPRI     r5 false
+  [0075] KSHORT   r6 0
+  [0076] KSHORT   r7 1
+  [0077] KSHORT   r8 1
+  [0078] KSHORT   r9 1
+  [0079] FORI     r7 -> 327
+  [0080] IST      r1
+  [0081] JMP      r11 -> 87
+  [0082] UGET     r11 uv2
+  [0083] TGETS    r11 r11 '_globalConfig'
+  [0084] TGETS    r11 r11 '_check_resource_day'
+  [0085] ISGE     r4 r11
+  [0086] JMP      r11 -> 153
+  [0087] KSHORT   r11 0
+  [0088] UGET     r12 uv1
+  [0089] TGETS    r14 r0 '_playerAsset'
+  [0090] TGETS    r14 r14 '_props'
+  [0091] CALL     r12 r4 2   ; nargs=1 nres=3 args=r14..r14
+  [0092] ISNEXT   r15 -> 133
+  [0093] UGET     r17 uv2
+  [0094] TGETS    r17 r17 '_itemConfig'
+  [0095] TGETV    r17 r17 r15
+  [0096] ISF      r17
+  [0097] JMP      r18 -> 133
+  [0098] TGETS    r18 r17 '_checkVal'
+  [0099] ISF      r18
+  [0100] JMP      r19 -> 133
+  [0101] TGETS    r18 r17 '_checkVal'
+  [0102] KSHORT   r19 0
+  [0103] ISGE     r19 r18
+  [0104] JMP      r18 -> 133
+  [0105] UGET     r18 uv0
+  [0106] TGETV    r18 r18 r15
+  [0107] IST      r18
+  [0108] JMP      r19 -> 110
+  [0109] KSHORT   r18 50
+  [0110] ISGE     r2 r18
+  [0111] JMP      r19 -> 130
+  [0112] UGET     r19 uv3
+  [0113] MOV      r21 r16
+  [0114] CALL     r19 r2 2   ; nargs=1 nres=1 args=r21..r21
+  [0115] ISEQS    r19 'number'
+  [0116] JMP      r19 -> 124
+  [0117] KPRI     r5 true
+  [0118] GGET     r19 'tostring'
+  [0119] MOV      r21 r16
+  [0120] CALL     r19 r2 2   ; nargs=1 nres=1 args=r21..r21
+  [0121] MOV      r6 r19
+  [0122] MOV      r11 r15
+  [0123] JMP      r19 -> 130
+  [0124] TGETS    r19 r17 '_checkVal'
+  [0125] ISGT     r19 r16
+  [0126] JMP      r19 -> 130
+  [0127] KPRI     r5 true
+  [0128] MOV      r6 r16
+  [0129] MOV      r11 r15
+  [0130] ISF      r5
+  [0131] JMP      r19 -> 133
+  [0132] JMP      r12 -> 135
+  [0133] ITERN    r15 r3 3   ; nargs=2 nres=2 args=r17..r18
+  [0134] ITERL    r15 -> 93
+  [0135] ISF      r5
+  [0136] JMP      r12 -> 153
+  [0137] GGET     r12 'Trace'
+  [0138] TGETS    r12 r12 'AF_traceEvent'
+  [0139] KSTR     r14 'e_cheat'
+  [0140] TNEW     r15 3
+  [0141] TDUP     r16 <table 1 entries> [tab 27]
+  [0142] TSETS    r6 r16 '_value'
+  [0143] TSETB    r16 r15 1
+  [0144] TDUP     r16 <table 1 entries> [tab 28]
+  [0145] TSETS    r11 r16 '_value'
+  [0146] TSETB    r16 r15 2
+  [0147] CALL     r12 r1 3   ; nargs=2 nres=0 args=r14..r15
+  [0148] GGET     r12 'C'
+  [0149] TGETS    r12 r12 'forbidLogin'
+  [0150] KSTR     r14 'Resource'
+  [0151] CALL     r12 r1 2   ; nargs=1 nres=0 args=r14..r14
+  [0152] JMP      r7 -> 327
+  [0153] KSHORT   r11 300
+  [0154] ISGE     r2 r11
+  [0155] JMP      r11 -> 214
+  [0156] KSTR     r11 ''
+  [0157] TGETS    r12 r0 '_playerAsset'
+  [0158] TGETS    r12 r12 '_props'
+  [0159] KNUM     r13 kn[1]=3600000
+  [0160] TGETV    r12 r12 r13
+  [0161] ISF      r12
+  [0162] JMP      r13 -> 176
+  [0163] TGETS    r12 r0 '_playerAsset'
+  [0164] TGETS    r12 r12 '_props'
+  [0165] KNUM     r13 kn[1]=3600000
+  [0166] TGETV    r12 r12 r13
+  [0167] KSHORT   r13 40
+  [0168] ISGE     r13 r12
+  [0169] JMP      r12 -> 176
+  [0170] KPRI     r5 true
+  [0171] TGETS    r12 r0 '_playerAsset'
+  [0172] TGETS    r12 r12 '_props'
+  [0173] KNUM     r13 kn[1]=3600000
+  [0174] TGETV    r6 r12 r13
+  [0175] KSTR     r11 'RedChip'
+  [0176] TGETS    r12 r0 '_playerAsset'
+  [0177] TGETS    r12 r12 '_props'
+  [0178] KNUM     r13 kn[2]=3700000
+  [0179] TGETV    r12 r12 r13
+  [0180] ISF      r12
+  [0181] JMP      r13 -> 195
+  [0182] TGETS    r12 r0 '_playerAsset'
+  [0183] TGETS    r12 r12 '_props'
+  [0184] KNUM     r13 kn[2]=3700000
+  [0185] TGETV    r12 r12 r13
+  [0186] KSHORT   r13 20
+  [0187] ISGE     r13 r12
+  [0188] JMP      r12 -> 195
+  [0189] KPRI     r5 true
+  [0190] TGETS    r12 r0 '_playerAsset'
+  [0191] TGETS    r12 r12 '_props'
+  [0192] KNUM     r13 kn[2]=3700000
+  [0193] TGETV    r6 r12 r13
+  [0194] KSTR     r11 'ColorChip'
+  [0195] ISF      r5
+  [0196] JMP      r12 -> 254
+  [0197] GGET     r12 'Trace'
+  [0198] TGETS    r12 r12 'AF_traceEvent'
+  [0199] KSTR     r14 'e_cheat'
+  [0200] TNEW     r15 3
+  [0201] TDUP     r16 <table 1 entries> [tab 33]
+  [0202] TSETS    r6 r16 '_value'
+  [0203] TSETB    r16 r15 1
+  [0204] TDUP     r16 <table 1 entries> [tab 34]
+  [0205] TSETS    r11 r16 '_value'
+  [0206] TSETB    r16 r15 2
+  [0207] CALL     r12 r1 3   ; nargs=2 nres=0 args=r14..r15
+  [0208] GGET     r12 'C'
+  [0209] TGETS    r12 r12 'forbidLogin'
+  [0210] MOV      r14 r11
+  [0211] CALL     r12 r1 2   ; nargs=1 nres=0 args=r14..r14
+  [0212] JMP      r7 -> 327
+  [0213] JMP      r11 -> 254
+  [0214] KSHORT   r11 300
+  [0215] ISGT     r11 r2
+  [0216] JMP      r11 -> 254
+  [0217] KSHORT   r11 5000
+  [0218] ISGE     r2 r11
+  [0219] JMP      r11 -> 254
+  [0220] TGETS    r11 r0 '_playerAsset'
+  [0221] TGETS    r11 r11 '_props'
+  [0222] KNUM     r12 kn[2]=3700000
+  [0223] TGETV    r11 r11 r12
+  [0224] ISF      r11
+  [0225] JMP      r12 -> 238
+  [0226] TGETS    r11 r0 '_playerAsset'
+  [0227] TGETS    r11 r11 '_props'
+  [0228] KNUM     r12 kn[2]=3700000
+  [0229] TGETV    r11 r11 r12
+  [0230] KSHORT   r12 50
+  [0231] ISGE     r12 r11
+  [0232] JMP      r11 -> 238
+  [0233] KPRI     r5 true
+  [0234] TGETS    r11 r0 '_playerAsset'
+  [0235] TGETS    r11 r11 '_props'
+  [0236] KNUM     r12 kn[2]=3700000
+  [0237] TGETV    r6 r11 r12
+  [0238] ISF      r5
+  [0239] JMP      r11 -> 254
+  [0240] GGET     r11 'Trace'
+  [0241] TGETS    r11 r11 'AF_traceEvent'
+  [0242] KSTR     r13 'e_cheat'
+  [0243] TNEW     r14 3
+  [0244] TDUP     r15 <table 1 entries> [tab 35]
+  [0245] TSETS    r6 r15 '_value'
+  [0246] TSETB    r15 r14 1
+  [0247] TDUP     r15 <table 2 entries> [tab 36]
+  [0248] TSETB    r15 r14 2
+  [0249] CALL     r11 r1 3   ; nargs=2 nres=0 args=r13..r14
+  [0250] GGET     r11 'C'
+  [0251] TGETS    r11 r11 'addBlacklist'
+  [0252] CALL     r11 r1 1   ; nargs=0 nres=0
+  [0253] JMP      r7 -> 327
+  [0254] KSHORT   r11 0
+  [0255] TGETS    r12 r0 '_playerSkin'
+  [0256] TGETS    r12 r12 '_activeSkins'
+  [0257] UGET     r13 uv1
+  [0258] MOV      r15 r12
+  [0259] CALL     r13 r4 2   ; nargs=1 nres=3 args=r15..r15
+  [0260] ISNEXT   r16 -> 271
+  [0261] KSHORT   r18 5
+  [0262] ISGT     r18 r17
+  [0263] JMP      r18 -> 271
+  [0264] UGET     r18 uv4
+  [0265] TGETS    r18 r18 'floor'
+  [0266] DIVVN    r20 r16 kn[3]=10000
+  [0267] CALL     r18 r2 2   ; nargs=1 nres=1 args=r20..r20
+  [0268] ISEQN    r18 kn[4]=11
+  [0269] JMP      r18 -> 271
+  [0270] ADDVN    r11 r11 kn[5]=1
+  [0271] ITERN    r16 r3 3   ; nargs=2 nres=2 args=r18..r19
+  [0272] ITERL    r16 -> 261
+  [0273] KSHORT   r13 2
+  [0274] ISGE     r13 r11
+  [0275] JMP      r13 -> 286
+  [0276] GGET     r13 'C'
+  [0277] TGETS    r13 r13 '_appConfig'
+  [0278] TGETS    r13 r13 'forbidMoney'
+  [0279] IST      r13
+  [0280] JMP      r14 -> 282
+  [0281] KSHORT   r13 200
+  [0282] ISGE     r2 r13
+  [0283] JMP      r13 -> 286
+  [0284] KPRI     r5 true
+  [0285] MOV      r6 r11
+  [0286] ISF      r5
+  [0287] JMP      r13 -> 302
+  [0288] GGET     r13 'Trace'
+  [0289] TGETS    r13 r13 'AF_traceEvent'
+  [0290] KSTR     r15 'e_cheat'
+  [0291] TNEW     r16 3
+  [0292] TDUP     r17 <table 1 entries> [tab 43]
+  [0293] TSETS    r6 r17 '_value'
+  [0294] TSETB    r17 r16 1
+  [0295] TDUP     r17 <table 2 entries> [tab 44]
+  [0296] TSETB    r17 r16 2
+  [0297] CALL     r13 r1 3   ; nargs=2 nres=0 args=r15..r16
+  [0298] GGET     r13 'C'
+  [0299] TGETS    r13 r13 'addBlacklist'
+  [0300] CALL     r13 r1 1   ; nargs=0 nres=0
+  [0301] JMP      r7 -> 327
+  [0302] TGETS    r13 r0 '_playerProfile'
+  [0303] TGETS    r13 r13 '_level'
+  [0304] KSHORT   r14 100
+  [0305] ISGE     r14 r13
+  [0306] JMP      r13 -> 310
+  [0307] KPRI     r5 true
+  [0308] TGETS    r13 r0 '_playerProfile'
+  [0309] TGETS    r6 r13 '_level'
+  [0310] ISF      r5
+  [0311] JMP      r13 -> 326
+  [0312] GGET     r13 'Trace'
+  [0313] TGETS    r13 r13 'AF_traceEvent'
+  [0314] KSTR     r15 'e_cheat'
+  [0315] TNEW     r16 3
+  [0316] TDUP     r17 <table 1 entries> [tab 47]
+  [0317] TSETS    r6 r17 '_value'
+  [0318] TSETB    r17 r16 1
+  [0319] TDUP     r17 <table 2 entries> [tab 48]
+  [0320] TSETB    r17 r16 2
+  [0321] CALL     r13 r1 3   ; nargs=2 nres=0 args=r15..r16
+  [0322] GGET     r13 'C'
+  [0323] TGETS    r13 r13 'addBlacklist'
+  [0324] CALL     r13 r1 1   ; nargs=0 nres=0
+  [0325] JMP      r7 -> 327
+  [0326] FORL     r7 -> 80
+  [0327] RET0     r0 1
+
+===== proto #27  192B flags=0x0 params=1 frame=5 bc=25 uv=1 kgc=5 kn=0
+  kgc[0] = 'isSVIP'
+  kgc[1] = 'SVIP'
+  kgc[2] = 'RightCardType'
+  kgc[3] = 'isForever'
+  kgc[4] = '_playerRight'
+; framesize=5 params=1 uv=1 kgc=5 kn=0 bc=25 children=0
+  [0001] TGETS    r1 r0 '_playerRight'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'isForever'
+  [0004] UGET     r4 uv0
+  [0005] TGETS    r4 r4 'RightCardType'
+  [0006] TGETS    r4 r4 'SVIP'
+  [0007] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0008] ISF      r1
+  [0009] JMP      r2 -> 13
+  [0010] KSHORT   r1 1
+  [0011] RET1     r1 2
+  [0012] JMP      r1 -> 24
+  [0013] TGETS    r1 r0 '_playerRight'
+  [0014] MOV      r3 r1
+  [0015] TGETS    r1 r1 'isSVIP'
+  [0016] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0017] ISF      r1
+  [0018] JMP      r2 -> 22
+  [0019] KSHORT   r1 2
+  [0020] RET1     r1 2
+  [0021] JMP      r1 -> 24
+  [0022] KSHORT   r1 0
+  [0023] RET1     r1 2
+  [0024] RET0     r0 1
+
+===== proto #28  76B flags=0x0 params=2 frame=5 bc=6 uv=0 kgc=2 kn=0
+  kgc[0] = 'saveGameDataToLocal'
+  kgc[1] = 'C'
+; framesize=5 params=2 uv=0 kgc=2 kn=0 bc=6 children=0
+  [0001] GGET     r2 'C'
+  [0002] TGETS    r2 r2 'saveGameDataToLocal'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0005] RET0     r0 1
+
+===== proto #29  120B flags=0x0 params=2 frame=4 bc=10 uv=0 kgc=3 kn=0
+  kgc[0] = 'saveGameDataToLocal'
+  kgc[1] = 'saveGameDataToRemote'
+  kgc[2] = 'C'
+; framesize=4 params=2 uv=0 kgc=3 kn=0 bc=10 children=0
+  [0001] ISF      r1
+  [0002] JMP      r2 -> 6
+  [0003] GGET     r2 'C'
+  [0004] TGETS    r2 r2 'saveGameDataToRemote'
+  [0005] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0006] GGET     r2 'C'
+  [0007] TGETS    r2 r2 'saveGameDataToLocal'
+  [0008] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0009] RET0     r0 1
+
+===== proto #30  157B flags=0x0 params=2 frame=6 bc=17 uv=0 kgc=4 kn=0
+  kgc[0] = '_playerDome'
+  kgc[1] = '_playerArmory'
+  kgc[2] = 'loadBattleEnv'
+  kgc[3] = '_playerRole'
+; framesize=6 params=2 uv=0 kgc=4 kn=0 bc=17 children=0
+  [0001] TGETS    r2 r0 '_playerRole'
+  [0002] MOV      r4 r2
+  [0003] TGETS    r2 r2 'loadBattleEnv'
+  [0004] MOV      r5 r1
+  [0005] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0006] TGETS    r2 r0 '_playerArmory'
+  [0007] MOV      r4 r2
+  [0008] TGETS    r2 r2 'loadBattleEnv'
+  [0009] MOV      r5 r1
+  [0010] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0011] TGETS    r2 r0 '_playerDome'
+  [0012] MOV      r4 r2
+  [0013] TGETS    r2 r2 'loadBattleEnv'
+  [0014] MOV      r5 r1
+  [0015] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0016] RET0     r0 1
+
+===== proto #31  372B flags=0x0 params=1 frame=7 bc=40 uv=1 kgc=12 kn=0
+  kgc[0] = 'saveGameData'
+  kgc[1] = 'bind_account'
+  kgc[2] = 'LogWay'
+  kgc[3] = 'increaseAssetNum'
+  kgc[4] = '_playerAsset'
+  kgc[5] = '_bind_reward'
+  kgc[6] = '_globalConfig'
+  kgc[7] = '_linkReward'
+  kgc[8] = 'P'
+  kgc[9] = 'claimLinkReward'
+  kgc[10] = 'isLinkRewardClaimed'
+  kgc[11] = '_playerRecord'
+; framesize=7 params=1 uv=1 kgc=12 kn=0 bc=40 children=0
+  [0001] TGETS    r1 r0 '_playerRecord'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'isLinkRewardClaimed'
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] IST      r1
+  [0006] JMP      r1 -> 36
+  [0007] TGETS    r1 r0 '_playerRecord'
+  [0008] MOV      r3 r1
+  [0009] TGETS    r1 r1 'claimLinkReward'
+  [0010] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0011] GGET     r1 'P'
+  [0012] UGET     r2 uv0
+  [0013] TGETS    r2 r2 '_globalConfig'
+  [0014] TGETS    r2 r2 '_bind_reward'
+  [0015] TSETS    r2 r1 '_linkReward'
+  [0016] TGETS    r1 r0 '_playerAsset'
+  [0017] MOV      r3 r1
+  [0018] TGETS    r1 r1 'increaseAssetNum'
+  [0019] GGET     r4 'P'
+  [0020] TGETS    r4 r4 '_linkReward'
+  [0021] TGETB    r4 r4 1
+  [0022] GGET     r5 'P'
+  [0023] TGETS    r5 r5 '_linkReward'
+  [0024] TGETB    r5 r5 2
+  [0025] UGET     r6 uv0
+  [0026] TGETS    r6 r6 'LogWay'
+  [0027] TGETS    r6 r6 'bind_account'
+  [0028] CALL     r1 r1 5   ; nargs=4 nres=0 args=r3..r6
+  [0029] MOV      r3 r0
+  [0030] TGETS    r1 r0 'saveGameData'
+  [0031] KPRI     r4 true
+  [0032] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0033] KPRI     r1 true
+  [0034] RET1     r1 2
+  [0035] JMP      r1 -> 39
+  [0036] GGET     r1 'P'
+  [0037] KPRI     r2 nil
+  [0038] TSETS    r2 r1 '_linkReward'
+  [0039] RET0     r0 1
+
+===== proto #32  156B flags=0x0 params=0 frame=8 bc=16 uv=1 kgc=4 kn=1
+  kgc[0] = 'star'
+  kgc[1] = '_rangers'
+  kgc[2] = '_playerRanger'
+  kgc[3] = 'P'
+  kn[0] = 1
+; framesize=8 params=0 uv=1 kgc=4 kn=1 bc=16 children=0
+  [0001] KSHORT   r0 0
+  [0002] UGET     r1 uv0
+  [0003] GGET     r3 'P'
+  [0004] TGETS    r3 r3 '_playerRanger'
+  [0005] TGETS    r3 r3 '_rangers'
+  [0006] CALL     r1 r4 2   ; nargs=1 nres=3 args=r3..r3
+  [0007] ISNEXT   r4 -> 13
+  [0008] TGETS    r6 r5 'star'
+  [0009] KSHORT   r7 0
+  [0010] ISGE     r7 r6
+  [0011] JMP      r6 -> 13
+  [0012] ADDVN    r0 r0 kn[0]=1
+  [0013] ITERN    r4 r3 3   ; nargs=2 nres=2 args=r6..r7
+  [0014] ITERL    r4 -> 8
+  [0015] RET1     r0 2
+
+===== proto #33  166B flags=0x0 params=1 frame=9 bc=18 uv=1 kgc=4 kn=0
+  kgc[0] = 'quality'
+  kgc[1] = '_equips'
+  kgc[2] = '_playerRole'
+  kgc[3] = 'P'
+; framesize=9 params=1 uv=1 kgc=4 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] GGET     r3 'P'
+  [0003] TGETS    r3 r3 '_playerRole'
+  [0004] TGETS    r3 r3 '_equips'
+  [0005] CALL     r1 r4 2   ; nargs=1 nres=3 args=r3..r3
+  [0006] ISNEXT   r4 -> 14
+  [0007] MOV      r8 r5
+  [0008] TGETS    r6 r5 'quality'
+  [0009] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0010] ISGT     r0 r6
+  [0011] JMP      r6 -> 14
+  [0012] KPRI     r6 true
+  [0013] RET1     r6 2
+  [0014] ITERN    r4 r3 3   ; nargs=2 nres=2 args=r6..r7
+  [0015] ITERL    r4 -> 7
+  [0016] KPRI     r1 false
+  [0017] RET1     r1 2
+
+===== proto #34  2607B flags=0x1 params=0 frame=12 bc=345 uv=2 kgc=53 kn=6
+  kgc[0] = 'PGSUnlockAchievement'
+  kgc[1] = 'C'
+  kgc[2] = 'ipairs'
+  kgc[3] = 'Login365days'
+  kgc[4] = 'Login90days'
+  kgc[5] = 'Login30days'
+  kgc[6] = 'onlineDay'
+  kgc[7] = 'CrisisZoneDifficulty7'
+  kgc[8] = 'CrisisZoneDifficulty1'
+  kgc[9] = 'missionId'
+  kgc[10] = '_meta'
+  kgc[11] = '_playerCrisisZone'
+  kgc[12] = 'Obtain10Pods'
+  kgc[13] = 'Obtain1Pod'
+  kgc[14] = 'UnitedPlanArea10'
+  kgc[15] = 'UnitedPlanArea1'
+  kgc[16] = 'isMissionCleared'
+  kgc[17] = '_playerGlobalDefense'
+  kgc[18] = 'GlobalDefense'
+  kgc[19] = 'SystemType'
+  kgc[20] = 'isSystemUnlocked'
+  kgc[21] = 'DefenseTrialDifficulty10'
+  kgc[22] = 'DefenseTrialDifficulty1'
+  kgc[23] = 'getMaxDifficultyEver'
+  kgc[24] = '_playerDome'
+  kgc[25] = 'Obtain1ColorQualityGear'
+  kgc[26] = 'COLORFUL'
+  kgc[27] = 'Obtain1RedQualityGear'
+  kgc[28] = 'Red'
+  kgc[29] = 'Quality'
+  kgc[30] = 'ClearStage240inArkRebuild'
+  kgc[31] = 'ClearStage160inArkRebuild'
+  kgc[32] = 'curMission'
+  kgc[33] = 'lastMsId'
+  kgc[34] = '_data'
+  kgc[35] = '_playerActivityArkRebuild'
+  kgc[36] = 'Defeat100000Enemies'
+  kgc[37] = 'Defeat2000Enemies'
+  kgc[38] = 'getTotalKillCount'
+  kgc[39] = '_playerRecord'
+  kgc[40] = 'EliteStage1'
+  kgc[41] = 'Elite'
+  kgc[42] = 'NormalStage15'
+  kgc[43] = 'NormalStage5'
+  kgc[44] = 'NormalStage1'
+  kgc[45] = 'GoogleAchievement'
+  kgc[46] = 'Common'
+  kgc[47] = 'MissionType'
+  kgc[48] = 'getMissionIdByType'
+  kgc[49] = '_playerMission'
+  kgc[50] = 'P'
+  kgc[51] CHILD #33
+  kgc[52] CHILD #32
+  kn[0] = 1
+  kn[1] = 100000
+  kn[2] = 40160
+  kn[3] = 40240
+  kn[4] = 201001
+  kn[5] = 207001
+; framesize=12 params=0 uv=2 kgc=53 kn=6 bc=345 children=2
+  [0001] FNEW     r0 <child proto #32> [func 0]
+  [0002] FNEW     r1 <child proto #33> [func 1]
+  [0003] TNEW     r2 0
+  [0004] GGET     r3 'P'
+  [0005] TGETS    r3 r3 '_playerMission'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'getMissionIdByType'
+  [0008] UGET     r6 uv1
+  [0009] TGETS    r6 r6 'MissionType'
+  [0010] TGETS    r6 r6 'Common'
+  [0011] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0012] KSHORT   r4 10001
+  [0013] ISGE     r4 r3
+  [0014] JMP      r3 -> 21
+  [0015] LEN      r3 r2
+  [0016] ADDVN    r3 r3 kn[0]=1
+  [0017] UGET     r4 uv1
+  [0018] TGETS    r4 r4 'GoogleAchievement'
+  [0019] TGETS    r4 r4 'NormalStage1'
+  [0020] TSETV    r4 r2 r3
+  [0021] GGET     r3 'P'
+  [0022] TGETS    r3 r3 '_playerMission'
+  [0023] MOV      r5 r3
+  [0024] TGETS    r3 r3 'getMissionIdByType'
+  [0025] UGET     r6 uv1
+  [0026] TGETS    r6 r6 'MissionType'
+  [0027] TGETS    r6 r6 'Common'
+  [0028] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0029] KSHORT   r4 10005
+  [0030] ISGE     r4 r3
+  [0031] JMP      r3 -> 38
+  [0032] LEN      r3 r2
+  [0033] ADDVN    r3 r3 kn[0]=1
+  [0034] UGET     r4 uv1
+  [0035] TGETS    r4 r4 'GoogleAchievement'
+  [0036] TGETS    r4 r4 'NormalStage5'
+  [0037] TSETV    r4 r2 r3
+  [0038] GGET     r3 'P'
+  [0039] TGETS    r3 r3 '_playerMission'
+  [0040] MOV      r5 r3
+  [0041] TGETS    r3 r3 'getMissionIdByType'
+  [0042] UGET     r6 uv1
+  [0043] TGETS    r6 r6 'MissionType'
+  [0044] TGETS    r6 r6 'Common'
+  [0045] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0046] KSHORT   r4 10015
+  [0047] ISGE     r4 r3
+  [0048] JMP      r3 -> 55
+  [0049] LEN      r3 r2
+  [0050] ADDVN    r3 r3 kn[0]=1
+  [0051] UGET     r4 uv1
+  [0052] TGETS    r4 r4 'GoogleAchievement'
+  [0053] TGETS    r4 r4 'NormalStage15'
+  [0054] TSETV    r4 r2 r3
+  [0055] GGET     r3 'P'
+  [0056] TGETS    r3 r3 '_playerMission'
+  [0057] MOV      r5 r3
+  [0058] TGETS    r3 r3 'getMissionIdByType'
+  [0059] UGET     r6 uv1
+  [0060] TGETS    r6 r6 'MissionType'
+  [0061] TGETS    r6 r6 'Elite'
+  [0062] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0063] KSHORT   r4 10001
+  [0064] ISGE     r4 r3
+  [0065] JMP      r3 -> 72
+  [0066] LEN      r3 r2
+  [0067] ADDVN    r3 r3 kn[0]=1
+  [0068] UGET     r4 uv1
+  [0069] TGETS    r4 r4 'GoogleAchievement'
+  [0070] TGETS    r4 r4 'EliteStage1'
+  [0071] TSETV    r4 r2 r3
+  [0072] GGET     r3 'P'
+  [0073] TGETS    r3 r3 '_playerRecord'
+  [0074] MOV      r5 r3
+  [0075] TGETS    r3 r3 'getTotalKillCount'
+  [0076] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0077] KSHORT   r4 2000
+  [0078] ISGT     r4 r3
+  [0079] JMP      r3 -> 86
+  [0080] LEN      r3 r2
+  [0081] ADDVN    r3 r3 kn[0]=1
+  [0082] UGET     r4 uv1
+  [0083] TGETS    r4 r4 'GoogleAchievement'
+  [0084] TGETS    r4 r4 'Defeat2000Enemies'
+  [0085] TSETV    r4 r2 r3
+  [0086] GGET     r3 'P'
+  [0087] TGETS    r3 r3 '_playerRecord'
+  [0088] MOV      r5 r3
+  [0089] TGETS    r3 r3 'getTotalKillCount'
+  [0090] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0091] KNUM     r4 kn[1]=100000
+  [0092] ISGT     r4 r3
+  [0093] JMP      r3 -> 100
+  [0094] LEN      r3 r2
+  [0095] ADDVN    r3 r3 kn[0]=1
+  [0096] UGET     r4 uv1
+  [0097] TGETS    r4 r4 'GoogleAchievement'
+  [0098] TGETS    r4 r4 'Defeat100000Enemies'
+  [0099] TSETV    r4 r2 r3
+  [0100] GGET     r3 'P'
+  [0101] TGETS    r3 r3 '_playerActivityArkRebuild'
+  [0102] TGETS    r3 r3 '_data'
+  [0103] ISF      r3
+  [0104] JMP      r4 -> 126
+  [0105] TGETS    r4 r3 'lastMsId'
+  [0106] ISF      r4
+  [0107] JMP      r5 -> 112
+  [0108] TGETS    r4 r3 'lastMsId'
+  [0109] KNUM     r5 kn[2]=40160
+  [0110] ISLE     r5 r4
+  [0111] JMP      r4 -> 120
+  [0112] TGETS    r4 r3 'curMission'
+  [0113] ISF      r4
+  [0114] JMP      r5 -> 126
+  [0115] TGETS    r4 r3 'curMission'
+  [0116] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0117] KNUM     r5 kn[2]=40160
+  [0118] ISGT     r5 r4
+  [0119] JMP      r4 -> 126
+  [0120] LEN      r4 r2
+  [0121] ADDVN    r4 r4 kn[0]=1
+  [0122] UGET     r5 uv1
+  [0123] TGETS    r5 r5 'GoogleAchievement'
+  [0124] TGETS    r5 r5 'ClearStage160inArkRebuild'
+  [0125] TSETV    r5 r2 r4
+  [0126] ISF      r3
+  [0127] JMP      r4 -> 149
+  [0128] TGETS    r4 r3 'lastMsId'
+  [0129] ISF      r4
+  [0130] JMP      r5 -> 135
+  [0131] TGETS    r4 r3 'lastMsId'
+  [0132] KNUM     r5 kn[3]=40240
+  [0133] ISLE     r5 r4
+  [0134] JMP      r4 -> 143
+  [0135] TGETS    r4 r3 'curMission'
+  [0136] ISF      r4
+  [0137] JMP      r5 -> 149
+  [0138] TGETS    r4 r3 'curMission'
+  [0139] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0140] KNUM     r5 kn[3]=40240
+  [0141] ISGT     r5 r4
+  [0142] JMP      r4 -> 149
+  [0143] LEN      r4 r2
+  [0144] ADDVN    r4 r4 kn[0]=1
+  [0145] UGET     r5 uv1
+  [0146] TGETS    r5 r5 'GoogleAchievement'
+  [0147] TGETS    r5 r5 'ClearStage240inArkRebuild'
+  [0148] TSETV    r5 r2 r4
+  [0149] MOV      r4 r1
+  [0150] UGET     r6 uv1
+  [0151] TGETS    r6 r6 'Quality'
+  [0152] TGETS    r6 r6 'Red'
+  [0153] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0154] ISF      r4
+  [0155] JMP      r5 -> 162
+  [0156] LEN      r4 r2
+  [0157] ADDVN    r4 r4 kn[0]=1
+  [0158] UGET     r5 uv1
+  [0159] TGETS    r5 r5 'GoogleAchievement'
+  [0160] TGETS    r5 r5 'Obtain1RedQualityGear'
+  [0161] TSETV    r5 r2 r4
+  [0162] MOV      r4 r1
+  [0163] UGET     r6 uv1
+  [0164] TGETS    r6 r6 'Quality'
+  [0165] TGETS    r6 r6 'COLORFUL'
+  [0166] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0167] ISF      r4
+  [0168] JMP      r5 -> 175
+  [0169] LEN      r4 r2
+  [0170] ADDVN    r4 r4 kn[0]=1
+  [0171] UGET     r5 uv1
+  [0172] TGETS    r5 r5 'GoogleAchievement'
+  [0173] TGETS    r5 r5 'Obtain1ColorQualityGear'
+  [0174] TSETV    r5 r2 r4
+  [0175] GGET     r4 'P'
+  [0176] TGETS    r4 r4 '_playerDome'
+  [0177] MOV      r6 r4
+  [0178] TGETS    r4 r4 'getMaxDifficultyEver'
+  [0179] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0180] KSHORT   r5 1
+  [0181] ISGT     r5 r4
+  [0182] JMP      r4 -> 189
+  [0183] LEN      r4 r2
+  [0184] ADDVN    r4 r4 kn[0]=1
+  [0185] UGET     r5 uv1
+  [0186] TGETS    r5 r5 'GoogleAchievement'
+  [0187] TGETS    r5 r5 'DefenseTrialDifficulty1'
+  [0188] TSETV    r5 r2 r4
+  [0189] GGET     r4 'P'
+  [0190] TGETS    r4 r4 '_playerDome'
+  [0191] MOV      r6 r4
+  [0192] TGETS    r4 r4 'getMaxDifficultyEver'
+  [0193] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0194] KSHORT   r5 10
+  [0195] ISGT     r5 r4
+  [0196] JMP      r4 -> 203
+  [0197] LEN      r4 r2
+  [0198] ADDVN    r4 r4 kn[0]=1
+  [0199] UGET     r5 uv1
+  [0200] TGETS    r5 r5 'GoogleAchievement'
+  [0201] TGETS    r5 r5 'DefenseTrialDifficulty10'
+  [0202] TSETV    r5 r2 r4
+  [0203] UGET     r4 uv1
+  [0204] TGETS    r4 r4 'isSystemUnlocked'
+  [0205] UGET     r6 uv1
+  [0206] TGETS    r6 r6 'SystemType'
+  [0207] TGETS    r6 r6 'GlobalDefense'
+  [0208] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0209] ISF      r4
+  [0210] JMP      r5 -> 225
+  [0211] GGET     r4 'P'
+  [0212] TGETS    r4 r4 '_playerGlobalDefense'
+  [0213] MOV      r6 r4
+  [0214] TGETS    r4 r4 'isMissionCleared'
+  [0215] KSHORT   r7 30001
+  [0216] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0217] ISF      r4
+  [0218] JMP      r5 -> 225
+  [0219] LEN      r4 r2
+  [0220] ADDVN    r4 r4 kn[0]=1
+  [0221] UGET     r5 uv1
+  [0222] TGETS    r5 r5 'GoogleAchievement'
+  [0223] TGETS    r5 r5 'UnitedPlanArea1'
+  [0224] TSETV    r5 r2 r4
+  [0225] UGET     r4 uv1
+  [0226] TGETS    r4 r4 'isSystemUnlocked'
+  [0227] UGET     r6 uv1
+  [0228] TGETS    r6 r6 'SystemType'
+  [0229] TGETS    r6 r6 'GlobalDefense'
+  [0230] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0231] ISF      r4
+  [0232] JMP      r5 -> 247
+  [0233] GGET     r4 'P'
+  [0234] TGETS    r4 r4 '_playerGlobalDefense'
+  [0235] MOV      r6 r4
+  [0236] TGETS    r4 r4 'isMissionCleared'
+  [0237] KSHORT   r7 30010
+  [0238] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0239] ISF      r4
+  [0240] JMP      r5 -> 247
+  [0241] LEN      r4 r2
+  [0242] ADDVN    r4 r4 kn[0]=1
+  [0243] UGET     r5 uv1
+  [0244] TGETS    r5 r5 'GoogleAchievement'
+  [0245] TGETS    r5 r5 'UnitedPlanArea10'
+  [0246] TSETV    r5 r2 r4
+  [0247] MOV      r4 r0
+  [0248] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0249] KSHORT   r5 1
+  [0250] ISGT     r5 r4
+  [0251] JMP      r4 -> 258
+  [0252] LEN      r4 r2
+  [0253] ADDVN    r4 r4 kn[0]=1
+  [0254] UGET     r5 uv1
+  [0255] TGETS    r5 r5 'GoogleAchievement'
+  [0256] TGETS    r5 r5 'Obtain1Pod'
+  [0257] TSETV    r5 r2 r4
+  [0258] MOV      r4 r0
+  [0259] CALL     r4 r2 1   ; nargs=0 nres=1
+  [0260] KSHORT   r5 10
+  [0261] ISGT     r5 r4
+  [0262] JMP      r4 -> 269
+  [0263] LEN      r4 r2
+  [0264] ADDVN    r4 r4 kn[0]=1
+  [0265] UGET     r5 uv1
+  [0266] TGETS    r5 r5 'GoogleAchievement'
+  [0267] TGETS    r5 r5 'Obtain10Pods'
+  [0268] TSETV    r5 r2 r4
+  [0269] GGET     r4 'P'
+  [0270] TGETS    r4 r4 '_playerCrisisZone'
+  [0271] TGETS    r4 r4 '_meta'
+  [0272] TGETS    r4 r4 'missionId'
+  [0273] KNUM     r5 kn[4]=201001
+  [0274] ISGE     r5 r4
+  [0275] JMP      r4 -> 282
+  [0276] LEN      r4 r2
+  [0277] ADDVN    r4 r4 kn[0]=1
+  [0278] UGET     r5 uv1
+  [0279] TGETS    r5 r5 'GoogleAchievement'
+  [0280] TGETS    r5 r5 'CrisisZoneDifficulty1'
+  [0281] TSETV    r5 r2 r4
+  [0282] GGET     r4 'P'
+  [0283] TGETS    r4 r4 '_playerCrisisZone'
+  [0284] TGETS    r4 r4 '_meta'
+  [0285] TGETS    r4 r4 'missionId'
+  [0286] KNUM     r5 kn[5]=207001
+  [0287] ISGE     r5 r4
+  [0288] JMP      r4 -> 295
+  [0289] LEN      r4 r2
+  [0290] ADDVN    r4 r4 kn[0]=1
+  [0291] UGET     r5 uv1
+  [0292] TGETS    r5 r5 'GoogleAchievement'
+  [0293] TGETS    r5 r5 'CrisisZoneDifficulty7'
+  [0294] TSETV    r5 r2 r4
+  [0295] GGET     r4 'P'
+  [0296] TGETS    r4 r4 '_playerRecord'
+  [0297] TGETS    r4 r4 '_meta'
+  [0298] TGETS    r4 r4 'onlineDay'
+  [0299] KSHORT   r5 30
+  [0300] ISGT     r5 r4
+  [0301] JMP      r4 -> 308
+  [0302] LEN      r4 r2
+  [0303] ADDVN    r4 r4 kn[0]=1
+  [0304] UGET     r5 uv1
+  [0305] TGETS    r5 r5 'GoogleAchievement'
+  [0306] TGETS    r5 r5 'Login30days'
+  [0307] TSETV    r5 r2 r4
+  [0308] GGET     r4 'P'
+  [0309] TGETS    r4 r4 '_playerRecord'
+  [0310] TGETS    r4 r4 '_meta'
+  [0311] TGETS    r4 r4 'onlineDay'
+  [0312] KSHORT   r5 90
+  [0313] ISGT     r5 r4
+  [0314] JMP      r4 -> 321
+  [0315] LEN      r4 r2
+  [0316] ADDVN    r4 r4 kn[0]=1
+  [0317] UGET     r5 uv1
+  [0318] TGETS    r5 r5 'GoogleAchievement'
+  [0319] TGETS    r5 r5 'Login90days'
+  [0320] TSETV    r5 r2 r4
+  [0321] GGET     r4 'P'
+  [0322] TGETS    r4 r4 '_playerRecord'
+  [0323] TGETS    r4 r4 '_meta'
+  [0324] TGETS    r4 r4 'onlineDay'
+  [0325] KSHORT   r5 365
+  [0326] ISGT     r5 r4
+  [0327] JMP      r4 -> 334
+  [0328] LEN      r4 r2
+  [0329] ADDVN    r4 r4 kn[0]=1
+  [0330] UGET     r5 uv1
+  [0331] TGETS    r5 r5 'GoogleAchievement'
+  [0332] TGETS    r5 r5 'Login365days'
+  [0333] TSETV    r5 r2 r4
+  [0334] GGET     r4 'ipairs'
+  [0335] MOV      r6 r2
+  [0336] CALL     r4 r4 2   ; nargs=1 nres=3 args=r6..r6
+  [0337] JMP      r7 -> 342
+  [0338] GGET     r9 'C'
+  [0339] TGETS    r9 r9 'PGSUnlockAchievement'
+  [0340] MOV      r11 r8
+  [0341] CALL     r9 r1 2   ; nargs=1 nres=0 args=r11..r11
+  [0342] ITERC    r7 r3 3   ; nargs=2 nres=2 args=r9..r10
+  [0343] ITERL    r7 -> 338
+  [0344] RET0     r0 1
+
+===== proto #35  1105B flags=0x3 params=0 frame=10 bc=80 uv=0 kgc=75 kn=0
+  kgc[0] = '_fixOldPlayerPgsAchievements'
+  kgc[1] CHILD #34
+  kgc[2] CHILD #31
+  kgc[3] = 'tryClaimLinkReward'
+  kgc[4] CHILD #30
+  kgc[5] = 'loadBattleEnv'
+  kgc[6] CHILD #29
+  kgc[7] = 'saveGameData'
+  kgc[8] CHILD #28
+  kgc[9] = 'saveGameDataWithComment'
+  kgc[10] CHILD #27
+  kgc[11] = 'getPlayerNameColorType'
+  kgc[12] CHILD #26
+  kgc[13] = 'checkCouldUploadData'
+  kgc[14] CHILD #25
+  kgc[15] = 'genMissionRecommendData'
+  kgc[16] CHILD #24
+  kgc[17] = 'genPlayerBattleData'
+  kgc[18] CHILD #23
+  kgc[19] = 'genRankDataMin'
+  kgc[20] CHILD #22
+  kgc[21] = 'genRankData'
+  kgc[22] CHILD #21
+  kgc[23] = 'getOfflineDay'
+  kgc[24] CHILD #20
+  kgc[25] = 'getCreateDay'
+  kgc[26] CHILD #19
+  kgc[27] = 'getCreateTime'
+  kgc[28] CHILD #18
+  kgc[29] = 'getName'
+  kgc[30] CHILD #17
+  kgc[31] = 'getLevel'
+  kgc[32] CHILD #16
+  kgc[33] = 'setMsType'
+  kgc[34] CHILD #15
+  kgc[35] = 'getLastMsType'
+  kgc[36] CHILD #14
+  kgc[37] = 'dailyLoginReset'
+  kgc[38] CHILD #13
+  kgc[39] = 'monthReset'
+  kgc[40] CHILD #12
+  kgc[41] = 'weekReset'
+  kgc[42] CHILD #11
+  kgc[43] = 'dailyReset'
+  kgc[44] CHILD #10
+  kgc[45] = 'setReviewed'
+  kgc[46] CHILD #9
+  kgc[47] = 'isReviewed'
+  kgc[48] CHILD #8
+  kgc[49] = 'tryUnlockSystem'
+  kgc[50] CHILD #7
+  kgc[51] = 'isSkipAd'
+  kgc[52] CHILD #6
+  kgc[53] = 'checkBattleMusic'
+  kgc[54] CHILD #5
+  kgc[55] = 'fixVersion'
+  kgc[56] CHILD #4
+  kgc[57] = 'isTestA'
+  kgc[58] CHILD #3
+  kgc[59] = 'setABTest'
+  kgc[60] CHILD #2
+  kgc[61] = 'init'
+  kgc[62] CHILD #1
+  kgc[63] = 'getModuleData'
+  kgc[64] CHILD #0
+  kgc[65] = 'ctor'
+  kgc[66] = 'D'
+  kgc[67] = 'Player'
+  kgc[68] = 'class'
+  kgc[69] = 'requireLua'
+  kgc[70] = 'lc'
+  kgc[71] = 'type'
+  kgc[72] = 'pairs'
+  kgc[73] = 'math'
+  kgc[74] = 'table'
+; framesize=10 params=0 uv=0 kgc=75 kn=0 bc=80 children=33
+  [0001] GGET     r0 'table'
+  [0002] GGET     r1 'math'
+  [0003] GGET     r2 'pairs'
+  [0004] GGET     r3 'type'
+  [0005] GGET     r4 'lc'
+  [0006] GGET     r5 'requireLua'
+  [0007] GGET     r6 'class'
+  [0008] KSTR     r8 'Player'
+  [0009] CALL     r6 r2 2   ; nargs=1 nres=1 args=r8..r8
+  [0010] GGET     r7 'D'
+  [0011] FNEW     r8 <child proto #0> [func 10]
+  [0012] TSETS    r8 r6 'ctor'
+  [0013] FNEW     r8 <child proto #1> [func 12]
+  [0014] TSETS    r8 r6 'getModuleData'
+  [0015] FNEW     r8 <child proto #2> [func 14]
+  [0016] TSETS    r8 r6 'init'
+  [0017] FNEW     r8 <child proto #3> [func 16]
+  [0018] TSETS    r8 r6 'setABTest'
+  [0019] FNEW     r8 <child proto #4> [func 18]
+  [0020] TSETS    r8 r6 'isTestA'
+  [0021] FNEW     r8 <child proto #5> [func 20]
+  [0022] TSETS    r8 r6 'fixVersion'
+  [0023] FNEW     r8 <child proto #6> [func 22]
+  [0024] TSETS    r8 r6 'checkBattleMusic'
+  [0025] FNEW     r8 <child proto #7> [func 24]
+  [0026] TSETS    r8 r6 'isSkipAd'
+  [0027] FNEW     r8 <child proto #8> [func 26]
+  [0028] TSETS    r8 r6 'tryUnlockSystem'
+  [0029] FNEW     r8 <child proto #9> [func 28]
+  [0030] TSETS    r8 r6 'isReviewed'
+  [0031] FNEW     r8 <child proto #10> [func 30]
+  [0032] TSETS    r8 r6 'setReviewed'
+  [0033] FNEW     r8 <child proto #11> [func 32]
+  [0034] TSETS    r8 r6 'dailyReset'
+  [0035] FNEW     r8 <child proto #12> [func 34]
+  [0036] TSETS    r8 r6 'weekReset'
+  [0037] FNEW     r8 <child proto #13> [func 36]
+  [0038] TSETS    r8 r6 'monthReset'
+  [0039] FNEW     r8 <child proto #14> [func 38]
+  [0040] TSETS    r8 r6 'dailyLoginReset'
+  [0041] FNEW     r8 <child proto #15> [func 40]
+  [0042] TSETS    r8 r6 'getLastMsType'
+  [0043] FNEW     r8 <child proto #16> [func 42]
+  [0044] TSETS    r8 r6 'setMsType'
+  [0045] FNEW     r8 <child proto #17> [func 44]
+  [0046] TSETS    r8 r6 'getLevel'
+  [0047] FNEW     r8 <child proto #18> [func 46]
+  [0048] TSETS    r8 r6 'getName'
+  [0049] FNEW     r8 <child proto #19> [func 48]
+  [0050] TSETS    r8 r6 'getCreateTime'
+  [0051] FNEW     r8 <child proto #20> [func 50]
+  [0052] TSETS    r8 r6 'getCreateDay'
+  [0053] FNEW     r8 <child proto #21> [func 52]
+  [0054] TSETS    r8 r6 'getOfflineDay'
+  [0055] FNEW     r8 <child proto #22> [func 54]
+  [0056] TSETS    r8 r6 'genRankData'
+  [0057] FNEW     r8 <child proto #23> [func 56]
+  [0058] TSETS    r8 r6 'genRankDataMin'
+  [0059] FNEW     r8 <child proto #24> [func 58]
+  [0060] TSETS    r8 r6 'genPlayerBattleData'
+  [0061] FNEW     r8 <child proto #25> [func 60]
+  [0062] TSETS    r8 r6 'genMissionRecommendData'
+  [0063] KPRI     r8 nil
+  [0064] FNEW     r9 <child proto #26> [func 62]
+  [0065] TSETS    r9 r6 'checkCouldUploadData'
+  [0066] FNEW     r9 <child proto #27> [func 64]
+  [0067] TSETS    r9 r6 'getPlayerNameColorType'
+  [0068] FNEW     r9 <child proto #28> [func 66]
+  [0069] TSETS    r9 r6 'saveGameDataWithComment'
+  [0070] FNEW     r9 <child proto #29> [func 68]
+  [0071] TSETS    r9 r6 'saveGameData'
+  [0072] FNEW     r9 <child proto #30> [func 70]
+  [0073] TSETS    r9 r6 'loadBattleEnv'
+  [0074] FNEW     r9 <child proto #31> [func 72]
+  [0075] TSETS    r9 r6 'tryClaimLinkReward'
+  [0076] FNEW     r9 <child proto #34> [func 73]
+  [0077] GSET     r9 '_fixOldPlayerPgsAchievements'
+  [0078] UCLO     r0 -> 79
+  [0079] RET1     r6 2

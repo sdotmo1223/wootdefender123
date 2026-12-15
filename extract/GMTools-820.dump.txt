@@ -1,0 +1,472 @@
+== GMTools.lua flags=0x8 protos=15
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/core/debug/GMTools.lua
+
+===== proto #0  849B flags=0x0 params=0 frame=4 bc=61 uv=1 kgc=26 kn=0
+  kgc[0] = 'clearBattleInEnv'
+  kgc[1] = 'dome_buffs'
+  kgc[2] = 'init_enemy_bufs'
+  kgc[3] = 'rouges'
+  kgc[4] = 'weapons'
+  kgc[5] TABLE 17 entries
+      'enemy_hp' -> -1
+      'run_step' -> -1
+      'player_invincible' -> True
+      'init_enemy_id' -> -1
+      'enemy_count' -> -1
+      'dome_hp' -> -1
+      'role_shoot' -> 1
+      'enemy_atk' -> -1
+      'crit_rate' -> -1
+      'weapon_atk' -> -1
+      'enemy_speed' -> -1
+      'initial_wave' -> 1
+      'weapon_cd' -> -1
+      'enemy_id' -> -1
+      'missionId' -> 10001
+      'seed' -> 0
+      'init_enemy_count' -> -1
+  kgc[6] = '_initialEnv'
+  kgc[7] = '_battleInEnv'
+  kgc[8] = 'domeTechLevels'
+  kgc[9] = 'buffs'
+  kgc[10] = 'gemSlots'
+  kgc[11] = 'weaponLevels'
+  kgc[12] = 'equips'
+  kgc[13] TABLE 0 entries
+  kgc[14] = '_battleEnv'
+  kgc[15] = 'gameServer'
+  kgc[16] = 'regionServer'
+  kgc[17] = 'userId'
+  kgc[18] = 'udid'
+  kgc[19] = 'settings'
+  kgc[20] = 'decode'
+  kgc[21] = 'json'
+  kgc[22] = ''
+  kgc[23] = 'settingFilename'
+  kgc[24] = 'ReadFile'
+  kgc[25] = 'FileDialogUtil'
+; framesize=4 params=0 uv=1 kgc=26 kn=0 bc=61 children=0
+  [0001] GGET     r0 'FileDialogUtil'
+  [0002] TGETS    r0 r0 'ReadFile'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 'settingFilename'
+  [0005] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0006] ISEQP    r0 nil
+  [0007] JMP      r1 -> 30
+  [0008] ISEQS    r0 ''
+  [0009] JMP      r1 -> 30
+  [0010] GGET     r1 'json'
+  [0011] TGETS    r1 r1 'decode'
+  [0012] MOV      r3 r0
+  [0013] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0014] UGET     r2 uv0
+  [0015] TGETS    r2 r2 'settings'
+  [0016] TGETS    r3 r1 'udid'
+  [0017] TSETS    r3 r2 'udid'
+  [0018] UGET     r2 uv0
+  [0019] TGETS    r2 r2 'settings'
+  [0020] TGETS    r3 r1 'userId'
+  [0021] TSETS    r3 r2 'userId'
+  [0022] UGET     r2 uv0
+  [0023] TGETS    r2 r2 'settings'
+  [0024] TGETS    r3 r1 'regionServer'
+  [0025] TSETS    r3 r2 'regionServer'
+  [0026] UGET     r2 uv0
+  [0027] TGETS    r2 r2 'settings'
+  [0028] TGETS    r3 r1 'gameServer'
+  [0029] TSETS    r3 r2 'gameServer'
+  [0030] UGET     r1 uv0
+  [0031] TDUP     r2 <table 0 entries> [tab 12]
+  [0032] TNEW     r3 0
+  [0033] TSETS    r3 r2 'equips'
+  [0034] TNEW     r3 0
+  [0035] TSETS    r3 r2 'weaponLevels'
+  [0036] TNEW     r3 0
+  [0037] TSETS    r3 r2 'gemSlots'
+  [0038] TNEW     r3 0
+  [0039] TSETS    r3 r2 'buffs'
+  [0040] TNEW     r3 0
+  [0041] TSETS    r3 r2 'domeTechLevels'
+  [0042] TSETS    r2 r1 '_battleEnv'
+  [0043] UGET     r1 uv0
+  [0044] TNEW     r2 0
+  [0045] TSETS    r2 r1 '_battleInEnv'
+  [0046] UGET     r1 uv0
+  [0047] TDUP     r2 <table 17 entries> [tab 20]
+  [0048] TNEW     r3 0
+  [0049] TSETS    r3 r2 'weapons'
+  [0050] TNEW     r3 0
+  [0051] TSETS    r3 r2 'rouges'
+  [0052] TNEW     r3 0
+  [0053] TSETS    r3 r2 'init_enemy_bufs'
+  [0054] TNEW     r3 0
+  [0055] TSETS    r3 r2 'dome_buffs'
+  [0056] TSETS    r2 r1 '_initialEnv'
+  [0057] UGET     r1 uv0
+  [0058] TGETS    r1 r1 'clearBattleInEnv'
+  [0059] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0060] RET0     r0 1
+
+===== proto #1  91B flags=0x0 params=0 frame=4 bc=9 uv=1 kgc=4 kn=0
+  kgc[0] = '_battleInEnv'
+  kgc[1] = '_initialEnv'
+  kgc[2] = 'copy'
+  kgc[3] = 'table'
+; framesize=4 params=0 uv=1 kgc=4 kn=0 bc=9 children=0
+  [0001] GGET     r0 'table'
+  [0002] TGETS    r0 r0 'copy'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 '_initialEnv'
+  [0005] UGET     r3 uv0
+  [0006] TGETS    r3 r3 '_battleInEnv'
+  [0007] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0008] RET0     r0 1
+
+===== proto #2  143B flags=0x0 params=1 frame=10 bc=16 uv=1 kgc=3 kn=0
+  kgc[0] = 'pairs'
+  kgc[1] = '_initialEnv'
+  kgc[2] = 'clone'
+; framesize=10 params=1 uv=1 kgc=3 kn=0 bc=16 children=0
+  [0001] GGET     r1 'clone'
+  [0002] UGET     r3 uv0
+  [0003] TGETS    r3 r3 '_initialEnv'
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] GGET     r2 'pairs'
+  [0006] MOV      r4 r0
+  [0007] CALL     r2 r4 2   ; nargs=1 nres=3 args=r4..r4
+  [0008] ISNEXT   r5 -> 13
+  [0009] GGET     r7 'clone'
+  [0010] MOV      r9 r6
+  [0011] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0012] TSETV    r7 r1 r5
+  [0013] ITERN    r5 r3 3   ; nargs=2 nres=2 args=r7..r8
+  [0014] ITERL    r5 -> 9
+  [0015] RET1     r1 2
+
+===== proto #3  265B flags=0x0 params=1 frame=10 bc=32 uv=1 kgc=8 kn=1
+  kgc[0] = 'disconnect'
+  kgc[1] = 'Connect'
+  kgc[2] = 'setUDID'
+  kgc[3] = 'sub'
+  kgc[4] = 'string'
+  kgc[5] = 'tostring'
+  kgc[6] = 'GetUDID'
+  kgc[7] = 'Util'
+  kn[0] = 0
+; framesize=10 params=1 uv=1 kgc=8 kn=1 bc=32 children=0
+  [0001] GGET     r1 'Util'
+  [0002] TGETS    r1 r1 'GetUDID'
+  [0003] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0004] KPRI     r2 nil
+  [0005] ISEQN    r0 kn[0]=0
+  [0006] JMP      r3 -> 9
+  [0007] ISNEP    r0 nil
+  [0008] JMP      r3 -> 11
+  [0009] MOV      r2 r1
+  [0010] JMP      r3 -> 24
+  [0011] GGET     r3 'tostring'
+  [0012] MOV      r5 r0
+  [0013] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0014] GGET     r4 'string'
+  [0015] TGETS    r4 r4 'sub'
+  [0016] MOV      r6 r1
+  [0017] KSHORT   r7 1
+  [0018] LEN      r8 r1
+  [0019] LEN      r9 r3
+  [0020] SUBVV    r8 r8 r9
+  [0021] CALL     r4 r2 4   ; nargs=3 nres=1 args=r6..r8
+  [0022] MOV      r5 r3
+  [0023] CAT      r2 r4 r5
+  [0024] UGET     r3 uv0
+  [0025] TGETS    r3 r3 'setUDID'
+  [0026] MOV      r5 r2
+  [0027] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0028] GGET     r3 'Connect'
+  [0029] TGETS    r3 r3 'disconnect'
+  [0030] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0031] RET0     r0 1
+
+===== proto #4  107B flags=0x0 params=1 frame=3 bc=12 uv=1 kgc=4 kn=0
+  kgc[0] = 'saveDatas'
+  kgc[1] = 'userId'
+  kgc[2] = 'udid'
+  kgc[3] = 'settings'
+; framesize=3 params=1 uv=1 kgc=4 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'settings'
+  [0003] KPRI     r2 nil
+  [0004] TSETS    r2 r1 'udid'
+  [0005] UGET     r1 uv0
+  [0006] TGETS    r1 r1 'settings'
+  [0007] TSETS    r0 r1 'userId'
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 'saveDatas'
+  [0010] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0011] RET0     r0 1
+
+===== proto #5  108B flags=0x0 params=1 frame=3 bc=12 uv=1 kgc=4 kn=0
+  kgc[0] = 'saveDatas'
+  kgc[1] = 'userId'
+  kgc[2] = 'udid'
+  kgc[3] = 'settings'
+; framesize=3 params=1 uv=1 kgc=4 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'settings'
+  [0003] TSETS    r0 r1 'udid'
+  [0004] UGET     r1 uv0
+  [0005] TGETS    r1 r1 'settings'
+  [0006] KPRI     r2 nil
+  [0007] TSETS    r2 r1 'userId'
+  [0008] UGET     r1 uv0
+  [0009] TGETS    r1 r1 'saveDatas'
+  [0010] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0011] RET0     r0 1
+
+===== proto #6  172B flags=0x0 params=1 frame=4 bc=18 uv=1 kgc=8 kn=0
+  kgc[0] = 'disconnect'
+  kgc[1] = 'Connect'
+  kgc[2] = 'reLogin'
+  kgc[3] = 'init'
+  kgc[4] = 'C'
+  kgc[5] = 'saveDatas'
+  kgc[6] = 'regionServer'
+  kgc[7] = 'settings'
+; framesize=4 params=1 uv=1 kgc=8 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'settings'
+  [0003] TSETS    r0 r1 'regionServer'
+  [0004] UGET     r1 uv0
+  [0005] TGETS    r1 r1 'saveDatas'
+  [0006] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0007] GGET     r1 'C'
+  [0008] TGETS    r1 r1 'init'
+  [0009] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0010] GGET     r1 'C'
+  [0011] TGETS    r1 r1 'reLogin'
+  [0012] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0013] GGET     r1 'Connect'
+  [0014] TGETS    r1 r1 'disconnect'
+  [0015] KPRI     r3 true
+  [0016] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0017] RET0     r0 1
+
+===== proto #7  170B flags=0x0 params=1 frame=4 bc=18 uv=1 kgc=8 kn=0
+  kgc[0] = 'disconnect'
+  kgc[1] = 'Connect'
+  kgc[2] = 'reLogin'
+  kgc[3] = 'init'
+  kgc[4] = 'C'
+  kgc[5] = 'saveDatas'
+  kgc[6] = 'gameServer'
+  kgc[7] = 'settings'
+; framesize=4 params=1 uv=1 kgc=8 kn=0 bc=18 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'settings'
+  [0003] TSETS    r0 r1 'gameServer'
+  [0004] UGET     r1 uv0
+  [0005] TGETS    r1 r1 'saveDatas'
+  [0006] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0007] GGET     r1 'C'
+  [0008] TGETS    r1 r1 'init'
+  [0009] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0010] GGET     r1 'C'
+  [0011] TGETS    r1 r1 'reLogin'
+  [0012] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0013] GGET     r1 'Connect'
+  [0014] TGETS    r1 r1 'disconnect'
+  [0015] KPRI     r3 true
+  [0016] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0017] RET0     r0 1
+
+===== proto #8  149B flags=0x0 params=0 frame=5 bc=13 uv=1 kgc=6 kn=0
+  kgc[0] = 'settingFilename'
+  kgc[1] = 'WriteFile'
+  kgc[2] = 'FileDialogUtil'
+  kgc[3] = 'settings'
+  kgc[4] = 'encode'
+  kgc[5] = 'json'
+; framesize=5 params=0 uv=1 kgc=6 kn=0 bc=13 children=0
+  [0001] GGET     r0 'json'
+  [0002] TGETS    r0 r0 'encode'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 'settings'
+  [0005] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0006] GGET     r1 'FileDialogUtil'
+  [0007] TGETS    r1 r1 'WriteFile'
+  [0008] UGET     r3 uv0
+  [0009] TGETS    r3 r3 'settingFilename'
+  [0010] MOV      r4 r0
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] RET0     r0 1
+
+===== proto #9  120B flags=0x0 params=1 frame=5 bc=12 uv=1 kgc=2 kn=0
+  kgc[0] = 'loadLuaContent'
+  kgc[1] = 'GMTools'
+; framesize=5 params=1 uv=1 kgc=2 kn=0 bc=12 children=0
+  [0001] GGET     r1 'GMTools'
+  [0002] TGETS    r1 r1 'loadLuaContent'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] UGET     r2 uv0
+  [0006] ISF      r2
+  [0007] JMP      r3 -> 11
+  [0008] UGET     r2 uv0
+  [0009] MOV      r4 r1
+  [0010] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0011] RET0     r0 1
+
+===== proto #10  121B flags=0x1 params=2 frame=6 bc=10 uv=0 kgc=4 kn=0
+  kgc[0] = '/'
+  kgc[1] CHILD #9
+  kgc[2] = 'openReadLuaFileDialog'
+  kgc[3] = 'FileDialogUtil'
+; framesize=6 params=2 uv=0 kgc=4 kn=0 bc=10 children=1
+  [0001] GGET     r2 'FileDialogUtil'
+  [0002] TGETS    r2 r2 'openReadLuaFileDialog'
+  [0003] FNEW     r4 <child proto #9> [func 2]
+  [0004] ISTC     r5 r1
+  [0005] JMP      r5 -> 7
+  [0006] KSTR     r5 '/'
+  [0007] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0008] UCLO     r0 -> 9
+  [0009] RET0     r0 1
+
+===== proto #11  205B flags=0x0 params=1 frame=7 bc=21 uv=0 kgc=7 kn=0
+  kgc[0] = 'name'
+  kgc[1] = '/'
+  kgc[2] = 'split'
+  kgc[3] = 'string'
+  kgc[4] = 'loadstring'
+  kgc[5] = 'LoadFile'
+  kgc[6] = 'FileUtils'
+; framesize=7 params=1 uv=0 kgc=7 kn=0 bc=21 children=0
+  [0001] GGET     r1 'FileUtils'
+  [0002] TGETS    r1 r1 'LoadFile'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] GGET     r2 'loadstring'
+  [0006] MOV      r4 r1
+  [0007] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0008] CALL     r2 r2 1   ; nargs=0 nres=1
+  [0009] ISNEP    r2 nil
+  [0010] JMP      r3 -> 12
+  [0011] RET0     r0 1
+  [0012] GGET     r3 'string'
+  [0013] TGETS    r3 r3 'split'
+  [0014] MOV      r5 r0
+  [0015] KSTR     r6 '/'
+  [0016] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0017] LEN      r4 r3
+  [0018] TGETV    r4 r3 r4
+  [0019] TSETS    r4 r2 'name'
+  [0020] RET1     r2 2
+
+===== proto #12  159B flags=0x0 params=1 frame=6 bc=16 uv=2 kgc=4 kn=0
+  kgc[0] = 'WriteFile'
+  kgc[1] = 'FileUtils'
+  kgc[2] = 'serialize'
+  kgc[3] = 'lc'
+; framesize=6 params=1 uv=2 kgc=4 kn=0 bc=16 children=0
+  [0001] GGET     r1 'lc'
+  [0002] TGETS    r1 r1 'serialize'
+  [0003] UGET     r3 uv0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] GGET     r2 'FileUtils'
+  [0006] TGETS    r2 r2 'WriteFile'
+  [0007] MOV      r4 r0
+  [0008] MOV      r5 r1
+  [0009] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0010] UGET     r2 uv1
+  [0011] ISF      r2
+  [0012] JMP      r3 -> 15
+  [0013] UGET     r2 uv1
+  [0014] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0015] RET0     r0 1
+
+===== proto #13  130B flags=0x1 params=3 frame=7 bc=10 uv=0 kgc=4 kn=0
+  kgc[0] = '/'
+  kgc[1] CHILD #12
+  kgc[2] = 'openSaveFileDialog'
+  kgc[3] = 'FileDialogUtil'
+; framesize=7 params=3 uv=0 kgc=4 kn=0 bc=10 children=1
+  [0001] GGET     r3 'FileDialogUtil'
+  [0002] TGETS    r3 r3 'openSaveFileDialog'
+  [0003] FNEW     r5 <child proto #12> [func 2]
+  [0004] ISTC     r6 r2
+  [0005] JMP      r6 -> 7
+  [0006] KSTR     r6 '/'
+  [0007] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0008] UCLO     r0 -> 9
+  [0009] RET0     r0 1
+
+===== proto #14  462B flags=0x3 params=0 frame=3 bc=39 uv=0 kgc=31 kn=0
+  kgc[0] = 'GMTools'
+  kgc[1] CHILD #13
+  kgc[2] = 'saveBattleEnv'
+  kgc[3] CHILD #11
+  kgc[4] = 'loadLuaContent'
+  kgc[5] CHILD #10
+  kgc[6] = 'loadBattleEnv'
+  kgc[7] CHILD #8
+  kgc[8] = 'saveDatas'
+  kgc[9] CHILD #7
+  kgc[10] = 'setGameServer'
+  kgc[11] CHILD #6
+  kgc[12] = 'setRegionServer'
+  kgc[13] CHILD #5
+  kgc[14] = 'setUDID'
+  kgc[15] CHILD #4
+  kgc[16] = 'forceSetUserId'
+  kgc[17] CHILD #3
+  kgc[18] = 'changeUDID'
+  kgc[19] CHILD #2
+  kgc[20] = 'fillBattleInEnv'
+  kgc[21] CHILD #1
+  kgc[22] = 'clearBattleInEnv'
+  kgc[23] CHILD #0
+  kgc[24] = 'init'
+  kgc[25] = '/gm_set.json'
+  kgc[26] = 'persistentDataPath'
+  kgc[27] = 'Application'
+  kgc[28] = 'UnityEngine'
+  kgc[29] = 'settingFilename'
+  kgc[30] = 'settings'
+; framesize=3 params=0 uv=0 kgc=31 kn=0 bc=39 children=12
+  [0001] TNEW     r0 0
+  [0002] TNEW     r1 0
+  [0003] TSETS    r1 r0 'settings'
+  [0004] GGET     r1 'UnityEngine'
+  [0005] TGETS    r1 r1 'Application'
+  [0006] TGETS    r1 r1 'persistentDataPath'
+  [0007] KSTR     r2 '/gm_set.json'
+  [0008] CAT      r1 r1 r2
+  [0009] TSETS    r1 r0 'settingFilename'
+  [0010] FNEW     r1 <child proto #0> [func 7]
+  [0011] TSETS    r1 r0 'init'
+  [0012] FNEW     r1 <child proto #1> [func 9]
+  [0013] TSETS    r1 r0 'clearBattleInEnv'
+  [0014] FNEW     r1 <child proto #2> [func 11]
+  [0015] TSETS    r1 r0 'fillBattleInEnv'
+  [0016] FNEW     r1 <child proto #3> [func 13]
+  [0017] TSETS    r1 r0 'changeUDID'
+  [0018] FNEW     r1 <child proto #4> [func 15]
+  [0019] TSETS    r1 r0 'forceSetUserId'
+  [0020] FNEW     r1 <child proto #5> [func 17]
+  [0021] TSETS    r1 r0 'setUDID'
+  [0022] FNEW     r1 <child proto #6> [func 19]
+  [0023] TSETS    r1 r0 'setRegionServer'
+  [0024] FNEW     r1 <child proto #7> [func 21]
+  [0025] TSETS    r1 r0 'setGameServer'
+  [0026] FNEW     r1 <child proto #8> [func 23]
+  [0027] TSETS    r1 r0 'saveDatas'
+  [0028] FNEW     r1 <child proto #10> [func 25]
+  [0029] TSETS    r1 r0 'loadBattleEnv'
+  [0030] FNEW     r1 <child proto #11> [func 27]
+  [0031] TSETS    r1 r0 'loadLuaContent'
+  [0032] FNEW     r1 <child proto #13> [func 29]
+  [0033] TSETS    r1 r0 'saveBattleEnv'
+  [0034] TGETS    r1 r0 'init'
+  [0035] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0036] GSET     r0 'GMTools'
+  [0037] UCLO     r0 -> 38
+  [0038] RET0     r0 1

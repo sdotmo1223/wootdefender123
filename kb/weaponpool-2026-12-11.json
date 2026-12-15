@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-11",
+  "question": "does the game pick a weapon first, then a card of that weapon?",
+  "sample": {
+    "hands": 56,
+    "distinct_weapons_per_hand": {
+      "1": 1,
+      "2": 15,
+      "3": 40
+    },
+    "early_w3": 0.2778,
+    "overall_w3": 0.488
+  },
+  "results": {
+    "cap3": {
+      "global": {
+        "curve": [
+          0.227,
+          0.242,
+          0.267,
+          0.281,
+          0.285,
+          0.287,
+          0.282,
+          0.286,
+          0.285,
+          0.283
+        ],
+        "mae": 0.2665,
+        "overall": 0.2725
+      },
+      "uniform": {
+        "curve": [
+          0.043,
+          0.056,
+          0.079,
+          0.097,
+          0.105,
+          0.113,
+          0.111,
+          0.115,
+          0.118,
+          0.117
+        ],
+        "mae": 0.4192,
+        "overall": 0.0953
+      },
+      "ceiling": {
+        "curve": [
+          0.346,
+          0.358,
+          0.368,
+          0.37,
+          0.364,
+          0.361,
+          0.359,
+          0.361,
+          0.361,
+          0.361
+        ],
+        "mae": 0.253,
+        "overall": 0.3609
+      },
+      "late": {
+        "global": 0.2846,
+        "uniform": 0.1148,
+        "ceiling": 0.3606
+      }
+    },
+    "weight": {
+      "global": {
+        "curve": [
+          0.45,
+          0.471,
+          0.506,
+          0.527,
+          0.533,
+          0.535,
+          0.53,
+          0.537,
+          0.536,
+          0.534
+        ],
+        "mae": 0.2181,
+        "overall": 0.5158
+      },
+      "uniform": {
+        "curve": [
+          0.078,
+          0.101,
+          0.141,
+          0.172,
+          0.188,
+          0.202,
+          0.2,
+          0.208,
+          0.213,
+          0.213
+        ],
+        "mae": 0.3429,
+        "overall": 0.1716
+      },
+      "ceiling": {
+        "curve": [
+          0.614,
+          0.626,
+          0.635,
+          0.638,
+          0.634,
+          0.631,
+          0.626,
+          0.63,
+          0.63,
+          0.631
+        ],
+        "mae": 0.2507,
+        "overall": 0.6294
+      },
+      "late": {
+        "global": 0.5344,
+        "uniform": 0.2072,
+        "ceiling": 0.6295
+      }
+    }
+  },
+  "observed_curve": {
+    "1": 0.2778,
+    "2": 0.2222,
+    "3": 0.1667,
+    "4": 0.2778,
+    "5": 0.4444,
+    "6": 0.6667,
+    "7": 0.5556,
+    "8": 0.7778,
+    "9": 0.8667,
+    "10": 0.8889
+  },
+  "verdict": "Refuted on three counts: 40 of 56 hands hold three different weapons and 1 holds one; a uniform weapon-first draw predicts about 30% (the mean per-weapon share) and its best weapon only reaches the per-weapon share; and a weight-proportional weapon pick is mathematically the same as the global pool, which is flat. The late tilt is inside every weapon."
+}

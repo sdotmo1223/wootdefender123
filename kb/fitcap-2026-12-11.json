@@ -1,0 +1,1143 @@
+{
+  "date": "2026-12-11",
+  "source": "kb/draw-sample-2026-12-11.json",
+  "question": "can originMax be pinned down from 56 hands?",
+  "assumptions": [
+    "mult = 1 (no god-weapon split, no crisis tilt; one Normal stage)",
+    "the top card of each hand is the card taken",
+    "an acquisition card is eligible only while its weapon is unowned",
+    "other cards are eligible only while their weapon is owned",
+    "start weapons = Turret + weapons of hand-1 non-new cards",
+    "a card at stack == cap has weight 0"
+  ],
+  "variants": {
+    "open": {
+      "eligibility": "all owned-weapon cards",
+      "caps": {
+        "1": {
+          "loglik": -103.612,
+          "mae_by_hand": 0.2815,
+          "pred_overall": 0.2531,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.2296,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.2587,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.274,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.2721,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2656,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2501,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.2542,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.2483,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.248,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "2": {
+          "loglik": -99.584,
+          "mae_by_hand": 0.271,
+          "pred_overall": 0.2657,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.239,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.263,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.2772,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.2802,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2798,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2724,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.2772,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.2739,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.2702,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "3": {
+          "loglik": -98.168,
+          "mae_by_hand": 0.2665,
+          "pred_overall": 0.2718,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.242,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.2665,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.2812,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.2854,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2867,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2819,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.2865,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.2852,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.2826,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "4": {
+          "loglik": -97.505,
+          "mae_by_hand": 0.2644,
+          "pred_overall": 0.2747,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.2435,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.2682,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.2831,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.288,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2901,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2866,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.291,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.2907,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.2886,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "5": {
+          "loglik": -97.121,
+          "mae_by_hand": 0.2631,
+          "pred_overall": 0.2765,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.2444,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.2693,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.2843,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.2895,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2921,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2893,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.2937,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.2939,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.2921,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "99999": {
+          "loglik": -95.676,
+          "mae_by_hand": 0.2582,
+          "pred_overall": 0.2834,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.2273,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.248,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.2733,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.2889,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.2955,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.2999,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.2999,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.3042,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.3066,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.3058,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "weight": {
+          "loglik": -80.12,
+          "mae_by_hand": 0.2181,
+          "pred_overall": 0.5145,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.45,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.4712,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.5057,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.5267,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.5329,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.535,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.5296,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.5372,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.5359,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.5341,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        }
+      },
+      "best": "weight",
+      "gap_to_next": 15.556,
+      "separated": false,
+      "spread_caps_2_to_5": 0.0109,
+      "mae_ok": false
+    },
+    "stage1": {
+      "eligibility": "hypothesis H1: stage-1 cards only",
+      "caps": {
+        "1": {
+          "loglik": -82.291,
+          "mae_by_hand": 0.2258,
+          "pred_overall": 0.4,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3462,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.3976,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4279,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4304,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4261,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.4068,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4169,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.4107,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.412,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "2": {
+          "loglik": -80.093,
+          "mae_by_hand": 0.2138,
+          "pred_overall": 0.4155,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3586,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.4031,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4319,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4404,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4437,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.435,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4445,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.4423,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.4382,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "3": {
+          "loglik": -79.525,
+          "mae_by_hand": 0.2091,
+          "pred_overall": 0.423,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3625,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.4076,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4368,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4468,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4523,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.4467,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4555,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.4558,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.4528,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "4": {
+          "loglik": -79.273,
+          "mae_by_hand": 0.2072,
+          "pred_overall": 0.4266,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3644,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.4098,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4392,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4499,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4564,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.4524,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4608,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.4622,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.4597,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "5": {
+          "loglik": -79.132,
+          "mae_by_hand": 0.2061,
+          "pred_overall": 0.4287,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3656,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.4111,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4407,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4518,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4588,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.4557,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4639,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.466,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.4637,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "99999": {
+          "loglik": -78.631,
+          "mae_by_hand": 0.2019,
+          "pred_overall": 0.4368,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.3333,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.3701,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.4162,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.4463,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.4589,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.4683,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.4683,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.4758,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.4806,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.4791,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        },
+        "weight": {
+          "loglik": -88.559,
+          "mae_by_hand": 0.2387,
+          "pred_overall": 0.664,
+          "obs_overall": 0.4881,
+          "table": [
+            {
+              "hand": 1,
+              "pred": 0.5696,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 2,
+              "pred": 0.6006,
+              "obs": 0.2222,
+              "k": 4,
+              "n": 18
+            },
+            {
+              "hand": 3,
+              "pred": 0.6474,
+              "obs": 0.1667,
+              "k": 3,
+              "n": 18
+            },
+            {
+              "hand": 4,
+              "pred": 0.6774,
+              "obs": 0.2778,
+              "k": 5,
+              "n": 18
+            },
+            {
+              "hand": 5,
+              "pred": 0.6876,
+              "obs": 0.4444,
+              "k": 8,
+              "n": 18
+            },
+            {
+              "hand": 6,
+              "pred": 0.6929,
+              "obs": 0.6667,
+              "k": 12,
+              "n": 18
+            },
+            {
+              "hand": 7,
+              "pred": 0.6888,
+              "obs": 0.5556,
+              "k": 10,
+              "n": 18
+            },
+            {
+              "hand": 8,
+              "pred": 0.6995,
+              "obs": 0.7778,
+              "k": 14,
+              "n": 18
+            },
+            {
+              "hand": 9,
+              "pred": 0.6999,
+              "obs": 0.8667,
+              "k": 13,
+              "n": 15
+            },
+            {
+              "hand": 10,
+              "pred": 0.6999,
+              "obs": 0.8889,
+              "k": 8,
+              "n": 9
+            }
+          ]
+        }
+      },
+      "best": 99999,
+      "gap_to_next": 0.501,
+      "separated": false,
+      "spread_caps_2_to_5": 0.0132,
+      "mae_ok": false
+    }
+  },
+  "evidence_cap_at_least_2": {
+    "reoffer_after_1": 9,
+    "reoffer_after_2": 0,
+    "stacks_2": 5
+  },
+  "weight_cap_hypothesis": {
+    "rule": "cap = the card's own weight (1, 2 or 3); no module in extract/ ties the two fields together",
+    "pred_overall": 0.5145,
+    "pred_hand_1": 0.45,
+    "pred_hand_10": 0.5341,
+    "note": "Matches the whole-run share by accident. It is 17 points too high at hand 1 and stays near 53% while the game reaches 89%. Hypothesis, not a decoded rule."
+  },
+  "verdict": {
+    "open": "NOT identifiable. The predicted curve is flat near 28% against an observed rise from 28% to 89%, so the likelihood orders caps on a wrong level. Caps 2-5 move the overall share by about 1.1 points. Only cap 1 is excluded: a card came back in 9 offers (8 distinct cards) after one take, and 5 takes reached stack 2. The cap = weight hypothesis fits the average by accident (51.4% against 48.8%) but is 17 points too high at hand 1 and 36 points too low at hand 10. Publish no cap value.",
+    "stage1": "H1 (stage-1 cards only) lifts the level to about 42-44% but the curve stays flat, so caps 2-5 are still not separated (about 1.5 points, under 1.5 log-lik units). H1 is a lead, not a decoded filter."
+  }
+}

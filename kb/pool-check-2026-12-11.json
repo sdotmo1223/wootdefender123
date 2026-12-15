@@ -1,0 +1,2768 @@
+{
+  "generated_by": "recon/poolcheck.py",
+  "source": "kb/draw-sample-2026-12-11.json",
+  "model_source": "engine/pool.py + README 'How the three offers are drawn'",
+  "stage": "Normal 26",
+  "rule": "always take the top card; one blind Elite Loot card per run; never the ad button",
+  "assumptions": [
+    "a new card proves its weapon was not owned before that hand",
+    "a non-new card proves its weapon is owned",
+    "ownership grows only when the taken (top) card is new",
+    "card type is the weapon id; the weapon name is its acquisition card",
+    "taken = top card of each hand; a taken card is removed for the run",
+    "strict pass: start weapons = non-new cards of hand 1 only",
+    "deduced pass: start weapons = Turret + weapons with an upgrade before acquisition",
+    "unlock/expire gates not applied: those tables are not in the KB"
+  ],
+  "strict": {
+    "pass": "strict",
+    "hands": 56,
+    "offers": 168,
+    "contradictions": 21,
+    "by_kind": {
+      "taken_again": 9,
+      "weapon_gate": 12
+    },
+    "contradictions_detail": [
+      {
+        "run": "run1",
+        "hand": 2,
+        "slot": 1,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run1",
+        "hand": 6,
+        "slot": 2,
+        "id": "card_507",
+        "name": "Field Expansion",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run1",
+        "hand": 7,
+        "slot": 1,
+        "id": "card_505",
+        "name": "Random Disturbance",
+        "weight": 1,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run1",
+        "hand": 7,
+        "slot": 3,
+        "id": "card_201",
+        "name": "Beam Amplification",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run1",
+        "hand": 8,
+        "slot": 1,
+        "id": "card_201",
+        "name": "Beam Amplification",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run1",
+        "hand": 10,
+        "slot": 3,
+        "id": "card_503",
+        "name": "Field Duration",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run2",
+        "hand": 8,
+        "slot": 2,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 2,
+        "slot": 2,
+        "id": "card_507",
+        "name": "Field Expansion",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run3",
+        "hand": 8,
+        "slot": 2,
+        "id": "card_503",
+        "name": "Field Duration",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run3",
+        "hand": 9,
+        "slot": 1,
+        "id": "card_1201",
+        "name": "Drone Assault",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 10,
+        "slot": 1,
+        "id": "card_901",
+        "name": "Dart Boost",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 10,
+        "slot": 2,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run4",
+        "hand": 2,
+        "slot": 2,
+        "id": "card_501",
+        "name": "Field Amplification",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run4",
+        "hand": 2,
+        "slot": 3,
+        "id": "card_505",
+        "name": "Random Disturbance",
+        "weight": 1,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run4",
+        "hand": 3,
+        "slot": 1,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run4",
+        "hand": 5,
+        "slot": 1,
+        "id": "card_501",
+        "name": "Field Amplification",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run4",
+        "hand": 9,
+        "slot": 2,
+        "id": "card_1203",
+        "name": "Dense Matrix",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run4",
+        "hand": 9,
+        "slot": 3,
+        "id": "card_503",
+        "name": "Field Duration",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run5",
+        "hand": 2,
+        "slot": 3,
+        "id": "card_501",
+        "name": "Field Amplification",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run5",
+        "hand": 8,
+        "slot": 3,
+        "id": "card_507",
+        "name": "Field Expansion",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      },
+      {
+        "run": "run5",
+        "hand": 9,
+        "slot": 3,
+        "id": "card_507",
+        "name": "Field Expansion",
+        "weight": 3,
+        "kind": "weapon_gate",
+        "reason": "weapon Distortion Field not owned"
+      }
+    ],
+    "contradiction_names": [
+      "Beam Amplification",
+      "Dart Boost",
+      "Dense Matrix",
+      "Drone Assault",
+      "Field Amplification",
+      "Field Duration",
+      "Field Expansion",
+      "Piercing Bullet",
+      "Random Disturbance"
+    ],
+    "acquisition_while_owned": 0,
+    "acquisition_while_owned_detail": [],
+    "eligible_union": 205,
+    "eligible_never_seen": 154,
+    "eligible_never_seen_ids": [
+      "card_1",
+      "card_103",
+      "card_106",
+      "card_107",
+      "card_108",
+      "card_110",
+      "card_1104",
+      "card_1105",
+      "card_1106",
+      "card_1107",
+      "card_1108",
+      "card_1109",
+      "card_111",
+      "card_1121",
+      "card_1122",
+      "card_1123",
+      "card_1124",
+      "card_1141",
+      "card_1142",
+      "card_1143",
+      "card_1144",
+      "card_1171",
+      "card_1205",
+      "card_1206",
+      "card_1208",
+      "card_1209",
+      "card_121",
+      "card_122",
+      "card_1221",
+      "card_1222",
+      "card_1223",
+      "card_1224",
+      "card_1225",
+      "card_123",
+      "card_1241",
+      "card_1242",
+      "card_1243",
+      "card_1244",
+      "card_125",
+      "card_126",
+      "card_127",
+      "card_1271",
+      "card_1305",
+      "card_1306",
+      "card_1308",
+      "card_1309",
+      "card_1321",
+      "card_1322",
+      "card_1323",
+      "card_1324",
+      "card_1341",
+      "card_1342",
+      "card_1343",
+      "card_1344",
+      "card_1371",
+      "card_141",
+      "card_142",
+      "card_143",
+      "card_144",
+      "card_145",
+      "card_146",
+      "card_203",
+      "card_204",
+      "card_209",
+      "card_211",
+      "card_221",
+      "card_222",
+      "card_225",
+      "card_226",
+      "card_227",
+      "card_241",
+      "card_242",
+      "card_243",
+      "card_244",
+      "card_271",
+      "card_305",
+      "card_306",
+      "card_309",
+      "card_310",
+      "card_312",
+      "card_321",
+      "card_323",
+      "card_324",
+      "card_325",
+      "card_326",
+      "card_342",
+      "card_343",
+      "card_344",
+      "card_345",
+      "card_371",
+      "card_5",
+      "card_506",
+      "card_509",
+      "card_510",
+      "card_511",
+      "card_512",
+      "card_522",
+      "card_523",
+      "card_524",
+      "card_525",
+      "card_526",
+      "card_541",
+      "card_542",
+      "card_543",
+      "card_544",
+      "card_571",
+      "card_601",
+      "card_604",
+      "card_605",
+      "card_606",
+      "card_607",
+      "card_608",
+      "card_609",
+      "card_621",
+      "card_622",
+      "card_623",
+      "card_624",
+      "card_625",
+      "card_641",
+      "card_642",
+      "card_643",
+      "card_644",
+      "card_671",
+      "card_701",
+      "card_702",
+      "card_703",
+      "card_704",
+      "card_705",
+      "card_706",
+      "card_707",
+      "card_708",
+      "card_721",
+      "card_722",
+      "card_723",
+      "card_725",
+      "card_741",
+      "card_742",
+      "card_743",
+      "card_744",
+      "card_771",
+      "card_904",
+      "card_905",
+      "card_906",
+      "card_908",
+      "card_909",
+      "card_921",
+      "card_922",
+      "card_923",
+      "card_924",
+      "card_941",
+      "card_942",
+      "card_943",
+      "card_944",
+      "card_971"
+    ],
+    "hands_with_fewer_than_three_eligible": 0,
+    "eligible_per_hand_mean": 75.3,
+    "eligible_per_hand_min": 35,
+    "eligible_per_hand_max": 109
+  },
+  "deduced": {
+    "pass": "deduced",
+    "hands": 56,
+    "offers": 168,
+    "contradictions": 9,
+    "by_kind": {
+      "taken_again": 9
+    },
+    "contradictions_detail": [
+      {
+        "run": "run1",
+        "hand": 2,
+        "slot": 1,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run1",
+        "hand": 7,
+        "slot": 3,
+        "id": "card_201",
+        "name": "Beam Amplification",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run1",
+        "hand": 8,
+        "slot": 1,
+        "id": "card_201",
+        "name": "Beam Amplification",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run2",
+        "hand": 8,
+        "slot": 2,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 9,
+        "slot": 1,
+        "id": "card_1201",
+        "name": "Drone Assault",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 10,
+        "slot": 1,
+        "id": "card_901",
+        "name": "Dart Boost",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run3",
+        "hand": 10,
+        "slot": 2,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run4",
+        "hand": 3,
+        "slot": 1,
+        "id": "card_104",
+        "name": "Piercing Bullet",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      },
+      {
+        "run": "run4",
+        "hand": 9,
+        "slot": 2,
+        "id": "card_1203",
+        "name": "Dense Matrix",
+        "weight": 3,
+        "kind": "taken_again",
+        "reason": "taken before, offered again"
+      }
+    ],
+    "contradiction_names": [
+      "Beam Amplification",
+      "Dart Boost",
+      "Dense Matrix",
+      "Drone Assault",
+      "Piercing Bullet"
+    ],
+    "acquisition_while_owned": 0,
+    "acquisition_while_owned_detail": [],
+    "eligible_union": 205,
+    "eligible_never_seen": 154,
+    "eligible_never_seen_ids": [
+      "card_1",
+      "card_103",
+      "card_106",
+      "card_107",
+      "card_108",
+      "card_110",
+      "card_1104",
+      "card_1105",
+      "card_1106",
+      "card_1107",
+      "card_1108",
+      "card_1109",
+      "card_111",
+      "card_1121",
+      "card_1122",
+      "card_1123",
+      "card_1124",
+      "card_1141",
+      "card_1142",
+      "card_1143",
+      "card_1144",
+      "card_1171",
+      "card_1205",
+      "card_1206",
+      "card_1208",
+      "card_1209",
+      "card_121",
+      "card_122",
+      "card_1221",
+      "card_1222",
+      "card_1223",
+      "card_1224",
+      "card_1225",
+      "card_123",
+      "card_1241",
+      "card_1242",
+      "card_1243",
+      "card_1244",
+      "card_125",
+      "card_126",
+      "card_127",
+      "card_1271",
+      "card_1305",
+      "card_1306",
+      "card_1308",
+      "card_1309",
+      "card_1321",
+      "card_1322",
+      "card_1323",
+      "card_1324",
+      "card_1341",
+      "card_1342",
+      "card_1343",
+      "card_1344",
+      "card_1371",
+      "card_141",
+      "card_142",
+      "card_143",
+      "card_144",
+      "card_145",
+      "card_146",
+      "card_203",
+      "card_204",
+      "card_209",
+      "card_211",
+      "card_221",
+      "card_222",
+      "card_225",
+      "card_226",
+      "card_227",
+      "card_241",
+      "card_242",
+      "card_243",
+      "card_244",
+      "card_271",
+      "card_305",
+      "card_306",
+      "card_309",
+      "card_310",
+      "card_312",
+      "card_321",
+      "card_323",
+      "card_324",
+      "card_325",
+      "card_326",
+      "card_342",
+      "card_343",
+      "card_344",
+      "card_345",
+      "card_371",
+      "card_5",
+      "card_506",
+      "card_509",
+      "card_510",
+      "card_511",
+      "card_512",
+      "card_522",
+      "card_523",
+      "card_524",
+      "card_525",
+      "card_526",
+      "card_541",
+      "card_542",
+      "card_543",
+      "card_544",
+      "card_571",
+      "card_601",
+      "card_604",
+      "card_605",
+      "card_606",
+      "card_607",
+      "card_608",
+      "card_609",
+      "card_621",
+      "card_622",
+      "card_623",
+      "card_624",
+      "card_625",
+      "card_641",
+      "card_642",
+      "card_643",
+      "card_644",
+      "card_671",
+      "card_701",
+      "card_702",
+      "card_703",
+      "card_704",
+      "card_705",
+      "card_706",
+      "card_707",
+      "card_708",
+      "card_721",
+      "card_722",
+      "card_723",
+      "card_725",
+      "card_741",
+      "card_742",
+      "card_743",
+      "card_744",
+      "card_771",
+      "card_904",
+      "card_905",
+      "card_906",
+      "card_908",
+      "card_909",
+      "card_921",
+      "card_922",
+      "card_923",
+      "card_924",
+      "card_941",
+      "card_942",
+      "card_943",
+      "card_944",
+      "card_971"
+    ],
+    "hands_with_fewer_than_three_eligible": 0,
+    "eligible_per_hand_mean": 88.7,
+    "eligible_per_hand_min": 55,
+    "eligible_per_hand_max": 110,
+    "runs": {
+      "run1": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 1,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 6,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_13",
+                "name": "Power Singularity",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 2,
+            "eligible_count": 55,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 2,
+                "id": "card_4",
+                "name": "Thunder Core",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 2,
+            "eligible_count": 55,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 3,
+            "eligible_count": 73,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_12",
+                "name": "Matrix Drone",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_210",
+                "name": "Additional Sweep",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_4",
+                "name": "Thunder Core",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 4,
+            "eligible_count": 91,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_3",
+                "name": "Flame Missile",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_207",
+                "name": "Energy Surge",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 5,
+            "eligible_count": 110,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_201",
+                "name": "Beam Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_206",
+                "name": "Beam Reflection",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 5,
+            "eligible_count": 109,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_505",
+                "name": "Random Disturbance",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_201",
+                "name": "Beam Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 5,
+            "eligible_count": 108,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_201",
+                "name": "Beam Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 2,
+                "id": "card_1202",
+                "name": "Rapid Barrage",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_307",
+                "name": "Explosion Spread",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 9,
+            "level": 10,
+            "owned_count": 5,
+            "eligible_count": 108,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_202",
+                "name": "Stable Energy",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_303",
+                "name": "Flame Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 10,
+            "level": 11,
+            "owned_count": 5,
+            "eligible_count": 107,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_307",
+                "name": "Explosion Spread",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1207",
+                "name": "Echo Drone",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "run2": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 4,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 1,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_13",
+                "name": "Power Singularity",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_3",
+                "name": "Flame Missile",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_505",
+                "name": "Random Disturbance",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 3,
+            "eligible_count": 73,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_3",
+                "name": "Flame Missile",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 4,
+            "eligible_count": 92,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_9",
+                "name": "Phantom Dart",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_302",
+                "name": "Volley Missile",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 5,
+            "eligible_count": 109,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1304",
+                "name": "Spawn Impact",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_907",
+                "name": "Primary Splitting",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 5,
+            "eligible_count": 108,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1307",
+                "name": "Singularity Fission",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_311",
+                "name": "Ignition",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 5,
+            "eligible_count": 107,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1301",
+                "name": "Path Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1302",
+                "name": "Singularity Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_308",
+                "name": "Impact Reinforcement",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 5,
+            "eligible_count": 106,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1307",
+                "name": "Singularity Fission",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_505",
+                "name": "Random Disturbance",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1303",
+                "name": "Merge DMG Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 5,
+            "eligible_count": 105,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 3,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 9,
+            "level": 10,
+            "owned_count": 5,
+            "eligible_count": 104,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_303",
+                "name": "Flame Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_307",
+                "name": "Explosion Spread",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 10,
+            "level": 11,
+            "owned_count": 5,
+            "eligible_count": 103,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_903",
+                "name": "Penetrator Upgrade",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "run3": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 1,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 2,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 2,
+            "eligible_count": 55,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_9",
+                "name": "Phantom Dart",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_12",
+                "name": "Matrix Drone",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 3,
+            "eligible_count": 72,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_12",
+                "name": "Matrix Drone",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_3",
+                "name": "Flame Missile",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 4,
+            "eligible_count": 90,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 5,
+            "eligible_count": 107,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1201",
+                "name": "Drone Assault",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1202",
+                "name": "Rapid Barrage",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1203",
+                "name": "Dense Matrix",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 5,
+            "eligible_count": 106,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_901",
+                "name": "Dart Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_902",
+                "name": "Dart Salvo",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 5,
+            "eligible_count": 105,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1101",
+                "name": "High Power Field",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_109",
+                "name": "Bullet Explosion",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1202",
+                "name": "Rapid Barrage",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 5,
+            "eligible_count": 104,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1203",
+                "name": "Dense Matrix",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1202",
+                "name": "Rapid Barrage",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 9,
+            "level": 10,
+            "owned_count": 5,
+            "eligible_count": 103,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1201",
+                "name": "Drone Assault",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 2,
+                "id": "card_903",
+                "name": "Penetrator Upgrade",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 10,
+            "level": 11,
+            "owned_count": 5,
+            "eligible_count": 103,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_901",
+                "name": "Dart Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 2,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 3,
+                "id": "card_1102",
+                "name": "Wide Field",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "run4": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 1,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 2,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_9",
+                "name": "Phantom Dart",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 2,
+            "eligible_count": 55,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_12",
+                "name": "Matrix Drone",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_501",
+                "name": "Field Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_505",
+                "name": "Random Disturbance",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 3,
+            "eligible_count": 73,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 2,
+                "id": "card_9",
+                "name": "Phantom Dart",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 3,
+            "eligible_count": 73,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1203",
+                "name": "Dense Matrix",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 3,
+            "eligible_count": 72,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_501",
+                "name": "Field Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 3,
+            "eligible_count": 71,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 3,
+            "eligible_count": 70,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 4,
+            "eligible_count": 87,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1204",
+                "name": "Contact Pulse",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 9,
+            "level": 10,
+            "owned_count": 5,
+            "eligible_count": 104,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_709",
+                "name": "Efficient Laser",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1203",
+                "name": "Dense Matrix",
+                "weight": 3,
+                "new": false,
+                "eligible": false,
+                "reason": "taken before, offered again"
+              },
+              {
+                "slot": 3,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "run5": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 2,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 2,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_13",
+                "name": "Power Singularity",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 3,
+            "eligible_count": 74,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_9",
+                "name": "Phantom Dart",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_501",
+                "name": "Field Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 4,
+            "eligible_count": 91,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_12",
+                "name": "Matrix Drone",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 5,
+            "eligible_count": 109,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_202",
+                "name": "Stable Energy",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_602",
+                "name": "Multiple Blast",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_901",
+                "name": "Dart Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 5,
+            "eligible_count": 108,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_903",
+                "name": "Penetrator Upgrade",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_902",
+                "name": "Dart Salvo",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_210",
+                "name": "Additional Sweep",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 5,
+            "eligible_count": 107,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_603",
+                "name": "Impact Enhancement",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_602",
+                "name": "Multiple Blast",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 5,
+            "eligible_count": 106,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_105",
+                "name": "Charge Activation",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_602",
+                "name": "Multiple Blast",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_901",
+                "name": "Dart Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 5,
+            "eligible_count": 105,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_201",
+                "name": "Beam Amplification",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_902",
+                "name": "Dart Salvo",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 9,
+            "level": 10,
+            "owned_count": 5,
+            "eligible_count": 104,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_602",
+                "name": "Multiple Blast",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_507",
+                "name": "Field Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "run6": {
+        "start_weapons": [
+          "Distortion Field",
+          "Turret"
+        ],
+        "start_evidence": [
+          {
+            "weapon": "Turret",
+            "first_upgrade_hand": 6,
+            "acquisition_taken_hand": null
+          },
+          {
+            "weapon": "Distortion Field",
+            "first_upgrade_hand": 1,
+            "acquisition_taken_hand": null
+          }
+        ],
+        "hands": [
+          {
+            "hand": 1,
+            "level": 2,
+            "owned_count": 2,
+            "eligible_count": 56,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_11",
+                "name": "Traction Field",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_503",
+                "name": "Field Duration",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_6",
+                "name": "Mortar",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 2,
+            "level": 3,
+            "owned_count": 3,
+            "eligible_count": 73,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_13",
+                "name": "Power Singularity",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_3",
+                "name": "Flame Missile",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 3,
+            "level": 4,
+            "owned_count": 4,
+            "eligible_count": 90,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1102",
+                "name": "Wide Field",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_7",
+                "name": "Focus Laser",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1307",
+                "name": "Singularity Fission",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 4,
+            "level": 5,
+            "owned_count": 4,
+            "eligible_count": 89,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1301",
+                "name": "Path Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_8",
+                "name": "Firewheel",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 5,
+            "level": 6,
+            "owned_count": 4,
+            "eligible_count": 88,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_2",
+                "name": "Beam",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1303",
+                "name": "Merge DMG Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_10",
+                "name": "Lightning Bomb",
+                "weight": 1,
+                "new": true,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 6,
+            "level": 7,
+            "owned_count": 5,
+            "eligible_count": 106,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_101",
+                "name": "Volley Shot",
+                "weight": 2,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1303",
+                "name": "Merge DMG Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1307",
+                "name": "Singularity Fission",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 7,
+            "level": 8,
+            "owned_count": 5,
+            "eligible_count": 105,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_1302",
+                "name": "Singularity Expansion",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_102",
+                "name": "Bullets Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_104",
+                "name": "Piercing Bullet",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          },
+          {
+            "hand": 8,
+            "level": 9,
+            "owned_count": 5,
+            "eligible_count": 104,
+            "offers": [
+              {
+                "slot": 1,
+                "id": "card_508",
+                "name": "Disruption Force",
+                "weight": 1,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 2,
+                "id": "card_1103",
+                "name": "Extended Field",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              },
+              {
+                "slot": 3,
+                "id": "card_1303",
+                "name": "Merge DMG Boost",
+                "weight": 3,
+                "new": false,
+                "eligible": true,
+                "reason": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

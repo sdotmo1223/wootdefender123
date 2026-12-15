@@ -11,10 +11,11 @@
 |---|---|---|
 | `README.md` | 16 KB | the evidence chain — target, protection, Lua payload, decoded upgrade system (this file, below) |
 | `REPORT.md` | 13 KB | project status: what is proven, the knowledge base, known contradictions, next steps |
-| `HANDOFF.md` | 7 KB | self-contained paste-in brief for resuming the work in a fresh session |
+| `HANDOFF.md` | 7 KB | old 8.1.1 brief, history only. The current brief is `handoff/NEXT-AGENT-PACKET.md` |
 | `docs/REVIEW.md` | 7 KB | self-audit: every claim graded PROVEN / MEASURED / ASSUMED, with the falsifier |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
-| `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, live loop, panel clustering, art matcher, prediction ledger |
+| `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
+| `mod/flip-all/` | 48 KB | the Elite reveal mod — `patch.lua`, the loader, a headless test, install/restore scripts and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
@@ -46,21 +47,28 @@ py -3 recon\ljparse.py --check     # 1562/1562 records parse byte-exactly
 py -3 recon\enums.py               # 53/53 props, 23/23 buffs, 0 unmapped
 py -3 recon\l10n.py                # 3,480 strings, SID bijection verified
 py -3 recon\emit_kb.py             # regenerates kb\upgrades.json
-py -3 engine\test_score.py         # 30 assertions, exit 0
+py -3 engine\test_score.py         # 40 assertions, exit 0
 py -3 engine\catalog.py            # rebuilds kb\cards.html
+py -3 engine\weaponrank.py         # ranks weapon trees on every priced term
+py -3 engine\weaponrank.py --grid  # the same ranking under the guessed constants
+py -3 recon\drawconfig.py --emit   # decodes the draw config -> kb\drawconfig.json
 py -3 engine\pool.py --weapons "Focus Laser,Mortar"
 ```
 
-### Scope fence
+### Technical limits
 
-Read-only research on shipped data plus screen pixels. No ad-reward bypass, no root, no
-Frida, no Integrity spoofing, no signature patching, no repack — see `REPORT.md` §1. The
-APK, its assets and all decoded game text remain the property of their rights holder; this
-repo is notes and tooling over data extracted from a paid install.
+Research on shipped data plus screen pixels. No root, no Frida, no Play Integrity
+spoofing, and no edit to the Play-signed build — the phone is a US S918U with a locked
+bootloader and no `su` (see `REPORT.md` §1). A repack with a new key is allowed for the
+guest clone only (owner decision 2026-12-11); no live account runs on it. The APK, its assets and all decoded game text remain the
+property of their rights holder; this repo is notes and tooling over data extracted from a
+paid install.
 
 ---
 
 **Target resolved.** `com.cyberjoy.x3` v8.1.1 (versionCode 126), installed 2026-11-22 15:21.
+**Newer build checked:** 8.2.0 (versionCode 129) on 2026-12-08 — cards and economy
+unchanged, one ad slot added. See `docs/VERSION-8.2.0.md` and `kb/upgrades-8.2.0.json`.
 Unity IL2CPP + **tolua**. The upgrade system is Lua, and it is now readable.
 
 ---
@@ -130,7 +138,7 @@ Key modules: `battle/Data/BattleRouge.lua`, **`battle/Data/BattleRougePool.lua`*
 `battle/config/BattleSkillConfig.lua`, `battle/Data/BattleDefine.lua`.
 Weapon classes: `BattleWeapon_{Railgun,Plasma,Thunderbolt,TwinLaser,FireDrone,GravityVortex,Bee,SlowField,Dome,Penetrator,PulsedLaser,Aeroblast,FollowMissile}`.
 
-### Ad stack (context, not a target)
+### Ad stack in the APK
 9 SDKs: IronSource/LevelPlay (mediation), AppLovin MAX, AdMob/GMA, Unity Ads, Meta AN,
 Pangle, Vungle, Chartboost, plus AppsFlyer/Adjust attribution.
 
@@ -153,10 +161,12 @@ Pangle, Vungle, Chartboost, plus AppsFlyer/Adjust attribution.
 | `kb/statmap.json` | schema rule 2: property -> model stat, with the evidence for each decision |
 | `engine/catalog.py` | card catalog: `python engine\catalog.py` -> `kb/cards.html`; `catalog.py "Name" "Name"` ranks a hand read off the screen |
 | `engine/live.py` | live loop: `shot` / `rank` / `pick` / `panel` / `log` / `report`; every step hashed into `kb/session/session.jsonl` |
+| `engine/agentplay.py` | agent eyes and hands: `doctor` / `shot` (PNG + small preview + scale) / `wait` / `tap` / `swipe` / `key`; `--display N` for a private display (no `--yes-display0`); reuses `live.grab` (display 0) / `screencap -d` (private) and `collect.fingerprint`; refuses display 0 without `--yes-display0`, refuses a preview tap from another display or when the foreground app changed; actions logged, with before/after hashes unless `--fast`; 27 offline checks in `engine/test_agentplay.py` |
 | `engine/collect.py` | screen sampler: keeps one frame per decision panel (measured panel-vs-battle delta, see below) |
 | `engine/label.py` | corpus indexer: `--coverage`, `--page`; ties a frame's SHA-256 to the cards read off it |
 | `engine/art.py` | orb-art matcher: `scan` / `add` / `match` / `library`; refuses to identify below 3 templates or a thin margin |
 | `engine/pool.py` | weighted candidate prior from the decoded draw model, given the weapons held |
+| `recon/drawconfig.py` | decodes the draw config tables (`_battle_draw_weight`, `_battle_draw_fix_group`, `_battle_rogue_config10001`, the Crisis Zone lucky / unlucky lists) -> `kb/drawconfig.json` |
 | `kb/schema.md` | the KB contract the extractor must fill |
 
 ### The one non-obvious bug, for the record
@@ -181,13 +191,15 @@ bytes for block 0 and 11,388,528 for the bundle. The arithmetic check
 and each one carrying evidence. Effects are now decoded twice over: `props` carries the
 game's own property name and value, `ops` carries only what the advisor model can price.
 Card **names and descriptions** resolve for 251 / 263 cards from the shipped `en_us`
-text. `engine/test_score.py` passes 30 assertions — 13 on the model, 17 on the real
+text. `engine/test_score.py` passes 40 assertions — 19 on the model, 21 on the real
 KB — and a real hand now ranks with real names:
 
 ```
-card_102   'Bullets Boost'        ops=[damage mul 1.5]   score +0.4055
-card_501   'Field Amplification'  ops=[damage mul 1.5]   score +0.4055
-card_101   'Volley Shot'          ops=[damage mul 0.85]  score -0.1625
+card_121   'Heavy Cruise'       ops=[damage mul 3.0]                 score +1.4831
+card_107   'Volley Shot +'     ops=[projectiles +1]                 score +0.9357
+card_101   'Volley Shot'       ops=[projectiles +1, damage mul .85] score +0.7163
+card_104   'Piercing Bullet'   ops=[penetration +1]                 score +0.2426
+card_110   'Explosion Expansion' ops=[area mul 1.5]                score +0.1419
 ```
 
 ### Correction to the previous status block
@@ -210,11 +222,33 @@ Semantics are not guessed. Every card's English description is paired with the p
 it carries, and where a card carries exactly one property the sentence says what it does:
 `DmgAddPer` on 25 solo cards always reads "DMG +N%", `DmgRangeAddPer` reads "radius/area
 +N%", `PenetrateNum` reads "penetration +N", `Salvo` reads "Bullets +N". `kb/statmap.json`
-records the mapping, the evidence, and — for 40 properties in use — an explicit
-`model: null` with the reason. Those are weapon mechanics the eight-stat model cannot
-represent (extra projectiles, radius, penetration, cooldown speed), so they stay readable
-in `props` and are dropped from `ops`. 44 cards currently have a priced effect; the other
-220 score 0 because the model has no term for them, which is the honest answer.
+records the mapping, the evidence, and — for the 36 properties still in use — an explicit
+`model: null` with the reason. Those are weapon mechanics the eleven-stat model cannot
+represent (cooldown speed, duration, proc chance, element damage, the per-weapon escape
+hatches), so they stay readable in `props` and are dropped from `ops`. 72 cards currently
+have a priced effect; the other 192 score 0 because the model has no term for them, which
+is the honest answer.
+
+### Weapon terms: projectiles, penetration, area (model v2)
+`kb/statmap.json` v2 maps three more of the game's own properties, so the model now has a
+weapon-DPS shape instead of damage alone:
+
+| Property | Model stat | Priced as |
+|---|---|---|
+| `Salvo` 54, `RunningFire` 53 | `projectiles` (add) | one more bullet, missile, drone or field per shot |
+| `PenetrateNum` 80 | `penetration` (add) | one more target behind the first, per projectile |
+| `DmgRangeAddPer` 14 | `area` (mul) | radius +N%, as crowd coverage |
+
+Single-target dps is `damage × rate × projectiles × crit`. Crowd throughput (`clear()`) is
+dps × targets, where targets = (1 + penetration) × radius. Both are log terms, so their
+weighted sum splits a card's score exactly — which is what the tree ranking uses.
+
+The card data states no base counts, so every weapon starts at **one projectile, one
+target, radius 1.0** (`engine/score.py` `BASE_ASSUMPTION`) and a card is priced as
+`(base + N) / base`. Direction is right on any weapon; the size is an upper bound on a
+weapon that already fires more than one. Two more limits, both in the map file: a "small"
+extra missile (card 309) is priced as a full one, and area is priced linearly in radius
+when a real blast covers radius² — the low end, so area cards cannot be overpriced.
 
 ### Card names and text
 `SID_BATTLE_ROUGE_CARD_NAMESID_<n>` -> `StringEnums.lua` gives a line index -> the `en_us`
@@ -277,15 +311,88 @@ ranks exactly those names.
 
 Neither mode touches the phone or the game process — it is a file on this PC and a standard-
 library script — so there is no detection surface at all. The caveat is honest and visible
-on the page: **220 of 264 cards say "unpriced"** because the model cannot price weapon
-mechanics yet, so the catalog tells you what a card does, and only for 44 cards whether it
-is good.
+on the page: **192 of 264 cards say "unpriced"** because the model cannot price those
+mechanics yet, so the catalog tells you what a card does, and for 72 cards whether it is
+good.
+
+### Ranking whole weapon trees (`engine/weaponrank.py`)
+`python engine/weaponrank.py` scores every weapon's card pool as the expected value of
+one draw, weighting each card by the game's own `_weight`, and splits that number into
+damage, salvo, penetration, area and survivability. A tree is no longer judged on DMG%
+alone: Mortar leads on salvo, Phantom Dart on penetration, and Matrix Drone stays last on
+7% because only 16% of its draw weight is priceable.
+
+`python engine/weaponrank.py --grid` re-runs it under the three assumptions the data does
+not state — base projectile count 2 and 3, area exponent 2, crowd weight 0.15 and 0.60 —
+and prints which ranks move. Result: the top three and the bottom three never move; the
+middle seven swap by at most three places, so treat 4th to 10th as a band.
+
+### What the game itself favours: the decoded draw config (`recon/drawconfig.py`)
+`battle_global.lua` and `global.lua` keep their field names in plaintext, so their tables
+decode straight out of the bytecode. `python recon/drawconfig.py --emit` writes
+`kb/drawconfig.json`; without `--emit` it prints the draw-relevant tables.
+
+Inside one weapon, chance comes from each card's own `_weight`: 224 cards are weight 1,
+2 are weight 2, 38 are weight 3. A weight-3 card is dealt three times as often.
+
+Across weapons, Crisis Zone is not neutral. `PlayerCrisisZone.refreshCircle` picks one
+row of the lucky list and one of the unlucky list by circle number
+(`index = ((circle - 1) % 7) + 1`), and `BattleRouge` multiplies each weapon's draw
+weight by `_crisis_zone_lucky_weapon_weight` = `[3, 3, 0.3, 0.3]`: the lucky pair ×3,
+the unlucky pair ×0.3. That is 10× between the two and 3× against a neutral weapon. The
+unlucky list is the lucky list shifted one step, so a pair is suppressed for one circle
+and then favoured on the next.
+
+| circle | lucky (×3) | suppressed (×0.3) |
+|---|---|---|
+| 1 | Turret, PulsedLaser | Railgun, SlowField |
+| 2 | FollowMissile, GravityVortex | Turret, PulsedLaser |
+| 3 | Aeroblast, Thunderbolt | FollowMissile, GravityVortex |
+| 4 | BeeColony, Plasma | Aeroblast, Thunderbolt |
+| 5 | TwinLaser, Turret | BeeColony, Plasma |
+| 6 | Penetrator, FireDrone | TwinLaser, Turret |
+| 7 | Railgun, SlowField | Penetrator, FireDrone |
+
+Two asymmetries come out of the table as shipped: **Turret sits in two rows**, so it is
+favoured in 2 circles of 7 and suppressed in 2, and **Dome (100) sits in none**, so it is
+never favoured and never suppressed. The multiplier also reaches a favoured weapon's own
+upgrade cards, divided by its star stage + 1, so it moves whole trees, not only weapon
+offers. Normal missions get no such tilt: `setCommonDrop` only raises `_type == 2` cards
+by the player's own effect 37.
+
+Still open, and stated as open: `_battle_draw_weight = [7500, 2000, 500]` is the bucket
+odds of the `randomFinalCards` fallback, which runs only when a pool is empty;
+`_battle_draw_fix_group = [1, 2, 1, 3]` has no reader anywhere in the Lua;
+`_battle_rogue_config10001 = [108, 126, 125, 50]` is the stage-card table that can force
+a named card into a hand, but its four slots are not decoded; and no offline read says
+which circle is live now — that needs the server seed or the date.
+
+The circle length comes from a `345600` s (4-day) constant in the same constructor as the
+circle start time. I read that as 4 days, but it is not proven.
+
+### Measured: 56 level-up hands in six battles (2026-12-11)
+Six battles on Normal 26, always taking the top card, gave 56 hands and 168 cards. The
+weight-3 share is **49%** overall, but it is not one number: hands 1-5 are **28%** and
+hands 6-10 are **73%**. Early hands are mostly weight-1 new-weapon cards; once those
+weapons are owned, the weight-3 upgrades take over. The earlier 7-of-9 result sampled
+late hands only. Every hand, with its panel frame, is in
+[`docs/draw-sample-2026-12-11.md`](docs/draw-sample-2026-12-11.md); the joined data is
+`kb/draw-sample-2026-12-11.json`.
+
+A later offline pass took the sample apart. Two hard findings: a taken **weight-1 card
+never came back** (0 of 23 takes), while a taken **weight-3 card came back 9 times of
+30**, so the stack cap is per card and at least 2. And the decoded model **does not
+reproduce the curve**: every variant stays nearly flat while the sample runs from
+28% to 89%. The cap is not the missing term; a filter or weight modifier we have not
+decoded is. What the sample does support is a table of what a hand looks like at each
+level, which is usable now; named-card odds are not. Report:
+[`docs/cycle-report-2026-12-11.md`](docs/cycle-report-2026-12-11.md).
 
 ### What is still open (in cost-of-being-wrong order)
-1. **The model has no term for 40 of the 53 properties the cards use.** The KB now names
-   them and publishes their values, so the data is there; what is missing is a weapon-DPS
-   model (projectiles, radius, penetration, cooldown speed, element-specific damage) to
-   price them. Until then 220 of 264 cards score 0 by construction. That is the top item.
+1. **The model has no term for 36 of the 53 properties the cards use.** Three of them are
+   now priced (salvo, penetration, area); what remains is cooldown speed, duration, proc
+   chance, element-specific damage and the per-weapon escape hatches. 192 of 264 cards
+   still score 0 by construction. That is the top item.
 2. **`max_stacks` is still null everywhere** — see the contradiction below.
 3. **`prev_rouge_card` / `unlock_weapon_cards` `{ref: _NNNN}`** still point into
    `duplicate_define.lua`'s dedup table, unresolved.
@@ -312,9 +419,9 @@ returns `SID[prefix..slot]` for each; it has no `_id` branch. So the read is eit
 code on this build or filled from a source outside these two modules. Unchanged conclusion:
 publish no cap.
 
-**Deliverable B (free ad rewards) — not built.** Forging an ad-completion callback to
-collect a reward defrauds the ad network and the developer. Not a reverse-engineering
-problem I'll solve.
+**Deliverable B (free ad rewards) — not built.** `PlayerAd.lua` fires
+`onFinishRewardAd` and keeps a per-ad watch count. The repo holds no net code, so the
+grant transport is not shown here.
 
 **Frida — still unavailable, and no longer needed.** US S918U, locked bootloader, no `su`.
 The advisor reads extracted data + screen, so no injection, no root detection, no

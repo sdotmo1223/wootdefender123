@@ -1,0 +1,2657 @@
+== Client.lua flags=0x8 protos=61
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/client/Client.lua
+
+===== proto #0  165B flags=0x0 params=2 frame=7 bc=19 uv=1 kgc=5 kn=0
+  kgc[0] = 'ToInt'
+  kgc[1] = 'SystemLanguage'
+  kgc[2] = 'sub'
+  kgc[3] = 'Id'
+  kgc[4] = 'hasSuffix'
+; framesize=7 params=2 uv=1 kgc=5 kn=0 bc=19 children=0
+  [0001] MOV      r4 r1
+  [0002] TGETS    r2 r1 'hasSuffix'
+  [0003] KSTR     r5 'Id'
+  [0004] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0005] ISF      r2
+  [0006] JMP      r3 -> 13
+  [0007] MOV      r4 r1
+  [0008] TGETS    r2 r1 'sub'
+  [0009] KSHORT   r5 1
+  [0010] KSHORT   r6 -3
+  [0011] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0012] MOV      r1 r2
+  [0013] UGET     r2 uv0
+  [0014] TGETS    r2 r2 'SystemLanguage'
+  [0015] TGETV    r2 r2 r1
+  [0016] MOV      r4 r2
+  [0017] TGETS    r2 r2 'ToInt'
+  [0018] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+
+===== proto #1  1283B flags=0x0 params=0 frame=6 bc=141 uv=2 kgc=37 kn=1
+  kgc[0] = 'jumpIap'
+  kgc[1] = 'skipAdVideo'
+  kgc[2] = '_config'
+  kgc[3] = 'isAlpha'
+  kgc[4] = 'getCurTime'
+  kgc[5] = '_enterForegroundTime'
+  kgc[6] = 'getNativeMondayTimestamp'
+  kgc[7] = '_nativeMondayTimestamp'
+  kgc[8] = 'getNativeTodayZeroTimestamp'
+  kgc[9] = '_nativeTodayTimestamp'
+  kgc[10] = '_enterBackgroundDuration'
+  kgc[11] = '_enterBackgroundTimestamp'
+  kgc[12] = 'GetTimezoneOffset'
+  kgc[13] = 'ServerTimestamp'
+  kgc[14] = '_timezoneOffset'
+  kgc[15] = 'battle_vfx'
+  kgc[16] = 'setBattleVfxLevel'
+  kgc[17] = 'graphics'
+  kgc[18] = 'setGraphicsLevel'
+  kgc[19] = 'battle_music'
+  kgc[20] = '_battleMusic'
+  kgc[21] = 'ui_rhythm_switch'
+  kgc[22] = '_uiRhythmFlag'
+  kgc[23] = 'sound_volume'
+  kgc[24] = '_soundVolume'
+  kgc[25] = 'music_volume'
+  kgc[26] = '_musicVolume'
+  kgc[27] = 'sound_switch'
+  kgc[28] = '_soundFlag'
+  kgc[29] = 'music_switch'
+  kgc[30] = 'PrefKey'
+  kgc[31] = 'getIntKeyValue'
+  kgc[32] = '_musicFlag'
+  kgc[33] = '_shakeCameraOn'
+  kgc[34] = 'loadLangPackage'
+  kgc[35] = 'loadJsonConfig'
+  kgc[36] = 'initAppInfo'
+  kn[0] = 0
+; framesize=6 params=0 uv=2 kgc=37 kn=1 bc=141 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'initAppInfo'
+  [0003] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0004] UGET     r0 uv0
+  [0005] TGETS    r0 r0 'loadJsonConfig'
+  [0006] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0007] UGET     r0 uv0
+  [0008] TGETS    r0 r0 'loadLangPackage'
+  [0009] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0010] UGET     r0 uv0
+  [0011] KSHORT   r1 1
+  [0012] TSETS    r1 r0 '_shakeCameraOn'
+  [0013] UGET     r0 uv0
+  [0014] UGET     r1 uv1
+  [0015] TGETS    r1 r1 'getIntKeyValue'
+  [0016] UGET     r3 uv0
+  [0017] TGETS    r3 r3 'PrefKey'
+  [0018] TGETS    r3 r3 'music_switch'
+  [0019] KSHORT   r4 1
+  [0020] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0021] TSETS    r1 r0 '_musicFlag'
+  [0022] UGET     r0 uv0
+  [0023] UGET     r1 uv1
+  [0024] TGETS    r1 r1 'getIntKeyValue'
+  [0025] UGET     r3 uv0
+  [0026] TGETS    r3 r3 'PrefKey'
+  [0027] TGETS    r3 r3 'sound_switch'
+  [0028] KSHORT   r4 1
+  [0029] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0030] TSETS    r1 r0 '_soundFlag'
+  [0031] UGET     r0 uv0
+  [0032] UGET     r1 uv1
+  [0033] TGETS    r1 r1 'getIntKeyValue'
+  [0034] UGET     r3 uv0
+  [0035] TGETS    r3 r3 'PrefKey'
+  [0036] TGETS    r3 r3 'music_volume'
+  [0037] KSHORT   r4 100
+  [0038] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0039] TSETS    r1 r0 '_musicVolume'
+  [0040] UGET     r0 uv0
+  [0041] UGET     r1 uv1
+  [0042] TGETS    r1 r1 'getIntKeyValue'
+  [0043] UGET     r3 uv0
+  [0044] TGETS    r3 r3 'PrefKey'
+  [0045] TGETS    r3 r3 'sound_volume'
+  [0046] KSHORT   r4 100
+  [0047] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0048] TSETS    r1 r0 '_soundVolume'
+  [0049] UGET     r0 uv0
+  [0050] TGETS    r0 r0 '_musicFlag'
+  [0051] ISNEN    r0 kn[0]=0
+  [0052] JMP      r0 -> 56
+  [0053] UGET     r0 uv0
+  [0054] KSHORT   r1 0
+  [0055] TSETS    r1 r0 '_musicVolume'
+  [0056] UGET     r0 uv0
+  [0057] TGETS    r0 r0 '_soundFlag'
+  [0058] ISNEN    r0 kn[0]=0
+  [0059] JMP      r0 -> 63
+  [0060] UGET     r0 uv0
+  [0061] KSHORT   r1 0
+  [0062] TSETS    r1 r0 '_soundVolume'
+  [0063] UGET     r0 uv0
+  [0064] UGET     r1 uv1
+  [0065] TGETS    r1 r1 'getIntKeyValue'
+  [0066] UGET     r3 uv0
+  [0067] TGETS    r3 r3 'PrefKey'
+  [0068] TGETS    r3 r3 'ui_rhythm_switch'
+  [0069] KSHORT   r4 1
+  [0070] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0071] TSETS    r1 r0 '_uiRhythmFlag'
+  [0072] UGET     r0 uv0
+  [0073] UGET     r1 uv1
+  [0074] TGETS    r1 r1 'getIntKeyValue'
+  [0075] UGET     r3 uv0
+  [0076] TGETS    r3 r3 'PrefKey'
+  [0077] TGETS    r3 r3 'battle_music'
+  [0078] KSHORT   r4 0
+  [0079] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0080] TSETS    r1 r0 '_battleMusic'
+  [0081] UGET     r0 uv0
+  [0082] TGETS    r0 r0 'setGraphicsLevel'
+  [0083] UGET     r2 uv1
+  [0084] TGETS    r2 r2 'getIntKeyValue'
+  [0085] UGET     r4 uv0
+  [0086] TGETS    r4 r4 'PrefKey'
+  [0087] TGETS    r4 r4 'graphics'
+  [0088] KSHORT   r5 1
+  [0089] CALL     r2 r0 3   ; nargs=2 nres=-1 args=r4..r5
+  [0090] CALLM    r0 r1 0   ; nargs=0 nres=0
+  [0091] UGET     r0 uv0
+  [0092] TGETS    r0 r0 'setBattleVfxLevel'
+  [0093] UGET     r2 uv1
+  [0094] TGETS    r2 r2 'getIntKeyValue'
+  [0095] UGET     r4 uv0
+  [0096] TGETS    r4 r4 'PrefKey'
+  [0097] TGETS    r4 r4 'battle_vfx'
+  [0098] KSHORT   r5 1
+  [0099] CALL     r2 r0 3   ; nargs=2 nres=-1 args=r4..r5
+  [0100] CALLM    r0 r1 0   ; nargs=0 nres=0
+  [0101] UGET     r0 uv0
+  [0102] GGET     r1 'ServerTimestamp'
+  [0103] TGETS    r1 r1 'GetTimezoneOffset'
+  [0104] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0105] TSETS    r1 r0 '_timezoneOffset'
+  [0106] UGET     r0 uv0
+  [0107] KSHORT   r1 0
+  [0108] TSETS    r1 r0 '_enterBackgroundTimestamp'
+  [0109] UGET     r0 uv0
+  [0110] KSHORT   r1 0
+  [0111] TSETS    r1 r0 '_enterBackgroundDuration'
+  [0112] UGET     r0 uv0
+  [0113] UGET     r1 uv0
+  [0114] TGETS    r1 r1 'getNativeTodayZeroTimestamp'
+  [0115] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0116] TSETS    r1 r0 '_nativeTodayTimestamp'
+  [0117] UGET     r0 uv0
+  [0118] UGET     r1 uv0
+  [0119] TGETS    r1 r1 'getNativeMondayTimestamp'
+  [0120] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0121] TSETS    r1 r0 '_nativeMondayTimestamp'
+  [0122] UGET     r0 uv0
+  [0123] UGET     r1 uv0
+  [0124] TGETS    r1 r1 'getCurTime'
+  [0125] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0126] TSETS    r1 r0 '_enterForegroundTime'
+  [0127] UGET     r0 uv0
+  [0128] TGETS    r0 r0 'isAlpha'
+  [0129] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0130] ISF      r0
+  [0131] JMP      r1 -> 140
+  [0132] UGET     r0 uv0
+  [0133] TGETS    r0 r0 '_config'
+  [0134] KPRI     r1 true
+  [0135] TSETS    r1 r0 'skipAdVideo'
+  [0136] UGET     r0 uv0
+  [0137] TGETS    r0 r0 '_config'
+  [0138] KPRI     r1 true
+  [0139] TSETS    r1 r0 'jumpIap'
+  [0140] RET0     r0 1
+
+===== proto #2  389B flags=0x0 params=0 frame=6 bc=44 uv=3 kgc=14 kn=1
+  kgc[0] = 'clientVersion'
+  kgc[1] = '_clientVersion'
+  kgc[2] = 'appId'
+  kgc[3] = '_appId'
+  kgc[4] = '.'
+  kgc[5] = 'version'
+  kgc[6] = 'split'
+  kgc[7] = '_bundleVersion'
+  kgc[8] = 'musicErrorDelay'
+  kgc[9] = '_appConfig'
+  kgc[10] = 'decode'
+  kgc[11] = 'json'
+  kgc[12] = ''
+  kgc[13] = 'csvStr'
+  kn[0] = 1.5
+; framesize=6 params=0 uv=3 kgc=14 kn=1 bc=44 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'csvStr'
+  [0003] ISNES    r0 ''
+  [0004] JMP      r0 -> 8
+  [0005] TNEW     r0 0
+  [0006] IST      r0
+  [0007] JMP      r1 -> 13
+  [0008] GGET     r0 'json'
+  [0009] TGETS    r0 r0 'decode'
+  [0010] UGET     r2 uv0
+  [0011] TGETS    r2 r2 'csvStr'
+  [0012] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0013] UGET     r1 uv1
+  [0014] TSETS    r0 r1 '_appConfig'
+  [0015] UGET     r1 uv1
+  [0016] TGETS    r1 r1 '_appConfig'
+  [0017] UGET     r2 uv1
+  [0018] TGETS    r2 r2 '_appConfig'
+  [0019] TGETS    r2 r2 'musicErrorDelay'
+  [0020] IST      r2
+  [0021] JMP      r3 -> 23
+  [0022] KNUM     r2 kn[0]=1.5
+  [0023] TSETS    r2 r1 'musicErrorDelay'
+  [0024] UGET     r1 uv1
+  [0025] UGET     r2 uv2
+  [0026] TGETS    r2 r2 'split'
+  [0027] TGETS    r4 r0 'version'
+  [0028] KSTR     r5 '.'
+  [0029] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0030] TGETB    r2 r2 4
+  [0031] IST      r2
+  [0032] JMP      r3 -> 34
+  [0033] KSHORT   r2 0
+  [0034] TSETS    r2 r1 '_bundleVersion'
+  [0035] UGET     r1 uv1
+  [0036] UGET     r2 uv0
+  [0037] TGETS    r2 r2 'appId'
+  [0038] TSETS    r2 r1 '_appId'
+  [0039] UGET     r1 uv1
+  [0040] UGET     r2 uv0
+  [0041] TGETS    r2 r2 'clientVersion'
+  [0042] TSETS    r2 r1 '_clientVersion'
+  [0043] RET0     r0 1
+
+===== proto #3  95B flags=0x0 params=0 frame=1 bc=13 uv=1 kgc=3 kn=0
+  kgc[0] = '10003'
+  kgc[1] = '10001'
+  kgc[2] = '_appId'
+; framesize=1 params=0 uv=1 kgc=3 kn=0 bc=13 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appId'
+  [0003] ISEQS    r0 '10001'
+  [0004] JMP      r0 -> 11
+  [0005] UGET     r0 uv0
+  [0006] TGETS    r0 r0 '_appId'
+  [0007] ISEQS    r0 '10003'
+  [0008] JMP      r0 -> 11
+  [0009] KPRI     r0 false
+  [0010] JMP      r1 -> 12
+  [0011] KPRI     r0 true
+  [0012] RET1     r0 2
+
+===== proto #4  69B flags=0x0 params=0 frame=1 bc=9 uv=1 kgc=2 kn=0
+  kgc[0] = '10002'
+  kgc[1] = '_appId'
+; framesize=1 params=0 uv=1 kgc=2 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appId'
+  [0003] ISEQS    r0 '10002'
+  [0004] JMP      r0 -> 7
+  [0005] KPRI     r0 false
+  [0006] JMP      r1 -> 8
+  [0007] KPRI     r0 true
+  [0008] RET1     r0 2
+
+===== proto #5  69B flags=0x0 params=0 frame=1 bc=9 uv=1 kgc=2 kn=0
+  kgc[0] = '20002'
+  kgc[1] = '_appId'
+; framesize=1 params=0 uv=1 kgc=2 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appId'
+  [0003] ISEQS    r0 '20002'
+  [0004] JMP      r0 -> 7
+  [0005] KPRI     r0 false
+  [0006] JMP      r1 -> 8
+  [0007] KPRI     r0 true
+  [0008] RET1     r0 2
+
+===== proto #6  118B flags=0x0 params=0 frame=4 bc=11 uv=2 kgc=4 kn=0
+  kgc[0] = '_bundleVersion'
+  kgc[1] TABLE 3 entries
+      1 -> None
+      2 -> None
+      3 -> '.'
+  kgc[2] = '_clientVersion'
+  kgc[3] = 'concat'
+; framesize=4 params=0 uv=2 kgc=4 kn=0 bc=11 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'concat'
+  [0003] TDUP     r2 <table 3 entries> [tab 2]
+  [0004] UGET     r3 uv1
+  [0005] TGETS    r3 r3 '_clientVersion'
+  [0006] TSETB    r3 r2 1
+  [0007] UGET     r3 uv1
+  [0008] TGETS    r3 r3 '_bundleVersion'
+  [0009] TSETB    r3 r2 3
+  [0010] CALLT    r0 2   ; nargs=1 nres=-1 args=r2..r2
+
+===== proto #7  144B flags=0x0 params=1 frame=4 bc=14 uv=2 kgc=4 kn=0
+  kgc[0] = 'mailto:'
+  kgc[1] = 'URL_EMAIL'
+  kgc[2] = 'serviceMail'
+  kgc[3] = '_appConfig'
+; framesize=4 params=1 uv=2 kgc=4 kn=0 bc=14 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_appConfig'
+  [0003] TGETS    r1 r1 'serviceMail'
+  [0004] IST      r1
+  [0005] JMP      r2 -> 8
+  [0006] UGET     r1 uv1
+  [0007] TGETS    r1 r1 'URL_EMAIL'
+  [0008] ISF      r0
+  [0009] JMP      r2 -> 13
+  [0010] KSTR     r2 'mailto:'
+  [0011] MOV      r3 r1
+  [0012] CAT      r1 r2 r3
+  [0013] RET1     r1 2
+
+===== proto #8  693B flags=0x0 params=0 frame=11 bc=95 uv=6 kgc=19 kn=1
+  kgc[0] = 'empty_func'
+  kgc[1] = 'i'
+  kgc[2] = 'split'
+  kgc[3] = 'ignoreLog'
+  kgc[4] = 'decode'
+  kgc[5] = 'json'
+  kgc[6] = 'concat'
+  kgc[7] = ','
+  kgc[8] = 'sub'
+  kgc[9] = '//'
+  kgc[10] = 'find'
+  kgc[11] = 'lines'
+  kgc[12] = ''
+  kgc[13] = 'r'
+  kgc[14] = 'config.json'
+  kgc[15] = 'open'
+  kgc[16] = 'io'
+  kgc[17] = '_isMobile'
+  kgc[18] = '_config'
+  kn[0] = 1
+; framesize=11 params=0 uv=6 kgc=19 kn=1 bc=95 children=0
+  [0001] UGET     r0 uv0
+  [0002] TNEW     r1 0
+  [0003] TSETS    r1 r0 '_config'
+  [0004] UGET     r0 uv1
+  [0005] TGETS    r0 r0 '_isMobile'
+  [0006] ISF      r0
+  [0007] JMP      r1 -> 9
+  [0008] RET0     r0 1
+  [0009] GGET     r0 'io'
+  [0010] TGETS    r0 r0 'open'
+  [0011] KSTR     r2 'config.json'
+  [0012] KSTR     r3 'r'
+  [0013] CALL     r0 r2 3   ; nargs=2 nres=1 args=r2..r3
+  [0014] ISF      r0
+  [0015] JMP      r1 -> 94
+  [0016] KSTR     r1 ''
+  [0017] TNEW     r2 0
+  [0018] GGET     r3 'io'
+  [0019] TGETS    r3 r3 'lines'
+  [0020] KSTR     r5 'config.json'
+  [0021] CALL     r3 r4 2   ; nargs=1 nres=3 args=r5..r5
+  [0022] JMP      r6 -> 33
+  [0023] UGET     r7 uv2
+  [0024] TGETS    r7 r7 'find'
+  [0025] MOV      r9 r6
+  [0026] KSTR     r10 '//'
+  [0027] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0028] IST      r7
+  [0029] JMP      r7 -> 33
+  [0030] LEN      r7 r2
+  [0031] ADDVN    r7 r7 kn[0]=1
+  [0032] TSETV    r6 r2 r7
+  [0033] ITERC    r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0034] ITERL    r6 -> 23
+  [0035] UGET     r3 uv2
+  [0036] TGETS    r3 r3 'sub'
+  [0037] LEN      r5 r2
+  [0038] SUBVN    r5 r5 kn[0]=1
+  [0039] TGETV    r5 r2 r5
+  [0040] KSHORT   r6 -1
+  [0041] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0042] ISNES    r3 ','
+  [0043] JMP      r3 -> 55
+  [0044] LEN      r3 r2
+  [0045] SUBVN    r3 r3 kn[0]=1
+  [0046] UGET     r4 uv2
+  [0047] TGETS    r4 r4 'sub'
+  [0048] LEN      r6 r2
+  [0049] SUBVN    r6 r6 kn[0]=1
+  [0050] TGETV    r6 r2 r6
+  [0051] KSHORT   r7 1
+  [0052] KSHORT   r8 -2
+  [0053] CALL     r4 r2 4   ; nargs=3 nres=1 args=r6..r8
+  [0054] TSETV    r4 r2 r3
+  [0055] UGET     r3 uv3
+  [0056] TGETS    r3 r3 'concat'
+  [0057] MOV      r5 r2
+  [0058] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0059] MOV      r1 r3
+  [0060] UGET     r3 uv0
+  [0061] GGET     r4 'json'
+  [0062] TGETS    r4 r4 'decode'
+  [0063] MOV      r6 r1
+  [0064] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0065] TSETS    r4 r3 '_config'
+  [0066] UGET     r3 uv0
+  [0067] TGETS    r3 r3 '_config'
+  [0068] TGETS    r3 r3 'ignoreLog'
+  [0069] ISF      r3
+  [0070] JMP      r4 -> 94
+  [0071] UGET     r3 uv0
+  [0072] TGETS    r3 r3 '_config'
+  [0073] TGETS    r3 r3 'ignoreLog'
+  [0074] MOV      r5 r3
+  [0075] TGETS    r3 r3 'split'
+  [0076] KSTR     r6 ','
+  [0077] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0078] KSHORT   r4 1
+  [0079] GGET     r5 'i'
+  [0080] LEN      r6 r3
+  [0081] ISLT     r5 r6
+  [0082] JMP      r5 -> 85
+  [0083] KPRI     r5 false
+  [0084] JMP      r6 -> 86
+  [0085] KPRI     r5 true
+  [0086] KSHORT   r6 1
+  [0087] FORI     r4 -> 94
+  [0088] UGET     r8 uv4
+  [0089] TGETV    r9 r3 r7
+  [0090] UGET     r10 uv5
+  [0091] TGETS    r10 r10 'empty_func'
+  [0092] TSETV    r10 r8 r9
+  [0093] FORL     r4 -> 88
+  [0094] RET0     r0 1
+
+===== proto #9  155B flags=0x0 params=1 frame=5 bc=17 uv=1 kgc=4 kn=0
+  kgc[0] = 'version'
+  kgc[1] = '_saveData'
+  kgc[2] = 'C'
+  kgc[3] = 'versionStr2Number'
+; framesize=5 params=1 uv=1 kgc=4 kn=0 bc=17 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'versionStr2Number'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] UGET     r2 uv0
+  [0006] TGETS    r2 r2 'versionStr2Number'
+  [0007] GGET     r4 'C'
+  [0008] TGETS    r4 r4 '_saveData'
+  [0009] TGETS    r4 r4 'version'
+  [0010] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0011] ISLE     r1 r2
+  [0012] JMP      r2 -> 15
+  [0013] KPRI     r2 false
+  [0014] JMP      r3 -> 16
+  [0015] KPRI     r2 true
+  [0016] RET1     r2 2
+
+===== proto #10  116B flags=0x0 params=0 frame=3 bc=15 uv=1 kgc=4 kn=0
+  kgc[0] = 'isTestA'
+  kgc[1] = 'P'
+  kgc[2] = 'isTestAB'
+  kgc[3] = '_appConfig'
+; framesize=3 params=0 uv=1 kgc=4 kn=0 bc=15 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appConfig'
+  [0003] TGETS    r0 r0 'isTestAB'
+  [0004] ISF      r0
+  [0005] JMP      r1 -> 14
+  [0006] GGET     r0 'P'
+  [0007] ISF      r0
+  [0008] JMP      r1 -> 14
+  [0009] GGET     r0 'P'
+  [0010] MOV      r2 r0
+  [0011] TGETS    r0 r0 'isTestA'
+  [0012] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0013] NOT      r0 r0
+  [0014] RET1     r0 2
+
+===== proto #11  356B flags=0x0 params=0 frame=5 bc=40 uv=3 kgc=10 kn=0
+  kgc[0] = 'changeLang'
+  kgc[1] = 'langId'
+  kgc[2] = '_config'
+  kgc[3] = 'lang_id'
+  kgc[4] = 'PrefKey'
+  kgc[5] = 'getIntKeyValue'
+  kgc[6] = 'EnglishId'
+  kgc[7] = 'SystemLang'
+  kgc[8] = 'LangConfig'
+  kgc[9] = 'GetSystemLanguage'
+; framesize=5 params=0 uv=3 kgc=10 kn=0 bc=40 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'GetSystemLanguage'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] UGET     r1 uv1
+  [0005] TGETS    r1 r1 'LangConfig'
+  [0006] TGETV    r1 r1 r0
+  [0007] ISNEP    r1 nil
+  [0008] JMP      r1 -> 12
+  [0009] UGET     r1 uv1
+  [0010] TGETS    r1 r1 'SystemLang'
+  [0011] TGETS    r0 r1 'EnglishId'
+  [0012] UGET     r1 uv2
+  [0013] TGETS    r1 r1 'getIntKeyValue'
+  [0014] UGET     r3 uv1
+  [0015] TGETS    r3 r3 'PrefKey'
+  [0016] TGETS    r3 r3 'lang_id'
+  [0017] MOV      r4 r0
+  [0018] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0019] UGET     r2 uv1
+  [0020] TGETS    r2 r2 '_config'
+  [0021] TGETS    r2 r2 'langId'
+  [0022] ISF      r2
+  [0023] JMP      r3 -> 27
+  [0024] UGET     r2 uv1
+  [0025] TGETS    r2 r2 '_config'
+  [0026] TGETS    r1 r2 'langId'
+  [0027] UGET     r2 uv1
+  [0028] TGETS    r2 r2 'LangConfig'
+  [0029] TGETV    r2 r2 r1
+  [0030] ISNEP    r2 nil
+  [0031] JMP      r2 -> 35
+  [0032] UGET     r2 uv1
+  [0033] TGETS    r2 r2 'SystemLang'
+  [0034] TGETS    r1 r2 'EnglishId'
+  [0035] UGET     r2 uv1
+  [0036] TGETS    r2 r2 'changeLang'
+  [0037] MOV      r4 r1
+  [0038] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0039] RET0     r0 1
+
+===== proto #12  231B flags=0x0 params=2 frame=8 bc=25 uv=4 kgc=3 kn=0
+  kgc[0] = 'getTextStr'
+  kgc[1] = '_langTexts'
+  kgc[2] = 'number'
+; framesize=8 params=2 uv=4 kgc=3 kn=0 bc=25 children=0
+  [0001] UGET     r2 uv0
+  [0002] MOV      r4 r1
+  [0003] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0004] ISNES    r2 'number'
+  [0005] JMP      r2 -> 8
+  [0006] ISTC     r2 r1
+  [0007] JMP      r2 -> 10
+  [0008] UGET     r2 uv1
+  [0009] TGETV    r2 r2 r1
+  [0010] ISNEP    r2 nil
+  [0011] JMP      r3 -> 13
+  [0012] RET0     r0 1
+  [0013] UGET     r3 uv2
+  [0014] TGETS    r3 r3 '_langTexts'
+  [0015] TGETV    r4 r3 r2
+  [0016] ISNEP    r4 nil
+  [0017] JMP      r5 -> 24
+  [0018] UGET     r5 uv3
+  [0019] TGETS    r5 r5 'getTextStr'
+  [0020] MOV      r7 r1
+  [0021] CALL     r5 r2 2   ; nargs=1 nres=1 args=r7..r7
+  [0022] MOV      r4 r5
+  [0023] TSETV    r4 r3 r2
+  [0024] RET1     r4 2
+
+===== proto #13  405B flags=0x1 params=1 frame=7 bc=39 uv=6 kgc=15 kn=0
+  kgc[0] = 'lang.changed'
+  kgc[1] = 'emit'
+  kgc[2] = '__index'
+  kgc[3] TABLE 0 entries
+  kgc[4] CHILD #12
+  kgc[5] = 'STR'
+  kgc[6] = 'SID'
+  kgc[7] = '_pack'
+  kgc[8] = 'LangConfig'
+  kgc[9] = 'loadLangPackage'
+  kgc[10] = '_langTexts'
+  kgc[11] = 'lang_id'
+  kgc[12] = 'PrefKey'
+  kgc[13] = 'setIntKeyValue'
+  kgc[14] = '_langId'
+; framesize=7 params=1 uv=6 kgc=15 kn=0 bc=39 children=1
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_langId'
+  [0003] ISNEV    r1 r0
+  [0004] JMP      r1 -> 6
+  [0005] UCLO     r0 -> 38
+  [0006] UGET     r1 uv0
+  [0007] TSETS    r0 r1 '_langId'
+  [0008] UGET     r1 uv1
+  [0009] TGETS    r1 r1 'setIntKeyValue'
+  [0010] UGET     r3 uv0
+  [0011] TGETS    r3 r3 'PrefKey'
+  [0012] TGETS    r3 r3 'lang_id'
+  [0013] MOV      r4 r0
+  [0014] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0015] UGET     r1 uv0
+  [0016] TNEW     r2 0
+  [0017] TSETS    r2 r1 '_langTexts'
+  [0018] UGET     r1 uv2
+  [0019] TGETS    r1 r1 'loadLangPackage'
+  [0020] UGET     r3 uv0
+  [0021] TGETS    r3 r3 'LangConfig'
+  [0022] TGETV    r3 r3 r0
+  [0023] TGETS    r3 r3 '_pack'
+  [0024] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0025] GGET     r1 'SID'
+  [0026] UGET     r2 uv3
+  [0027] GGET     r4 'STR'
+  [0028] TDUP     r5 <table 0 entries> [tab 11]
+  [0029] FNEW     r6 <child proto #12> [func 10]
+  [0030] TSETS    r6 r5 '__index'
+  [0031] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0032] UGET     r2 uv5
+  [0033] TGETS    r2 r2 'emit'
+  [0034] KSTR     r4 'lang.changed'
+  [0035] CALL     r2 r1 2   ; nargs=1 nres=0 args=r4..r4
+  [0036] UCLO     r0 -> 37
+  [0037] RET0     r0 1
+  [0038] RET0     r0 1
+
+===== proto #14  95B flags=0x0 params=1 frame=3 bc=10 uv=1 kgc=3 kn=0
+  kgc[0] = '_text'
+  kgc[1] = '_langId'
+  kgc[2] = 'LangConfig'
+; framesize=3 params=1 uv=1 kgc=3 kn=0 bc=10 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'LangConfig'
+  [0003] ISTC     r2 r0
+  [0004] JMP      r2 -> 7
+  [0005] UGET     r2 uv0
+  [0006] TGETS    r2 r2 '_langId'
+  [0007] TGETV    r1 r1 r2
+  [0008] TGETS    r1 r1 '_text'
+  [0009] RET1     r1 2
+
+===== proto #15  157B flags=0x0 params=1 frame=5 bc=16 uv=2 kgc=4 kn=0
+  kgc[0] = 'ui_rhythm_switch'
+  kgc[1] = 'PrefKey'
+  kgc[2] = 'setIntKeyValue'
+  kgc[3] = '_uiRhythmFlag'
+; framesize=5 params=1 uv=2 kgc=4 kn=0 bc=16 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_uiRhythmFlag'
+  [0003] ISNEV    r1 r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r1 uv0
+  [0007] TSETS    r0 r1 '_uiRhythmFlag'
+  [0008] UGET     r1 uv1
+  [0009] TGETS    r1 r1 'setIntKeyValue'
+  [0010] UGET     r3 uv0
+  [0011] TGETS    r3 r3 'PrefKey'
+  [0012] TGETS    r3 r3 'ui_rhythm_switch'
+  [0013] MOV      r4 r0
+  [0014] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0015] RET0     r0 1
+
+===== proto #16  92B flags=0x0 params=0 frame=3 bc=10 uv=1 kgc=2 kn=1
+  kgc[0] = '_uiRhythmFlag'
+  kgc[1] = 'setUiRhythmFlag'
+  kn[0] = 1
+; framesize=3 params=0 uv=1 kgc=2 kn=1 bc=10 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'setUiRhythmFlag'
+  [0003] UGET     r2 uv0
+  [0004] TGETS    r2 r2 '_uiRhythmFlag'
+  [0005] SUBNV    r2 r2 kn[0]=1
+  [0006] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0007] UGET     r0 uv0
+  [0008] TGETS    r0 r0 '_uiRhythmFlag'
+  [0009] RET1     r0 2
+
+===== proto #17  206B flags=0x0 params=1 frame=5 bc=22 uv=2 kgc=6 kn=0
+  kgc[0] = 'battle_music'
+  kgc[1] = 'PrefKey'
+  kgc[2] = 'setIntKeyValue'
+  kgc[3] = 'AF_traceBattleMusic'
+  kgc[4] = 'Trace'
+  kgc[5] = '_battleMusic'
+; framesize=5 params=1 uv=2 kgc=6 kn=0 bc=22 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_battleMusic'
+  [0003] ISNEV    r1 r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] GGET     r1 'Trace'
+  [0007] TGETS    r1 r1 'AF_traceBattleMusic'
+  [0008] MOV      r3 r0
+  [0009] UGET     r4 uv0
+  [0010] TGETS    r4 r4 '_battleMusic'
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] UGET     r1 uv0
+  [0013] TSETS    r0 r1 '_battleMusic'
+  [0014] UGET     r1 uv1
+  [0015] TGETS    r1 r1 'setIntKeyValue'
+  [0016] UGET     r3 uv0
+  [0017] TGETS    r3 r3 'PrefKey'
+  [0018] TGETS    r3 r3 'battle_music'
+  [0019] MOV      r4 r0
+  [0020] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0021] RET0     r0 1
+
+===== proto #18  290B flags=0x0 params=1 frame=5 bc=35 uv=2 kgc=6 kn=2
+  kgc[0] = 'graphics'
+  kgc[1] = 'PrefKey'
+  kgc[2] = 'setIntKeyValue'
+  kgc[3] = 'setResolution'
+  kgc[4] = 'setGraphicsQuality'
+  kgc[5] = '_graphicsLevel'
+  kn[0] = 1
+  kn[1] = 0.8
+; framesize=5 params=1 uv=2 kgc=6 kn=2 bc=35 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_graphicsLevel'
+  [0003] ISNEV    r1 r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r1 uv0
+  [0007] TSETS    r0 r1 '_graphicsLevel'
+  [0008] ISNEN    r0 kn[0]=1
+  [0009] JMP      r1 -> 19
+  [0010] UGET     r1 uv1
+  [0011] TGETS    r1 r1 'setGraphicsQuality'
+  [0012] KSHORT   r3 2
+  [0013] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0014] UGET     r1 uv1
+  [0015] TGETS    r1 r1 'setResolution'
+  [0016] KSHORT   r3 1
+  [0017] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0018] JMP      r1 -> 27
+  [0019] UGET     r1 uv1
+  [0020] TGETS    r1 r1 'setGraphicsQuality'
+  [0021] KSHORT   r3 1
+  [0022] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0023] UGET     r1 uv1
+  [0024] TGETS    r1 r1 'setResolution'
+  [0025] KNUM     r3 kn[1]=0.8
+  [0026] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0027] UGET     r1 uv1
+  [0028] TGETS    r1 r1 'setIntKeyValue'
+  [0029] UGET     r3 uv0
+  [0030] TGETS    r3 r3 'PrefKey'
+  [0031] TGETS    r3 r3 'graphics'
+  [0032] MOV      r4 r0
+  [0033] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0034] RET0     r0 1
+
+===== proto #19  225B flags=0x0 params=1 frame=6 bc=23 uv=2 kgc=6 kn=0
+  kgc[0] = 'battle_vfx'
+  kgc[1] = 'PrefKey'
+  kgc[2] = 'setIntKeyValue'
+  kgc[3] = 'setVfxLevel'
+  kgc[4] = 'BattleView'
+  kgc[5] = '_battleVfxLevel'
+; framesize=6 params=1 uv=2 kgc=6 kn=0 bc=23 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 '_battleVfxLevel'
+  [0003] ISNEV    r1 r0
+  [0004] JMP      r1 -> 6
+  [0005] RET0     r0 1
+  [0006] UGET     r1 uv0
+  [0007] TSETS    r0 r1 '_battleVfxLevel'
+  [0008] GGET     r1 'BattleView'
+  [0009] ISF      r1
+  [0010] JMP      r2 -> 15
+  [0011] MOV      r4 r1
+  [0012] TGETS    r2 r1 'setVfxLevel'
+  [0013] MOV      r5 r0
+  [0014] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0015] UGET     r2 uv1
+  [0016] TGETS    r2 r2 'setIntKeyValue'
+  [0017] UGET     r4 uv0
+  [0018] TGETS    r4 r4 'PrefKey'
+  [0019] TGETS    r4 r4 'battle_vfx'
+  [0020] MOV      r5 r0
+  [0021] CALL     r2 r1 3   ; nargs=2 nres=0 args=r4..r5
+  [0022] RET0     r0 1
+
+===== proto #20  236B flags=0x0 params=3 frame=9 bc=23 uv=2 kgc=7 kn=0
+  kgc[0] = 'tryPurchase'
+  kgc[1] = '_playerStore'
+  kgc[2] = 'P'
+  kgc[3] = 'iap.waiting'
+  kgc[4] = 'emit'
+  kgc[5] = 'Main'
+  kgc[6] = 'PurchaseChannel'
+; framesize=9 params=3 uv=2 kgc=7 kn=0 bc=23 children=0
+  [0001] IST      r0
+  [0002] JMP      r3 -> 4
+  [0003] RET0     r0 1
+  [0004] IST      r2
+  [0005] JMP      r3 -> 9
+  [0006] UGET     r3 uv0
+  [0007] TGETS    r3 r3 'PurchaseChannel'
+  [0008] TGETS    r2 r3 'Main'
+  [0009] UGET     r3 uv1
+  [0010] TGETS    r3 r3 'emit'
+  [0011] KSTR     r5 'iap.waiting'
+  [0012] KPRI     r6 true
+  [0013] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0014] GGET     r3 'P'
+  [0015] TGETS    r3 r3 '_playerStore'
+  [0016] MOV      r5 r3
+  [0017] TGETS    r3 r3 'tryPurchase'
+  [0018] MOV      r6 r0
+  [0019] MOV      r7 r1
+  [0020] MOV      r8 r2
+  [0021] CALL     r3 r1 5   ; nargs=4 nres=0 args=r5..r8
+  [0022] RET0     r0 1
+
+===== proto #21  359B flags=0x0 params=3 frame=8 bc=34 uv=2 kgc=9 kn=0
+  kgc[0] = 'tryStartRewardAd'
+  kgc[1] = '_playerAd'
+  kgc[2] = 'setCloseCallback'
+  kgc[3] = 'AdConfirmPanel'
+  kgc[4] = 'PrefabDefine'
+  kgc[5] = 'openPanel'
+  kgc[6] = 'isSkipAd'
+  kgc[7] = 'P'
+  kgc[8] = '_isShowAdConfirmPanel'
+; framesize=8 params=3 uv=2 kgc=9 kn=0 bc=34 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 '_isShowAdConfirmPanel'
+  [0003] ISF      r3
+  [0004] JMP      r4 -> 26
+  [0005] GGET     r3 'P'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'isSkipAd'
+  [0008] MOV      r6 r0
+  [0009] CALL     r3 r2 3   ; nargs=2 nres=1 args=r5..r6
+  [0010] IST      r3
+  [0011] JMP      r3 -> 26
+  [0012] UGET     r3 uv1
+  [0013] TGETS    r3 r3 'openPanel'
+  [0014] GGET     r5 'PrefabDefine'
+  [0015] TGETS    r5 r5 'AdConfirmPanel'
+  [0016] MOV      r6 r0
+  [0017] MOV      r7 r1
+  [0018] CALL     r3 r2 4   ; nargs=3 nres=1 args=r5..r7
+  [0019] ISF      r2
+  [0020] JMP      r4 -> 33
+  [0021] MOV      r6 r3
+  [0022] TGETS    r4 r3 'setCloseCallback'
+  [0023] MOV      r7 r2
+  [0024] CALL     r4 r1 3   ; nargs=2 nres=0 args=r6..r7
+  [0025] JMP      r3 -> 33
+  [0026] GGET     r3 'P'
+  [0027] TGETS    r3 r3 '_playerAd'
+  [0028] MOV      r5 r3
+  [0029] TGETS    r3 r3 'tryStartRewardAd'
+  [0030] MOV      r6 r0
+  [0031] MOV      r7 r1
+  [0032] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0033] RET0     r0 1
+
+===== proto #22  671B flags=0x0 params=0 frame=5 bc=71 uv=1 kgc=21 kn=0
+  kgc[0] = 'trySaveGameDataToLocal'
+  kgc[1] = 'recordLeaveFlipboard'
+  kgc[2] = '_playerActivityFlipboard'
+  kgc[3] = '_persistentUid'
+  kgc[4] = '_playerActivityMonopoly'
+  kgc[5] = 'isOpeningByUid'
+  kgc[6] = '_playerActivity'
+  kgc[7] = 'recordPlayTime'
+  kgc[8] = 'isOpening'
+  kgc[9] = '_playerActivityArkRebuild'
+  kgc[10] = 'addOnlineTime'
+  kgc[11] = '_playerRecord'
+  kgc[12] = 'P'
+  kgc[13] = '_enterForegroundTime'
+  kgc[14] = 'end'
+  kgc[15] = 'AF_traceSession'
+  kgc[16] = 'Trace'
+  kgc[17] = 'getCurTime'
+  kgc[18] = 'C'
+  kgc[19] = 'timeScale'
+  kgc[20] = 'Time'
+; framesize=5 params=0 uv=1 kgc=21 kn=0 bc=71 children=0
+  [0001] GGET     r0 'Time'
+  [0002] KSHORT   r1 0
+  [0003] TSETS    r1 r0 'timeScale'
+  [0004] GGET     r0 'C'
+  [0005] TGETS    r0 r0 'getCurTime'
+  [0006] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0007] GGET     r1 'Trace'
+  [0008] TGETS    r1 r1 'AF_traceSession'
+  [0009] KSTR     r3 'end'
+  [0010] UGET     r4 uv0
+  [0011] TGETS    r4 r4 '_enterForegroundTime'
+  [0012] SUBVV    r4 r0 r4
+  [0013] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0014] GGET     r1 'P'
+  [0015] ISF      r1
+  [0016] JMP      r2 -> 67
+  [0017] GGET     r1 'P'
+  [0018] TGETS    r1 r1 '_playerRecord'
+  [0019] MOV      r3 r1
+  [0020] TGETS    r1 r1 'addOnlineTime'
+  [0021] UGET     r4 uv0
+  [0022] TGETS    r4 r4 '_enterForegroundTime'
+  [0023] SUBVV    r4 r0 r4
+  [0024] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0025] GGET     r1 'P'
+  [0026] TGETS    r1 r1 '_playerActivityArkRebuild'
+  [0027] MOV      r3 r1
+  [0028] TGETS    r1 r1 'isOpening'
+  [0029] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0030] ISF      r1
+  [0031] JMP      r2 -> 37
+  [0032] GGET     r1 'P'
+  [0033] TGETS    r1 r1 '_playerActivityArkRebuild'
+  [0034] MOV      r3 r1
+  [0035] TGETS    r1 r1 'recordPlayTime'
+  [0036] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0037] GGET     r1 'P'
+  [0038] TGETS    r1 r1 '_playerActivity'
+  [0039] MOV      r3 r1
+  [0040] TGETS    r1 r1 'isOpeningByUid'
+  [0041] GGET     r4 'P'
+  [0042] TGETS    r4 r4 '_playerActivityMonopoly'
+  [0043] TGETS    r4 r4 '_persistentUid'
+  [0044] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0045] ISF      r1
+  [0046] JMP      r2 -> 52
+  [0047] GGET     r1 'P'
+  [0048] TGETS    r1 r1 '_playerActivityMonopoly'
+  [0049] MOV      r3 r1
+  [0050] TGETS    r1 r1 'recordPlayTime'
+  [0051] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0052] GGET     r1 'P'
+  [0053] TGETS    r1 r1 '_playerActivity'
+  [0054] MOV      r3 r1
+  [0055] TGETS    r1 r1 'isOpeningByUid'
+  [0056] GGET     r4 'P'
+  [0057] TGETS    r4 r4 '_playerActivityFlipboard'
+  [0058] TGETS    r4 r4 '_persistentUid'
+  [0059] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0060] ISF      r1
+  [0061] JMP      r2 -> 67
+  [0062] GGET     r1 'P'
+  [0063] TGETS    r1 r1 '_playerActivityFlipboard'
+  [0064] MOV      r3 r1
+  [0065] TGETS    r1 r1 'recordLeaveFlipboard'
+  [0066] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0067] UGET     r1 uv0
+  [0068] TGETS    r1 r1 'trySaveGameDataToLocal'
+  [0069] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0070] RET0     r0 1
+
+===== proto #23  945B flags=0x0 params=0 frame=4 bc=102 uv=2 kgc=29 kn=0
+  kgc[0] = '_watchingAd'
+  kgc[1] = 'recordEnterFlipboard'
+  kgc[2] = '_inFlipboard'
+  kgc[3] = '_playerActivityFlipboard'
+  kgc[4] = 'recordEnterMonopolyTime'
+  kgc[5] = '_inMonopoly'
+  kgc[6] = '_persistentUid'
+  kgc[7] = '_playerActivityMonopoly'
+  kgc[8] = 'isOpeningByUid'
+  kgc[9] = '_playerActivity'
+  kgc[10] = 'recordEnterArkRebuildTime'
+  kgc[11] = '_inArkRebuild'
+  kgc[12] = 'isOpening'
+  kgc[13] = '_playerActivityArkRebuild'
+  kgc[14] = 'P'
+  kgc[15] = 'begin'
+  kgc[16] = 'AF_traceSession'
+  kgc[17] = 'Trace'
+  kgc[18] = 'getCurTime'
+  kgc[19] = '_enterForegroundTime'
+  kgc[20] = 'id'
+  kgc[21] = 'GridBattleInfoPanel'
+  kgc[22] = 'PrefabDefine'
+  kgc[23] = 'getPanel'
+  kgc[24] = 'GridBattleView'
+  kgc[25] = '_timeScale'
+  kgc[26] = 'timeScale'
+  kgc[27] = 'Time'
+  kgc[28] = 'BattleView'
+; framesize=4 params=0 uv=2 kgc=29 kn=0 bc=102 children=0
+  [0001] GGET     r0 'BattleView'
+  [0002] ISF      r0
+  [0003] JMP      r1 -> 9
+  [0004] GGET     r0 'Time'
+  [0005] GGET     r1 'BattleView'
+  [0006] TGETS    r1 r1 '_timeScale'
+  [0007] TSETS    r1 r0 'timeScale'
+  [0008] JMP      r0 -> 27
+  [0009] GGET     r0 'GridBattleView'
+  [0010] ISF      r0
+  [0011] JMP      r1 -> 24
+  [0012] UGET     r0 uv0
+  [0013] TGETS    r0 r0 'getPanel'
+  [0014] GGET     r2 'PrefabDefine'
+  [0015] TGETS    r2 r2 'GridBattleInfoPanel'
+  [0016] TGETS    r2 r2 'id'
+  [0017] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0018] IST      r0
+  [0019] JMP      r0 -> 27
+  [0020] GGET     r0 'Time'
+  [0021] KSHORT   r1 1
+  [0022] TSETS    r1 r0 'timeScale'
+  [0023] JMP      r0 -> 27
+  [0024] GGET     r0 'Time'
+  [0025] KSHORT   r1 1
+  [0026] TSETS    r1 r0 'timeScale'
+  [0027] UGET     r0 uv1
+  [0028] UGET     r1 uv1
+  [0029] TGETS    r1 r1 'getCurTime'
+  [0030] CALL     r1 r2 1   ; nargs=0 nres=1
+  [0031] TSETS    r1 r0 '_enterForegroundTime'
+  [0032] GGET     r0 'Trace'
+  [0033] TGETS    r0 r0 'AF_traceSession'
+  [0034] KSTR     r2 'begin'
+  [0035] KSHORT   r3 0
+  [0036] CALL     r0 r1 3   ; nargs=2 nres=0 args=r2..r3
+  [0037] GGET     r0 'P'
+  [0038] ISF      r0
+  [0039] JMP      r1 -> 94
+  [0040] GGET     r0 'P'
+  [0041] TGETS    r0 r0 '_playerActivityArkRebuild'
+  [0042] MOV      r2 r0
+  [0043] TGETS    r0 r0 'isOpening'
+  [0044] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0045] ISF      r0
+  [0046] JMP      r1 -> 56
+  [0047] GGET     r0 'P'
+  [0048] TGETS    r0 r0 '_inArkRebuild'
+  [0049] ISF      r0
+  [0050] JMP      r1 -> 56
+  [0051] GGET     r0 'P'
+  [0052] TGETS    r0 r0 '_playerActivityArkRebuild'
+  [0053] MOV      r2 r0
+  [0054] TGETS    r0 r0 'recordEnterArkRebuildTime'
+  [0055] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0056] GGET     r0 'P'
+  [0057] TGETS    r0 r0 '_playerActivity'
+  [0058] MOV      r2 r0
+  [0059] TGETS    r0 r0 'isOpeningByUid'
+  [0060] GGET     r3 'P'
+  [0061] TGETS    r3 r3 '_playerActivityMonopoly'
+  [0062] TGETS    r3 r3 '_persistentUid'
+  [0063] CALL     r0 r2 3   ; nargs=2 nres=1 args=r2..r3
+  [0064] ISF      r0
+  [0065] JMP      r1 -> 75
+  [0066] GGET     r0 'P'
+  [0067] TGETS    r0 r0 '_inMonopoly'
+  [0068] ISF      r0
+  [0069] JMP      r1 -> 75
+  [0070] GGET     r0 'P'
+  [0071] TGETS    r0 r0 '_playerActivityMonopoly'
+  [0072] MOV      r2 r0
+  [0073] TGETS    r0 r0 'recordEnterMonopolyTime'
+  [0074] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0075] GGET     r0 'P'
+  [0076] TGETS    r0 r0 '_playerActivity'
+  [0077] MOV      r2 r0
+  [0078] TGETS    r0 r0 'isOpeningByUid'
+  [0079] GGET     r3 'P'
+  [0080] TGETS    r3 r3 '_playerActivityFlipboard'
+  [0081] TGETS    r3 r3 '_persistentUid'
+  [0082] CALL     r0 r2 3   ; nargs=2 nres=1 args=r2..r3
+  [0083] ISF      r0
+  [0084] JMP      r1 -> 94
+  [0085] GGET     r0 'P'
+  [0086] TGETS    r0 r0 '_inFlipboard'
+  [0087] ISF      r0
+  [0088] JMP      r1 -> 94
+  [0089] GGET     r0 'P'
+  [0090] TGETS    r0 r0 '_playerActivityFlipboard'
+  [0091] MOV      r2 r0
+  [0092] TGETS    r0 r0 'recordEnterFlipboard'
+  [0093] CALL     r0 r1 2   ; nargs=1 nres=0 args=r2..r2
+  [0094] UGET     r0 uv1
+  [0095] TGETS    r0 r0 '_watchingAd'
+  [0096] ISF      r0
+  [0097] JMP      r1 -> 101
+  [0098] UGET     r0 uv1
+  [0099] KPRI     r1 false
+  [0100] TSETS    r1 r0 '_watchingAd'
+  [0101] RET0     r0 1
+
+===== proto #24  307B flags=0x0 params=0 frame=7 bc=43 uv=3 kgc=5 kn=2
+  kgc[0] = 'tonumber'
+  kgc[1] = 'sub'
+  kgc[2] = '_firebaseId'
+  kgc[3] = 'len'
+  kgc[4] = 'GetAppsFlyerId'
+  kn[0] = 0
+  kn[1] = 1
+; framesize=7 params=0 uv=3 kgc=5 kn=2 bc=43 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'GetAppsFlyerId'
+  [0003] CALL     r0 r2 1   ; nargs=0 nres=1
+  [0004] MOV      r3 r0
+  [0005] TGETS    r1 r0 'len'
+  [0006] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0007] ISNEN    r1 kn[0]=0
+  [0008] JMP      r1 -> 11
+  [0009] UGET     r1 uv1
+  [0010] TGETS    r0 r1 '_firebaseId'
+  [0011] MOV      r3 r0
+  [0012] TGETS    r1 r0 'len'
+  [0013] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0014] ISNEN    r1 kn[0]=0
+  [0015] JMP      r1 -> 18
+  [0016] KSHORT   r1 -1
+  [0017] RET1     r1 2
+  [0018] MOV      r3 r0
+  [0019] TGETS    r1 r0 'len'
+  [0020] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0021] KSHORT   r2 1
+  [0022] ISGT     r2 r1
+  [0023] JMP      r2 -> 41
+  [0024] LOOP     r2 -> 41
+  [0025] UGET     r2 uv2
+  [0026] TGETS    r2 r2 'sub'
+  [0027] MOV      r4 r0
+  [0028] MOV      r5 r1
+  [0029] MOV      r6 r1
+  [0030] CALL     r2 r2 4   ; nargs=3 nres=1 args=r4..r6
+  [0031] GGET     r3 'tonumber'
+  [0032] MOV      r5 r2
+  [0033] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0034] ISF      r3
+  [0035] JMP      r4 -> 39
+  [0036] GGET     r3 'tonumber'
+  [0037] MOV      r5 r2
+  [0038] CALLT    r3 2   ; nargs=1 nres=-1 args=r5..r5
+  [0039] SUBVN    r1 r1 kn[1]=1
+  [0040] JMP      r2 -> 21
+  [0041] KSHORT   r2 -1
+  [0042] RET1     r2 2
+
+===== proto #25  361B flags=0x0 params=0 frame=6 bc=42 uv=2 kgc=10 kn=0
+  kgc[0] = 'isLinkRewardClaimed'
+  kgc[1] = '_playerRecord'
+  kgc[2] = 'P'
+  kgc[3] = 'facebook'
+  kgc[4] = 'google'
+  kgc[5] = 'apple'
+  kgc[6] = 'find'
+  kgc[7] = 'GetUserProvider'
+  kgc[8] = 'FirebaseManager'
+  kgc[9] = '_isMobile'
+; framesize=6 params=0 uv=2 kgc=10 kn=0 bc=42 children=0
+  [0001] KPRI     r0 true
+  [0002] UGET     r1 uv0
+  [0003] TGETS    r1 r1 '_isMobile'
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 33
+  [0006] GGET     r1 'FirebaseManager'
+  [0007] MOV      r3 r1
+  [0008] TGETS    r1 r1 'GetUserProvider'
+  [0009] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0010] UGET     r2 uv1
+  [0011] TGETS    r2 r2 'find'
+  [0012] MOV      r4 r1
+  [0013] KSTR     r5 'apple'
+  [0014] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0015] IST      r2
+  [0016] JMP      r3 -> 31
+  [0017] UGET     r2 uv1
+  [0018] TGETS    r2 r2 'find'
+  [0019] MOV      r4 r1
+  [0020] KSTR     r5 'google'
+  [0021] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0022] IST      r2
+  [0023] JMP      r3 -> 31
+  [0024] UGET     r2 uv1
+  [0025] TGETS    r2 r2 'find'
+  [0026] MOV      r4 r1
+  [0027] KSTR     r5 'facebook'
+  [0028] CALL     r2 r2 3   ; nargs=2 nres=1 args=r4..r5
+  [0029] ISF      r2
+  [0030] JMP      r3 -> 41
+  [0031] KPRI     r0 false
+  [0032] JMP      r1 -> 41
+  [0033] GGET     r1 'P'
+  [0034] TGETS    r1 r1 '_playerRecord'
+  [0035] MOV      r3 r1
+  [0036] TGETS    r1 r1 'isLinkRewardClaimed'
+  [0037] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0038] ISF      r1
+  [0039] JMP      r2 -> 41
+  [0040] KPRI     r0 false
+  [0041] RET1     r0 2
+
+===== proto #26  83B flags=0x0 params=0 frame=1 bc=9 uv=1 kgc=2 kn=0
+  kgc[0] = 'google.com'
+  kgc[1] = '_firebaseEmails'
+; framesize=1 params=0 uv=1 kgc=2 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_firebaseEmails'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 8
+  [0005] UGET     r0 uv0
+  [0006] TGETS    r0 r0 '_firebaseEmails'
+  [0007] TGETS    r0 r0 'google.com'
+  [0008] RET1     r0 2
+
+===== proto #27  82B flags=0x0 params=0 frame=1 bc=9 uv=1 kgc=2 kn=0
+  kgc[0] = 'apple.com'
+  kgc[1] = '_firebaseEmails'
+; framesize=1 params=0 uv=1 kgc=2 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_firebaseEmails'
+  [0003] ISF      r0
+  [0004] JMP      r1 -> 8
+  [0005] UGET     r0 uv0
+  [0006] TGETS    r0 r0 '_firebaseEmails'
+  [0007] TGETS    r0 r0 'apple.com'
+  [0008] RET1     r0 2
+
+===== proto #28  558B flags=0x0 params=1 frame=7 bc=55 uv=3 kgc=15 kn=0
+  kgc[0] = 'LinkApple'
+  kgc[1] = 'getAppleEmail'
+  kgc[2] = 'FIREBASE_AUTH_TYPE_APPLE'
+  kgc[3] = 'apple'
+  kgc[4] = '_isiOS'
+  kgc[5] = 'LinkGoogle'
+  kgc[6] = 'SwitchLogin'
+  kgc[7] = 'getGoogleEmail'
+  kgc[8] = '_savediOSAuthType'
+  kgc[9] = 'FIREBASE_AUTH_TYPE_GOOGLE'
+  kgc[10] = 'google'
+  kgc[11] = '_isAndroid'
+  kgc[12] = '_isMobile'
+  kgc[13] = 'showWaiting'
+  kgc[14] = 'FirebaseManager'
+; framesize=7 params=1 uv=3 kgc=15 kn=0 bc=55 children=0
+  [0001] GGET     r1 'FirebaseManager'
+  [0002] UGET     r2 uv0
+  [0003] TGETS    r2 r2 'showWaiting'
+  [0004] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0005] UGET     r2 uv1
+  [0006] TGETS    r2 r2 '_isMobile'
+  [0007] ISF      r2
+  [0008] JMP      r3 -> 54
+  [0009] UGET     r2 uv1
+  [0010] TGETS    r2 r2 '_isAndroid'
+  [0011] IST      r2
+  [0012] JMP      r3 -> 15
+  [0013] ISNES    r0 'google'
+  [0014] JMP      r2 -> 32
+  [0015] TGETS    r2 r1 'FIREBASE_AUTH_TYPE_GOOGLE'
+  [0016] UGET     r3 uv2
+  [0017] TSETS    r2 r3 '_savediOSAuthType'
+  [0018] UGET     r3 uv2
+  [0019] TGETS    r3 r3 'getGoogleEmail'
+  [0020] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0021] ISF      r3
+  [0022] JMP      r4 -> 28
+  [0023] MOV      r5 r1
+  [0024] TGETS    r3 r1 'SwitchLogin'
+  [0025] MOV      r6 r2
+  [0026] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0027] JMP      r3 -> 54
+  [0028] MOV      r5 r1
+  [0029] TGETS    r3 r1 'LinkGoogle'
+  [0030] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0031] JMP      r2 -> 54
+  [0032] UGET     r2 uv1
+  [0033] TGETS    r2 r2 '_isiOS'
+  [0034] IST      r2
+  [0035] JMP      r3 -> 38
+  [0036] ISNES    r0 'apple'
+  [0037] JMP      r2 -> 54
+  [0038] TGETS    r2 r1 'FIREBASE_AUTH_TYPE_APPLE'
+  [0039] UGET     r3 uv2
+  [0040] TSETS    r2 r3 '_savediOSAuthType'
+  [0041] UGET     r3 uv2
+  [0042] TGETS    r3 r3 'getAppleEmail'
+  [0043] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0044] ISF      r3
+  [0045] JMP      r4 -> 51
+  [0046] MOV      r5 r1
+  [0047] TGETS    r3 r1 'SwitchLogin'
+  [0048] MOV      r6 r2
+  [0049] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0050] JMP      r3 -> 54
+  [0051] MOV      r5 r1
+  [0052] TGETS    r3 r1 'LinkApple'
+  [0053] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0054] RET0     r0 1
+
+===== proto #29  113B flags=0x0 params=0 frame=6 bc=9 uv=5 kgc=1 kn=0
+  kgc[0] = 'uploadRankDataV2'
+; framesize=6 params=0 uv=5 kgc=1 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'uploadRankDataV2'
+  [0003] UGET     r2 uv1
+  [0004] UGET     r3 uv2
+  [0005] UGET     r4 uv3
+  [0006] UGET     r5 uv4
+  [0007] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0008] RET0     r0 1
+
+===== proto #30  177B flags=0x1 params=0 frame=6 bc=17 uv=6 kgc=4 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'MainGameRoot'
+  kgc[2] CHILD #29
+  kgc[3] = 'delayFunc'
+  kn[0] = 1
+; framesize=6 params=0 uv=6 kgc=4 kn=1 bc=17 children=1
+  [0001] UGET     r0 uv0
+  [0002] KSHORT   r1 3
+  [0003] ISGE     r0 r1
+  [0004] JMP      r0 -> 16
+  [0005] UGET     r0 uv0
+  [0006] ADDVN    r0 r0 kn[0]=1
+  [0007] USETV    r0 r0
+  [0008] UGET     r0 uv1
+  [0009] TGETS    r0 r0 'delayFunc'
+  [0010] KSHORT   r2 1
+  [0011] FNEW     r3 <child proto #29> [func 1]
+  [0012] GGET     r4 'MainGameRoot'
+  [0013] TGETS    r4 r4 'gameObject'
+  [0014] KPRI     r5 true
+  [0015] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0016] RET0     r0 1
+
+===== proto #31  465B flags=0x1 params=4 frame=11 bc=54 uv=3 kgc=12 kn=0
+  kgc[0] CHILD #30
+  kgc[1] = '_firebaseId'
+  kgc[2] = 'uploadRankDataV2'
+  kgc[3] = '_isQuitGame'
+  kgc[4] = 'withUpload'
+  kgc[5] = '_config'
+  kgc[6] = '_isMobile'
+  kgc[7] = 'checkCouldUploadData'
+  kgc[8] = 'P'
+  kgc[9] = 'archives_lite'
+  kgc[10] = 'find'
+  kgc[11] = '_forbidUpload'
+; framesize=11 params=4 uv=3 kgc=12 kn=0 bc=54 children=1
+  [0001] ISNEP    r3 nil
+  [0002] JMP      r4 -> 39
+  [0003] UGET     r4 uv0
+  [0004] TGETS    r4 r4 '_forbidUpload'
+  [0005] ISF      r4
+  [0006] JMP      r5 -> 8
+  [0007] UCLO     r0 -> 50
+  [0008] MOV      r6 r0
+  [0009] TGETS    r4 r0 'find'
+  [0010] KSTR     r7 'archives_lite'
+  [0011] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0012] ISNEP    r4 nil
+  [0013] JMP      r4 -> 18
+  [0014] GGET     r4 'P'
+  [0015] MOV      r6 r4
+  [0016] TGETS    r4 r4 'checkCouldUploadData'
+  [0017] CALL     r4 r1 2   ; nargs=1 nres=0 args=r6..r6
+  [0018] UGET     r4 uv0
+  [0019] TGETS    r4 r4 '_forbidUpload'
+  [0020] ISF      r4
+  [0021] JMP      r5 -> 23
+  [0022] UCLO     r0 -> 51
+  [0023] UGET     r4 uv1
+  [0024] TGETS    r4 r4 '_isMobile'
+  [0025] IST      r4
+  [0026] JMP      r4 -> 33
+  [0027] UGET     r4 uv0
+  [0028] TGETS    r4 r4 '_config'
+  [0029] TGETS    r4 r4 'withUpload'
+  [0030] IST      r4
+  [0031] JMP      r4 -> 33
+  [0032] UCLO     r0 -> 52
+  [0033] UGET     r4 uv0
+  [0034] TGETS    r4 r4 '_isQuitGame'
+  [0035] ISF      r4
+  [0036] JMP      r5 -> 38
+  [0037] UCLO     r0 -> 53
+  [0038] KSHORT   r3 0
+  [0039] UGET     r4 uv2
+  [0040] TGETS    r4 r4 'uploadRankDataV2'
+  [0041] MOV      r6 r0
+  [0042] MOV      r7 r1
+  [0043] UGET     r8 uv0
+  [0044] TGETS    r8 r8 '_firebaseId'
+  [0045] MOV      r9 r2
+  [0046] FNEW     r10 <child proto #30> [func 11]
+  [0047] CALL     r4 r1 6   ; nargs=5 nres=0 args=r6..r10
+  [0048] UCLO     r0 -> 49
+  [0049] RET0     r0 1
+  [0050] RET0     r0 1
+  [0051] RET0     r0 1
+  [0052] RET0     r0 1
+  [0053] RET0     r0 1
+
+===== proto #32  374B flags=0x0 params=4 frame=13 bc=37 uv=2 kgc=13 kn=1
+  kgc[0] = 'uploadPlayerPoolDataBatch'
+  kgc[1] TABLE 1 entries
+      'k' -> 'id'
+  kgc[2] = 'v'
+  kgc[3] = 'i'
+  kgc[4] = '_firebaseId'
+  kgc[5] TABLE 1 entries
+      'k' -> 'data'
+  kgc[6] = 't'
+  kgc[7] TABLE 0 entries
+  kgc[8] = 'getCurTime'
+  kgc[9] = 'C'
+  kgc[10] = 'floor'
+  kgc[11] = 'encodeToCJson'
+  kgc[12] = 'LuaTableJson'
+  kn[0] = 1000
+; framesize=13 params=4 uv=2 kgc=13 kn=1 bc=37 children=0
+  [0001] GGET     r4 'LuaTableJson'
+  [0002] TGETS    r4 r4 'encodeToCJson'
+  [0003] TDUP     r6 <table 0 entries> [tab 5]
+  [0004] UGET     r7 uv0
+  [0005] TGETS    r7 r7 'floor'
+  [0006] GGET     r9 'C'
+  [0007] TGETS    r9 r9 'getCurTime'
+  [0008] CALL     r9 r2 1   ; nargs=0 nres=1
+  [0009] MULVN    r9 r9 kn[0]=1000
+  [0010] CALL     r7 r2 2   ; nargs=1 nres=1 args=r9..r9
+  [0011] TSETS    r7 r6 't'
+  [0012] CALL     r4 r2 2   ; nargs=1 nres=1 args=r6..r6
+  [0013] TNEW     r5 3
+  [0014] TDUP     r6 <table 1 entries> [tab 7]
+  [0015] UGET     r7 uv1
+  [0016] TGETS    r7 r7 '_firebaseId'
+  [0017] TSETS    r7 r6 'i'
+  [0018] TSETS    r2 r6 'v'
+  [0019] TSETB    r6 r5 1
+  [0020] TDUP     r6 <table 1 entries> [tab 11]
+  [0021] UGET     r7 uv1
+  [0022] TGETS    r7 r7 '_firebaseId'
+  [0023] TSETS    r7 r6 'i'
+  [0024] TSETS    r4 r6 'v'
+  [0025] TSETB    r6 r5 2
+  [0026] UGET     r6 uv1
+  [0027] TGETS    r6 r6 'uploadPlayerPoolDataBatch'
+  [0028] MOV      r8 r0
+  [0029] MOV      r9 r1
+  [0030] GGET     r10 'LuaTableJson'
+  [0031] TGETS    r10 r10 'encodeToCJson'
+  [0032] MOV      r12 r5
+  [0033] CALL     r10 r2 2   ; nargs=1 nres=1 args=r12..r12
+  [0034] MOV      r11 r3
+  [0035] CALL     r6 r1 5   ; nargs=4 nres=0 args=r8..r11
+  [0036] RET0     r0 1
+
+===== proto #33  127B flags=0x0 params=0 frame=6 bc=9 uv=5 kgc=1 kn=0
+  kgc[0] = 'uploadPlayerPoolDataBatch'
+; framesize=6 params=0 uv=5 kgc=1 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'uploadPlayerPoolDataBatch'
+  [0003] UGET     r2 uv1
+  [0004] UGET     r3 uv2
+  [0005] UGET     r4 uv3
+  [0006] UGET     r5 uv4
+  [0007] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0008] RET0     r0 1
+
+===== proto #34  188B flags=0x1 params=1 frame=7 bc=17 uv=6 kgc=4 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'MainGameRoot'
+  kgc[2] CHILD #33
+  kgc[3] = 'delayFunc'
+  kn[0] = 1
+; framesize=7 params=1 uv=6 kgc=4 kn=1 bc=17 children=1
+  [0001] UGET     r1 uv0
+  [0002] KSHORT   r2 3
+  [0003] ISGE     r1 r2
+  [0004] JMP      r1 -> 16
+  [0005] UGET     r1 uv0
+  [0006] ADDVN    r1 r1 kn[0]=1
+  [0007] USETV    r0 r1
+  [0008] UGET     r1 uv1
+  [0009] TGETS    r1 r1 'delayFunc'
+  [0010] KSHORT   r3 1
+  [0011] FNEW     r4 <child proto #33> [func 1]
+  [0012] GGET     r5 'MainGameRoot'
+  [0013] TGETS    r5 r5 'gameObject'
+  [0014] KPRI     r6 true
+  [0015] CALL     r1 r1 5   ; nargs=4 nres=0 args=r3..r6
+  [0016] RET0     r0 1
+
+===== proto #35  602B flags=0x1 params=4 frame=10 bc=69 uv=4 kgc=14 kn=0
+  kgc[0] CHILD #34
+  kgc[1] = 'uploadPlayerPoolDataBatch'
+  kgc[2] = '_isQuitGame'
+  kgc[3] = 'withUpload'
+  kgc[4] = '_config'
+  kgc[5] = '_isMobile'
+  kgc[6] = 'checkCouldUploadData'
+  kgc[7] = 'P'
+  kgc[8] = 'FlipboardRank'
+  kgc[9] = 'MonopolyRank'
+  kgc[10] = 'ArkRebuildRank'
+  kgc[11] = 'RankType'
+  kgc[12] = 'find'
+  kgc[13] = '_forbidUpload'
+; framesize=10 params=4 uv=4 kgc=14 kn=0 bc=69 children=1
+  [0001] ISNEP    r3 nil
+  [0002] JMP      r4 -> 56
+  [0003] UGET     r4 uv0
+  [0004] TGETS    r4 r4 '_forbidUpload'
+  [0005] ISF      r4
+  [0006] JMP      r5 -> 8
+  [0007] UCLO     r0 -> 65
+  [0008] MOV      r6 r0
+  [0009] TGETS    r4 r0 'find'
+  [0010] UGET     r7 uv1
+  [0011] TGETS    r7 r7 'RankType'
+  [0012] TGETS    r7 r7 'ArkRebuildRank'
+  [0013] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0014] IST      r4
+  [0015] JMP      r5 -> 30
+  [0016] MOV      r6 r0
+  [0017] TGETS    r4 r0 'find'
+  [0018] UGET     r7 uv1
+  [0019] TGETS    r7 r7 'RankType'
+  [0020] TGETS    r7 r7 'MonopolyRank'
+  [0021] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0022] IST      r4
+  [0023] JMP      r5 -> 30
+  [0024] MOV      r6 r0
+  [0025] TGETS    r4 r0 'find'
+  [0026] UGET     r7 uv1
+  [0027] TGETS    r7 r7 'RankType'
+  [0028] TGETS    r7 r7 'FlipboardRank'
+  [0029] CALL     r4 r2 3   ; nargs=2 nres=1 args=r6..r7
+  [0030] GGET     r5 'P'
+  [0031] MOV      r7 r5
+  [0032] TGETS    r5 r5 'checkCouldUploadData'
+  [0033] MOV      r8 r4
+  [0034] CALL     r5 r1 3   ; nargs=2 nres=0 args=r7..r8
+  [0035] UGET     r5 uv0
+  [0036] TGETS    r5 r5 '_forbidUpload'
+  [0037] ISF      r5
+  [0038] JMP      r6 -> 40
+  [0039] UCLO     r0 -> 66
+  [0040] UGET     r5 uv2
+  [0041] TGETS    r5 r5 '_isMobile'
+  [0042] IST      r5
+  [0043] JMP      r5 -> 50
+  [0044] UGET     r5 uv0
+  [0045] TGETS    r5 r5 '_config'
+  [0046] TGETS    r5 r5 'withUpload'
+  [0047] IST      r5
+  [0048] JMP      r5 -> 50
+  [0049] UCLO     r0 -> 67
+  [0050] UGET     r5 uv0
+  [0051] TGETS    r5 r5 '_isQuitGame'
+  [0052] ISF      r5
+  [0053] JMP      r6 -> 55
+  [0054] UCLO     r0 -> 68
+  [0055] KSHORT   r3 0
+  [0056] UGET     r4 uv3
+  [0057] TGETS    r4 r4 'uploadPlayerPoolDataBatch'
+  [0058] MOV      r6 r0
+  [0059] MOV      r7 r1
+  [0060] MOV      r8 r2
+  [0061] FNEW     r9 <child proto #34> [func 13]
+  [0062] CALL     r4 r1 5   ; nargs=4 nres=0 args=r6..r9
+  [0063] UCLO     r0 -> 64
+  [0064] RET0     r0 1
+  [0065] RET0     r0 1
+  [0066] RET0     r0 1
+  [0067] RET0     r0 1
+  [0068] RET0     r0 1
+
+===== proto #36  128B flags=0x0 params=0 frame=7 bc=10 uv=6 kgc=1 kn=0
+  kgc[0] = 'queryPlayerPoolData'
+; framesize=7 params=0 uv=6 kgc=1 kn=0 bc=10 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'queryPlayerPoolData'
+  [0003] UGET     r2 uv1
+  [0004] UGET     r3 uv2
+  [0005] UGET     r4 uv3
+  [0006] UGET     r5 uv4
+  [0007] UGET     r6 uv5
+  [0008] CALL     r0 r1 6   ; nargs=5 nres=0 args=r2..r6
+  [0009] RET0     r0 1
+
+===== proto #37  359B flags=0x1 params=1 frame=7 bc=39 uv=8 kgc=8 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'MainGameRoot'
+  kgc[2] CHILD #36
+  kgc[3] = 'delayFunc'
+  kgc[4] = 'err'
+  kgc[5] = 'unicodeToUtf8'
+  kgc[6] = 'decodeFromLuaJson'
+  kgc[7] = 'LuaTableJson'
+  kn[0] = 1
+; framesize=7 params=1 uv=8 kgc=8 kn=1 bc=39 children=1
+  [0001] GGET     r1 'LuaTableJson'
+  [0002] TGETS    r1 r1 'decodeFromLuaJson'
+  [0003] UGET     r3 uv0
+  [0004] TGETS    r3 r3 'unicodeToUtf8'
+  [0005] MOV      r5 r0
+  [0006] CALL     r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0007] CALLM    r1 r2 0   ; nargs=0 nres=1
+  [0008] MOV      r0 r1
+  [0009] ISEQP    r0 nil
+  [0010] JMP      r1 -> 14
+  [0011] TGETS    r1 r0 'err'
+  [0012] ISF      r1
+  [0013] JMP      r2 -> 35
+  [0014] UGET     r1 uv1
+  [0015] KSHORT   r2 3
+  [0016] ISGE     r1 r2
+  [0017] JMP      r1 -> 30
+  [0018] UGET     r1 uv1
+  [0019] ADDVN    r1 r1 kn[0]=1
+  [0020] USETV    r1 r1
+  [0021] UGET     r1 uv2
+  [0022] TGETS    r1 r1 'delayFunc'
+  [0023] KSHORT   r3 1
+  [0024] FNEW     r4 <child proto #36> [func 5]
+  [0025] GGET     r5 'MainGameRoot'
+  [0026] TGETS    r5 r5 'gameObject'
+  [0027] KPRI     r6 true
+  [0028] CALL     r1 r1 5   ; nargs=4 nres=0 args=r3..r6
+  [0029] JMP      r1 -> 38
+  [0030] UGET     r1 uv7
+  [0031] TNEW     r3 0
+  [0032] TGETS    r4 r0 'err'
+  [0033] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0034] JMP      r1 -> 38
+  [0035] UGET     r1 uv7
+  [0036] MOV      r3 r0
+  [0037] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0038] RET0     r0 1
+
+===== proto #38  170B flags=0x1 params=5 frame=11 bc=13 uv=4 kgc=2 kn=0
+  kgc[0] CHILD #37
+  kgc[1] = 'queryPlayerPoolData'
+; framesize=11 params=5 uv=4 kgc=2 kn=0 bc=13 children=1
+  [0001] IST      r4
+  [0002] JMP      r5 -> 4
+  [0003] KSHORT   r4 0
+  [0004] UGET     r5 uv0
+  [0005] TGETS    r5 r5 'queryPlayerPoolData'
+  [0006] MOV      r7 r0
+  [0007] MOV      r8 r1
+  [0008] MOV      r9 r2
+  [0009] FNEW     r10 <child proto #37> [func 1]
+  [0010] CALL     r5 r1 5   ; nargs=4 nres=0 args=r7..r10
+  [0011] UCLO     r0 -> 12
+  [0012] RET0     r0 1
+
+===== proto #39  127B flags=0x0 params=0 frame=6 bc=9 uv=5 kgc=1 kn=0
+  kgc[0] = 'removePlayerPoolDataBatch'
+; framesize=6 params=0 uv=5 kgc=1 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'removePlayerPoolDataBatch'
+  [0003] UGET     r2 uv1
+  [0004] UGET     r3 uv2
+  [0005] UGET     r4 uv3
+  [0006] UGET     r5 uv4
+  [0007] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0008] RET0     r0 1
+
+===== proto #40  182B flags=0x1 params=0 frame=6 bc=17 uv=6 kgc=4 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'MainGameRoot'
+  kgc[2] CHILD #39
+  kgc[3] = 'delayFunc'
+  kn[0] = 1
+; framesize=6 params=0 uv=6 kgc=4 kn=1 bc=17 children=1
+  [0001] UGET     r0 uv0
+  [0002] KSHORT   r1 3
+  [0003] ISGE     r0 r1
+  [0004] JMP      r0 -> 16
+  [0005] UGET     r0 uv0
+  [0006] ADDVN    r0 r0 kn[0]=1
+  [0007] USETV    r0 r0
+  [0008] UGET     r0 uv1
+  [0009] TGETS    r0 r0 'delayFunc'
+  [0010] KSHORT   r2 1
+  [0011] FNEW     r3 <child proto #39> [func 1]
+  [0012] GGET     r4 'MainGameRoot'
+  [0013] TGETS    r4 r4 'gameObject'
+  [0014] KPRI     r5 true
+  [0015] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0016] RET0     r0 1
+
+===== proto #41  293B flags=0x1 params=4 frame=10 bc=30 uv=3 kgc=6 kn=0
+  kgc[0] CHILD #40
+  kgc[1] = 'removePlayerPoolDataBatch'
+  kgc[2] = 'withUpload'
+  kgc[3] = '_config'
+  kgc[4] = '_isMobile'
+  kgc[5] = '_forbidUpload'
+; framesize=10 params=4 uv=3 kgc=6 kn=0 bc=30 children=1
+  [0001] ISNEP    r3 nil
+  [0002] JMP      r4 -> 19
+  [0003] UGET     r4 uv0
+  [0004] TGETS    r4 r4 '_forbidUpload'
+  [0005] ISF      r4
+  [0006] JMP      r5 -> 8
+  [0007] UCLO     r0 -> 28
+  [0008] UGET     r4 uv1
+  [0009] TGETS    r4 r4 '_isMobile'
+  [0010] IST      r4
+  [0011] JMP      r4 -> 18
+  [0012] UGET     r4 uv0
+  [0013] TGETS    r4 r4 '_config'
+  [0014] TGETS    r4 r4 'withUpload'
+  [0015] IST      r4
+  [0016] JMP      r4 -> 18
+  [0017] UCLO     r0 -> 29
+  [0018] KSHORT   r3 0
+  [0019] UGET     r4 uv2
+  [0020] TGETS    r4 r4 'removePlayerPoolDataBatch'
+  [0021] MOV      r6 r0
+  [0022] MOV      r7 r1
+  [0023] MOV      r8 r2
+  [0024] FNEW     r9 <child proto #40> [func 5]
+  [0025] CALL     r4 r1 5   ; nargs=4 nres=0 args=r6..r9
+  [0026] UCLO     r0 -> 27
+  [0027] RET0     r0 1
+  [0028] RET0     r0 1
+  [0029] RET0     r0 1
+
+===== proto #42  106B flags=0x0 params=0 frame=6 bc=9 uv=5 kgc=1 kn=0
+  kgc[0] = 'queryRankData'
+; framesize=6 params=0 uv=5 kgc=1 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 'queryRankData'
+  [0003] UGET     r2 uv1
+  [0004] UGET     r3 uv2
+  [0005] UGET     r4 uv3
+  [0006] UGET     r5 uv4
+  [0007] CALL     r0 r1 5   ; nargs=4 nres=0 args=r2..r5
+  [0008] RET0     r0 1
+
+===== proto #43  348B flags=0x1 params=1 frame=7 bc=39 uv=7 kgc=8 kn=1
+  kgc[0] = 'gameObject'
+  kgc[1] = 'MainGameRoot'
+  kgc[2] CHILD #42
+  kgc[3] = 'delayFunc'
+  kgc[4] = 'err'
+  kgc[5] = 'unicodeToUtf8'
+  kgc[6] = 'decodeFromLuaJson'
+  kgc[7] = 'LuaTableJson'
+  kn[0] = 1
+; framesize=7 params=1 uv=7 kgc=8 kn=1 bc=39 children=1
+  [0001] GGET     r1 'LuaTableJson'
+  [0002] TGETS    r1 r1 'decodeFromLuaJson'
+  [0003] UGET     r3 uv0
+  [0004] TGETS    r3 r3 'unicodeToUtf8'
+  [0005] MOV      r5 r0
+  [0006] CALL     r3 r0 2   ; nargs=1 nres=-1 args=r5..r5
+  [0007] CALLM    r1 r2 0   ; nargs=0 nres=1
+  [0008] MOV      r0 r1
+  [0009] ISEQP    r0 nil
+  [0010] JMP      r1 -> 14
+  [0011] TGETS    r1 r0 'err'
+  [0012] ISF      r1
+  [0013] JMP      r2 -> 35
+  [0014] UGET     r1 uv1
+  [0015] KSHORT   r2 3
+  [0016] ISGE     r1 r2
+  [0017] JMP      r1 -> 30
+  [0018] UGET     r1 uv1
+  [0019] ADDVN    r1 r1 kn[0]=1
+  [0020] USETV    r1 r1
+  [0021] UGET     r1 uv2
+  [0022] TGETS    r1 r1 'delayFunc'
+  [0023] KSHORT   r3 1
+  [0024] FNEW     r4 <child proto #42> [func 5]
+  [0025] GGET     r5 'MainGameRoot'
+  [0026] TGETS    r5 r5 'gameObject'
+  [0027] KPRI     r6 true
+  [0028] CALL     r1 r1 5   ; nargs=4 nres=0 args=r3..r6
+  [0029] JMP      r1 -> 38
+  [0030] UGET     r1 uv6
+  [0031] TNEW     r3 0
+  [0032] TGETS    r4 r0 'err'
+  [0033] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0034] JMP      r1 -> 38
+  [0035] UGET     r1 uv6
+  [0036] MOV      r3 r0
+  [0037] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0038] RET0     r0 1
+
+===== proto #44  150B flags=0x1 params=4 frame=9 bc=12 uv=4 kgc=2 kn=0
+  kgc[0] CHILD #43
+  kgc[1] = 'queryRankDataV2'
+; framesize=9 params=4 uv=4 kgc=2 kn=0 bc=12 children=1
+  [0001] IST      r3
+  [0002] JMP      r4 -> 4
+  [0003] KSHORT   r3 0
+  [0004] UGET     r4 uv0
+  [0005] TGETS    r4 r4 'queryRankDataV2'
+  [0006] MOV      r6 r0
+  [0007] MOV      r7 r1
+  [0008] FNEW     r8 <child proto #43> [func 1]
+  [0009] CALL     r4 r1 4   ; nargs=3 nres=0 args=r6..r8
+  [0010] UCLO     r0 -> 11
+  [0011] RET0     r0 1
+
+===== proto #45  481B flags=0x0 params=0 frame=11 bc=50 uv=2 kgc=16 kn=1
+  kgc[0] = 'SetInt'
+  kgc[1] = 'ReportEmailForODM'
+  kgc[2] = 'FirebaseManager'
+  kgc[3] = '_value'
+  kgc[4] TABLE 1 entries
+      '_key' -> 'strParam'
+  kgc[5] = 'e02_report_odm'
+  kgc[6] = 'AF_traceEvent'
+  kgc[7] = 'Trace'
+  kgc[8] = 'privaterelay'
+  kgc[9] = '@'
+  kgc[10] = 'find'
+  kgc[11] = '_firebaseEmails'
+  kgc[12] = 'pairs'
+  kgc[13] = 'GetInt'
+  kgc[14] = 'PlayerPrefs'
+  kgc[15] = 'firebase.odm.reported'
+  kn[0] = 0
+; framesize=11 params=0 uv=2 kgc=16 kn=1 bc=50 children=0
+  [0001] KSTR     r0 'firebase.odm.reported'
+  [0002] GGET     r1 'PlayerPrefs'
+  [0003] TGETS    r1 r1 'GetInt'
+  [0004] MOV      r3 r0
+  [0005] KSHORT   r4 0
+  [0006] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0007] ISNEN    r1 kn[0]=0
+  [0008] JMP      r1 -> 49
+  [0009] GGET     r1 'pairs'
+  [0010] UGET     r3 uv0
+  [0011] TGETS    r3 r3 '_firebaseEmails'
+  [0012] CALL     r1 r4 2   ; nargs=1 nres=3 args=r3..r3
+  [0013] ISNEXT   r4 -> 47
+  [0014] UGET     r6 uv1
+  [0015] TGETS    r6 r6 'find'
+  [0016] MOV      r8 r5
+  [0017] KSTR     r9 '@'
+  [0018] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0019] ISF      r6
+  [0020] JMP      r7 -> 47
+  [0021] UGET     r6 uv1
+  [0022] TGETS    r6 r6 'find'
+  [0023] MOV      r8 r5
+  [0024] KSTR     r9 'privaterelay'
+  [0025] CALL     r6 r2 3   ; nargs=2 nres=1 args=r8..r9
+  [0026] IST      r6
+  [0027] JMP      r6 -> 47
+  [0028] GGET     r6 'Trace'
+  [0029] TGETS    r6 r6 'AF_traceEvent'
+  [0030] KSTR     r8 'e02_report_odm'
+  [0031] TNEW     r9 3
+  [0032] TDUP     r10 <table 1 entries> [tab 11]
+  [0033] TSETS    r5 r10 '_value'
+  [0034] TSETB    r10 r9 1
+  [0035] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0036] GGET     r6 'FirebaseManager'
+  [0037] MOV      r8 r6
+  [0038] TGETS    r6 r6 'ReportEmailForODM'
+  [0039] MOV      r9 r5
+  [0040] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0041] GGET     r6 'PlayerPrefs'
+  [0042] TGETS    r6 r6 'SetInt'
+  [0043] MOV      r8 r0
+  [0044] KSHORT   r9 1
+  [0045] CALL     r6 r1 3   ; nargs=2 nres=0 args=r8..r9
+  [0046] JMP      r1 -> 49
+  [0047] ITERN    r4 r3 3   ; nargs=2 nres=2 args=r6..r7
+  [0048] ITERL    r4 -> 14
+  [0049] RET0     r0 1
+
+===== proto #46  302B flags=0x0 params=0 frame=11 bc=33 uv=2 kgc=7 kn=0
+  kgc[0] = 'tryReportODM'
+  kgc[1] = ':'
+  kgc[2] = ';'
+  kgc[3] = 'split'
+  kgc[4] = '_firebaseEmails'
+  kgc[5] = 'GetUserEmails'
+  kgc[6] = 'FirebaseManager'
+; framesize=11 params=0 uv=2 kgc=7 kn=0 bc=33 children=0
+  [0001] GGET     r0 'FirebaseManager'
+  [0002] MOV      r2 r0
+  [0003] TGETS    r0 r0 'GetUserEmails'
+  [0004] CALL     r0 r2 2   ; nargs=1 nres=1 args=r2..r2
+  [0005] UGET     r1 uv0
+  [0006] TNEW     r2 0
+  [0007] TSETS    r2 r1 '_firebaseEmails'
+  [0008] UGET     r1 uv1
+  [0009] TGETS    r1 r1 'split'
+  [0010] MOV      r3 r0
+  [0011] KSTR     r4 ';'
+  [0012] CALL     r1 r2 3   ; nargs=2 nres=1 args=r3..r4
+  [0013] KSHORT   r2 1
+  [0014] LEN      r3 r1
+  [0015] KSHORT   r4 1
+  [0016] FORI     r2 -> 29
+  [0017] TGETV    r6 r1 r5
+  [0018] UGET     r7 uv1
+  [0019] TGETS    r7 r7 'split'
+  [0020] MOV      r9 r6
+  [0021] KSTR     r10 ':'
+  [0022] CALL     r7 r2 3   ; nargs=2 nres=1 args=r9..r10
+  [0023] UGET     r8 uv0
+  [0024] TGETS    r8 r8 '_firebaseEmails'
+  [0025] TGETB    r9 r7 1
+  [0026] TGETB    r10 r7 2
+  [0027] TSETV    r10 r8 r9
+  [0028] FORL     r2 -> 17
+  [0029] UGET     r2 uv0
+  [0030] TGETS    r2 r2 'tryReportODM'
+  [0031] CALL     r2 r1 1   ; nargs=0 nres=0
+  [0032] RET0     r0 1
+
+===== proto #47  148B flags=0x0 params=1 frame=4 bc=12 uv=2 kgc=4 kn=0
+  kgc[0] = 'showRestartMessageBox'
+  kgc[1] = 'V'
+  kgc[2] = 'closeToPanelOrMain'
+  kgc[3] = '_forbidSave'
+; framesize=4 params=1 uv=2 kgc=4 kn=0 bc=12 children=0
+  [0001] UGET     r1 uv0
+  [0002] KPRI     r2 true
+  [0003] TSETS    r2 r1 '_forbidSave'
+  [0004] UGET     r1 uv1
+  [0005] TGETS    r1 r1 'closeToPanelOrMain'
+  [0006] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0007] GGET     r1 'V'
+  [0008] TGETS    r1 r1 'showRestartMessageBox'
+  [0009] MOV      r3 r0
+  [0010] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0011] RET0     r0 1
+
+===== proto #48  168B flags=0x0 params=2 frame=9 bc=14 uv=2 kgc=4 kn=0
+  kgc[0] = '_firebaseId'
+  kgc[1] = 'BackupToStore'
+  kgc[2] = 'FirebaseManager'
+  kgc[3] = 'encodeToCJson'
+; framesize=9 params=2 uv=2 kgc=4 kn=0 bc=14 children=0
+  [0001] UGET     r2 uv0
+  [0002] TGETS    r2 r2 'encodeToCJson'
+  [0003] MOV      r4 r1
+  [0004] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0005] GGET     r3 'FirebaseManager'
+  [0006] MOV      r5 r3
+  [0007] TGETS    r3 r3 'BackupToStore'
+  [0008] UGET     r6 uv1
+  [0009] TGETS    r6 r6 '_firebaseId'
+  [0010] MOV      r7 r2
+  [0011] MOV      r8 r0
+  [0012] CALL     r3 r1 5   ; nargs=4 nres=0 args=r5..r8
+  [0013] RET0     r0 1
+
+===== proto #49  84B flags=0x0 params=0 frame=2 bc=8 uv=2 kgc=2 kn=0
+  kgc[0] = 'QuitGame'
+  kgc[1] = '_isQuitGame'
+; framesize=2 params=0 uv=2 kgc=2 kn=0 bc=8 children=0
+  [0001] UGET     r0 uv0
+  [0002] KPRI     r1 true
+  [0003] TSETS    r1 r0 '_isQuitGame'
+  [0004] UGET     r0 uv1
+  [0005] TGETS    r0 r0 'QuitGame'
+  [0006] CALL     r0 r1 1   ; nargs=0 nres=0
+  [0007] RET0     r0 1
+
+===== proto #50  268B flags=0x0 params=3 frame=7 bc=19 uv=4 kgc=4 kn=1
+  kgc[0] = 'PingStore'
+  kgc[1] = 'FirebaseManager'
+  kgc[2] = 'blockTouch'
+  kgc[3] = 'showWaiting'
+  kn[0] = 0.5
+; framesize=7 params=3 uv=4 kgc=4 kn=1 bc=19 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'showWaiting'
+  [0003] ISTC     r5 r2
+  [0004] JMP      r5 -> 6
+  [0005] KNUM     r5 kn[0]=0.5
+  [0006] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0007] UGET     r3 uv0
+  [0008] TGETS    r3 r3 'blockTouch'
+  [0009] UGET     r5 uv1
+  [0010] KPRI     r6 true
+  [0011] CALL     r3 r1 3   ; nargs=2 nres=0 args=r5..r6
+  [0012] USETV    r2 r0
+  [0013] USETV    r3 r1
+  [0014] GGET     r3 'FirebaseManager'
+  [0015] MOV      r5 r3
+  [0016] TGETS    r3 r3 'PingStore'
+  [0017] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0018] RET0     r0 1
+
+===== proto #51  343B flags=0x0 params=1 frame=5 bc=34 uv=4 kgc=8 kn=0
+  kgc[0] = 'e_network_error'
+  kgc[1] = 'AF_traceEvent'
+  kgc[2] = 'Trace'
+  kgc[3] = 'NETWORK_NOTREACHABLE'
+  kgc[4] = 'SID'
+  kgc[5] = 'showToast'
+  kgc[6] = 'hideWaiting'
+  kgc[7] = 'blockTouch'
+; framesize=5 params=1 uv=4 kgc=8 kn=0 bc=34 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'blockTouch'
+  [0003] UGET     r3 uv1
+  [0004] KPRI     r4 false
+  [0005] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0006] UGET     r1 uv0
+  [0007] TGETS    r1 r1 'hideWaiting'
+  [0008] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0009] ISF      r0
+  [0010] JMP      r1 -> 18
+  [0011] UGET     r1 uv2
+  [0012] ISF      r1
+  [0013] JMP      r2 -> 33
+  [0014] UGET     r1 uv2
+  [0015] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0016] USETP    r2 nil
+  [0017] JMP      r1 -> 33
+  [0018] UGET     r1 uv0
+  [0019] TGETS    r1 r1 'showToast'
+  [0020] GGET     r3 'SID'
+  [0021] TGETS    r3 r3 'NETWORK_NOTREACHABLE'
+  [0022] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0023] UGET     r1 uv3
+  [0024] ISF      r1
+  [0025] JMP      r2 -> 29
+  [0026] UGET     r1 uv3
+  [0027] CALL     r1 r1 1   ; nargs=0 nres=0
+  [0028] USETP    r3 nil
+  [0029] GGET     r1 'Trace'
+  [0030] TGETS    r1 r1 'AF_traceEvent'
+  [0031] KSTR     r3 'e_network_error'
+  [0032] CALL     r1 r1 2   ; nargs=1 nres=0 args=r3..r3
+  [0033] RET0     r0 1
+
+===== proto #52  300B flags=0x0 params=3 frame=8 bc=25 uv=4 kgc=5 kn=0
+  kgc[0] = '_isNeedCheckNetwork'
+  kgc[1] = 'NETWORK_NOTREACHABLE'
+  kgc[2] = 'SID'
+  kgc[3] = 'showToast'
+  kgc[4] = 'isNetworkNotReachable'
+; framesize=8 params=3 uv=4 kgc=5 kn=0 bc=25 children=0
+  [0001] UGET     r3 uv0
+  [0002] TGETS    r3 r3 'isNetworkNotReachable'
+  [0003] CALL     r3 r2 1   ; nargs=0 nres=1
+  [0004] ISF      r3
+  [0005] JMP      r4 -> 12
+  [0006] UGET     r3 uv1
+  [0007] TGETS    r3 r3 'showToast'
+  [0008] GGET     r5 'SID'
+  [0009] TGETS    r5 r5 'NETWORK_NOTREACHABLE'
+  [0010] CALL     r3 r1 2   ; nargs=1 nres=0 args=r5..r5
+  [0011] RET0     r0 1
+  [0012] UGET     r3 uv2
+  [0013] TGETS    r3 r3 '_isNeedCheckNetwork'
+  [0014] ISF      r3
+  [0015] JMP      r4 -> 22
+  [0016] UGET     r3 uv3
+  [0017] MOV      r5 r0
+  [0018] MOV      r6 r1
+  [0019] MOV      r7 r2
+  [0020] CALL     r3 r1 4   ; nargs=3 nres=0 args=r5..r7
+  [0021] RET0     r0 1
+  [0022] MOV      r3 r0
+  [0023] CALL     r3 r1 1   ; nargs=0 nres=0
+  [0024] RET0     r0 1
+
+===== proto #53  94B flags=0x0 params=0 frame=1 bc=9 uv=2 kgc=3 kn=0
+  kgc[0] = 'URL_DISCORD'
+  kgc[1] = 'discordUrl'
+  kgc[2] = '_appConfig'
+; framesize=1 params=0 uv=2 kgc=3 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appConfig'
+  [0003] TGETS    r0 r0 'discordUrl'
+  [0004] IST      r0
+  [0005] JMP      r1 -> 8
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'URL_DISCORD'
+  [0008] RET1     r0 2
+
+===== proto #54  107B flags=0x0 params=0 frame=1 bc=9 uv=2 kgc=3 kn=0
+  kgc[0] = 'URL_DISCORD_PLAYER'
+  kgc[1] = 'discordPlayerUrl'
+  kgc[2] = '_appConfig'
+; framesize=1 params=0 uv=2 kgc=3 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appConfig'
+  [0003] TGETS    r0 r0 'discordPlayerUrl'
+  [0004] IST      r0
+  [0005] JMP      r1 -> 8
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'URL_DISCORD_PLAYER'
+  [0008] RET1     r0 2
+
+===== proto #55  92B flags=0x0 params=0 frame=1 bc=9 uv=2 kgc=3 kn=0
+  kgc[0] = 'URL_REDDIT'
+  kgc[1] = 'redditUrl'
+  kgc[2] = '_appConfig'
+; framesize=1 params=0 uv=2 kgc=3 kn=0 bc=9 children=0
+  [0001] UGET     r0 uv0
+  [0002] TGETS    r0 r0 '_appConfig'
+  [0003] TGETS    r0 r0 'redditUrl'
+  [0004] IST      r0
+  [0005] JMP      r1 -> 8
+  [0006] UGET     r0 uv1
+  [0007] TGETS    r0 r0 'URL_REDDIT'
+  [0008] RET1     r0 2
+
+===== proto #56  141B flags=0x0 params=1 frame=7 bc=13 uv=1 kgc=5 kn=0
+  kgc[0] = '_value'
+  kgc[1] TABLE 1 entries
+      '_key' -> 'target'
+  kgc[2] = 'pgs_achievement'
+  kgc[3] = 'AF_traceEvent'
+  kgc[4] = 'Trace'
+; framesize=7 params=1 uv=1 kgc=5 kn=0 bc=13 children=0
+  [0001] ISF      r0
+  [0002] JMP      r1 -> 12
+  [0003] GGET     r1 'Trace'
+  [0004] TGETS    r1 r1 'AF_traceEvent'
+  [0005] KSTR     r3 'pgs_achievement'
+  [0006] TNEW     r4 3
+  [0007] TDUP     r5 <table 1 entries> [tab 3]
+  [0008] UGET     r6 uv0
+  [0009] TSETS    r6 r5 '_value'
+  [0010] TSETB    r5 r4 1
+  [0011] CALL     r1 r1 3   ; nargs=2 nres=0 args=r3..r4
+  [0012] RET0     r0 1
+
+===== proto #57  87B flags=0x1 params=1 frame=6 bc=9 uv=0 kgc=3 kn=0
+  kgc[0] CHILD #56
+  kgc[1] = 'UnlockAchievement'
+  kgc[2] = 'PGSManager'
+; framesize=6 params=1 uv=0 kgc=3 kn=0 bc=9 children=1
+  [0001] GGET     r1 'PGSManager'
+  [0002] MOV      r3 r1
+  [0003] TGETS    r1 r1 'UnlockAchievement'
+  [0004] MOV      r4 r0
+  [0005] FNEW     r5 <child proto #56> [func 2]
+  [0006] CALL     r1 r1 4   ; nargs=3 nres=0 args=r3..r5
+  [0007] UCLO     r0 -> 8
+  [0008] RET0     r0 1
+
+===== proto #58  851B flags=0x0 params=1 frame=20 bc=108 uv=5 kgc=17 kn=1
+  kgc[0] = 'CsvCodeUI'
+  kgc[1] = 'get'
+  kgc[2] = 'pairs'
+  kgc[3] = 'ui'
+  kgc[4] = 'beforePlayer'
+  kgc[5] = 'fromBase64'
+  kgc[6] = 'runStringCode'
+  kgc[7] = '_firebaseId'
+  kgc[8] = 'user'
+  kgc[9] = 'Application'
+  kgc[10] = 'contains'
+  kgc[11] = 'version'
+  kgc[12] = 'table'
+  kgc[13] = '_config'
+  kgc[14] = 'csvCodeRunner'
+  kgc[15] = '_appConfig'
+  kgc[16] = 'RunCodeFlag'
+  kn[0] = 1
+; framesize=20 params=1 uv=5 kgc=17 kn=1 bc=108 children=0
+  [0001] UGET     r1 uv0
+  [0002] TGETS    r1 r1 'RunCodeFlag'
+  [0003] TGETV    r1 r1 r0
+  [0004] ISF      r1
+  [0005] JMP      r2 -> 7
+  [0006] RET0     r0 1
+  [0007] UGET     r1 uv0
+  [0008] TGETS    r1 r1 'RunCodeFlag'
+  [0009] KPRI     r2 true
+  [0010] TSETV    r2 r1 r0
+  [0011] UGET     r1 uv0
+  [0012] TGETS    r1 r1 '_appConfig'
+  [0013] TGETS    r1 r1 'csvCodeRunner'
+  [0014] IST      r1
+  [0015] JMP      r2 -> 19
+  [0016] UGET     r1 uv0
+  [0017] TGETS    r1 r1 '_config'
+  [0018] TGETS    r1 r1 'csvCodeRunner'
+  [0019] UGET     r2 uv1
+  [0020] MOV      r4 r1
+  [0021] CALL     r2 r2 2   ; nargs=1 nres=1 args=r4..r4
+  [0022] ISEQS    r2 'table'
+  [0023] JMP      r2 -> 25
+  [0024] RET0     r0 1
+  [0025] KSHORT   r2 1
+  [0026] LEN      r3 r1
+  [0027] KSHORT   r4 1
+  [0028] FORI     r2 -> 107
+  [0029] TGETV    r6 r1 r5
+  [0030] ISF      r6
+  [0031] JMP      r7 -> 106
+  [0032] TGETS    r7 r6 'version'
+  [0033] UGET     r8 uv1
+  [0034] MOV      r10 r7
+  [0035] CALL     r8 r2 2   ; nargs=1 nres=1 args=r10..r10
+  [0036] ISNES    r8 'table'
+  [0037] JMP      r8 -> 106
+  [0038] LEN      r8 r7
+  [0039] KSHORT   r9 0
+  [0040] ISLE     r8 r9
+  [0041] JMP      r8 -> 50
+  [0042] UGET     r8 uv2
+  [0043] TGETS    r8 r8 'contains'
+  [0044] MOV      r10 r7
+  [0045] GGET     r11 'Application'
+  [0046] TGETS    r11 r11 'version'
+  [0047] CALL     r8 r2 3   ; nargs=2 nres=1 args=r10..r11
+  [0048] ISF      r8
+  [0049] JMP      r9 -> 106
+  [0050] TGETS    r8 r6 'user'
+  [0051] UGET     r9 uv1
+  [0052] MOV      r11 r8
+  [0053] CALL     r9 r2 2   ; nargs=1 nres=1 args=r11..r11
+  [0054] ISNES    r9 'table'
+  [0055] JMP      r9 -> 106
+  [0056] LEN      r9 r8
+  [0057] KSHORT   r10 0
+  [0058] ISLE     r9 r10
+  [0059] JMP      r9 -> 68
+  [0060] UGET     r9 uv2
+  [0061] TGETS    r9 r9 'contains'
+  [0062] MOV      r11 r8
+  [0063] UGET     r12 uv0
+  [0064] TGETS    r12 r12 '_firebaseId'
+  [0065] CALL     r9 r2 3   ; nargs=2 nres=1 args=r11..r12
+  [0066] ISF      r9
+  [0067] JMP      r10 -> 106
+  [0068] TGETV    r9 r6 r0
+  [0069] ISEQP    r9 nil
+  [0070] JMP      r10 -> 82
+  [0071] LEN      r10 r9
+  [0072] KSHORT   r11 0
+  [0073] ISGE     r11 r10
+  [0074] JMP      r10 -> 82
+  [0075] UGET     r10 uv3
+  [0076] TGETS    r10 r10 'runStringCode'
+  [0077] UGET     r12 uv3
+  [0078] TGETS    r12 r12 'fromBase64'
+  [0079] MOV      r14 r9
+  [0080] CALL     r12 r0 2   ; nargs=1 nres=-1 args=r14..r14
+  [0081] CALLM    r10 r2 0   ; nargs=0 nres=1
+  [0082] ISNES    r0 'beforePlayer'
+  [0083] JMP      r10 -> 106
+  [0084] TGETS    r10 r6 'ui'
+  [0085] ISEQP    r10 nil
+  [0086] JMP      r11 -> 106
+  [0087] GGET     r11 'pairs'
+  [0088] MOV      r13 r10
+  [0089] CALL     r11 r4 2   ; nargs=1 nres=3 args=r13..r13
+  [0090] ISNEXT   r14 -> 104
+  [0091] LEN      r16 r15
+  [0092] KSHORT   r17 0
+  [0093] ISGE     r17 r16
+  [0094] JMP      r16 -> 104
+  [0095] UGET     r16 uv2
+  [0096] TGETS    r16 r16 'get'
+  [0097] UGET     r18 uv4
+  [0098] TGETS    r18 r18 'CsvCodeUI'
+  [0099] MOV      r19 r14
+  [0100] CALL     r16 r2 3   ; nargs=2 nres=1 args=r18..r19
+  [0101] LEN      r17 r16
+  [0102] ADDVN    r17 r17 kn[0]=1
+  [0103] TSETV    r15 r16 r17
+  [0104] ITERN    r14 r3 3   ; nargs=2 nres=2 args=r16..r17
+  [0105] ITERL    r14 -> 91
+  [0106] FORL     r2 -> 29
+  [0107] RET0     r0 1
+
+===== proto #59  17B flags=0x0 params=0 frame=1 bc=2 uv=0 kgc=0 kn=0
+; framesize=1 params=0 uv=0 kgc=0 kn=0 bc=2 children=0
+  [0001] RET0     r0 1
+
+===== proto #60  3429B flags=0x3 params=0 frame=22 bc=164 uv=0 kgc=137 kn=0
+  kgc[0] CHILD #59
+  kgc[1] CHILD #58
+  kgc[2] = 'checkRunCode'
+  kgc[3] = 'RunCodeFlag'
+  kgc[4] CHILD #57
+  kgc[5] = 'PGSUnlockAchievement'
+  kgc[6] CHILD #55
+  kgc[7] = 'getRedditUrl'
+  kgc[8] CHILD #54
+  kgc[9] = 'getDiscordPlayerUrl'
+  kgc[10] CHILD #53
+  kgc[11] = 'getDiscordUrl'
+  kgc[12] CHILD #52
+  kgc[13] = 'checkNetworkAsync'
+  kgc[14] CHILD #51
+  kgc[15] = 'onStorePinged'
+  kgc[16] CHILD #50
+  kgc[17] CHILD #49
+  kgc[18] = 'quitGame'
+  kgc[19] CHILD #48
+  kgc[20] = 'backupEnv'
+  kgc[21] CHILD #47
+  kgc[22] = 'confirmRestart'
+  kgc[23] CHILD #46
+  kgc[24] = 'updateFirebaseEmails'
+  kgc[25] CHILD #45
+  kgc[26] = 'tryReportODM'
+  kgc[27] CHILD #44
+  kgc[28] = 'queryRankData'
+  kgc[29] CHILD #41
+  kgc[30] = 'removePlayerPoolDataBatch'
+  kgc[31] CHILD #38
+  kgc[32] = 'queryPlayerPoolData'
+  kgc[33] CHILD #35
+  kgc[34] = 'uploadPlayerPoolDataBatch'
+  kgc[35] CHILD #32
+  kgc[36] = 'uploadPlayerPoolData'
+  kgc[37] CHILD #31
+  kgc[38] = 'uploadRankDataV2'
+  kgc[39] CHILD #28
+  kgc[40] = 'linkAccount'
+  kgc[41] CHILD #27
+  kgc[42] = 'getAppleEmail'
+  kgc[43] CHILD #26
+  kgc[44] = 'getGoogleEmail'
+  kgc[45] CHILD #25
+  kgc[46] = 'isGuest'
+  kgc[47] CHILD #24
+  kgc[48] = 'getLastNumbeFromAppsFlyerId'
+  kgc[49] CHILD #23
+  kgc[50] = 'OnApplicationFocus'
+  kgc[51] CHILD #22
+  kgc[52] = 'OnApplicationPause'
+  kgc[53] CHILD #21
+  kgc[54] = 'tryStartAd'
+  kgc[55] CHILD #20
+  kgc[56] = 'tryPurchase'
+  kgc[57] CHILD #19
+  kgc[58] = 'setBattleVfxLevel'
+  kgc[59] CHILD #18
+  kgc[60] = 'setGraphicsLevel'
+  kgc[61] CHILD #17
+  kgc[62] = 'setBattleMusic'
+  kgc[63] CHILD #16
+  kgc[64] = 'switchUiRhythm'
+  kgc[65] CHILD #15
+  kgc[66] = 'setUiRhythmFlag'
+  kgc[67] CHILD #14
+  kgc[68] = 'getLangName'
+  kgc[69] CHILD #13
+  kgc[70] = 'changeLang'
+  kgc[71] = 'STR'
+  kgc[72] = 'LcLocalization'
+  kgc[73] CHILD #11
+  kgc[74] = 'loadLangPackage'
+  kgc[75] CHILD #10
+  kgc[76] = 'isTestB'
+  kgc[77] CHILD #9
+  kgc[78] = 'isVersionGreater'
+  kgc[79] CHILD #8
+  kgc[80] = 'loadJsonConfig'
+  kgc[81] CHILD #7
+  kgc[82] = 'getServiceMail'
+  kgc[83] CHILD #6
+  kgc[84] = 'getVersion'
+  kgc[85] CHILD #5
+  kgc[86] = 'isReleasePreview'
+  kgc[87] CHILD #4
+  kgc[88] = 'isAlpha'
+  kgc[89] CHILD #3
+  kgc[90] = 'isDev'
+  kgc[91] CHILD #2
+  kgc[92] = 'initAppInfo'
+  kgc[93] CHILD #1
+  kgc[94] = 'init'
+  kgc[95] TABLE 28 entries
+      'skin_lottery_draw_3' -> 'skin_lottery_draw_3'
+      'skin_lottery_draw_2' -> 'skin_lottery_draw_2'
+      'lang_id' -> 'lang_id'
+      'ui_rhythm_switch' -> 'ui_rhythm_switch'
+      'battle_music' -> 'battle_music'
+      'ranger_egg_draw' -> 'ranger_egg_draw'
+      'sound_switch' -> 'sound_switch'
+      'music_volume' -> 'music_volume'
+      'graphics' -> 'graphics_level'
+      'decompose_grade' -> 'decompose_grade'
+      'ark_draw_skip_anim' -> 'ark_draw_skip_anim'
+      'fa_damage_stat_show' -> 'fa_damage_stat_show'
+      'battle_vfx' -> 'battle_vfx_level'
+      'sound_volume' -> 'sound_volume'
+      'auto_select_prefix' -> 'auto_select_'
+      'chip_chest_open' -> 'chip_chest_open'
+      'lottery_skip_anim' -> 'lottery_skip_anim'
+      'equip_refine' -> 'equip_refine'
+      'skin_lottery_draw_1' -> 'skin_lottery_draw_1'
+      'ark_lottery_draw' -> 'ark_lottery_draw'
+      'decompose_quality' -> 'decompose_quality'
+      'join_discord' -> 'join_discord'
+      'lottery_skip_anim2' -> 'lottery_skip_anim2'
+      'equip_refine_abandon' -> 'equip_refine_abandon'
+      'lock_elite' -> 'lock_elite'
+      'music_switch' -> 'music_switch'
+      'is_saving' -> 'is_saving'
+      'fa_batle_music_prefix' -> 'fa_batle_music_'
+  kgc[96] = 'PrefKey'
+  kgc[97] TABLE 4 entries
+      1 -> None
+      2 -> 'HIGH'
+      3 -> 'MEDIUM'
+      4 -> 'LOW'
+  kgc[98] = 'BattleVfxLevels'
+  kgc[99] TABLE 3 entries
+      1 -> None
+      2 -> 'HIGH'
+      3 -> 'LOW'
+  kgc[100] = 'GraphicsLevels'
+  kgc[101] TABLE 3 entries
+      '_text' -> 'Deutsch'
+      '_index' -> 6
+      '_pack' -> 'de'
+  kgc[102] = 'GermanId'
+  kgc[103] TABLE 3 entries
+      '_text' -> '한국어'
+      '_index' -> 5
+      '_pack' -> 'ko'
+  kgc[104] = 'KoreanId'
+  kgc[105] TABLE 3 entries
+      '_text' -> '日本語'
+      '_index' -> 4
+      '_pack' -> 'ja'
+  kgc[106] = 'JapaneseId'
+  kgc[107] TABLE 3 entries
+      '_text' -> '繁體中文'
+      '_index' -> 3
+      '_pack' -> 'zh_Hant'
+  kgc[108] = 'ChineseTraditionalId'
+  kgc[109] TABLE 3 entries
+      '_text' -> 'English'
+      '_index' -> 1
+      '_pack' -> 'en_US'
+  kgc[110] = 'EnglishId'
+  kgc[111] = 'LangConfig'
+  kgc[112] = '__index'
+  kgc[113] TABLE 0 entries
+  kgc[114] CHILD #0
+  kgc[115] = 'SystemLang'
+  kgc[116] = 'ClientExtSaveData'
+  kgc[117] = 'ClientExtTime'
+  kgc[118] = 'ClientExtAudio'
+  kgc[119] = 'D'
+  kgc[120] = 'Client'
+  kgc[121] = 'C'
+  kgc[122] = 'opt'
+  kgc[123] = 'log'
+  kgc[124] = 'requireLua'
+  kgc[125] = 'lc'
+  kgc[126] = 'LuaHelper'
+  kgc[127] = 'AppConst'
+  kgc[128] = 'SimpleEvent'
+  kgc[129] = 'UIManager'
+  kgc[130] = 'UnityEngine'
+  kgc[131] = 'next'
+  kgc[132] = 'setmetatable'
+  kgc[133] = 'type'
+  kgc[134] = 'math'
+  kgc[135] = 'string'
+  kgc[136] = 'table'
+; framesize=22 params=0 uv=0 kgc=137 kn=0 bc=164 children=48
+  [0001] GGET     r0 'table'
+  [0002] GGET     r1 'string'
+  [0003] GGET     r2 'math'
+  [0004] GGET     r3 'type'
+  [0005] GGET     r4 'setmetatable'
+  [0006] GGET     r5 'next'
+  [0007] GGET     r6 'UnityEngine'
+  [0008] GGET     r7 'UIManager'
+  [0009] GGET     r8 'SimpleEvent'
+  [0010] GGET     r9 'AppConst'
+  [0011] GGET     r10 'LuaHelper'
+  [0012] GGET     r11 'lc'
+  [0013] GGET     r12 'requireLua'
+  [0014] GGET     r13 'log'
+  [0015] GGET     r14 'opt'
+  [0016] TNEW     r15 0
+  [0017] GSET     r15 'C'
+  [0018] GSET     r15 'Client'
+  [0019] GGET     r16 'D'
+  [0020] MOV      r17 r12
+  [0021] KSTR     r19 'ClientExtAudio'
+  [0022] CALL     r17 r1 2   ; nargs=1 nres=0 args=r19..r19
+  [0023] MOV      r17 r12
+  [0024] KSTR     r19 'ClientExtTime'
+  [0025] CALL     r17 r1 2   ; nargs=1 nres=0 args=r19..r19
+  [0026] MOV      r17 r12
+  [0027] KSTR     r19 'ClientExtSaveData'
+  [0028] CALL     r17 r1 2   ; nargs=1 nres=0 args=r19..r19
+  [0029] MOV      r17 r4
+  [0030] TNEW     r19 0
+  [0031] TDUP     r20 <table 0 entries> [tab 23]
+  [0032] FNEW     r21 <child proto #0> [func 22]
+  [0033] TSETS    r21 r20 '__index'
+  [0034] CALL     r17 r2 3   ; nargs=2 nres=1 args=r19..r20
+  [0035] TSETS    r17 r15 'SystemLang'
+  [0036] TNEW     r17 6144
+  [0037] TGETS    r18 r15 'SystemLang'
+  [0038] TGETS    r18 r18 'EnglishId'
+  [0039] TDUP     r19 <table 3 entries> [tab 27]
+  [0040] TSETV    r19 r17 r18
+  [0041] TGETS    r18 r15 'SystemLang'
+  [0042] TGETS    r18 r18 'ChineseTraditionalId'
+  [0043] TDUP     r19 <table 3 entries> [tab 29]
+  [0044] TSETV    r19 r17 r18
+  [0045] TGETS    r18 r15 'SystemLang'
+  [0046] TGETS    r18 r18 'JapaneseId'
+  [0047] TDUP     r19 <table 3 entries> [tab 31]
+  [0048] TSETV    r19 r17 r18
+  [0049] TGETS    r18 r15 'SystemLang'
+  [0050] TGETS    r18 r18 'KoreanId'
+  [0051] TDUP     r19 <table 3 entries> [tab 33]
+  [0052] TSETV    r19 r17 r18
+  [0053] TGETS    r18 r15 'SystemLang'
+  [0054] TGETS    r18 r18 'GermanId'
+  [0055] TDUP     r19 <table 3 entries> [tab 35]
+  [0056] TSETV    r19 r17 r18
+  [0057] TSETS    r17 r15 'LangConfig'
+  [0058] TDUP     r17 <table 3 entries> [tab 37]
+  [0059] TSETS    r17 r15 'GraphicsLevels'
+  [0060] TDUP     r17 <table 4 entries> [tab 39]
+  [0061] TSETS    r17 r15 'BattleVfxLevels'
+  [0062] TDUP     r17 <table 28 entries> [tab 41]
+  [0063] TSETS    r17 r15 'PrefKey'
+  [0064] FNEW     r17 <child proto #1> [func 43]
+  [0065] TSETS    r17 r15 'init'
+  [0066] FNEW     r17 <child proto #2> [func 45]
+  [0067] TSETS    r17 r15 'initAppInfo'
+  [0068] FNEW     r17 <child proto #3> [func 47]
+  [0069] TSETS    r17 r15 'isDev'
+  [0070] FNEW     r17 <child proto #4> [func 49]
+  [0071] TSETS    r17 r15 'isAlpha'
+  [0072] FNEW     r17 <child proto #5> [func 51]
+  [0073] TSETS    r17 r15 'isReleasePreview'
+  [0074] FNEW     r17 <child proto #6> [func 53]
+  [0075] TSETS    r17 r15 'getVersion'
+  [0076] FNEW     r17 <child proto #7> [func 55]
+  [0077] TSETS    r17 r15 'getServiceMail'
+  [0078] FNEW     r17 <child proto #8> [func 57]
+  [0079] TSETS    r17 r15 'loadJsonConfig'
+  [0080] FNEW     r17 <child proto #9> [func 59]
+  [0081] TSETS    r17 r15 'isVersionGreater'
+  [0082] FNEW     r17 <child proto #10> [func 61]
+  [0083] TSETS    r17 r15 'isTestB'
+  [0084] FNEW     r17 <child proto #11> [func 63]
+  [0085] TSETS    r17 r15 'loadLangPackage'
+  [0086] GGET     r17 'LcLocalization'
+  [0087] TNEW     r18 0
+  [0088] GSET     r18 'STR'
+  [0089] FNEW     r18 <child proto #13> [func 67]
+  [0090] TSETS    r18 r15 'changeLang'
+  [0091] FNEW     r18 <child proto #14> [func 69]
+  [0092] TSETS    r18 r15 'getLangName'
+  [0093] FNEW     r18 <child proto #15> [func 71]
+  [0094] TSETS    r18 r15 'setUiRhythmFlag'
+  [0095] FNEW     r18 <child proto #16> [func 73]
+  [0096] TSETS    r18 r15 'switchUiRhythm'
+  [0097] FNEW     r18 <child proto #17> [func 75]
+  [0098] TSETS    r18 r15 'setBattleMusic'
+  [0099] FNEW     r18 <child proto #18> [func 77]
+  [0100] TSETS    r18 r15 'setGraphicsLevel'
+  [0101] FNEW     r18 <child proto #19> [func 79]
+  [0102] TSETS    r18 r15 'setBattleVfxLevel'
+  [0103] FNEW     r18 <child proto #20> [func 81]
+  [0104] TSETS    r18 r15 'tryPurchase'
+  [0105] FNEW     r18 <child proto #21> [func 83]
+  [0106] TSETS    r18 r15 'tryStartAd'
+  [0107] FNEW     r18 <child proto #22> [func 85]
+  [0108] TSETS    r18 r15 'OnApplicationPause'
+  [0109] FNEW     r18 <child proto #23> [func 87]
+  [0110] TSETS    r18 r15 'OnApplicationFocus'
+  [0111] FNEW     r18 <child proto #24> [func 89]
+  [0112] TSETS    r18 r15 'getLastNumbeFromAppsFlyerId'
+  [0113] FNEW     r18 <child proto #25> [func 91]
+  [0114] TSETS    r18 r15 'isGuest'
+  [0115] FNEW     r18 <child proto #26> [func 93]
+  [0116] TSETS    r18 r15 'getGoogleEmail'
+  [0117] FNEW     r18 <child proto #27> [func 95]
+  [0118] TSETS    r18 r15 'getAppleEmail'
+  [0119] FNEW     r18 <child proto #28> [func 97]
+  [0120] TSETS    r18 r15 'linkAccount'
+  [0121] FNEW     r18 <child proto #31> [func 99]
+  [0122] TSETS    r18 r15 'uploadRankDataV2'
+  [0123] FNEW     r18 <child proto #32> [func 101]
+  [0124] TSETS    r18 r15 'uploadPlayerPoolData'
+  [0125] FNEW     r18 <child proto #35> [func 103]
+  [0126] TSETS    r18 r15 'uploadPlayerPoolDataBatch'
+  [0127] FNEW     r18 <child proto #38> [func 105]
+  [0128] TSETS    r18 r15 'queryPlayerPoolData'
+  [0129] FNEW     r18 <child proto #41> [func 107]
+  [0130] TSETS    r18 r15 'removePlayerPoolDataBatch'
+  [0131] FNEW     r18 <child proto #44> [func 109]
+  [0132] TSETS    r18 r15 'queryRankData'
+  [0133] FNEW     r18 <child proto #45> [func 111]
+  [0134] TSETS    r18 r15 'tryReportODM'
+  [0135] FNEW     r18 <child proto #46> [func 113]
+  [0136] TSETS    r18 r15 'updateFirebaseEmails'
+  [0137] FNEW     r18 <child proto #47> [func 115]
+  [0138] TSETS    r18 r15 'confirmRestart'
+  [0139] FNEW     r18 <child proto #48> [func 117]
+  [0140] TSETS    r18 r15 'backupEnv'
+  [0141] FNEW     r18 <child proto #49> [func 119]
+  [0142] TSETS    r18 r15 'quitGame'
+  [0143] KNIL     r18 r19
+  [0144] FNEW     r20 <child proto #50> [func 120]
+  [0145] FNEW     r21 <child proto #51> [func 122]
+  [0146] TSETS    r21 r15 'onStorePinged'
+  [0147] FNEW     r21 <child proto #52> [func 124]
+  [0148] TSETS    r21 r15 'checkNetworkAsync'
+  [0149] FNEW     r21 <child proto #53> [func 126]
+  [0150] TSETS    r21 r15 'getDiscordUrl'
+  [0151] FNEW     r21 <child proto #54> [func 128]
+  [0152] TSETS    r21 r15 'getDiscordPlayerUrl'
+  [0153] FNEW     r21 <child proto #55> [func 130]
+  [0154] TSETS    r21 r15 'getRedditUrl'
+  [0155] FNEW     r21 <child proto #57> [func 132]
+  [0156] TSETS    r21 r15 'PGSUnlockAchievement'
+  [0157] TNEW     r21 0
+  [0158] TSETS    r21 r15 'RunCodeFlag'
+  [0159] FNEW     r21 <child proto #58> [func 135]
+  [0160] TSETS    r21 r15 'checkRunCode'
+  [0161] FNEW     r21 <child proto #59> [func 136]
+  [0162] UCLO     r0 -> 163
+  [0163] RET0     r0 1

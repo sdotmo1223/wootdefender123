@@ -1,0 +1,234 @@
+== hotfix.lua flags=0x8 protos=6
+@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/hotfix.lua
+
+===== proto #0  178B flags=0x0 params=1 frame=10 bc=22 uv=0 kgc=2 kn=1
+  kgc[0] = 'getupvalue'
+  kgc[1] = 'debug'
+  kn[0] = 1
+; framesize=10 params=1 uv=0 kgc=2 kn=1 bc=22 children=0
+  [0001] TNEW     r1 0
+  [0002] KSHORT   r2 1
+  [0003] KSHORT   r3 100
+  [0004] KSHORT   r4 1
+  [0005] FORI     r2 -> 21
+  [0006] GGET     r6 'debug'
+  [0007] TGETS    r6 r6 'getupvalue'
+  [0008] MOV      r8 r0
+  [0009] MOV      r9 r5
+  [0010] CALL     r6 r3 3   ; nargs=2 nres=2 args=r8..r9
+  [0011] ISNEP    r6 nil
+  [0012] JMP      r8 -> 14
+  [0013] JMP      r2 -> 21
+  [0014] LEN      r8 r1
+  [0015] ADDVN    r8 r8 kn[0]=1
+  [0016] TNEW     r9 3
+  [0017] TSETB    r6 r9 1
+  [0018] TSETB    r7 r9 2
+  [0019] TSETV    r9 r1 r8
+  [0020] FORL     r2 -> 6
+  [0021] RET1     r1 2
+
+===== proto #1  117B flags=0x0 params=2 frame=11 bc=13 uv=0 kgc=2 kn=0
+  kgc[0] = 'setupvalue'
+  kgc[1] = 'debug'
+; framesize=11 params=2 uv=0 kgc=2 kn=0 bc=13 children=0
+  [0001] KSHORT   r2 1
+  [0002] LEN      r3 r1
+  [0003] KSHORT   r4 1
+  [0004] FORI     r2 -> 12
+  [0005] GGET     r6 'debug'
+  [0006] TGETS    r6 r6 'setupvalue'
+  [0007] MOV      r8 r0
+  [0008] MOV      r9 r5
+  [0009] TGETV    r10 r1 r5
+  [0010] CALL     r6 r1 4   ; nargs=3 nres=0 args=r8..r10
+  [0011] FORL     r2 -> 5
+  [0012] RET0     r0 1
+
+===== proto #2  850B flags=0x0 params=0 frame=19 bc=102 uv=5 kgc=18 kn=0
+  kgc[0] = 'upvaluejoin'
+  kgc[1] = 'getupvalue'
+  kgc[2] = 'debug'
+  kgc[3] = 'Reload Fail: %s'
+  kgc[4] = 'loadstring'
+  kgc[5] = ' '
+  kgc[6] = '1'
+  kgc[7] = '='
+  kgc[8] = 'local '
+  kgc[9] = ''
+  kgc[10] = 'Reload Fail: Function is not Exist'
+  kgc[11] = 'format'
+  kgc[12] = 'string'
+  kgc[13] = '_G_EXTENDS'
+  kgc[14] = '_G_ALL_PACKAGES'
+  kgc[15] = '_G'
+  kgc[16] = 'tostring'
+  kgc[17] = '_G_PANEL_LBS'
+; framesize=19 params=0 uv=5 kgc=18 kn=0 bc=102 children=0
+  [0001] GGET     r0 '_G_PANEL_LBS'
+  [0002] GGET     r1 'tostring'
+  [0003] UGET     r3 uv0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] TGETV    r0 r0 r1
+  [0006] IST      r0
+  [0007] JMP      r1 -> 11
+  [0008] GGET     r0 '_G'
+  [0009] UGET     r1 uv0
+  [0010] TGETV    r0 r0 r1
+  [0011] KPRI     r1 nil
+  [0012] ISF      r0
+  [0013] JMP      r2 -> 16
+  [0014] MOV      r1 r0
+  [0015] JMP      r2 -> 24
+  [0016] GGET     r2 '_G_ALL_PACKAGES'
+  [0017] UGET     r3 uv0
+  [0018] TGETV    r0 r2 r3
+  [0019] GGET     r2 '_G_EXTENDS'
+  [0020] GGET     r3 'tostring'
+  [0021] MOV      r5 r0
+  [0022] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0023] TGETV    r1 r2 r3
+  [0024] ISNEP    r0 nil
+  [0025] JMP      r2 -> 30
+  [0026] GGET     r2 'string'
+  [0027] TGETS    r2 r2 'format'
+  [0028] KSTR     r4 'Reload Fail: Function is not Exist'
+  [0029] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+  [0030] UGET     r2 uv1
+  [0031] TGETV    r2 r0 r2
+  [0032] UGET     r3 uv2
+  [0033] MOV      r5 r2
+  [0034] CALL     r3 r2 2   ; nargs=1 nres=1 args=r5..r5
+  [0035] KSTR     r4 ''
+  [0036] KSHORT   r5 1
+  [0037] LEN      r6 r3
+  [0038] KSHORT   r7 1
+  [0039] FORI     r5 -> 57
+  [0040] MOV      r9 r4
+  [0041] KSTR     r10 'local '
+  [0042] CAT      r4 r9 r10
+  [0043] MOV      r9 r4
+  [0044] TGETV    r10 r3 r8
+  [0045] TGETB    r10 r10 1
+  [0046] CAT      r4 r9 r10
+  [0047] MOV      r9 r4
+  [0048] KSTR     r10 '='
+  [0049] CAT      r4 r9 r10
+  [0050] MOV      r9 r4
+  [0051] KSTR     r10 '1'
+  [0052] CAT      r4 r9 r10
+  [0053] MOV      r9 r4
+  [0054] KSTR     r10 ' '
+  [0055] CAT      r4 r9 r10
+  [0056] FORL     r5 -> 40
+  [0057] GGET     r5 'loadstring'
+  [0058] MOV      r7 r4
+  [0059] UGET     r8 uv3
+  [0060] CAT      r7 r7 r8
+  [0061] CALL     r5 r3 2   ; nargs=1 nres=2 args=r7..r7
+  [0062] ISNEP    r5 nil
+  [0063] JMP      r7 -> 69
+  [0064] GGET     r7 'string'
+  [0065] TGETS    r7 r7 'format'
+  [0066] KSTR     r9 'Reload Fail: %s'
+  [0067] MOV      r10 r6
+  [0068] CALLT    r7 3   ; nargs=2 nres=-1 args=r9..r10
+  [0069] UGET     r7 uv1
+  [0070] MOV      r8 r5
+  [0071] CALL     r8 r2 1   ; nargs=0 nres=1
+  [0072] TSETV    r8 r0 r7
+  [0073] KSHORT   r7 1
+  [0074] KSHORT   r8 100
+  [0075] KSHORT   r9 1
+  [0076] FORI     r7 -> 94
+  [0077] GGET     r11 'debug'
+  [0078] TGETS    r11 r11 'getupvalue'
+  [0079] MOV      r13 r2
+  [0080] MOV      r14 r10
+  [0081] CALL     r11 r3 3   ; nargs=2 nres=2 args=r13..r14
+  [0082] ISNEP    r11 nil
+  [0083] JMP      r13 -> 85
+  [0084] JMP      r7 -> 94
+  [0085] GGET     r13 'debug'
+  [0086] TGETS    r13 r13 'upvaluejoin'
+  [0087] UGET     r15 uv1
+  [0088] TGETV    r15 r0 r15
+  [0089] MOV      r16 r10
+  [0090] MOV      r17 r2
+  [0091] MOV      r18 r10
+  [0092] CALL     r13 r1 5   ; nargs=4 nres=0 args=r15..r18
+  [0093] FORL     r7 -> 77
+  [0094] UGET     r7 uv4
+  [0095] ISF      r7
+  [0096] JMP      r8 -> 101
+  [0097] UGET     r7 uv1
+  [0098] TGETV    r7 r0 r7
+  [0099] MOV      r9 r1
+  [0100] CALL     r7 r1 2   ; nargs=1 nres=0 args=r9..r9
+  [0101] RET0     r0 1
+
+===== proto #3  235B flags=0x1 params=1 frame=8 bc=16 uv=1 kgc=7 kn=0
+  kgc[0] = 'Reload Successful!'
+  kgc[1] CHILD #2
+  kgc[2] = 'pcall'
+  kgc[3] = 'invokeFlag'
+  kgc[4] = 'funcChunk'
+  kgc[5] = 'funcName'
+  kgc[6] = 'fileName'
+; framesize=8 params=1 uv=1 kgc=7 kn=0 bc=16 children=1
+  [0001] TGETS    r1 r0 'fileName'
+  [0002] TGETS    r2 r0 'funcName'
+  [0003] TGETS    r3 r0 'funcChunk'
+  [0004] TGETS    r4 r0 'invokeFlag'
+  [0005] GGET     r5 'pcall'
+  [0006] FNEW     r7 <child proto #2> [func 5]
+  [0007] CALL     r5 r3 2   ; nargs=1 nres=2 args=r7..r7
+  [0008] ISF      r6
+  [0009] JMP      r7 -> 13
+  [0010] UCLO     r0 -> 11
+  [0011] RET1     r6 2
+  [0012] JMP      r7 -> 13
+  [0013] KSTR     r7 'Reload Successful!'
+  [0014] UCLO     r0 -> 15
+  [0015] RET1     r7 2
+
+===== proto #4  176B flags=0x0 params=1 frame=5 bc=17 uv=1 kgc=6 kn=1
+  kgc[0] = 'codeStr'
+  kgc[1] = 'runStringCode'
+  kgc[2] = 'lc'
+  kgc[3] = 'actionType'
+  kgc[4] = 'decode'
+  kgc[5] = 'json'
+  kn[0] = 1
+; framesize=5 params=1 uv=1 kgc=6 kn=1 bc=17 children=0
+  [0001] GGET     r1 'json'
+  [0002] TGETS    r1 r1 'decode'
+  [0003] MOV      r3 r0
+  [0004] CALL     r1 r2 2   ; nargs=1 nres=1 args=r3..r3
+  [0005] TGETS    r2 r1 'actionType'
+  [0006] ISNEN    r2 kn[0]=1
+  [0007] JMP      r2 -> 12
+  [0008] UGET     r2 uv0
+  [0009] MOV      r4 r1
+  [0010] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+  [0011] JMP      r2 -> 16
+  [0012] GGET     r2 'lc'
+  [0013] TGETS    r2 r2 'runStringCode'
+  [0014] TGETS    r4 r1 'codeStr'
+  [0015] CALLT    r2 2   ; nargs=1 nres=-1 args=r4..r4
+  [0016] RET0     r0 1
+
+===== proto #5  105B flags=0x3 params=0 frame=4 bc=8 uv=0 kgc=5 kn=0
+  kgc[0] = 'RunCode'
+  kgc[1] CHILD #4
+  kgc[2] CHILD #3
+  kgc[3] CHILD #1
+  kgc[4] CHILD #0
+; framesize=4 params=0 uv=0 kgc=5 kn=0 bc=8 children=4
+  [0001] FNEW     r0 <child proto #0> [func 0]
+  [0002] FNEW     r1 <child proto #1> [func 1]
+  [0003] FNEW     r2 <child proto #3> [func 2]
+  [0004] FNEW     r3 <child proto #4> [func 3]
+  [0005] GSET     r3 'RunCode'
+  [0006] UCLO     r0 -> 7
+  [0007] RET0     r0 1

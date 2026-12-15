@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "question": "Are the five cards on the Elite Loot screen picked when the panel opens, or one at a time when the player taps? Can their names be known before the flip?",
+  "module": {
+    "name": "BattleChoiceTurnTablePanel.lua",
+    "chunk": "@/Volumes/External/jenkins/workspace/X3/release/X3/Assets/FW/Lua/app/gameplay/ui/panel/common/BattleChoiceTurnTablePanel.lua",
+    "protos": 41,
+    "bytes": 14209,
+    "dump": "extract/BattleChoiceTurnTablePanel.dump.txt",
+    "why_this_module": "it is the only panel in extract/lua/index.json whose strings contain recordEliteDrawCard, and it has the face-down back icon (_imgIconBack), the ad draw-again strings (ROGUE_DRAW_AGAIN, ROGUE_DRAW_AGAIN_AD) and one draw per pick"
+  },
+  "answer": "one_at_a_time",
+  "answer_text": "Each card is drawn at the moment the player taps a face-down card. Nothing is drawn when the panel opens: the drawn-card list is created empty at open and grows by one per pick.",
+  "evidence": [
+    {"proto": 4, "method": "initUI", "cites": ["[0024]-[0025] TNEW / TSETS _rougeIds", "[0013]-[0016] _maxDrawNum=1, _currentDrawNum=0", "[0023] _drawIdxType = _battleRouge:randomDeathDraw()", "[0038]-[0040] playShowCardsAnim()"],
+     "meaning": "the list of drawn cards starts empty; there is no loop that pre-fills five cards"},
+    {"proto": 33, "method": "playShowCardsAnim", "cites": ["[0001]-[0049]"], "meaning": "only moves the widgets into place with a delay; draws no card"},
+    {"proto": 18, "method": "dealAfterClickCard", "cites": ["[0001]-[0030]"], "meaning": "on tap: records the slot, maps it with _rogueDrawType[_drawIdxType[#_selectCardIdxs]], then calls showCard(slot)"},
+    {"proto": 26, "method": "showCard", "cites": ["[0001]-[0010]", "[0026] playDrawAnim"], "meaning": "calls self:randomCard() first, then updateUI(card, true) and the flip animation: the draw happens at flip time"},
+    {"proto": 20, "method": "randomCard", "cites": ["[0001]-[0010] _battleRouge:randomCardsInPool(1, 1, true), take [1]", "[0011]-[0016] _playerSelf:selectRogueCard(card)", "[0017]-[0021] P._playerRecord:recordEliteDrawCard(card)", "[0022]-[0026] append to _rougeIds"],
+     "meaning": "one card per call, drawn on the client, applied to the player, then reported to the server after the fact"},
+    {"proto": 31, "method": "showAllCards", "cites": ["[0001]-[0033] one self:randomCard() per unselected widget"], "meaning": "the draw-all path also draws each card at reveal time"}
+  ],
+  "prediction": {
+    "before_tap_from_files": false,
+    "before_tap_from_memory": false,
+    "reason": "the card does not exist before the tap; the client holds an empty _rougeIds list at open",
+    "at_draw_from_memory": true,
+    "at_draw_note": "a runtime hook on randomCard or randomCardsInPool would see the card when it is drawn, milliseconds before the flip animation ends; that is a runtime read (Frida or a mod), outside the agreed scope"
+  },
+  "open_questions": [
+    "randomDeathDraw() supplies _drawIdxType, the per-slot type order; its 7500/2000/500 weights are not yet read here",
+    "the third argument (true) of randomCardsInPool at [0009] is not decoded"
+  ],
+  "confidence": "high on the timing: three separate paths (open, tap, draw-all) all draw at reveal time, and the drawn-card list is empty at open"
+}

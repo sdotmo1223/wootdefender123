@@ -16,7 +16,7 @@ Grades:
 |---|---|---|---|
 | 1 | "PairIP is active" (Phase 0) | False. `libpairipcore.so` is absent from all 23 libs; the `pairip` string is leftover. | library inventory + metadata magic |
 | 2 | "The 53 property ids have no name mapping anywhere in the payload" | False. `_enums.lua` ships `BattlePropEnum`, 163 names → ids, covering **53/53**. | `python recon/enums.py` |
-| 3 | "Tapping an Elite Loot orb shows a name label" | False. The reveal is **card art only**; no name is ever printed on that screen. Thumbnail-scale misread, corrected at full resolution. | `docs/elite-loot-reveal.png` |
+| 3 | "Tapping an Elite Loot orb shows a name label" | False. The reveal is **card art only**; no name is ever printed on that screen. Thumbnail-scale misread, corrected at full resolution. | `local-only/agent-play/20261211T114647Z_after-elite-loot.png` (gitignored) |
 | 4 | "Save frames when the scene changes" | Wrong inversion. A 60 fps battle changes every frame: 184 frames / 222 MB in 7 minutes. Correct rule is a **low-delta streak** (panel 0.02–0.90 vs battle 5.4–34.0). | measured on 254 frames |
 | 5 | "Reveal, then Confirm, so the prediction is pre-commit" | False. One tap commits; there is no confirm step. Predictions on an orb grid are necessarily made from the post-tap frame. | owner correction during live play |
 | 6 | "The eligible pool is the cards of the weapons you hold" | Incomplete. A weapon's own card is an **acquisition** card and is offered even for weapons not held (`Thunder Core — New` beside rogue cards of held weapons), and every run holds the base weapon **Turret**. With both rules added, **9/9** distinct offers observed over 25 minutes are eligible. | `engine/pool.py` + live offers |
@@ -29,7 +29,7 @@ Grades:
 | All five enum tables exist and cover every id the cards use | `python recon/enums.py` → 53/53 props, 23/23 buffs, 0 unmapped |
 | Card configs extract exactly (264 cards, 499 rouge entries) | `python recon/kbextract.py` |
 | Localization resolves through a verified bijection | `python recon/l10n.py` → 3,480 strings, 3,480 SIDs, bijection verified |
-| The KB is generated and schema-valid | `python recon/emit_kb.py` then `python engine/test_score.py` → 30 assertions, exit 0 |
+| The KB is generated and schema-valid | `python recon/emit_kb.py` then `python engine/test_score.py` → 40 assertions, exit 0 |
 | Every published `property` name exists in `BattlePropEnum` | `engine/kb.py:validate()` (runs inside the test) |
 | The draw prior contains the cards a real hand offered | `python engine/pool.py --weapons "Focus Laser,Mortar"` → 39 eligible, incl. Laser Boost / Landmine / Multiple Blast |
 | Decision panels are separable from battle frames by luma delta | `python engine/collect.py` log lines (mean/max per frame) |
@@ -40,9 +40,9 @@ Grades:
 - `screencap` over wireless adb works on this game; no secure flag.
 - Frame deltas: battle 5.4–34.0, panel 0.02–0.90 (mean, 64×36 grayscale).
 - PNG size as a screen-class proxy: battle 1–2 MB, panel 300–800 KB, transition ~34 KB.
-- 39 of 264 cards show a priced effect; the other 220 score exactly 0.
-- A reviewed live panel: `Laser Boost` +0.405, `Landmine` unpriced, `Multiple Blast` −0.163.
-- Weapon tree comparison: Distortion Field 20 cards / 3 priced / best +0.693 vs Beam 19 / 2 / +0.470 vs Focus Laser 18 / 3 / +0.405.
+- 72 of 264 cards show a priced effect; the other 192 score exactly 0.
+- A reviewed live panel: `Laser Boost` +0.547, `Landmine` unpriced, `Multiple Blast` +0.716 (its bullet is now priced).
+- Weapon trees, weight-aware, all priced terms (`python engine/weaponrank.py`): Power Singularity +50% per draw, Mortar +48%, Flame Missile +46%, Turret +38%, Thunder Core +37%, Phantom Dart +29%, Traction Field +27%, Lightning Bomb +24%, Focus Laser +21%, Firewheel +20%, Distortion Field +17%, Beam +15%, Matrix Drone +7%.
 
 ## 4. ASSUMED — attack these first
 
@@ -69,8 +69,9 @@ Grades:
 
 ## 5. Known gaps (not papered over)
 
-- **220 of 264 cards are unpriced.** Names and values are published; the model has
-  no term for extra projectiles, radius, penetration, cooldown or element damage.
+- **192 of 264 cards are unpriced.** Names and values are published; the model has
+  no term for cooldown, duration, proc chance, element damage or the per-weapon
+  escape hatches. Salvo, penetration and radius are priced as of statmap v2.
 - **13 cards have no localization entry** in the shipped data (ids 192, 371, 471,
   571, 671, 771, 823, 871, 971, 1071, 1171, 1271, 1371).
 - **`max_stacks` is null everywhere** — `_selectMax` and `_id` are absent from every
@@ -78,12 +79,12 @@ Grades:
   this build. No cap is published.
 - **`prev_rouge_card` / `unlock_weapon_cards` `{ref: _NNNN}`** still point into
   `duplicate_define.lua`'s dedup table, unresolved.
-- **Elite Loot pre-selection reveal is impossible in scope.** The 16-bit LCG in
-  `BattleRandomLib` is seeded from the server's match-start `ms.seed`; the on-screen
-  seed display is dead code (nothing writes `_tmpSeed`); and the state at loot time
-  depends on an unbounded number of earlier draws. Reading the ids needs
-  root/Frida, injecting needs a repack, and a MITM needs cert pinning patched —
-  all forbidden, all detectable.
+- **Elite Loot pre-selection reveal is out of reach with the access this phone has.**
+  The 16-bit LCG in `BattleRandomLib` is seeded from the server's match-start `ms.seed`;
+  the on-screen seed display is dead code (nothing writes `_tmpSeed`); and the state at
+  loot time depends on an unbounded number of earlier draws. Reading the ids needs
+  root/Frida (bootloader locked, no `su`), injecting needs a repack and a re-sign, and a
+  MITM needs cert pinning patched.
 
 ## 6. The next experiment (one line, testable)
 
@@ -101,7 +102,8 @@ python recon/ljparse.py --check          # 1562/1562
 python recon/enums.py                    # 53/53 props, 23/23 buffs
 python recon/l10n.py                     # 3,480 strings, bijection verified
 python recon/emit_kb.py                  # regenerates kb/upgrades.json
-python engine/test_score.py              # 30 assertions, exit 0
+python engine/test_score.py              # 40 assertions, exit 0
 python engine/catalog.py                 # kb/cards.html
+python engine/weaponrank.py              # weapon trees, every priced term
 python engine/pool.py --weapons "Focus Laser,Mortar"
 ```
