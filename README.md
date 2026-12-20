@@ -13,6 +13,8 @@
 | `REPORT.md` | 13 KB | project status: what is proven, the knowledge base, known contradictions, next steps |
 | `HANDOFF.md` | 7 KB | old 8.1.1 brief, history only. The current brief is `handoff/NEXT-AGENT-PACKET.md` |
 | `docs/REVIEW.md` | 7 KB | self-audit: every claim graded PROVEN / MEASURED / ASSUMED, with the falsifier |
+| `docs/ad-rewards-8.2.0-audit-2026-12-19.md` | 19 KB | every 8.2.0 ad-reward path: reward, roll or fixed, limits, watch-count thresholds; desk decode, no live check |
+| `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
 | `mod/flip-all/` | 48 KB | the Elite reveal mod — `patch.lua`, the loader, a headless test, install/restore scripts and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |

@@ -165,3 +165,5 @@ That panel is the one decoded in section 4.
 | `plan-next-2026-12-11.md` | earlier phone plan (slot run is cancelled; cap test remains) |
 | `draw-sample-2026-12-11.md` | how the 56 hands were read off the panels |
 | `AGENT-PLAY-REVIEW.md`, `hidden-display-poc.md` | phone harness rules and the private-display procedure |
+| `ad-rewards-8.2.0-audit-2026-12-19.md` | every ad-reward path in 8.2.0: all 29 AdTypes, exchange ad rows, rates, caps, `WATCH_AD` task thresholds (desk decode) |
+| `chests-keys-income-8.2.0-2026-12-19.md` | Common/Advanced chip chest drop tables, guarantees, costs, key sources, free daily income (desk decode) |
