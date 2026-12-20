@@ -5,3 +5,6 @@
 *.bin binary
 *.ab binary
 *.luac binary
+# Payload bytes are pinned (111,674 B, sha256 d76c921b...) in mod/flip-all/README.md
+# and deploy_v65.sh, and must match src.lua on the phone: store them verbatim.
+mod/flip-all/patch_flipall_v5.lua -text

@@ -1,4 +1,4 @@
--- Flip-all v6.22 - elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
+-- Flip-all v6.23 - ad skip (normal reward, no video, ad_skip.log) + elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
 -- + All Assemble board read + self-healing lever + future-version encoder. Every global read is pcall-guarded
 -- (the game's module env may throw on undefined globals). Chunk returns nil: no save propagation.
 local okB, b = pcall(function() return UnityEngine.Application.persistentDataPath end)
@@ -2277,7 +2277,7 @@ local function elitePatch(p)
       end
     end
   end
-  log("panel patched (v6.22)")
+  log("panel patched (v6.23)")
   pcall(boardAttempt, "elite", p)
   eliteReveal(p)
 end
@@ -2345,7 +2345,7 @@ local function wrapSaveWriter()
     SAVE_WRAP_DONE = true
     if not SAVE_WRAP_LOGGED then
       SAVE_WRAP_LOGGED = true
-      log("save-writer wrapped V6.22")
+      log("save-writer wrapped V6.23")
     end
   end
 end
@@ -2644,8 +2644,277 @@ local function panelProbe(name, p)
   return cn
 end
 
+-- ============ V6.23 AD SKIP (normal reward, no video) ============
+-- Every reward-ad button in 8.2.0 reaches Client.tryStartAd(adId, cb[, closeCb]).
+-- Wrap it, plus PlayerAd.tryStartRewardAd as a backstop, and finish through the game's own
+-- onFinishRewardAd path: _meta.totalRewardAdWatchCount + 1, _records[adId] + 1, WATCH_AD
+-- task, the caller callback, and SimpleEvent 'finished.ad'. No ADManager.ShowRewardedAd call.
+-- Each claim appends one line to ad_skip.log. The game's own callbacks and caps still run.
+local AD_RES_FALLBACK = { 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009,
+  10010, 10011, 10012, 10026, 10027, 10028, 10029, 10030, 10031, 10041, 10042, 10043,
+  10048, 10049, 10050, 10051, 10052, 10053, 10064, 10065, 10066, 10107 }
+local AD_RES_IDS = nil
+local AD_NAME = {}
+local AD_WRAP_LOGGED = false
+
+local function adLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/ad_skip.log", "a")
+    if f then
+      f:write(tostring(line) .. "\n")
+      f:close()
+    end
+  end)
+end
+
+local function adClock()
+  local s
+  pcall(function() s = os.date("%Y-%m-%d %H:%M:%S") end)
+  if s == nil then
+    pcall(function() s = tostring(g("C").getCurTime()) end)
+  end
+  return s or "?"
+end
+
+local function adResIds()
+  if AD_RES_IDS ~= nil then return AD_RES_IDS end
+  local seen, out = {}, {}
+  local function add(v)
+    if type(v) == "number" and not seen[v] then
+      seen[v] = true
+      out[#out + 1] = v
+    end
+  end
+  for _, v in ipairs(AD_RES_FALLBACK) do add(v) end
+  pcall(function()
+    local D = g("D")
+    local R = type(D) == "table" and D.ResType or nil
+    if type(R) == "table" then
+      for _, v in pairs(R) do add(v) end
+    end
+  end)
+  pcall(function() table.sort(out) end)
+  AD_RES_IDS = out
+  return out
+end
+
+local function adResName(id)
+  local key = tostring(id)
+  local found
+  pcall(function()
+    local D = g("D")
+    local R = type(D) == "table" and D.ResType or nil
+    if type(R) == "table" then
+      for k, v in pairs(R) do
+        if tostring(v) == key then found = tostring(k) break end
+      end
+    end
+  end)
+  return found
+end
+
+local function adName(adId)
+  local key = tostring(adId)
+  if AD_NAME[key] ~= nil then return AD_NAME[key] end
+  local found
+  pcall(function()
+    local D = g("D")
+    local A = type(D) == "table" and D.AdType or nil
+    if type(A) == "table" then
+      for k, v in pairs(A) do
+        if tostring(v) == key then found = tostring(k) break end
+      end
+    end
+  end)
+  if found ~= nil then AD_NAME[key] = found end
+  return found or "?"
+end
+
+local function adSnap()
+  local out = {}
+  local pa
+  pcall(function()
+    local P = g("P")
+    pa = type(P) == "table" and P._playerAsset or nil
+  end)
+  if type(pa) ~= "table" then return out end
+  for _, id in ipairs(adResIds()) do
+    local ok, n = pcall(function() return pa:getAssetNum(id) end)
+    if ok and type(n) == "number" then out[id] = n end
+  end
+  return out
+end
+
+local function adSnapDiff(a, b)
+  local parts = {}
+  for _, id in ipairs(adResIds()) do
+    local x = a[id] or 0
+    local y = b[id] or 0
+    if x ~= y then
+      local nm = adResName(id)
+      parts[#parts + 1] = tostring(id) .. (nm and ("/" .. nm) or "")
+        .. ":" .. tostring(x) .. "->" .. tostring(y)
+        .. "(" .. (y > x and "+" or "") .. tostring(y - x) .. ")"
+    end
+  end
+  if #parts == 0 then return "none" end
+  return table.concat(parts, ";")
+end
+
+local function forceAdReady()
+  pcall(function()
+    local Cc = g("C")
+    if Cc ~= nil then Cc._isAdReady = true end
+  end)
+end
+
+-- One finished reward ad, through the game's normal finish chain.
+-- Returns true when handled (no fall-through to the confirm panel or native ad).
+local function adSkipClaim(adId, cb, via)
+  local pa
+  pcall(function()
+    local P = g("P")
+    pa = type(P) == "table" and P._playerAd or nil
+  end)
+  if type(pa) ~= "table" then return false end
+  local finish = pa.onFinishRewardAd
+  if type(finish) ~= "function" then return false end
+  local before = adSnap()
+  local watch0, rec0
+  pcall(function() watch0 = pa._meta and pa._meta.totalRewardAdWatchCount end)
+  pcall(function()
+    local rs = pa._records
+    if rs ~= nil then rec0 = rs[adId] end
+  end)
+  watch0 = watch0 or 0
+  rec0 = rec0 or 0
+  pcall(function()
+    local Cc = g("C")
+    if Cc ~= nil then
+      Cc._isAdReady = true
+      Cc._watchingAd = false
+    end
+  end)
+  pcall(function() pa._finishCallback = cb end)
+  local ok, err = pcall(finish, pa, adId)
+  if not ok then
+    -- leave no stale callback behind; the error line is the evidence
+    pcall(function()
+      if pa._finishCallback == cb then pa._finishCallback = nil end
+    end)
+  end
+  local after = adSnap()
+  local watch1, rec1
+  pcall(function() watch1 = pa._meta and pa._meta.totalRewardAdWatchCount end)
+  pcall(function()
+    local rs = pa._records
+    if rs ~= nil then rec1 = rs[adId] end
+  end)
+  pcall(function()
+    local Cc = g("C")
+    if Cc ~= nil then Cc._isAdReady = true end
+  end)
+  local line = "SKIP | t=" .. adClock()
+    .. " | ad=" .. adName(adId) .. "(" .. tostring(adId) .. ")"
+    .. " | via=" .. tostring(via)
+    .. " | cb=" .. ((type(cb) == "function") and "1" or "0")
+    .. " | watch=" .. tostring(watch0) .. "->" .. tostring(watch1 or "?")
+    .. " | rec=" .. tostring(rec0) .. "->" .. tostring(rec1 or "?")
+    .. " | res=" .. adSnapDiff(before, after)
+    .. " | ok=" .. (ok and "1" or "0")
+  if not ok then
+    local e = tostring(err):gsub("[\r\n]", " ")
+    line = line .. " | err=" .. string.sub(e, 1, 160)
+  end
+  adLogLine(line)
+  return true
+end
+
+local function hookAdSkip()
+  local Cc = g("C")
+  if type(Cc) == "table" and not Cc.__rvAdSkip and type(Cc.tryStartAd) == "function" then
+    local orig = Cc.tryStartAd
+    Cc.__rvAdSkip = true
+    Cc.tryStartAd = function(...)
+      local args = { ... }
+      local adId, cb, via
+      -- Real 8.2.0 call: C.tryStartAd(adId, cb, closeCb). The 3rd arg is the confirm-panel
+      -- close callback, NOT the reward callback: leave it alone. Also accept C:tryStartAd(adId, cb).
+      if args[1] == Cc then
+        adId, cb, via = args[2], args[3], "C:"
+      else
+        adId, cb, via = args[1], args[2], "C."
+      end
+      if type(cb) ~= "function" then cb = nil end
+      if adId == nil then
+        adLogLine("ERR | t=" .. adClock() .. " | ad=nil | via=" .. tostring(via)
+          .. " | where=no_adid | err=no ad id")
+        return
+      end
+      local ok, used = pcall(adSkipClaim, adId, cb, via)
+      if ok and used then return end
+      if not ok then
+        local e = tostring(used):gsub("[\r\n]", " ")
+        adLogLine("ERR | t=" .. adClock() .. " | ad=" .. tostring(adId)
+          .. " | via=" .. tostring(via) .. " | where=claim | err=" .. string.sub(e, 1, 160))
+        return
+      end
+      -- Never fall through to orig: the confirm panel and native ad must not open.
+      adLogLine("FALLBACK | t=" .. adClock() .. " | ad=" .. tostring(adId)
+        .. " | via=" .. tostring(via) .. " | why=no_playerAd | action=noop")
+    end
+    if not AD_WRAP_LOGGED then
+      AD_WRAP_LOGGED = true
+      log("adskip wrapped V6.23")
+    end
+  end
+  pcall(function()
+    local P = g("P")
+    local pa = type(P) == "table" and P._playerAd or nil
+    if type(pa) ~= "table" or pa.__rvAdSkip then return end
+    local orig = pa.tryStartRewardAd
+    if type(orig) ~= "function" then return end
+    pa.__rvAdSkip = true
+    pa.tryStartRewardAd = function(self, adId, cb, ...)
+      if adId == nil then
+        adLogLine("ERR | t=" .. adClock() .. " | ad=nil | via=PA | where=no_adid | err=no ad id")
+        return true
+      end
+      local ok, used = pcall(adSkipClaim, adId, cb, "PA")
+      if ok and used then return true end
+      if not ok then
+        local e = tostring(used):gsub("[\r\n]", " ")
+        adLogLine("ERR | t=" .. adClock() .. " | ad=" .. tostring(adId)
+          .. " | via=PA | where=claim | err=" .. string.sub(e, 1, 160))
+        return true
+      end
+      -- Never fall through to orig: no native ShowRewardedAd call.
+      adLogLine("FALLBACK | t=" .. adClock() .. " | ad=" .. tostring(adId)
+        .. " | via=PA | why=no_finish | action=noop")
+      return true
+    end
+  end)
+  pcall(function()
+    local SE = g("SimpleEvent")
+    if type(SE) ~= "table" or type(SE.emit) ~= "function" or SE.__rvAdSkip then return end
+    local E = SE.emit
+    SE.__rvAdSkip = true
+    SE.emit = function(name, ...)
+      local watch = (name == "ad.ready" or name == "ad.notready" or name == "finished.ad")
+      -- The native handler clears _isAdReady before it emits; set it before listeners run
+      -- so red-dot/widget checks see the enforced state, and again after in case one clears it.
+      if watch then forceAdReady() end
+      local r1, r2, r3 = E(name, ...)
+      if watch then forceAdReady() end
+      return r1, r2, r3
+    end
+  end)
+end
+
 -- ============ INIT ============
 local function hookUI()
+  pcall(hookAdSkip)
+  pcall(forceAdReady)
   pcall(wrapSaveWriter)
   local U = g("UIManager")
   if type(U) ~= "table" or U.__rv5 then return end
@@ -2653,7 +2922,10 @@ local function hookUI()
   if type(OP) ~= "function" then return end
   U.__rv5 = true
   U.openPanel = function(name, ...)
+    pcall(hookAdSkip)
+    pcall(forceAdReady)
     local ok, p = pcall(OP, name, ...)
+    if ok then pcall(forceAdReady) end
     if not ok then error(p, 0) end
     pcall(lever_keep)
     pcall(encodeNext)
@@ -2687,7 +2959,7 @@ local function hookUI()
     end
     return p
   end
-  log("openPanel wrapped V6.22")
+  log("openPanel wrapped V6.23")
 end
 
 hookUI()
@@ -2696,6 +2968,8 @@ pcall(function()
   if type(RL) ~= "function" then return end
   _G.requireLua = function(name, ...)
     local m = RL(name, ...)
+    pcall(hookAdSkip)
+    pcall(forceAdReady)
     pcall(hookUI)
     pcall(lever_keep)
     pcall(wrapSaveWriter)
@@ -2707,8 +2981,10 @@ end)
 pcall(lever_keep)
 pcall(wrapSaveWriter)
 pcall(encodeNext)
+pcall(hookAdSkip)
+pcall(forceAdReady)
 pcall(boardAttempt, "boot")
 pcall(function()
-  mon("EV=BOOT | v=6.22 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
+  mon("EV=BOOT | v=6.23 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
 end)
-log("hook ready V6.22 src=" .. #(readfile("src.lua") or "?"))
+log("hook ready V6.23 src=" .. #(readfile("src.lua") or "?"))
