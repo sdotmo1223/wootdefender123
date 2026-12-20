@@ -28,7 +28,7 @@ V6.23 adds the ad-skip wrapper described in the current-line note.
 | `deploy_v64.sh` | previous V6.22 deploy, kept for history. |
 | `loader.lua` | the 592-byte loader that already sits in the `hotfix.lua` slot of the guest build. Reads `patch.lua` and runs it. |
 | `test_patch.lua` | headless test: mock `UIManager`, no game files, no phone. |
-| `test_adskip.py` | headless V6.23 ad-skip test: mock `C`, `P._playerAd`, `SimpleEvent`, asset wallet (23 checks). |
+| `test_adskip.py` | headless V6.23 ad-skip test: mock `C`, `P._playerAd`, `SimpleEvent`, asset wallet (25 checks). |
 | `run_test.py` | runs `test_patch.lua` with `lupa` (host LuaJIT). |
 | `install_guest.sh` | installs the guest build and pushes `patch.lua`. |
 | `autoplay.py` | plays panels, stops at the first one the patch touches, saves the frame. |
@@ -83,7 +83,7 @@ py -3 mod/flip-all/run_test.py
 Headless V6.23 ad-skip test (needs `lupa`; no game files, no phone):
 
 ```
-uv run --no-project --python 3.13 --with lupa python wootdefender123/mod/flip-all/test_adskip.py
+uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_adskip.py
 ```
 Expected last line: `RESULT PASS`.
 

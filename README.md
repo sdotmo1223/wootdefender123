@@ -17,7 +17,7 @@
 | `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
-| `mod/flip-all/` | 48 KB | the Elite reveal mod — `patch.lua`, the loader, a headless test, install/restore scripts and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
+| `mod/flip-all/` | 762 KB | the flip-all mod — V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
@@ -421,9 +421,12 @@ returns `SID[prefix..slot]` for each; it has no `_id` branch. So the read is eit
 code on this build or filled from a source outside these two modules. Unchanged conclusion:
 publish no cap.
 
-**Deliverable B (free ad rewards) — not built.** `PlayerAd.lua` fires
-`onFinishRewardAd` and keeps a per-ad watch count. The repo holds no net code, so the
-grant transport is not shown here.
+**Deliverable B (free ad rewards) — client-side ad skip built in the mod (V6.23, 2026-12-20).**
+`mod/flip-all/patch_flipall_v5.lua` wraps `Client.tryStartAd` and finishes through
+`PlayerAd.onFinishRewardAd`, so a reward-ad tap grants the normal reward with no video
+(one `ad_skip.log` line per claim). `PlayerAd.lua` fires `onFinishRewardAd` and keeps a
+per-ad watch count. The repo holds no net code, so the grant transport is not shown here.
+See `mod/flip-all/README.md`.
 
 **Frida — still unavailable, and no longer needed.** US S918U, locked bootloader, no `su`.
 The advisor reads extracted data + screen, so no injection, no root detection, no

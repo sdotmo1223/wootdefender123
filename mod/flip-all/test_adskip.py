@@ -1,7 +1,7 @@
 """Headless test of the V6.23 ad-skip hook (no phone, no game files).
 
 Run from the repo root with lupa:
-    uv run --no-project --python 3.13 --with lupa python wootdefender123/mod/flip-all/test_adskip.py
+    uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_adskip.py
 
 Loads the real mod chunk in a mock game environment and checks:
   - Client.tryStartAd is wrapped; native tryStartRewardAd/ShowRewardedAd is never reached
