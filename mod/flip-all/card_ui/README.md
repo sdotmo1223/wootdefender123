@@ -2,8 +2,8 @@
 
 A local web page on this computer with two tabs: **Cards** picks which card types (and
 single cards) stay in the skill roll, then pushes the choice to the phone without a
-restart or a hot reload; **Chips** lists every chip type in the game with the game look
-(chip art, weapon medallions) and builds one order: press **Remove** on any slot to put
+restart or a hot reload; **Chips** lists every chip type in the game and builds one
+order with the real game sprites and the game UI colors: press **Remove** on any slot to put
 one chip of that item in the remove list, pick one exact chip item (a quality and a
 slot) to add, then press **Send order** (or **Send to bag** when the remove list is
 empty). The live V6.30 patch removes the listed chips first, then adds the pick, in one
@@ -22,7 +22,7 @@ On Windows, double-click the desktop shortcut **Card Filter & Chip Picker**. It 
 `open_ui.vbs` with `wscript.exe`: if the server is not running, the script starts
 `server.py --port 8765 --no-browser` hidden with `pythonw`, waits for it, then opens
 `http://127.0.0.1:8765/` in the default browser. The shortcut icon is `card_ui.ico`
-(the Q7 Ultimate Controller chip). To make the shortcut again (another computer or a
+(the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge). To make the shortcut again (another computer or a
 moved folder), run `powershell -NoProfile -ExecutionPolicy Bypass -File make_shortcut.ps1`
 in the `card_ui` folder (or make it by hand: target `wscript.exe "<folder>\card_ui\open_ui.vbs"`,
 icon `<folder>\card_ui\card_ui.ico`). `cscript //nologo open_ui.vbs --check` tests the server
@@ -65,9 +65,21 @@ types above). If the file is unreadable, the patch also uses the default and log
 
 Open the page and click the **Chips** tab. It shows all 133 chip types (1375 chip
 items in 552 quality tiers), grouped by weapon: General first, then Turret to Power
-Singularity. Each row is one chip type (one game effect id) and shows its chip art.
-Rows use the game look: chip art per slot (quality colors), a weapon medallion per
-panel, and card art on the Cards tab (see Files below).
+Singularity. Each row is one chip type (one game effect id) and shows its chip cell.
+The page uses the real Rogue Defender 8.2.0 sprites (folder `game_art/`) and the game
+UI colors, so it matches what the game shows:
+
+- **Chip cell** (chip rows, slot options, picked box, order list): the same build as
+the game `ItemWidget`: `item_bg_<quality>` frame, then `item_chip_<art>` chip art,
+then the bare slot glyph `item_equip_icon_<slot>` in the lower-right corner (the game
+prefab `ItemWidget_goPart` draws the glyph alone, with no badge behind it).
+- **Weapon emblems** (panel headers, Cards tab cards): `weapon_icon_<weapon>_s`
+round emblem of that weapon's skill card; the General panel and tree 99 Special use
+`weapon_icon_empty_s`. The thin stripe on each panel head takes the emblem color.
+- **Colors**: cyan titles and borders (`#5af0ff`), dark navy panels (`#0d1e2e`),
+flat corners with thin borders, green outline primary button (`#96ffc8`), quality
+colors Q1 grey `#a8a8a8`, Q2 `#14cfa8`, Q3 `#3cc4f8`, Q4 `#d078f8`, Q5 `#f8c860`,
+Q6 `#f88080`, Q7 `#ffd85a`.
 
 - The row title is the effect text with a value slot (for example
   `Lightning Bomb DMG +{0}%`).
@@ -161,17 +173,18 @@ getChipDescription`, en_us text).
 
 | file | role |
 |---|---|
-| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids) |
+| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids) |
 | `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status) and Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) |
-| `game_theme.css` | game look for the whole page: panels, tabs, quality colors, order list, Remove button, picked box, FX canvas |
-| `game_card_art.css` | styles for the card art and weapon medallion cells (`gc-*` classes) |
-| `game_chip_art.js` | `GameArt.chipIcon({part, q, id, size})` → chip SVG; quality names, quality colors, slot names |
-| `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → weapon medallion SVG; `GameArt.cardArt(card, weaponId, opts)` → card art SVG |
+| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, FX canvas |
+| `game_card_art.css` | styles for the sprite cells: weapon emblem (`.gc-weapon-art`, `.gc-card-art`) and chip cell (`.gc-chip`, frame, chip art, slot glyph) |
+| `game_chip_art.js` | `GameArt.chipIcon({part, q, id})` → HTML of the game chip cell (`<span class="gc-chip">` with frame, chip art and slot glyph `<img>`); `GameArt.qualityName(q)` (quality colors are the `--q1..--q7` tokens in `game_theme.css`; slot names come from the catalog in the page) |
+| `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → game weapon emblem `<img>` (`weapon_0` = no weapon); `GameArt.cardArt(card, weaponId, opts)` → the same emblem, as the game skill card does; `GameArt.weaponHue(weaponId)` → panel stripe color (weapon names come from the catalog) |
+| `game_art/` | 34 real game PNGs from the Rogue Defender 8.2.0 APK (Unity `weapon.ab`, `item.ab`): `weapon_0..13.png` (weapon emblems), `chip_1..7.png` (chip art), `chip_frame_1..7.png` (quality frames, `item_bg_*`), `slot_1..6.png` (slot glyphs, `item_equip_icon_*`) |
 | `game_fx.js` | `GameFX` canvas backdrop (`#fx`) behind the page content; small burst effect on button taps |
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`) |
 | `open_ui.vbs` | desktop launcher: starts the server hidden when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
 | `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
-| `card_ui.ico` | shortcut icon (256 px icon of the Q7 Ultimate Controller chip) |
+| `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
 | `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
 | `../../../kb/chips.json` | the chip catalog (133 types, 1375 chip items, 552 tiers) |
@@ -180,8 +193,8 @@ getChipDescription`, en_us text).
 ## Notes
 
 - Open the page through the server (`http://127.0.0.1:8765/`), not from the file
-  system: the five game-look CSS/JS files are served by `server.py` from the
-  `card_ui` folder on the loopback address only.
+  system: the five game-look CSS/JS files and the `game_art/` sprites are served by
+  `server.py` from the `card_ui` folder on the loopback address only.
 - The catalog comes from `kb/upgrades.json` (264 cards, `type` is the weapon tree; on
   live 8.3.1 this is `_belongWeapon`). The counts match the live `CF READY`
   `belong_hist`.

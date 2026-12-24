@@ -17,7 +17,7 @@
 | `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
-| `mod/flip-all/` | 1221 KB | the flip-all mod — V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme, card/chip art and weapon medallions, browser test 21 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
+| `mod/flip-all/` | 1561 KB | the flip-all mod — V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme with the real 8.2.0 game sprites (chip cells, weapon emblems, shortcut icon), browser test 23 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
@@ -480,9 +480,16 @@ Send, and a poll of `GET /api/chips` (24 polls, 2 s apart) that shows `Order don
 bag (...)` only when the phone cfg is cleared and a new `CHIP GRANT` / `CHIP DEL` line
 matches the order. A remove-only order is allowed. The page now
 uses the game look: `card_ui/game_theme.css`, `game_card_art.css`, `game_chip_art.js`,
-`game_card_art.js` and `game_fx.js` (card art on Cards, chip art on chip rows and slot
-options, weapon medallions on panel headers, canvas backdrop), served by `server.py` from
-loopback only. Verified with a headless browser against a fake-phone server (21 checks:
+`game_card_art.js` and `game_fx.js`, served by `server.py` from loopback only.
+Game art (2026-12-24): the icons and colors are now the real game sprites from the
+Rogue Defender 8.2.0 APK (`card_ui/game_art/`, 34 PNGs: `weapon_0..13` = `weapon_icon_*_s`
+from `weapon.ab`, `chip_1..7` = `item_chip_*`, `chip_frame_1..7` = `item_bg_*`, `slot_1..6`
+= `item_equip_icon_*` from `item.ab`; served at `/game_art/<name>.png`), a chip cell is
+the game `ItemWidget` build (quality frame + chip art + slot badge), a card is its
+weapon emblem, and the page palette is from `ColorDefine.lua` (cyan `#5af0ff`, navy
+`#0d1e2e`, green outline button `#96ffc8`, game quality colors). The shortcut icon
+`card_ui.ico` is the real Q7 chip cell. Headless browser test: 23 checks (adds sprite
+load, art API and `/game_art/` route checks:
 order list, Remove button, one push with `del=` then `chip=`, clear after Send, poll done
 for add and remove-only orders, 390 px width, no console errors); no live-phone run of the
 new page was done.

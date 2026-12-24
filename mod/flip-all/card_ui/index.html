@@ -4,102 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Card filter &amp; chip picker</title>
-<style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#14161a;color:#e6e6e6}
-header{background:#1b1f25;border-bottom:1px solid #2c333d;padding:12px 16px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
-h1{font-size:18px;margin:0 0 4px}
-.sub{margin:0;color:#9aa5b4;max-width:720px}
-code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#9ad2ff}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;color:#e6e6e6;background:#262c35;border:1px solid #3a4350;border-radius:6px;padding:7px 12px;cursor:pointer}
-button:hover{background:#2f3742}
-button:disabled{opacity:.5;cursor:default}
-button.primary{background:#2f6fde;border-color:#4b86ec;font-weight:600}
-button.primary:hover{background:#3b7ceb}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-input[type=search]{flex:1 1 220px;max-width:360px;padding:7px 10px;border-radius:6px;border:1px solid #39414d;background:#0f1114;color:#fff;font:inherit}
-.counts{color:#c8cfd8;font-weight:600}
-.state{font-size:12px;padding:2px 8px;border-radius:99px;background:#2a313b;color:#aab4c0}
-.state.ok{background:#173a26;color:#8ce99a}
-.state.warn{background:#3d3317;color:#ffd43b}
-.status{margin-top:8px;font-size:13px;display:none;white-space:pre-wrap;word-break:break-word}
-.status.show{display:block}
-.status.info{color:#9ad2ff}
-.status.ok{color:#8ce99a}
-.status.err{color:#ff8787}
-.phone{margin-top:8px;font-size:12px;color:#8b95a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.phone b{color:#c8cfd8;font-weight:600}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:14px 16px 40px}
-.panel{background:#191d23;border:1px solid #2a323d;border-radius:8px;overflow:hidden;min-width:0}
-.panel.off{border-color:#5a2b2b;background:#1c1719}
-.phead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#1e242c;border-bottom:1px solid #2a323d}
-.panel.off .phead{background:#241a1c;border-color:#432628}
-.tswitch{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
-.tname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{font-size:11px;color:#9aa5b4;background:#252d37;border-radius:99px;padding:1px 7px;white-space:nowrap}
-.panel.off .tname{color:#ff8787;text-decoration:line-through}
-.tstat{font-size:12px;color:#8ce99a;white-space:nowrap}
-.panel.off .tstat{color:#ff8787}
-.cards{max-height:250px;overflow:auto;padding:4px 6px}
-.crow{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer}
-.crow:hover{background:#20262e}
-.crow.banned .cname{color:#6b7280;text-decoration:line-through}
-.cname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmeta{font-size:11px;color:#7d8896;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
-.crow.banned .cmeta{color:#5b6472}
-input[type=checkbox]{accent-color:#2f6fde;width:16px;height:16px;flex:none}
-input[type=checkbox]:disabled{opacity:.45}
-.empty{color:#9aa5b4;padding:20px}
-[hidden]{display:none!important}
-.tabs{display:inline-flex;gap:4px;margin-top:10px;background:#14161a;border:1px solid #2c333d;border-radius:8px;padding:4px}
-.tab{font:inherit;font-weight:600;color:#9aa5b4;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 16px;cursor:pointer}
-.tab:hover{background:#232a33;color:#e6e6e6}
-.tab.active{background:#2f6fde;border-color:#4b86ec;color:#fff}
-#view-cards .sub,#view-chips .sub{margin-top:10px}
-.chips{max-height:430px;overflow:auto;padding:4px 6px}
-.chip-row{padding:7px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
-.chip-row:hover{background:#20262e}
-.chip-row.picked{background:#142235;border-color:#2f6fde}
-.chip-main{min-width:0}
-.chip-title{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.chip-meta{font-size:11px;color:#7d8896;font-family:ui-monospace,Consolas,monospace;margin-top:2px;overflow-wrap:anywhere}
-.chip-meta .zero{color:#ff8787}
-.chip-picked{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:#173a26;color:#8ce99a;font-weight:600}
-.tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.tier{font-size:11px;line-height:1.4;background:#222932;border:1px solid #2e3844;border-radius:4px;padding:1px 6px;color:#c8cfd8;max-width:100%;overflow-wrap:anywhere}
-.tier b{color:#9ad2ff;font-weight:700;margin-right:4px}
-.chip-row.picked .tier{background:#1d3148;border-color:#34557f}
-.chip-details{margin-top:5px;font-size:12px;color:#9aa5b4}
-.chip-details summary{cursor:pointer;color:#8bb8ff;width:max-content;max-width:100%}
-.dnote{margin:5px 0 6px;color:#8b95a3;font-size:11px;line-height:1.4}
-.qpick{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
-.qbtn{font:inherit;font-size:11px;line-height:1.4;color:#c8cfd8;background:#222932;border:1px solid #2e3844;border-radius:4px;padding:2px 8px;cursor:pointer}
-.qbtn:hover{background:#2c3542}
-.qbtn.on{background:#2f6fde;border-color:#4b86ec;color:#fff;font-weight:700}
-.slotbox{margin-top:4px}
-.slothead{font-size:12px;font-weight:600;color:#c8cfd8;overflow-wrap:anywhere;margin-bottom:4px}
-.chipopts{display:flex;flex-direction:column;gap:3px}
-.chip-opt{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5;color:#c8cfd8;background:#14181d;border:1px solid #262e38;border-radius:5px;padding:4px 8px;cursor:pointer;min-width:0}
-.chip-opt:hover{background:#1c232c;border-color:#34414f}
-.chip-opt.picked{background:#16283d;border-color:#2f6fde}
-.chip-opt input[type=radio]{accent-color:#2f6fde;width:15px;height:15px;flex:none;margin:0;cursor:pointer}
-.slotname{flex:1 1 auto;min-width:52px;font-weight:600;overflow-wrap:anywhere}
-.cid{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9ad2ff;white-space:nowrap}
-.odds{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9aa5b4;white-space:nowrap}
-.odds.zero{color:#ff8787}
-.chip-row.picked .tier.picked-tag{background:#173a26;border-color:#2b6b45;color:#c9f7d4}
-.tier.picked-tag b{color:#8ce99a}
-.picked-box{margin-top:10px;padding:10px 12px;background:#191d23;border:1px solid #2a323d;border-radius:8px}
-.picked-box.on{border-color:#2f6fde;background:#152238}
-.picked-title{font-weight:700;font-size:15px;overflow-wrap:anywhere}
-.picked-title .picked-name{color:#9ad2ff}
-.picked-sub{color:#9aa5b4;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
-.picked-note{margin-top:7px;font-size:11px;color:#8b95a3}
-.chip-pick{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
-</style>
+<link rel="icon" type="image/x-icon" href="card_ui.ico">
 <link rel="stylesheet" href="game_theme.css">
 <link rel="stylesheet" href="game_card_art.css">
 </head>
@@ -232,6 +137,7 @@ function renderGrid() {
     part.className = "panel-art";
     if (typeof GameArt !== "undefined" && GameArt.weaponIcon) {
       part.innerHTML = GameArt.weaponIcon(t.id, 34);
+      if (GameArt.weaponHue) panel.style.setProperty("--wp", GameArt.weaponHue(t.id));
     }
     label.append(part, cb, name, badge);
     const stat = document.createElement("span");
@@ -261,7 +167,7 @@ function renderGrid() {
       const cart = document.createElement("span");
       cart.className = "card-art";
       if (typeof GameArt !== "undefined" && GameArt.cardArt) {
-        cart.innerHTML = GameArt.cardArt(c, t.id, { size: 44 });
+        cart.innerHTML = GameArt.cardArt(c, t.id, { size: 36 });
       }
       row.append(ccb, cart, nm, meta);
       list.append(row);
@@ -443,9 +349,9 @@ const CHIP_DEL_MAX = 16;   // matches CG_MAX_OPS in the payload
 
 function partName(p) { return chipParts[String(p)] || ("slot " + p); }
 
-function chipSvg(part, q, size) {
+function chipArt(part, q) {
   if (typeof GameArt !== "undefined" && GameArt.chipIcon) {
-    return GameArt.chipIcon({ part: part, q: q, size: size || 44 });
+    return GameArt.chipIcon({ part: part, q: q });
   }
   return "";
 }
@@ -527,7 +433,7 @@ function renderChipSlots(box, e, q) {
       // Slot art is built only while the picker is open (keeps the page light).
       const art = document.createElement("span");
       art.className = "chip-art";
-      art.innerHTML = chipSvg(c.part, t.q, 34);
+      art.innerHTML = chipArt(c.part, t.q);
       label.append(art);
     }
     const slot = document.createElement("span");
@@ -602,6 +508,7 @@ function renderChipGrid() {
     wart.className = "panel-art";
     if (typeof GameArt !== "undefined" && GameArt.weaponIcon) {
       wart.innerHTML = GameArt.weaponIcon(w.id, 34);
+      if (GameArt.weaponHue) panel.style.setProperty("--wp", GameArt.weaponHue(w.id));
     }
     left.append(wart, name, badge);
     head.append(left);
@@ -618,7 +525,7 @@ function renderChipGrid() {
       const topTier = e.tiers[e.tiers.length - 1];
       const art = document.createElement("span");
       art.className = "chip-art";
-      art.innerHTML = chipSvg(topTier.chips[0].part, topTier.q, 44);
+      art.innerHTML = chipArt(topTier.chips[0].part, topTier.q);
 
       const main = document.createElement("div");
       main.className = "chip-main";
@@ -722,7 +629,7 @@ function drawPickedBox(picked) {
   headWrap.className = "picked-head";
   const art = document.createElement("span");
   art.className = "picked-art";
-  art.innerHTML = chipSvg(c.part, t.q, 56);
+  art.innerHTML = chipArt(c.part, t.q);
   const textBox = document.createElement("div");
   textBox.className = "picked-text";
   const head = document.createElement("div");
@@ -802,7 +709,7 @@ function drawOrderBox() {
     num.textContent = String(step);
     const art = document.createElement("span");
     art.className = "order-art";
-    if (item) art.innerHTML = chipSvg(item.chip.part, item.tier.q, 36);
+    if (item) art.innerHTML = chipArt(item.chip.part, item.tier.q);
     const text = document.createElement("span");
     text.className = "order-text";
     const nm = document.createElement("span");

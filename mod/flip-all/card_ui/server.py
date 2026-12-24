@@ -24,8 +24,9 @@ chipgrant.log and writes chip=0 back to the phone cfg (one save and one clear co
 whole order). No chest, key or diamond is used, and the chest panel does not open. The
 page clears its pick and remove list after a successful Send (a one-shot order). The
 game look comes from the static files in this folder (game_theme.css,
-game_card_art.css, game_chip_art.js, game_card_art.js, game_fx.js), served by this
-server from the loopback address only.
+game_card_art.css, game_chip_art.js, game_card_art.js, game_fx.js) and the real game
+sprites in game_art/ (/game_art/<name>.png), served by this server from the loopback
+address only.
 
 API:
     GET  /api/state           card catalog, saved card selection, phone status
@@ -77,7 +78,10 @@ STATIC_FILES = {
     "/game_chip_art.js": ("game_chip_art.js", "text/javascript; charset=utf-8"),
     "/game_card_art.js": ("game_card_art.js", "text/javascript; charset=utf-8"),
     "/game_fx.js": ("game_fx.js", "text/javascript; charset=utf-8"),
+    "/card_ui.ico": ("card_ui.ico", "image/x-icon"),
 }
+ART_DIR = HERE / "game_art"
+ART_NAME = re.compile(r"^[A-Za-z0-9_]+\.png$")
 
 FILES_DIR = "/storage/emulated/0/Android/data/com.cyberjoy.x3/files"
 DEFAULT_TREES = [2, 4, 9, 11, 12, 13]
@@ -756,6 +760,13 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(404, {"ok": False, "error": "not found"})
             else:
                 self._send(200, f.read_bytes(), ctype)
+        elif path.startswith("/game_art/"):
+            name = path[len("/game_art/"):]
+            f = ART_DIR / name
+            if not ART_NAME.match(name) or not f.is_file():
+                self._json(404, {"ok": False, "error": "not found"})
+            else:
+                self._send(200, f.read_bytes(), "image/png")
         elif path == "/api/state":
             with LOCK:
                 catalog = get_catalog()

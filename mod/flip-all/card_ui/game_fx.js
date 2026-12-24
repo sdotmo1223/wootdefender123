@@ -2,7 +2,7 @@
    Loaded by index.html before the page script. Adds one fixed full-screen <canvas id="fx">
    as the first child of <body> (z-index 0; the theme CSS puts header/main at z-index 1).
    Draws a slow starfield, a faint drifting tech grid with a scan band, and soft
-   cyan/blue/purple/gold embers. Pointer clicks on buttons, chip options, quality buttons
+   cyan/blue/gold embers. Pointer clicks on buttons, chip options, quality buttons
    and tabs emit a few sparks. The loop pauses while the tab is hidden; with
    prefers-reduced-motion it draws one static frame and emits no sparks.
    API: window.GameFX = { start, stop, burst(x, y) } */
@@ -11,10 +11,10 @@
   if (window.GameFX) return;
 
   var PALETTE = [
-    [86, 200, 255],   // cyan
-    [88, 140, 255],   // blue
-    [176, 112, 255],  // purple
-    [255, 202, 96]    // gold
+    [90, 240, 255],   // cyan_1 #5af0ff
+    [120, 200, 255],  // blue_1 #78c8ff
+    [40, 140, 220],   // game deep blue
+    [255, 216, 90]    // gold #ffd85a
   ];
   var STAR_COUNT = 70;
   var EMBER_COUNT = 36;
@@ -118,13 +118,13 @@
   function drawBackdrop() {
     var span = Math.max(W, H);
     var g1 = ctx.createRadialGradient(W * 0.15, H * 0.1, 0, W * 0.15, H * 0.1, span * 0.55);
-    g1.addColorStop(0, "rgba(40,110,220,0.10)");
-    g1.addColorStop(1, "rgba(40,110,220,0)");
+    g1.addColorStop(0, "rgba(0,70,180,0.12)");
+    g1.addColorStop(1, "rgba(0,70,180,0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
     var g2 = ctx.createRadialGradient(W * 0.88, H * 0.85, 0, W * 0.88, H * 0.85, span * 0.5);
-    g2.addColorStop(0, "rgba(140,70,220,0.08)");
-    g2.addColorStop(1, "rgba(140,70,220,0)");
+    g2.addColorStop(0, "rgba(80,40,170,0.07)");
+    g2.addColorStop(1, "rgba(80,40,170,0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
   }
@@ -132,7 +132,7 @@
   function drawGrid() {
     var x, y, px, py, sy, g;
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(90,170,255,0.045)";
+    ctx.strokeStyle = "rgba(90,170,255,0.035)";
     ctx.beginPath();
     var offX = gridPhase % GRID_STEP;
     for (x = -offX; x < W; x += GRID_STEP) {
@@ -150,9 +150,9 @@
     // soft scan band moving down the page
     sy = scanY - 80;
     g = ctx.createLinearGradient(0, sy - 80, 0, sy + 80);
-    g.addColorStop(0, "rgba(86,200,255,0)");
-    g.addColorStop(0.5, "rgba(86,200,255,0.055)");
-    g.addColorStop(1, "rgba(86,200,255,0)");
+    g.addColorStop(0, "rgba(90,240,255,0)");
+    g.addColorStop(0.5, "rgba(90,240,255,0.045)");
+    g.addColorStop(1, "rgba(90,240,255,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, sy - 80, W, 160);
   }

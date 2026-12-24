@@ -1,29 +1,39 @@
-/* game_card_art.css - styles for the game-style art made by game_card_art.js.
- * Only gc- classes (plus contextual rules that keep the existing .crow/.panel state). */
+/* game_card_art.css - styles for the real game art made by game_card_art.js and
+ * game_chip_art.js (weapon emblems, card art, chip cells). */
+
+/* ---------------- weapon emblem and card art (real game sprites) ---------------- */
 
 .gc-weapon-art {
   display: block;
   flex: none;
-  filter: drop-shadow(0 0 6px rgba(64, 190, 255, 0.5)) drop-shadow(0 2px 3px rgba(0, 6, 18, 0.6));
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 4, 14, 0.6));
 }
 
 .gc-card-art {
   display: block;
   flex: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 8, 24, 0.6));
-  transform-origin: 50% 60%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 4, 14, 0.55));
+  transform-origin: 50% 55%;
   transition: transform 0.16s ease, filter 0.16s ease;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .crow:hover .gc-card-art,
 .crow:focus-within .gc-card-art {
-  transform: translateY(-1px) scale(1.05);
-  filter: drop-shadow(0 0 8px rgba(80, 205, 255, 0.7)) drop-shadow(0 2px 4px rgba(0, 8, 24, 0.6));
+  transform: translateY(-1px) scale(1.07);
+  filter: drop-shadow(0 0 7px rgba(90, 240, 255, 0.55)) drop-shadow(0 2px 3px rgba(0, 4, 14, 0.55));
 }
 
 .crow.banned .gc-card-art {
-  filter: grayscale(0.85) brightness(0.8);
-  opacity: 0.55;
+  filter: grayscale(0.9) brightness(0.72);
+  opacity: 0.5;
 }
 
 .crow.banned:hover .gc-card-art {
@@ -31,8 +41,71 @@
 }
 
 .panel.off .gc-weapon-art {
-  filter: grayscale(0.7) brightness(0.85) drop-shadow(0 0 3px rgba(255, 90, 90, 0.35));
-  opacity: 0.75;
+  filter: grayscale(0.75) brightness(0.8) drop-shadow(0 1px 2px rgba(0, 4, 14, 0.5));
+  opacity: 0.7;
+}
+
+/* ---------------- chip cell (quality frame + chip + slot glyph) ---------------- */
+
+.gc-chip {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.gc-chip img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.gc-chip-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(0, 4, 14, 0.55));
+}
+
+.gc-chip-gem {
+  position: absolute;
+  left: 15%;
+  top: 12%;
+  width: 70%;
+  height: 70%;
+  filter: drop-shadow(0 1px 1px rgba(0, 4, 14, 0.55));
+}
+
+/* The game draws the slot glyph (item_equip_icon_<slot>) on its own, with no
+   badge: it sits in the lower-right corner of the cell (ItemWidget_goPart). */
+.gc-chip-slot {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  width: 36%;
+  height: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.gc-chip-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 4, 14, 0.9)) drop-shadow(0 0 2px rgba(0, 4, 14, 0.55));
+}
+
+.chip-row.picked .gc-chip-frame,
+.chip-opt.picked .gc-chip-frame,
+.picked-box.on .gc-chip-frame {
+  filter: drop-shadow(0 0 6px rgba(90, 240, 255, 0.5)) drop-shadow(0 1px 2px rgba(0, 4, 14, 0.55));
 }
 
 @media (prefers-reduced-motion: reduce) {
