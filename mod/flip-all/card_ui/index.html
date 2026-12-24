@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card filter &amp; chip picker</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#14161a;color:#e6e6e6}
+header{background:#1b1f25;border-bottom:1px solid #2c333d;padding:12px 16px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:18px;margin:0 0 4px}
+.sub{margin:0;color:#9aa5b4;max-width:720px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#9ad2ff}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:#e6e6e6;background:#262c35;border:1px solid #3a4350;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{background:#2f3742}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:#2f6fde;border-color:#4b86ec;font-weight:600}
+button.primary:hover{background:#3b7ceb}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+input[type=search]{flex:1 1 220px;max-width:360px;padding:7px 10px;border-radius:6px;border:1px solid #39414d;background:#0f1114;color:#fff;font:inherit}
+.counts{color:#c8cfd8;font-weight:600}
+.state{font-size:12px;padding:2px 8px;border-radius:99px;background:#2a313b;color:#aab4c0}
+.state.ok{background:#173a26;color:#8ce99a}
+.state.warn{background:#3d3317;color:#ffd43b}
+.status{margin-top:8px;font-size:13px;display:none;white-space:pre-wrap;word-break:break-word}
+.status.show{display:block}
+.status.info{color:#9ad2ff}
+.status.ok{color:#8ce99a}
+.status.err{color:#ff8787}
+.phone{margin-top:8px;font-size:12px;color:#8b95a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone b{color:#c8cfd8;font-weight:600}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:14px 16px 40px}
+.panel{background:#191d23;border:1px solid #2a323d;border-radius:8px;overflow:hidden;min-width:0}
+.panel.off{border-color:#5a2b2b;background:#1c1719}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#1e242c;border-bottom:1px solid #2a323d}
+.panel.off .phead{background:#241a1c;border-color:#432628}
+.tswitch{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.tname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:11px;color:#9aa5b4;background:#252d37;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.panel.off .tname{color:#ff8787;text-decoration:line-through}
+.tstat{font-size:12px;color:#8ce99a;white-space:nowrap}
+.panel.off .tstat{color:#ff8787}
+.cards{max-height:250px;overflow:auto;padding:4px 6px}
+.crow{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer}
+.crow:hover{background:#20262e}
+.crow.banned .cname{color:#6b7280;text-decoration:line-through}
+.cname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmeta{font-size:11px;color:#7d8896;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.crow.banned .cmeta{color:#5b6472}
+input[type=checkbox]{accent-color:#2f6fde;width:16px;height:16px;flex:none}
+input[type=checkbox]:disabled{opacity:.45}
+.empty{color:#9aa5b4;padding:20px}
+[hidden]{display:none!important}
+.tabs{display:inline-flex;gap:4px;margin-top:10px;background:#14161a;border:1px solid #2c333d;border-radius:8px;padding:4px}
+.tab{font:inherit;font-weight:600;color:#9aa5b4;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 16px;cursor:pointer}
+.tab:hover{background:#232a33;color:#e6e6e6}
+.tab.active{background:#2f6fde;border-color:#4b86ec;color:#fff}
+#view-cards .sub,#view-chips .sub{margin-top:10px}
+.chips{max-height:430px;overflow:auto;padding:4px 6px}
+.chip-row{padding:7px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.chip-row:hover{background:#20262e}
+.chip-row.picked{background:#142235;border-color:#2f6fde}
+.chip-main{min-width:0}
+.chip-title{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.chip-meta{font-size:11px;color:#7d8896;font-family:ui-monospace,Consolas,monospace;margin-top:2px;overflow-wrap:anywhere}
+.chip-meta .zero{color:#ff8787}
+.chip-picked{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:#173a26;color:#8ce99a;font-weight:600}
+.tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tier{font-size:11px;line-height:1.4;background:#222932;border:1px solid #2e3844;border-radius:4px;padding:1px 6px;color:#c8cfd8;max-width:100%;overflow-wrap:anywhere}
+.tier b{color:#9ad2ff;font-weight:700;margin-right:4px}
+.chip-row.picked .tier{background:#1d3148;border-color:#34557f}
+.chip-details{margin-top:5px;font-size:12px;color:#9aa5b4}
+.chip-details summary{cursor:pointer;color:#8bb8ff;width:max-content;max-width:100%}
+.dnote{margin:5px 0 6px;color:#8b95a3;font-size:11px;line-height:1.4}
+.qpick{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
+.qbtn{font:inherit;font-size:11px;line-height:1.4;color:#c8cfd8;background:#222932;border:1px solid #2e3844;border-radius:4px;padding:2px 8px;cursor:pointer}
+.qbtn:hover{background:#2c3542}
+.qbtn.on{background:#2f6fde;border-color:#4b86ec;color:#fff;font-weight:700}
+.slotbox{margin-top:4px}
+.slothead{font-size:12px;font-weight:600;color:#c8cfd8;overflow-wrap:anywhere;margin-bottom:4px}
+.chipopts{display:flex;flex-direction:column;gap:3px}
+.chip-opt{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5;color:#c8cfd8;background:#14181d;border:1px solid #262e38;border-radius:5px;padding:4px 8px;cursor:pointer;min-width:0}
+.chip-opt:hover{background:#1c232c;border-color:#34414f}
+.chip-opt.picked{background:#16283d;border-color:#2f6fde}
+.chip-opt input[type=radio]{accent-color:#2f6fde;width:15px;height:15px;flex:none;margin:0;cursor:pointer}
+.slotname{flex:1 1 auto;min-width:52px;font-weight:600;overflow-wrap:anywhere}
+.cid{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9ad2ff;white-space:nowrap}
+.odds{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9aa5b4;white-space:nowrap}
+.odds.zero{color:#ff8787}
+.chip-row.picked .tier.picked-tag{background:#173a26;border-color:#2b6b45;color:#c9f7d4}
+.tier.picked-tag b{color:#8ce99a}
+.picked-box{margin-top:10px;padding:10px 12px;background:#191d23;border:1px solid #2a323d;border-radius:8px}
+.picked-box.on{border-color:#2f6fde;background:#152238}
+.picked-title{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.picked-title .picked-name{color:#9ad2ff}
+.picked-sub{color:#9aa5b4;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.picked-note{margin-top:7px;font-size:11px;color:#8b95a3}
+.chip-pick{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+</style>
+<link rel="stylesheet" href="game_theme.css">
+<link rel="stylesheet" href="game_card_art.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Card filter &amp; chip picker</h1>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" class="tab active" id="tabCards" role="tab" aria-selected="true">Cards</button>
+        <button type="button" class="tab" id="tabChips" role="tab" aria-selected="false">Chips</button>
+      </nav>
+    </div>
+    <div class="actions" id="cardActions">
+      <button id="btnAllOn">All in deck</button>
+      <button id="btnAllOff">All out</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnLoad">Load from phone</button>
+      <button id="btnDeploy" class="primary">Deploy to phone</button>
+    </div>
+    <div class="actions" id="chipActions" hidden>
+      <button id="btnChipClear">Clear pick</button>
+      <button id="btnChipSend" class="primary">Send to bag</button>
+    </div>
+  </div>
+  <div id="view-cards">
+    <p class="sub">Pick which card types stay in the deck. Turn a type off to ban it and all its cards, or untick single cards.
+      <b>Deploy to phone</b> sends <code>cardfilter.cfg</code> to the phone; the live patch reads it on the next draw or panel open. No restart needed.</p>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search type or card…" autocomplete="off">
+      <span id="counts" class="counts"></span>
+      <span id="saveState" class="state"></span>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="phone" class="phone"></div>
+  </div>
+  <div id="view-chips" hidden>
+    <p class="sub">Every chip type in the game, grouped by weapon. Open a chip type, pick a quality, then pick a slot to choose one exact chip item to add.
+      Press <b>Remove</b> on any slot to put one chip of that item in the order list. The order list shows the chips to remove (in order) and the chip to add; <b>Send</b> pushes the whole order to the phone: the live patch removes first, then adds the picked chip, saves the game once and clears the phone cfg to <code>chip=0</code> in the same step. No chest, key or diamond is used.</p>
+    <div class="bar">
+      <input id="chipQ" type="search" placeholder="Search weapon, chip text, effect or chip id…" autocomplete="off">
+      <span id="chipCounts" class="counts"></span>
+      <span id="chipSaveState" class="state"></span>
+    </div>
+    <div id="chipStatus" class="status"></div>
+    <div id="chipPhone" class="phone"></div>
+    <div id="orderBox" class="order-box"></div>
+    <div id="pickedBox" class="picked-box"></div>
+  </div>
+</header>
+<main id="grid"></main>
+<main id="chipGrid" hidden></main>
+<script src="game_fx.js"></script>
+<script src="game_chip_art.js"></script>
+<script src="game_card_art.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+let catalog = [];
+let defaults = { trees: [], cards: [] };
+let bannedTrees = new Set();
+let bannedCards = new Set();
+let savedSig = "";
+let deployedSig = "";
+let saveTimer = null;
+
+function sigFromSel(s) {
+  return "trees=" + [...s.trees].sort((a, b) => a - b).join(",") +
+    ";cards=" + [...s.cards].sort((a, b) => a - b).join(",");
+}
+function currentSel() {
+  return { trees: [...bannedTrees].sort((a, b) => a - b), cards: [...bannedCards].sort((a, b) => a - b) };
+}
+function currentSig() { return sigFromSel(currentSel()); }
+
+function showStatus(kind, text) {
+  const el = $("status");
+  el.className = "status show " + kind;
+  el.textContent = text || "";
+}
+
+function updatePhone(p) {
+  const el = $("phone");
+  const bits = [];
+  if (!p) bits.push("Phone: unknown");
+  else if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
+  else {
+    bits.push("Phone: connected (" + p.serial + ")");
+    if (p.src_ok) bits.push("src.lua " + p.src + " B (V6.30 patch)");
+    else if (p.src) bits.push("src.lua " + p.src + " B — WARNING: not the V6.30 patch; hot reload or deploy the patch first");
+    if (p.cfg_sel) bits.push(p.cfg_matches ? "config on phone = saved selection" : "config on phone differs from saved selection");
+    else bits.push("no cardfilter.cfg on phone (patch default set)");
+  }
+  let line = bits.join(" · ");
+  if (p && p.last_log) line += "\nLast packet: " + p.last_log;
+  el.textContent = line;
+  el.title = line;
+}
+
+function renderGrid() {
+  const grid = $("grid");
+  grid.innerHTML = "";
+  if (!catalog.length) {
+    grid.innerHTML = '<div class="empty">No cards loaded.</div>';
+    return;
+  }
+  for (const t of catalog) {
+    const panel = document.createElement("section");
+    panel.className = "panel";
+    panel.dataset.tree = t.id;
+    panel.dataset.typeName = (t.name + " " + t.id).toLowerCase();
+
+    const head = document.createElement("div");
+    head.className = "phead";
+    const label = document.createElement("label");
+    label.className = "tswitch";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "type-toggle";
+    cb.dataset.tree = t.id;
+    cb.addEventListener("change", () => setTree(t.id, cb.checked));
+    const name = document.createElement("span");
+    name.className = "tname";
+    name.textContent = t.name;
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = "#" + t.id + " · " + t.cards.length + " cards";
+    const part = document.createElement("span");
+    part.className = "panel-art";
+    if (typeof GameArt !== "undefined" && GameArt.weaponIcon) {
+      part.innerHTML = GameArt.weaponIcon(t.id, 34);
+    }
+    label.append(part, cb, name, badge);
+    const stat = document.createElement("span");
+    stat.className = "tstat";
+    stat.dataset.tstat = t.id;
+    head.append(label, stat);
+    panel.append(head);
+
+    const list = document.createElement("div");
+    list.className = "cards";
+    for (const c of t.cards) {
+      const row = document.createElement("label");
+      row.className = "crow";
+      row.dataset.search = (t.name + " " + c.name + " " + c.id).toLowerCase();
+      const ccb = document.createElement("input");
+      ccb.type = "checkbox";
+      ccb.className = "card-toggle";
+      ccb.dataset.card = c.id;
+      ccb.dataset.tree = t.id;
+      ccb.addEventListener("change", () => setCard(c.id, ccb.checked));
+      const nm = document.createElement("span");
+      nm.className = "cname";
+      nm.textContent = c.name;
+      const meta = document.createElement("span");
+      meta.className = "cmeta";
+      meta.textContent = "#" + c.id + " · w" + c.weight;
+      const cart = document.createElement("span");
+      cart.className = "card-art";
+      if (typeof GameArt !== "undefined" && GameArt.cardArt) {
+        cart.innerHTML = GameArt.cardArt(c, t.id, { size: 44 });
+      }
+      row.append(ccb, cart, nm, meta);
+      list.append(row);
+    }
+    panel.append(list);
+    grid.append(panel);
+  }
+}
+
+function refreshUI() {
+  let inDeck = 0;
+  let typesOn = 0;
+  for (const t of catalog) {
+    const off = bannedTrees.has(t.id);
+    if (!off) typesOn++;
+    const panel = document.querySelector('.panel[data-tree="' + t.id + '"]');
+    if (!panel) continue;
+    panel.classList.toggle("off", off);
+    const tcb = panel.querySelector(".type-toggle");
+    if (tcb) tcb.checked = !off;
+    let treeIn = 0;
+    for (const c of t.cards) {
+      const allowed = !off && !bannedCards.has(c.id);
+      if (allowed) { inDeck++; treeIn++; }
+      const ccb = panel.querySelector('.card-toggle[data-card="' + c.id + '"]');
+      if (ccb) { ccb.checked = allowed; ccb.disabled = off; }
+      const row = ccb ? ccb.closest(".crow") : null;
+      if (row) row.classList.toggle("banned", !allowed);
+    }
+    const stat = panel.querySelector("[data-tstat]");
+    if (stat) stat.textContent = off ? "out of deck" : (treeIn === t.cards.length ? "in deck" : treeIn + "/" + t.cards.length + " in deck");
+  }
+  const total = catalog.reduce((n, t) => n + t.cards.length, 0);
+  $("counts").textContent = inDeck + " of " + total + " cards in deck · " + typesOn + " of " + catalog.length + " types in deck";
+  const el = $("saveState");
+  const s = currentSig();
+  if (s === deployedSig) { el.textContent = "Deployed"; el.className = "state ok"; }
+  else if (s === savedSig) { el.textContent = "Saved locally (not deployed)"; el.className = "state warn"; }
+  else { el.textContent = "Saving…"; el.className = "state"; }
+}
+
+function setTree(id, on) {
+  if (on) bannedTrees.delete(id);
+  else {
+    bannedTrees.add(id);
+    const t = catalog.find((x) => x.id === id);
+    if (t) for (const c of t.cards) bannedCards.delete(c.id);
+  }
+  scheduleSave();
+}
+function setCard(cardId, on) {
+  if (on) bannedCards.delete(cardId);
+  else bannedCards.add(cardId);
+  scheduleSave();
+}
+
+function scheduleSave() {
+  const st = $("status");
+  if (st.classList.contains("ok") || st.classList.contains("err")) {
+    st.className = "status";
+    st.textContent = "";
+  }
+  refreshUI();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 250);
+}
+async function saveNow() {
+  const s = currentSel();
+  const mySig = sigFromSel(s);
+  try {
+    const r = await fetch("/api/selection", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "save failed");
+    savedSig = mySig;
+    if (d.phone) updatePhone(d.phone);
+    refreshUI();
+  } catch (e) {
+    showStatus("err", "Save failed: " + e.message);
+  }
+}
+
+function applyState(d) {
+  catalog = d.trees || [];
+  defaults = d.defaults || { trees: [], cards: [] };
+  bannedTrees = new Set((d.selection && d.selection.trees) || []);
+  bannedCards = new Set((d.selection && d.selection.cards) || []);
+  savedSig = currentSig();
+  deployedSig = d.phone && d.phone.cfg_sel ? sigFromSel(d.phone.cfg_sel) : "";
+  updatePhone(d.phone);
+  renderGrid();
+  refreshUI();
+  applySearch();
+}
+
+async function deploy() {
+  const btn = $("btnDeploy");
+  btn.disabled = true;
+  showStatus("info", "Deploying to phone…");
+  const s = currentSel();
+  try {
+    const r = await fetch("/api/deploy", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "deploy failed");
+    applyState(d);
+    showStatus("ok", d.message + (d.phone && d.phone.last_log ? "\nLast packet: " + d.phone.last_log : ""));
+  } catch (e) {
+    showStatus("err", "Deploy failed: " + e.message);
+    refreshUI();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loadPhone() {
+  showStatus("info", "Loading cardfilter.cfg from the phone…");
+  try {
+    const r = await fetch("/api/load_phone", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "load failed");
+    applyState(d);
+    showStatus("ok", d.message || "Loaded from phone.");
+  } catch (e) {
+    showStatus("err", "Load failed: " + e.message);
+  }
+}
+
+function applySearch() {
+  const q = $("q").value.trim().toLowerCase();
+  document.querySelectorAll("#grid .panel").forEach((p) => {
+    const typeHit = !q || p.dataset.typeName.includes(q);
+    let any = false;
+    p.querySelectorAll(".crow").forEach((row) => {
+      const show = !q || typeHit || row.dataset.search.includes(q);
+      row.style.display = show ? "" : "none";
+      if (show) any = true;
+    });
+    p.style.display = (!q || any) ? "" : "none";
+  });
+}
+
+$("btnAllOn").addEventListener("click", () => {
+  bannedTrees.clear();
+  bannedCards.clear();
+  scheduleSave();
+});
+$("btnAllOff").addEventListener("click", () => {
+  bannedTrees = new Set(catalog.map((t) => t.id));
+  bannedCards.clear();
+  scheduleSave();
+});
+$("btnReset").addEventListener("click", () => {
+  bannedTrees = new Set(defaults.trees || []);
+  bannedCards = new Set(defaults.cards || []);
+  scheduleSave();
+});
+$("btnDeploy").addEventListener("click", deploy);
+$("btnLoad").addEventListener("click", loadPhone);
+$("q").addEventListener("input", applySearch);
+
+// ---------------- chips tab ----------------
+
+let chipWeapons = [];
+let chipParts = {};
+let chipIndex = new Map();
+let chipSelId = 0;
+let chipSavedId = 0;
+let chipSaving = false;
+let chipSaveAgain = false;
+let chipPhoneInfo = null;
+let chipDelIds = [];       // chip ids to remove in this order (one chip each, in order)
+let chipPollGen = 0;       // cancels an older poll when a new order is sent
+const CHIP_DEL_MAX = 16;   // matches CG_MAX_OPS in the payload
+
+function partName(p) { return chipParts[String(p)] || ("slot " + p); }
+
+function chipSvg(part, q, size) {
+  if (typeof GameArt !== "undefined" && GameArt.chipIcon) {
+    return GameArt.chipIcon({ part: part, q: q, size: size || 44 });
+  }
+  return "";
+}
+
+function qualityName(q) {
+  if (typeof GameArt !== "undefined" && GameArt.qualityName) return GameArt.qualityName(q);
+  return "Q" + q;
+}
+
+function fmtPct(frac) {
+  const p = (frac || 0) * 100;
+  return (p === 0 ? "0" : p.toFixed(2).replace(/\.?0+$/, "")) + "%";
+}
+
+function chipCount(e) {
+  let n = 0;
+  for (const t of e.tiers) n += t.chips.length;
+  return n;
+}
+
+function isZeroEffect(e) {
+  return e.tiers.every((t) => t.chips.every((c) => c.weight === 0));
+}
+
+function buildChipIndex() {
+  chipIndex = new Map();
+  for (const w of chipWeapons) {
+    for (const e of w.effects) {
+      for (const t of e.tiers) {
+        for (const c of t.chips) chipIndex.set(c.id, { chip: c, tier: t, effect: e, weapon: w });
+      }
+    }
+  }
+}
+
+function findChipItem(id) { return chipIndex.get(id) || null; }
+
+function chipSearchText(w, e) {
+  const bits = [w.name, w.id, e.id, e.template];
+  for (const t of e.tiers) {
+    bits.push(t.text, "q" + t.q, "quality " + t.q);
+    for (const c of t.chips) bits.push(c.id, partName(c.part));
+  }
+  return bits.join(" ").toLowerCase();
+}
+
+function openQFor(e) {
+  const picked = chipSelId ? findChipItem(chipSelId) : null;
+  if (picked && picked.effect.id === e.id) return picked.tier.q;
+  return e.tiers[e.tiers.length - 1].q;
+}
+
+function renderChipSlots(box, e, q) {
+  box.innerHTML = "";
+  const det = box.closest("details");
+  const withArt = !!(det && det.open);
+  const t = e.tiers.find((x) => x.q === q) || e.tiers[e.tiers.length - 1];
+  const head = document.createElement("div");
+  head.className = "slothead";
+  head.textContent = "Q" + t.q + " · " + t.text;
+  const opts = document.createElement("div");
+  opts.className = "chipopts";
+  opts.setAttribute("role", "radiogroup");
+  opts.setAttribute("aria-label", "Slot at Q" + t.q + " for " + e.template);
+  for (const c of t.chips) {
+    const opt = document.createElement("div");
+    opt.className = "chip-opt" + (c.id === chipSelId ? " picked" : "");
+    opt.dataset.chip = c.id;
+    const label = document.createElement("label");
+    label.className = "chip-pick";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "chippick";
+    radio.className = "chip-radio";
+    radio.value = String(c.id);
+    radio.checked = c.id === chipSelId;
+    radio.addEventListener("change", () => pickChipItem(c.id));
+    if (withArt) {
+      // Slot art is built only while the picker is open (keeps the page light).
+      const art = document.createElement("span");
+      art.className = "chip-art";
+      art.innerHTML = chipSvg(c.part, t.q, 34);
+      label.append(art);
+    }
+    const slot = document.createElement("span");
+    slot.className = "slotname";
+    slot.textContent = partName(c.part);
+    const cid = document.createElement("span");
+    cid.className = "cid";
+    cid.textContent = "#" + c.id;
+    const odds = document.createElement("span");
+    odds.className = "odds" + (c.weight === 0 ? " zero" : "");
+    odds.textContent = c.weight === 0 ? "never drops" : "w" + c.weight + " · " + fmtPct(c.chance);
+    label.title = partName(c.part) + " slot · chip #" + c.id + " · " + (c.weight === 0
+      ? "drop weight 0 · never drops in a normal chest"
+      : "drop weight " + c.weight + " · " + fmtPct(c.chance) + " of all Q" + t.q + " chips");
+    label.prepend(radio);
+    label.append(slot, cid, odds);
+    label.addEventListener("click", () => {
+      // Clicking the picked slot again retries a save that did not go through.
+      if (c.id === chipSelId) pickChipItem(c.id);
+    });
+    const rm = document.createElement("button");
+    rm.type = "button";
+    const inList = chipDelIds.includes(c.id);
+    rm.className = "remove-btn" + (inList ? " on" : "");
+    rm.textContent = inList ? "Remove ✓" : "Remove";
+    rm.title = inList
+      ? "Chip #" + c.id + " is in the remove list; click to take it out"
+      : "Put one chip #" + c.id + " (" + qualityName(t.q) + " " + partName(c.part) + ") in the order to remove";
+    rm.setAttribute("aria-pressed", String(inList));
+    rm.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleChipDel(c.id);
+    });
+    opt.append(label, rm);
+    opts.append(opt);
+  }
+  box.append(head, opts);
+}
+
+function setChipPickerQ(row, e, q) {
+  row.querySelectorAll(".qbtn").forEach((b) => b.classList.toggle("on", Number(b.dataset.q) === q));
+  renderChipSlots(row.querySelector(".slotbox"), e, q);
+}
+
+function renderChipGrid() {
+  const grid = $("chipGrid");
+  grid.innerHTML = "";
+  if (!chipWeapons.length) {
+    grid.innerHTML = '<div class="empty">No chip catalog loaded. Run <code>python recon/chipkb.py --emit</code> and restart the UI server.</div>';
+    return;
+  }
+  for (const w of chipWeapons) {
+    const panel = document.createElement("section");
+    panel.className = "panel";
+    panel.dataset.weapon = w.id;
+    panel.dataset.typeName = (w.name + " " + w.id).toLowerCase();
+
+    const head = document.createElement("div");
+    head.className = "phead";
+    const left = document.createElement("div");
+    left.className = "tswitch";
+    const name = document.createElement("span");
+    name.className = "tname";
+    name.textContent = w.name;
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    let wchips = 0;
+    for (const e of w.effects) wchips += chipCount(e);
+    badge.textContent = "#" + w.id + " · " + w.effects.length + " types · " + wchips + " chips";
+    const wart = document.createElement("span");
+    wart.className = "panel-art";
+    if (typeof GameArt !== "undefined" && GameArt.weaponIcon) {
+      wart.innerHTML = GameArt.weaponIcon(w.id, 34);
+    }
+    left.append(wart, name, badge);
+    head.append(left);
+    panel.append(head);
+
+    const list = document.createElement("div");
+    list.className = "chips";
+    for (const e of w.effects) {
+      const row = document.createElement("div");
+      row.className = "chip-row";
+      row.dataset.effect = e.id;
+      row.dataset.search = chipSearchText(w, e);
+
+      const topTier = e.tiers[e.tiers.length - 1];
+      const art = document.createElement("span");
+      art.className = "chip-art";
+      art.innerHTML = chipSvg(topTier.chips[0].part, topTier.q, 44);
+
+      const main = document.createElement("div");
+      main.className = "chip-main";
+
+      const title = document.createElement("div");
+      title.className = "chip-title";
+      title.textContent = e.template;
+
+      const meta = document.createElement("div");
+      meta.className = "chip-meta";
+      const nchips = chipCount(e);
+      meta.append(document.createTextNode("#" + e.id + " · " + e.tiers.length
+        + (e.tiers.length === 1 ? " quality" : " qualities") + " · " + nchips
+        + " chip" + (nchips === 1 ? "" : "s")));
+      if (isZeroEffect(e)) {
+        const zero = document.createElement("span");
+        zero.className = "zero";
+        zero.textContent = " · never drops (weight 0)";
+        meta.append(zero);
+      }
+      const pickedTag = document.createElement("span");
+      pickedTag.className = "chip-picked";
+      pickedTag.hidden = true;
+      meta.append(pickedTag);
+
+      const tiers = document.createElement("div");
+      tiers.className = "tiers";
+      for (const t of e.tiers) {
+        const pill = document.createElement("span");
+        pill.className = "tier";
+        pill.dataset.q = t.q;
+        const q = document.createElement("b");
+        q.textContent = "Q" + t.q;
+        pill.append(q, document.createTextNode(t.short));
+        pill.title = t.text;
+        tiers.append(pill);
+      }
+
+      const det = document.createElement("details");
+      det.className = "chip-details";
+      const sum = document.createElement("summary");
+      sum.textContent = "Pick quality and slot";
+      const note = document.createElement("div");
+      note.className = "dnote";
+      note.textContent = "Pick a quality, then pick a slot. Each option is one exact chip item; the percent is its drop chance among all chips of that quality.";
+      const qpick = document.createElement("div");
+      qpick.className = "qpick";
+      qpick.setAttribute("role", "group");
+      qpick.setAttribute("aria-label", "Quality for " + e.template);
+      const oq = openQFor(e);
+      for (const t of e.tiers) {
+        const qb = document.createElement("button");
+        qb.type = "button";
+        qb.className = "qbtn" + (t.q === oq ? " on" : "");
+        qb.dataset.q = t.q;
+        qb.textContent = "Q" + t.q + " " + t.short;
+        qb.title = t.text;
+        qb.addEventListener("click", () => setChipPickerQ(row, e, t.q));
+        qpick.append(qb);
+      }
+      const slotbox = document.createElement("div");
+      slotbox.className = "slotbox";
+      renderChipSlots(slotbox, e, oq);
+      det.append(sum, note, qpick, slotbox);
+      det.addEventListener("toggle", () => {
+        // Rebuild the slots when the picker opens so each slot gets its chip art.
+        if (!det.open) return;
+        const on = row.querySelector(".qbtn.on");
+        renderChipSlots(slotbox, e, on ? Number(on.dataset.q) : oq);
+      });
+      row.addEventListener("click", (ev) => {
+        if (ev.target.closest("details")) return;
+        det.open = !det.open;
+      });
+
+      main.append(title, meta, tiers, det);
+      row.append(art, main);
+      list.append(row);
+    }
+    panel.append(list);
+    grid.append(panel);
+  }
+}
+
+function drawPickedBox(picked) {
+  const box = $("pickedBox");
+  box.innerHTML = "";
+  if (!picked) {
+    box.className = "picked-box";
+    const p = document.createElement("div");
+    p.className = "picked-sub";
+    p.textContent = "No chip picked to add. Open a chip type below, pick a quality, then pick a slot. Press Remove on any slot to put a chip in the remove list instead.";
+    box.append(p);
+    return;
+  }
+  box.className = "picked-box on";
+  const c = picked.chip;
+  const t = picked.tier;
+  const e = picked.effect;
+  const headWrap = document.createElement("div");
+  headWrap.className = "picked-head";
+  const art = document.createElement("span");
+  art.className = "picked-art";
+  art.innerHTML = chipSvg(c.part, t.q, 56);
+  const textBox = document.createElement("div");
+  textBox.className = "picked-text";
+  const head = document.createElement("div");
+  head.className = "picked-title";
+  head.append(document.createTextNode("Picked chip: "));
+  const nm = document.createElement("span");
+  nm.className = "picked-name";
+  nm.textContent = "#" + c.id + " · Q" + t.q + " " + qualityName(t.q);
+  head.append(nm);
+  const sub1 = document.createElement("div");
+  sub1.className = "picked-sub";
+  sub1.textContent = t.text + " · " + picked.weapon.name + " · effect #" + e.id;
+  const sub2 = document.createElement("div");
+  sub2.className = "picked-sub";
+  sub2.textContent = "Quality Q" + t.q + " " + qualityName(t.q) + " · slot " + partName(c.part)
+    + " (" + c.part + ") · "
+    + (c.weight === 0
+      ? "drop weight 0 · never drops in a normal chest"
+      : "drop weight " + c.weight + " · " + fmtPct(c.chance) + " of all Q" + t.q + " chips");
+  textBox.append(head, sub1, sub2);
+  headWrap.append(art, textBox);
+  box.append(headWrap);
+  const note = document.createElement("div");
+  note.className = "picked-note";
+  if (chipSaving) note.textContent = "Saving to chipfilter.cfg on this computer…";
+  else if (chipSelId === chipSavedId) {
+    note.textContent = "Saved on this computer in chipfilter.cfg (chip=" + chipSavedId
+      + "). Send order pushes the remove list, then this chip, in one step.";
+  } else note.textContent = "Not saved yet.";
+  box.append(note);
+}
+
+function chipOrderLabel(kind, id, item) {
+  if (!item) return (kind === "add" ? "Add " : "Remove ") + "chip #" + id;
+  return (kind === "add" ? "Add " : "Remove ") + "Q" + item.tier.q + " " + qualityName(item.tier.q)
+    + " " + partName(item.chip.part) + " chip #" + id;
+}
+
+function drawOrderBox() {
+  const box = $("orderBox");
+  if (!box) return;
+  box.innerHTML = "";
+  const pick = chipSelId ? findChipItem(chipSelId) : null;
+  const delCount = chipDelIds.length;
+
+  const head = document.createElement("div");
+  head.className = "order-head";
+  const title = document.createElement("div");
+  title.className = "order-title";
+  title.textContent = "Order";
+  const count = document.createElement("div");
+  count.className = "order-count";
+  const bits = [];
+  if (delCount) bits.push(delCount + (delCount === 1 ? " remove" : " removes"));
+  if (pick) bits.push("1 add");
+  count.textContent = bits.length ? bits.join(" + ") + " · one save, one clear" : "empty";
+  head.append(title, count);
+  box.append(head);
+
+  if (!delCount && !pick) {
+    const empty = document.createElement("div");
+    empty.className = "order-empty";
+    empty.textContent = "No chips in the order yet. Pick a chip to add, or press Remove on any chip slot below to take one chip of that item out of the bag.";
+    box.append(empty);
+    return;
+  }
+
+  const ol = document.createElement("ol");
+  ol.className = "order-items";
+  let step = 0;
+  const addRow = (kind, id, item) => {
+    step++;
+    const li = document.createElement("li");
+    li.className = "order-item " + (kind === "add" ? "add" : "del");
+    const num = document.createElement("span");
+    num.className = "order-num";
+    num.textContent = String(step);
+    const art = document.createElement("span");
+    art.className = "order-art";
+    if (item) art.innerHTML = chipSvg(item.chip.part, item.tier.q, 36);
+    const text = document.createElement("span");
+    text.className = "order-text";
+    const nm = document.createElement("span");
+    nm.className = "order-name";
+    nm.textContent = chipOrderLabel(kind, id, item);
+    const sub = document.createElement("span");
+    sub.className = "order-sub";
+    sub.textContent = item
+      ? item.tier.text + " · " + item.weapon.name + " · effect #" + item.effect.id
+      : "not in the chip catalog";
+    text.append(nm, sub);
+    const op = document.createElement("span");
+    op.className = "order-op";
+    op.textContent = kind === "add" ? "Add" : "Remove";
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "order-x";
+    x.textContent = "×";
+    x.title = kind === "add"
+      ? "Take the add out of the order (clears the pick)"
+      : "Take chip #" + id + " out of the remove list";
+    x.setAttribute("aria-label", x.title);
+    x.addEventListener("click", () => {
+      if (kind === "add") pickChipItem(0);
+      else toggleChipDel(id);
+    });
+    li.append(num, art, text, op, x);
+    ol.append(li);
+  };
+  for (const id of chipDelIds) addRow("del", id, findChipItem(id));
+  if (pick) addRow("add", chipSelId, pick);
+  box.append(ol);
+
+  const foot = document.createElement("div");
+  foot.className = "order-foot";
+  foot.textContent = "One Send sends this whole order. The game removes first (top to bottom), then adds the picked chip; it saves the game once and clears the phone order in the same step.";
+  box.append(foot);
+}
+
+function toggleChipDel(id) {
+  if (!findChipItem(id)) return;
+  const i = chipDelIds.indexOf(id);
+  if (i >= 0) {
+    chipDelIds.splice(i, 1);
+  } else {
+    if (chipDelIds.length >= CHIP_DEL_MAX) {
+      showChipStatus("warn", "The remove list holds at most " + CHIP_DEL_MAX + " chips in one order.");
+      return;
+    }
+    chipDelIds.push(id);
+  }
+  clearChipStatus();
+  refreshChipUI();
+}
+
+function refreshChipUI() {
+  let totalEffects = 0;
+  let totalChips = 0;
+  for (const w of chipWeapons) {
+    for (const e of w.effects) { totalEffects++; totalChips += chipCount(e); }
+  }
+  const picked = chipSelId ? findChipItem(chipSelId) : null;
+  const pickedEffect = picked ? picked.effect.id : 0;
+  const pickedQ = picked ? picked.tier.q : 0;
+  document.querySelectorAll("#chipGrid .chip-row").forEach((row) => {
+    const on = Number(row.dataset.effect) === pickedEffect;
+    row.classList.toggle("picked", on);
+    const tag = row.querySelector(".chip-picked");
+    if (tag) {
+      tag.hidden = !on;
+      if (on) {
+        const state = chipSaving ? " · saving…" : (chipSelId === chipSavedId ? "" : " · not saved");
+        tag.textContent = "Picked: Q" + pickedQ + " " + partName(picked.chip.part)
+          + " #" + picked.chip.id + state;
+      }
+    }
+    row.querySelectorAll(".tier").forEach((pill) => {
+      pill.classList.toggle("picked-tag", on && Number(pill.dataset.q) === pickedQ);
+    });
+  });
+  document.querySelectorAll("#chipGrid .chip-radio").forEach((radio) => {
+    radio.checked = Number(radio.value) === chipSelId;
+  });
+  document.querySelectorAll("#chipGrid .chip-opt").forEach((opt) => {
+    opt.classList.toggle("picked", Number(opt.dataset.chip) === chipSelId);
+  });
+  document.querySelectorAll("#chipGrid .remove-btn").forEach((btn) => {
+    const opt = btn.closest(".chip-opt");
+    const on = !!opt && chipDelIds.includes(Number(opt.dataset.chip));
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "Remove ✓" : "Remove";
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  $("chipCounts").textContent = totalEffects + " chip types · " + totalChips + " chip items"
+    + (picked ? " · picked #" + picked.chip.id : " · no pick")
+    + (chipDelIds.length ? " · " + chipDelIds.length + " to remove" : "");
+  const el = $("chipSaveState");
+  if (chipSaving) { el.textContent = "Saving…"; el.className = "state"; }
+  else if (chipSelId === chipSavedId) {
+    if (chipSelId) { el.textContent = "Saved locally"; el.className = "state ok"; }
+    else { el.textContent = "No pick"; el.className = "state"; }
+  } else { el.textContent = "Not saved"; el.className = "state warn"; }
+  const clr = $("btnChipClear");
+  if (clr) clr.textContent = chipDelIds.length ? "Clear order" : "Clear pick";
+  const sendBtn = $("btnChipSend");
+  if (sendBtn) sendBtn.textContent = chipDelIds.length ? "Send order" : "Send to bag";
+  drawOrderBox();
+  drawPickedBox(picked);
+}
+
+function clearChipStatus() {
+  const st = $("chipStatus");
+  st.className = "status";
+  st.textContent = "";
+}
+
+function showChipStatus(kind, text) {
+  const st = $("chipStatus");
+  st.className = "status show " + kind;
+  st.textContent = text || "";
+}
+
+async function saveChipSelection() {
+  if (chipSaving) { chipSaveAgain = true; return; }
+  chipSaving = true;
+  refreshChipUI();
+  try {
+    while (true) {
+      chipSaveAgain = false;
+      const my = chipSelId;
+      const r = await fetch("/api/chip_selection", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chip: my }),
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || "save failed");
+      chipSavedId = d.selection ? d.selection.chip : my;
+      if (!chipSaveAgain) break;
+      refreshChipUI();
+    }
+    chipSaving = false;
+    refreshChipUI();
+  } catch (e) {
+    chipSaving = false;
+    chipSaveAgain = false;
+    refreshChipUI();
+    showChipStatus("err", "Save failed: " + e.message);
+  }
+}
+
+function pickChipItem(id) {
+  if (id !== 0 && !findChipItem(id)) return;
+  if (chipSelId === id) {
+    // Picking the same chip again retries a save that did not go through.
+    if (!chipSaving && id !== chipSavedId) {
+      clearChipStatus();
+      saveChipSelection();
+    }
+    return;
+  }
+  chipSelId = id;
+  clearChipStatus();
+  refreshChipUI();
+  saveChipSelection();
+}
+
+function renderChipPhone() {
+  const el = $("chipPhone");
+  if (!el) return;
+  const p = chipPhoneInfo;
+  if (!p) { el.textContent = ""; el.title = ""; return; }
+  const bits = [];
+  if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
+  else {
+    bits.push("Phone: connected (" + p.serial + ")");
+    if (p.src_ok) bits.push("src.lua = V6.30 patch");
+    else bits.push("src.lua is NOT the V6.30 patch — run hot_reload.sh first");
+    const delTxt = (p.phone_del && p.phone_del.length) ? "remove " + p.phone_del.map((x) => "#" + x).join(", ") : "";
+    if (p.phone_chip === 0 && !delTxt) bits.push("phone cfg: chip=0 (no pending chip)");
+    else if (p.phone_chip || delTxt) bits.push("phone cfg: " + (delTxt ? delTxt + (p.phone_chip ? " then " : "") : "") + (p.phone_chip ? "chip=" + p.phone_chip : "") + " (order pending)");
+    else bits.push("no chipfilter.cfg on phone");
+  }
+  let line = bits.join(" · ");
+  if (p.last_log) line += "\nLast chipgrant.log: " + p.last_log;
+  el.textContent = line;
+  el.title = line;
+}
+
+function chipOrderSummary(sent) {
+  const parts = [];
+  if (sent.dels.length) parts.push("remove " + sent.dels.map((x) => "#" + x).join(", "));
+  if (sent.chip) parts.push("add #" + sent.chip);
+  return parts.join(", then ");
+}
+
+function chipOrderDone(log, sent) {
+  // "ok" / "warn" when the last CHIP line is for the last step of this order, else null.
+  if (!log) return null;
+  const res = log.indexOf("ok=1") >= 0 ? "ok" : (log.indexOf("ok=0") >= 0 ? "warn" : null);
+  if (!res) return null;
+  if (sent.chip) {
+    return (log.indexOf("CHIP GRANT") === 0 && log.indexOf(" | chip=" + sent.chip + " |") >= 0) ? res : null;
+  }
+  const last = sent.dels[sent.dels.length - 1];
+  return (log.indexOf("CHIP DEL") === 0 && log.indexOf(" | chip=" + last + " |") >= 0) ? res : null;
+}
+
+async function pollChipOrder(sent) {
+  // The game runs the order on its next event or panel open. 24 polls, 2 s apart (each
+  // poll also waits for the adb calls on the phone). The order is done when the phone
+  // is connected, the phone cfg has no pending order (chip=0, no del=) and a NEW
+  // CHIP DEL / CHIP GRANT line (not the one seen before the Send) belongs to it.
+  const gen = ++chipPollGen;
+  for (let i = 0; i < 24; i++) {
+    await new Promise((res) => setTimeout(res, 2000));
+    if (gen !== chipPollGen) return;
+    let p = null;
+    try {
+      const r = await fetch("/api/chips");
+      const d = await r.json();
+      p = d.ok ? (d.phone || null) : null;
+    } catch (e) { return; }
+    if (!p) return;
+    chipPhoneInfo = p;
+    renderChipPhone();
+    if (!p.connected) continue;
+    // phone_chip is null when the phone cfg could not be read: treat that as pending.
+    const pending = p.phone_chip !== 0 || !!(p.phone_del && p.phone_del.length);
+    if (pending) continue;
+    const log = p.last_log || "";
+    if (!log || log === sent.baseLog) continue;  // this order's CHIP line is not in yet
+    const res = chipOrderDone(log, sent);
+    if (res === "ok") {
+      showChipStatus("ok", "Order done in the bag (" + chipOrderSummary(sent) + "): " + log);
+      return;
+    }
+    if (res === "warn") {
+      showChipStatus("warn", "The game ran the order but a step failed (" + chipOrderSummary(sent) + "): " + log);
+      return;
+    }
+  }
+  if (gen !== chipPollGen) return;
+  showChipStatus("info", "The order is on the phone, but no new CHIP DEL / CHIP GRANT line for it is in chipgrant.log yet. It runs on the next game event or panel open; check chipgrant.log.");
+}
+
+async function sendChipToBag() {
+  const chip = chipSelId || 0;
+  const dels = chipDelIds.slice();
+  if (!chip && !dels.length) {
+    showChipStatus("warn", "Pick one chip to add, or press Remove on chips to take out.");
+    return;
+  }
+  const btn = $("btnChipSend");
+  btn.disabled = true;
+  // Let a pick save that is still in flight finish first, so it cannot write the pick
+  // back to chipfilter.cfg after the server has cleared the order.
+  for (let i = 0; i < 100 && chipSaving; i++) await new Promise((res) => setTimeout(res, 50));
+  const sent = { chip: chip, dels: dels, baseLog: "" };
+  showChipStatus("info", "Sending the order to the phone: " + chipOrderSummary(sent) + "…");
+  try {
+    const r = await fetch("/api/chip_deploy", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chip: chip, del: dels }),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "send failed");
+    // One-shot order: the phone has it and the server cleared the local pick. Clear
+    // the page state too so a second click cannot repeat a remove or add.
+    chipDelIds = [];
+    chipSelId = 0;
+    chipSavedId = 0;
+    chipSaving = false;
+    chipSaveAgain = false;
+    if (d.phone) chipPhoneInfo = d.phone;
+    renderChipPhone();
+    showChipStatus("ok", d.message || "Order sent to the phone.");
+    refreshChipUI();
+    const p0 = chipPhoneInfo || null;
+    sent.baseLog = (p0 && p0.last_log) || "";
+    if (p0 && p0.connected && p0.phone_chip === 0 && !(p0.phone_del && p0.phone_del.length)) {
+      // The game already ran the order before the phone status came back.
+      if (chipOrderDone(p0.last_log || "", sent) === "ok") {
+        showChipStatus("ok", "Order done in the bag (" + chipOrderSummary(sent) + "): " + p0.last_log);
+        return;
+      }
+    }
+    pollChipOrder(sent);
+  } catch (e) {
+    showChipStatus("err", "Send failed: " + e.message);
+  } finally {
+    btn.disabled = false;
+    refreshChipUI();
+  }
+}
+
+function applyChipSearch() {
+  const q = $("chipQ").value.trim().toLowerCase();
+  document.querySelectorAll("#chipGrid .panel").forEach((p) => {
+    const typeHit = !q || p.dataset.typeName.includes(q);
+    let any = false;
+    p.querySelectorAll(".chip-row").forEach((row) => {
+      const show = !q || typeHit || row.dataset.search.includes(q);
+      row.style.display = show ? "" : "none";
+      if (show) any = true;
+    });
+    p.style.display = (!q || any) ? "" : "none";
+  });
+}
+
+function applyChipState(d) {
+  chipWeapons = d.weapons || [];
+  chipParts = d.parts || {};
+  chipSelId = (d.selection && d.selection.chip) || 0;
+  chipSavedId = chipSelId;
+  chipSaving = false;
+  chipSaveAgain = false;
+  if (d.phone) chipPhoneInfo = d.phone;
+  buildChipIndex();
+  chipDelIds = chipDelIds.filter((id) => !!findChipItem(id));
+  if (chipSelId && !findChipItem(chipSelId)) {
+    chipSelId = 0;
+    chipSavedId = 0;
+  }
+  renderChipGrid();
+  refreshChipUI();
+  renderChipPhone();
+  applyChipSearch();
+}
+
+async function loadChips() {
+  try {
+    const r = await fetch("/api/chips");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "chips failed");
+    applyChipState(d);
+  } catch (e) {
+    renderChipGrid();
+    refreshChipUI();
+    showChipStatus("err", "Could not load chips: " + e.message);
+  }
+}
+
+function setTab(name) {
+  const chips = name === "chips";
+  $("view-cards").hidden = chips;
+  $("view-chips").hidden = !chips;
+  $("cardActions").hidden = chips;
+  $("chipActions").hidden = !chips;
+  $("grid").hidden = chips;
+  $("chipGrid").hidden = !chips;
+  $("tabCards").classList.toggle("active", !chips);
+  $("tabChips").classList.toggle("active", chips);
+  $("tabCards").setAttribute("aria-selected", String(!chips));
+  $("tabChips").setAttribute("aria-selected", String(chips));
+  try { sessionStorage.setItem("cardTab", name); } catch (e) { /* private mode */ }
+}
+$("tabCards").addEventListener("click", () => setTab("cards"));
+$("tabChips").addEventListener("click", () => setTab("chips"));
+$("btnChipClear").addEventListener("click", () => {
+  chipDelIds = [];
+  if (chipSelId) pickChipItem(0);
+  else {
+    clearChipStatus();
+    refreshChipUI();
+  }
+});
+$("btnChipSend").addEventListener("click", sendChipToBag);
+$("chipQ").addEventListener("input", applyChipSearch);
+
+(async function init() {
+  try {
+    if (sessionStorage.getItem("cardTab") === "chips") setTab("chips");
+  } catch (e) { /* private mode */ }
+  loadChips();
+  try {
+    const r = await fetch("/api/state");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "state failed");
+    applyState(d);
+  } catch (e) {
+    showStatus("err", "Could not load state: " + e.message);
+  }
+})();
+</script>
+</body>
+</html>

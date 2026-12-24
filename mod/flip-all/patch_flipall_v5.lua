@@ -1,4 +1,5 @@
--- Flip-all v6.23 - ad skip (normal reward, no video, ad_skip.log) + elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
+-- Flip-all v6.30 - hot reload (hot_reload.sh: push src.lua + reload.flag, hotreload.log) + chip grant (chipfilter.cfg: one chip directly to the bag, chipgrant.log) + card filter (cardfilter.cfg from card_ui, default 6 weapon types; cardfilter.log) + battle fast-forward bypass (no SVIP, speedup.log) + ad skip (normal reward, no video, ad_skip.log)
+-- + elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
 -- + All Assemble board read + self-healing lever + future-version encoder. Every global read is pcall-guarded
 -- (the game's module env may throw on undefined globals). Chunk returns nil: no save propagation.
 local okB, b = pcall(function() return UnityEngine.Application.persistentDataPath end)
@@ -38,6 +39,144 @@ local function writefile(name, data)
     f:close()
   end)
 end
+
+-- ============ V6.30 HOT RELOAD ============
+-- Swap the running patch for a new src.lua without a restart (hot_reload.sh). Each loaded
+-- chunk takes a fresh generation number MY_GEN and sets _G.__RV_GEN (load counter, never
+-- rolled back) and _G.__RV_ACTIVE (the generation that acts). Every wrapper starts with
+-- `if rvActive() ~= MY_GEN then return <orig>(...) end`, so after a reload the old wrappers
+-- are one-call pass-throughs and only the newest chunk's logic runs. The active chunk checks
+-- for reload.flag in openPanel, requireLua, tryStartAd, SimpleEvent.emit, the save writer
+-- and the card draw. When the flag exists it is removed first, then src.lua is parsed and
+-- run with pcall. If the new chunk throws, the old generation is made active again
+-- (rollback) and the old wrapper chain keeps working. After a good load the new craft goes
+-- into the lever files (<owner>.bin and self_craft.bin), so the next cold boot also runs the
+-- new version. Only a source that carries this core (__RV_GEN/__RV_ACTIVE) is run; an older
+-- patch is refused with HR ERR where=policy. hotreload.log (and reveal.log) lines: HR START,
+-- HR OK gen=a->b, HR ERR, HR ROLLBACK.
+local OWNER_UID = "WdvH9kPI3chicIEScSYNIggWAGi2"
+local SELF_BIN = nil
+local HR = {}
+local MY_GEN = 1
+do
+  local ge
+  pcall(function() ge = _G end)
+  if type(ge) == "table" then
+    HR.G = ge
+    local cur = rawget(ge, "__RV_GEN")
+    if type(cur) ~= "number" then cur = 0 end
+    MY_GEN = cur + 1
+    rawset(ge, "__RV_GEN", MY_GEN)
+    rawset(ge, "__RV_ACTIVE", MY_GEN)
+  end
+end
+
+function HR.gen()
+  if HR.G == nil then return MY_GEN end
+  local v = rawget(HR.G, "__RV_ACTIVE")
+  if type(v) == "number" then return v end
+  return 0
+end
+
+local function rvActive() return HR.gen() end
+
+function HR.stamp()
+  local s = "?"
+  pcall(function() s = os.date("%Y-%m-%d %H:%M:%S") end)
+  return s
+end
+
+function HR.line(msg)
+  local line = tostring(msg) .. " | t=" .. HR.stamp()
+  pcall(function()
+    local f = io.open(BASE .. "/hotreload.log", "a")
+    if f then f:write(line .. "\n") f:close() end
+  end)
+  log(line)
+end
+
+function HR.run()
+  local g0 = HR.gen()
+  local ctr = 0
+  if HR.G ~= nil then ctr = rawget(HR.G, "__RV_GEN") or 0 end
+  local s = readfile("src.lua")
+  if type(s) ~= "string" or #s == 0 then
+    HR.line("HR ERR | where=src | active=" .. tostring(g0) .. " | err=src.lua missing or empty")
+    return false
+  end
+  local loader = loadstring or load
+  local fn, perr = nil, "no loadstring or load"
+  if type(loader) == "function" then fn, perr = loader(s, "=hotpatch") end
+  if type(fn) ~= "function" then
+    local e = tostring(perr):gsub("[\r\n]", " ")
+    HR.line("HR ERR | where=parse | active=" .. tostring(g0) .. " | src=" .. tostring(#s)
+      .. "B | err=" .. string.sub(e, 1, 200))
+    return false
+  end
+  if not (string.find(s, "__RV_GEN", 1, true) and string.find(s, "__RV_ACTIVE", 1, true)) then
+    HR.line("HR ERR | where=policy | active=" .. tostring(g0) .. " | src=" .. tostring(#s)
+      .. "B | err=source has no hot-reload core (__RV_GEN/__RV_ACTIVE)")
+    return false
+  end
+  if setfenv and getfenv then pcall(setfenv, fn, getfenv(HR.run)) end
+  HR.line("HR START | active=" .. tostring(g0) .. " | next_gen=" .. tostring(ctr + 1)
+    .. " | src=" .. tostring(#s) .. "B")
+  local ok, rerr = pcall(fn)
+  local g1 = HR.gen()
+  local ctr1 = 0
+  if HR.G ~= nil then ctr1 = rawget(HR.G, "__RV_GEN") or 0 end
+  if ok and g1 ~= g0 and ctr1 > ctr then
+    HR.line("HR OK | gen=" .. tostring(g0) .. "->" .. tostring(g1) .. " | src=" .. tostring(#s) .. "B")
+    return true
+  end
+  local e = ok and "new chunk did not take a new generation" or tostring(rerr):gsub("[\r\n]", " ")
+  -- rollback: the old generation acts again; wrappers of the failed chunk stay gated off.
+  -- The old craft goes back into the lever files in case the failed chunk planted its own.
+  if HR.G ~= nil then pcall(rawset, HR.G, "__RV_ACTIVE", g0) end
+  pcall(function()
+    if SELF_BIN then
+      writefile(OWNER_UID .. ".bin", SELF_BIN)
+      writefile("self_craft.bin", SELF_BIN)
+    end
+  end)
+  HR.line("HR ROLLBACK | active=" .. tostring(g0) .. " | failed_gen=" .. tostring(ctr1)
+    .. " | err=" .. string.sub(e, 1, 160))
+  return false
+end
+
+function HR.check()
+  if HR.BUSY then return end
+  local exists = false
+  pcall(function()
+    local f = io.open(BASE .. "/reload.flag", "rb")
+    if f then exists = true f:close() end
+  end)
+  if not exists then return end
+  local removed = nil
+  pcall(function() removed = os.remove(BASE .. "/reload.flag") end)
+  local still = false
+  pcall(function()
+    local f = io.open(BASE .. "/reload.flag", "rb")
+    if f then still = true f:close() end
+  end)
+  if still or removed == nil then
+    if not HR.FLAGERR then
+      HR.FLAGERR = true
+      HR.line("HR ERR | where=flag | err=cannot remove reload.flag")
+    end
+    return
+  end
+  HR.BUSY = true
+  local ok, err = pcall(HR.run)
+  HR.BUSY = false
+  if not ok then
+    local e = tostring(err):gsub("[\r\n]", " ")
+    HR.line("HR ERR | where=check | err=" .. string.sub(e, 1, 200))
+  end
+end
+
+local function hrCheck() HR.check() end
+local cgCheck -- V6.30 chip grant poll; assigned in the CHIP GRANT section, called from hooks
 
 local function serItem(it)
   if type(it) ~= "table" then return tostring(it) end
@@ -1953,12 +2092,14 @@ local function assertTip(self, strip)
       if go then pcall(function() go:SetActive(true) end) end
     end)
     pcall(function()
-      if type(tip.SetLocalize) == "function" and not tip.__rvStrip then
+      if type(tip.SetLocalize) == "function" and tip.__rvStrip ~= MY_GEN then
         local orig = tip.SetLocalize
-        tip.__rvStrip = true
+        tip.__rvStrip = MY_GEN
         tip.SetLocalize = function(self2, ...)
           local r = orig(self2, ...)
-          if TIP_STRIP ~= nil then pcall(function() self2.text = TIP_STRIP end) end
+          if rvActive() == MY_GEN and TIP_STRIP ~= nil then
+            pcall(function() self2.text = TIP_STRIP end)
+          end
           return r
         end
       end
@@ -2064,14 +2205,15 @@ local function eliteReveal(self)
 end
 
 local function elitePatch(p)
-  if type(p) ~= "table" or p.__rv5 then return end
-  p.__rv5 = 1
+  if type(p) ~= "table" or p.__rv5 == MY_GEN then return end
+  p.__rv5 = MY_GEN
   local R, S, A, I, AC = p.randomCard, p.showCard, p.showAllCards, p.initUI, p.dealAfterClickCard
   local DC = p.dealClickRogueCard    -- V6.22: every card tap attempt too
   local _wrapped = {}                 -- V5.3: per-panel guard so no function is double-wrapped
   if type(I) == "function" then
     _wrapped.initUI = true
     p.initUI = function(self, ...)
+      if rvActive() ~= MY_GEN then return I(self, ...) end
       self.rc = nil self.rp = nil self.__face = nil self.__faceLogged = nil
       self.__faceDone = nil          -- V6.19: a reused panel must show its faces again
       self.__stripNames = nil        -- V6.21: fresh names for every panel open
@@ -2084,6 +2226,7 @@ local function elitePatch(p)
   if type(S) == "function" then
     _wrapped.showCard = true
     p.showCard = function(self, idx)
+      if rvActive() ~= MY_GEN then return S(self, idx) end
       self.rp = idx
       self.__faceDone = true         -- V6.1: this is the pick; stop the face re-assert
       local r = S(self, idx)
@@ -2095,6 +2238,7 @@ local function elitePatch(p)
   if type(DC) == "function" then
     _wrapped.dealClickRogueCard = true
     p.dealClickRogueCard = function(self, idx, ...)
+      if rvActive() ~= MY_GEN then return DC(self, idx, ...) end
       local cur = tonumber(self._currentDrawNum) or -1
       local mx = tonumber(self._maxDrawNum) or -1
       local ad = tonumber(self._adNum) or -1
@@ -2118,6 +2262,7 @@ local function elitePatch(p)
   if type(R) == "function" then
     _wrapped.randomCard = true
     p.randomCard = function(self)
+      if rvActive() ~= MY_GEN then return R(self) end
       local inAll = self.__monAll
       local cs, i = self.rc, self.rp
       local card, src
@@ -2151,6 +2296,7 @@ local function elitePatch(p)
   if type(A) == "function" then
     _wrapped.showAllCards = true
     p.showAllCards = function(self, ...)
+      if rvActive() ~= MY_GEN then return A(self, ...) end
       self.rp = nil
       -- V6.19: the game's get-all draws and keeps its OWN five cards. The old line redrew
       -- self.rc (the preview hand) on top, so the faces could differ from the kept cards.
@@ -2177,6 +2323,7 @@ local function elitePatch(p)
   if type(AC) == "function" then
     _wrapped.dealAfterClickCard = true
     p.dealAfterClickCard = function(self, ...)
+      if rvActive() ~= MY_GEN then return AC(self, ...) end
       local selB = self._selectCardIdxs and #self._selectCardIdxs or -1
       local curB = tonumber(self._currentDrawNum) or -1
       local mxB = tonumber(self._maxDrawNum) or -1
@@ -2238,6 +2385,7 @@ local function elitePatch(p)
     _wrapped.closePanel = true
     local CP = p.closePanel
     p.closePanel = function(self, ...)
+      if rvActive() ~= MY_GEN then return CP(self, ...) end
       self.__faceDone = true
       pcall(function()
         mon("EV=CLOSE | panel=" .. monPanel(self)
@@ -2271,21 +2419,23 @@ local function elitePatch(p)
     if type(orig) == "function" and not _wrapped[k] then
       _wrapped[k] = true
       p[k] = function(self, ...)
+        if rvActive() ~= MY_GEN then return orig(self, ...) end
         local r1, r2, r3, r4 = orig(self, ...)
         pcall(assertTip, self, nil)
         return r1, r2, r3, r4
       end
     end
   end
-  log("panel patched (v6.23)")
+  log("panel patched (v6.28)")
   pcall(boardAttempt, "elite", p)
   eliteReveal(p)
 end
 
 -- ============ SELF-HEALING LEVER + ENCODERS ============
-local OWNER_UID = "WdvH9kPI3chicIEScSYNIggWAGi2"
-local SELF_BIN = nil
+-- OWNER_UID and SELF_BIN are declared near the top (V6.27) so the hot-reload rollback can
+-- restore the old craft; PLANTED marks the one forced craft write after a hot load.
 local NEXT_DONE = false
+local PLANTED = false
 
 local function try_self_encode()
   if SELF_BIN then return true end
@@ -2304,6 +2454,7 @@ local function try_self_encode()
 end
 
 local function lever_keep()
+  if rvActive() ~= MY_GEN then return end
   if not SELF_BIN and not try_self_encode() then return end
   pcall(function()
     local f = io.open(BASE .. "/" .. OWNER_UID .. ".bin", "rb")
@@ -2312,7 +2463,13 @@ local function lever_keep()
     f:close()
     if sz ~= #SELF_BIN then
       writefile(OWNER_UID .. ".bin", SELF_BIN)
+      PLANTED = true
       log("lever re-planted (was " .. tostring(sz) .. ")")
+    elseif not PLANTED and MY_GEN > 1 then
+      -- hot load: the new craft can have the same size as the old one; plant it once anyway
+      writefile(OWNER_UID .. ".bin", SELF_BIN)
+      PLANTED = true
+      log("hot craft planted len=" .. #SELF_BIN)
     end
   end)
 end
@@ -2325,15 +2482,22 @@ local SAVE_WRAP_DONE = false
 local SAVE_WRAP_LOGGED = false
 local function wrapSaveTable(t)
   if type(t) ~= "table" then return false end
-  if t.__rvw then return true end
+  if t.__rvw == MY_GEN then return true end
   local W = t.saveGameDataToLocal
   if type(W) ~= "function" then return false end
-  t.__rvw = true
-  t.saveGameDataToLocal = function(self, ...)
+  t.__rvw = MY_GEN
+  local function sw(self, ...)
+    if rvActive() ~= MY_GEN then return W(self, ...) end
+    pcall(hrCheck)
+    if rvActive() ~= MY_GEN then
+      local cur = t.saveGameDataToLocal
+      if type(cur) == "function" and cur ~= sw then return cur(self, ...) end
+    end
     local r = W(self, ...)
     pcall(lever_keep)
     return r
   end
+  t.saveGameDataToLocal = sw
   return true
 end
 local function wrapSaveWriter()
@@ -2345,7 +2509,7 @@ local function wrapSaveWriter()
     SAVE_WRAP_DONE = true
     if not SAVE_WRAP_LOGGED then
       SAVE_WRAP_LOGGED = true
-      log("save-writer wrapped V6.23")
+      log("save-writer wrapped V6.30")
     end
   end
 end
@@ -2644,7 +2808,7 @@ local function panelProbe(name, p)
   return cn
 end
 
--- ============ V6.23 AD SKIP (normal reward, no video) ============
+-- ============ V6.24 AD SKIP (normal reward, no video) ============
 -- Every reward-ad button in 8.2.0 reaches Client.tryStartAd(adId, cb[, closeCb]).
 -- Wrap it, plus PlayerAd.tryStartRewardAd as a backstop, and finish through the game's own
 -- onFinishRewardAd path: _meta.totalRewardAdWatchCount + 1, _records[adId] + 1, WATCH_AD
@@ -2667,7 +2831,7 @@ local function adLogLine(line)
   end)
 end
 
-local function adClock()
+local function logClock()
   local s
   pcall(function() s = os.date("%Y-%m-%d %H:%M:%S") end)
   if s == nil then
@@ -2814,7 +2978,7 @@ local function adSkipClaim(adId, cb, via)
     local Cc = g("C")
     if Cc ~= nil then Cc._isAdReady = true end
   end)
-  local line = "SKIP | t=" .. adClock()
+  local line = "SKIP | t=" .. logClock()
     .. " | ad=" .. adName(adId) .. "(" .. tostring(adId) .. ")"
     .. " | via=" .. tostring(via)
     .. " | cb=" .. ((type(cb) == "function") and "1" or "0")
@@ -2832,10 +2996,12 @@ end
 
 local function hookAdSkip()
   local Cc = g("C")
-  if type(Cc) == "table" and not Cc.__rvAdSkip and type(Cc.tryStartAd) == "function" then
+  if type(Cc) == "table" and Cc.__rvAdSkip ~= MY_GEN and type(Cc.tryStartAd) == "function" then
     local orig = Cc.tryStartAd
-    Cc.__rvAdSkip = true
-    Cc.tryStartAd = function(...)
+    Cc.__rvAdSkip = MY_GEN
+    local function adWrap(...)
+      if rvActive() ~= MY_GEN then return orig(...) end
+      pcall(hrCheck)
       local args = { ... }
       local adId, cb, via
       -- Real 8.2.0 call: C.tryStartAd(adId, cb, closeCb). The 3rd arg is the confirm-panel
@@ -2847,7 +3013,7 @@ local function hookAdSkip()
       end
       if type(cb) ~= "function" then cb = nil end
       if adId == nil then
-        adLogLine("ERR | t=" .. adClock() .. " | ad=nil | via=" .. tostring(via)
+        adLogLine("ERR | t=" .. logClock() .. " | ad=nil | via=" .. tostring(via)
           .. " | where=no_adid | err=no ad id")
         return
       end
@@ -2855,51 +3021,57 @@ local function hookAdSkip()
       if ok and used then return end
       if not ok then
         local e = tostring(used):gsub("[\r\n]", " ")
-        adLogLine("ERR | t=" .. adClock() .. " | ad=" .. tostring(adId)
+        adLogLine("ERR | t=" .. logClock() .. " | ad=" .. tostring(adId)
           .. " | via=" .. tostring(via) .. " | where=claim | err=" .. string.sub(e, 1, 160))
         return
       end
       -- Never fall through to orig: the confirm panel and native ad must not open.
-      adLogLine("FALLBACK | t=" .. adClock() .. " | ad=" .. tostring(adId)
+      adLogLine("FALLBACK | t=" .. logClock() .. " | ad=" .. tostring(adId)
         .. " | via=" .. tostring(via) .. " | why=no_playerAd | action=noop")
     end
+    Cc.tryStartAd = adWrap
     if not AD_WRAP_LOGGED then
       AD_WRAP_LOGGED = true
-      log("adskip wrapped V6.23")
+      log("adskip wrapped V6.30")
     end
   end
   pcall(function()
     local P = g("P")
     local pa = type(P) == "table" and P._playerAd or nil
-    if type(pa) ~= "table" or pa.__rvAdSkip then return end
+    if type(pa) ~= "table" or pa.__rvAdSkip == MY_GEN then return end
     local orig = pa.tryStartRewardAd
     if type(orig) ~= "function" then return end
-    pa.__rvAdSkip = true
+    pa.__rvAdSkip = MY_GEN
     pa.tryStartRewardAd = function(self, adId, cb, ...)
+      if rvActive() ~= MY_GEN then return orig(self, adId, cb, ...) end
+      pcall(hrCheck)
       if adId == nil then
-        adLogLine("ERR | t=" .. adClock() .. " | ad=nil | via=PA | where=no_adid | err=no ad id")
+        adLogLine("ERR | t=" .. logClock() .. " | ad=nil | via=PA | where=no_adid | err=no ad id")
         return true
       end
       local ok, used = pcall(adSkipClaim, adId, cb, "PA")
       if ok and used then return true end
       if not ok then
         local e = tostring(used):gsub("[\r\n]", " ")
-        adLogLine("ERR | t=" .. adClock() .. " | ad=" .. tostring(adId)
+        adLogLine("ERR | t=" .. logClock() .. " | ad=" .. tostring(adId)
           .. " | via=PA | where=claim | err=" .. string.sub(e, 1, 160))
         return true
       end
       -- Never fall through to orig: no native ShowRewardedAd call.
-      adLogLine("FALLBACK | t=" .. adClock() .. " | ad=" .. tostring(adId)
+      adLogLine("FALLBACK | t=" .. logClock() .. " | ad=" .. tostring(adId)
         .. " | via=PA | why=no_finish | action=noop")
       return true
     end
   end)
   pcall(function()
     local SE = g("SimpleEvent")
-    if type(SE) ~= "table" or type(SE.emit) ~= "function" or SE.__rvAdSkip then return end
+    if type(SE) ~= "table" or type(SE.emit) ~= "function" or SE.__rvAdSkip == MY_GEN then return end
     local E = SE.emit
-    SE.__rvAdSkip = true
+    SE.__rvAdSkip = MY_GEN
     SE.emit = function(name, ...)
+      if rvActive() ~= MY_GEN then return E(name, ...) end
+      pcall(hrCheck)
+      pcall(cgCheck, "emit")
       local watch = (name == "ad.ready" or name == "ad.notready" or name == "finished.ad")
       -- The native handler clears _isAdReady before it emits; set it before listeners run
       -- so red-dot/widget checks see the enforced state, and again after in case one clears it.
@@ -2911,22 +3083,882 @@ local function hookAdSkip()
   end)
 end
 
+-- ============ V6.24 FAST-FORWARD BYPASS (battle, no SVIP) ============
+-- In battle the fast-forward button (_btnFaster) needs the lifetime SVIP card. A tap without
+-- SVIP pauses the fight and calls UIManager.openPanel('RightCardPanel', 'Battle', cb);
+-- cb is the game's resume callback (BattleCore:pauseBattle(false, true)). BattlePanel is the
+-- only caller that passes channel 'Battle' plus a function callback. The wrapper catches that
+-- call: the SVIP shop does not open. It calls BattleCore:pauseBattle(false, true) itself, then
+-- toggles with BattleView:dealSpeedUp() / revertSpeedUp(), and sets the arrow with
+-- BattlePanel:updateFaster(). Every toggle appends one FF line to speedup.log; every battle
+-- open appends one FF READY line. Other RightCardPanel opens (Home, Music, Pop, ArkRebuild,
+-- Shop, banner) have another channel or no callback, so they pass through unchanged.
+local FF_WRAP_LOGGED = false
+local FF_BATTLE_PANEL = nil
+
+local function ffLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/speedup.log", "a")
+    if f then
+      f:write(tostring(line) .. "\n")
+      f:close()
+    end
+  end)
+end
+
+local function ffField(t, k)
+  local v
+  pcall(function() v = t[k] end)
+  return v
+end
+
+local function ffDiag()
+  local svip, month = "?", "?"
+  pcall(function()
+    local D = g("D")
+    local P = g("P")
+    local pr = type(P) == "table" and P._playerRight or nil
+    if pr ~= nil and type(D) == "table" and type(D.RightCardType) == "table" then
+      svip = pr:isForever(D.RightCardType.SVIP) and "1" or "0"
+    end
+    if type(D) == "table" and type(D.isSystemUnlocked) == "function"
+      and type(D.SystemType) == "table" then
+      month = D.isSystemUnlocked(D.SystemType.MonthCard) and "1" or "0"
+    end
+  end)
+  return svip, month
+end
+
+local function ffBattleReady(p)
+  local svip, month = ffDiag()
+  local b = ffField(p, "_btnFaster")
+  local a = ffField(p, "_goFasterOpen")
+  ffLogLine("FF READY | t=" .. logClock() .. " | svip=" .. svip .. " | month=" .. month
+    .. " | btnFaster=" .. (b ~= nil and "1" or "0")
+    .. " | arrowGo=" .. (a ~= nil and "1" or "0"))
+end
+
+-- true = handled (the tap is done; no panel opens). false = not ours; open the panel as stock.
+local function ffIntercept(name, ...)
+  local chan, cb = ...
+  local isRC = name == "RightCardPanel" or (type(name) == "table" and name.id == "RightCardPanel")
+  if not isRC or chan ~= "Battle" or type(cb) ~= "function" then return false end
+  local BV = g("BattleView")
+  if BV == nil then return false end
+  local core = ffField(BV, "_battleCore")
+  local pause = core ~= nil and ffField(core, "pauseBattle") or nil
+  local isFn = ffField(BV, "isSpeedUp")
+  local deal = ffField(BV, "dealSpeedUp")
+  local revert = ffField(BV, "revertSpeedUp")
+  if type(pause) ~= "function" or type(isFn) ~= "function"
+    or type(deal) ~= "function" or type(revert) ~= "function" then
+    return false
+  end
+  local errs = {}
+  local function addErr(tag, ok, err)
+    if not ok then
+      local e = tostring(err):gsub("[\r\n]", " ")
+      errs[#errs + 1] = tag .. ":" .. string.sub(e, 1, 80)
+    end
+  end
+  -- 1) resume the fight: the tap paused it. If this fails, hand the call back to openPanel:
+  --    the shop opens, and its close runs cb, which tries pauseBattle(false, true) again.
+  local pOk, pErr = pcall(pause, core, false, true)
+  if not pOk then
+    local e = tostring(pErr):gsub("[\r\n]", " ")
+    ffLogLine("FF ERR | t=" .. logClock() .. " | where=pause | err=" .. string.sub(e, 1, 160))
+    return false
+  end
+  -- 2) toggle with the functions the SVIP branch of the button uses
+  local okw, was = pcall(isFn, BV)
+  if not okw then was = nil end
+  local on = not (was == true)
+  local tOk, tErr
+  if on then tOk, tErr = pcall(deal, BV) else tOk, tErr = pcall(revert, BV) end
+  addErr(on and "deal" or "revert", tOk, tErr)
+  -- 3) arrow on the live BattlePanel: updateFaster(on) -> _goFasterOpen:SetActive(on)
+  local bp
+  pcall(function()
+    local U = g("UIManager")
+    if type(U) == "table" and type(U.getPanel) == "function" then bp = U.getPanel("BattlePanel") end
+  end)
+  if type(bp) ~= "table" then bp = FF_BATTLE_PANEL end
+  local upOk, upErr = false, nil
+  if type(bp) == "table" and type(bp.updateFaster) == "function" then
+    upOk, upErr = pcall(bp.updateFaster, bp, on)
+  end
+  addErr("arrow", upOk, upErr)
+  local svip, month = ffDiag()
+  local line = "FF | t=" .. logClock()
+    .. " | on=" .. (on and "1" or "0")
+    .. " | was=" .. tostring(was)
+    .. " | svip=" .. svip .. " | month=" .. month
+    .. " | toggle=" .. (on and "dealSpeedUp" or "revertSpeedUp") .. ":" .. (tOk and "1" or "0")
+    .. " | arrow=" .. (upOk and "1" or "0") .. " | bp=" .. (bp ~= nil and "1" or "0")
+    .. " | target=" .. tostring(ffField(BV, "_targetTimeScale"))
+    .. " | time=" .. tostring(ffField(BV, "_timeScale"))
+    .. " | ok=" .. (tOk and "1" or "0")
+  if #errs > 0 then line = line .. " | err=" .. table.concat(errs, "; ") end
+  ffLogLine(line)
+  return true
+end
+
+local function hookFastForward()
+  if FF_WRAP_LOGGED then return end
+  FF_WRAP_LOGGED = true
+  log("ff wrapped V6.30")
+end
+
+-- ============ V6.25 CARD FILTER (V6.30: cardfilter.cfg from card_ui; default 6 weapon types) ============
+-- Removes every card of six weapon types from the card roll: Beam (2), Thunder Core (4),
+-- Phantom Dart (9), Traction Field (11), Matrix Drone (12), Power Singularity (13).
+-- V6.27 adds Beam (20 cards: Weapon 2 and upgrades 201-271) to the V6.25 five.
+-- Weapon tree rule: a card's tree is D._battleRougeCardConfig[id]._belongWeapon on the
+-- live 8.3.1 build (2/4/9/11/12/13 for the weapon card and every upgrade card of that
+-- weapon; live DIAG 2026-12-22: _belongWeapon histogram 1:24,2:20,3:21,...,99:3 and the
+-- game's own BattleRouge:getWeaponIdByRogueId(id) returns it: 2 for 2/201/202/204/271,
+-- 4 for 4/401/404, 13 for 13/1301). Live _type is a 1..4 tier (1:139,2:59,3:54,4:12),
+-- _stage is a 1..3 unlock step (1:108,2:98,3:58) and D._battleRougeConfig._addEffect is
+-- a card effect id, so none of those is a tree. In the repo 8.2.0 data / headless mock
+-- the tree field is _type; it is used as a fallback when _belongWeapon is absent and the
+-- _type values look like trees (a value above 4, none above 99). 118 of the 264 cards
+-- are banned (6 trees x the weapon card and its upgrades; live count in CF READY
+-- ban_cards=). Card id and tree share the same number for these six weapons, so
+-- CF_BAN[id] still matches the weapon card if the configs are absent.
+-- V6.30: the ban set is read from cardfilter.cfg in app storage (written by card_ui):
+-- "trees=2,4,9,11,12,13" (tree ids) and "cards=" (individual card ids). A missing file
+-- uses the six-tree default; an unreadable file does too (src=bad). cfRefreshConfig runs
+-- on draws, panel hooks and READY, logs one CF CFG line when the set changes and clears
+-- the tree cache.
+-- Hook point: BattleRougePool:randomCardsInPool builds the weighted pool and draws the
+-- hand. While that call runs, the dropFromGroup wrapper sets the weight of every banned
+-- card to 0 first. That covers the weapon-card weight overwrite in proto #53 and the
+-- randomFinalCards fallback. dropFromGroup calls outside randomCardsInPool (the
+-- randomDeathDraw slot-type order) are not touched. The pool class is wrapped when
+-- requireLua returns it (before create), and a live pool instance is wrapped on panel
+-- opens as a backstop. Every draw appends one CF ROLL line to cardfilter.log with the
+-- hand ids, names and bad=0; one CF READY line is written per wrapped pool table, with
+-- the by_id / by_belong / by_eff / by_type / by_stage counts and the belong_hist /
+-- type_hist histograms. hookCardFilter also writes one CF READY | where=hook line per
+-- chunk load.
+local CF_DEFAULT_TREES = { [2] = true, [4] = true, [9] = true, [11] = true, [12] = true, [13] = true }
+local CF_TREE_NAMES = {
+  [1] = "Turret", [2] = "Beam", [3] = "Flame Missile", [4] = "Thunder Core",
+  [5] = "Distortion Field", [6] = "Mortar", [7] = "Focus Laser", [8] = "Firewheel",
+  [9] = "Phantom Dart", [10] = "Lightning Bomb", [11] = "Traction Field",
+  [12] = "Matrix Drone", [13] = "Power Singularity", [99] = "Special",
+}
+local CF_BAN = {}          -- active banned weapon trees (rebuilt from cardfilter.cfg)
+local CF_BAN_CARDS = {}    -- active individually banned card ids (cardfilter.cfg cards=)
+local CF_CFG_SRC = "default"
+local CF_CFG_SIG = nil
+local CF_ACTIVE = 0
+local CF_NEED_STATS = false
+local CF_POOL_N = nil
+local CF_CUT = 0
+local CF_WRAP_LOGGED = false
+local CF_READY_LOGGED = false
+local CF_BAN_CACHE = {}
+local CF_TREE_FLAGS = {}
+local CF_PATCHED = setmetatable({}, { __mode = "k" })
+local CF_MARKED = setmetatable({}, { __mode = "k" })
+
+local function cfLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/cardfilter.log", "a")
+    if f then
+      f:write(tostring(line) .. "\n")
+      f:close()
+    end
+  end)
+end
+
+local function cfParseIds(s, isTree)
+  local out = {}
+  for tok in string.gmatch(tostring(s or ""), "([^,;%s]+)") do
+    local n = tonumber(tok)
+    if not n or n < 1 or n ~= math.floor(n) then return nil end
+    if isTree and CF_TREE_NAMES[n] == nil then return nil end
+    out[#out + 1] = n
+  end
+  return out
+end
+
+local function cfReadConfig()
+  local trees, cards, src = {}, {}, "default"
+  pcall(function()
+    local f = io.open(BASE .. "/cardfilter.cfg", "r")
+    if not f then return end
+    local treesLine, cardsLine = nil, nil
+    for line in f:lines() do
+      local s = string.gsub(line, "\r", "")
+      if string.sub(s, 1, 1) ~= "#" then
+        local k, v = string.match(s, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+        if k == "trees" then treesLine = v
+        elseif k == "cards" then cardsLine = v end
+      end
+    end
+    f:close()
+    local tr = cfParseIds(treesLine, true)
+    local cd = cfParseIds(cardsLine, false)
+    if (treesLine == nil and cardsLine == nil) or tr == nil or cd == nil then
+      src = "bad"
+      return
+    end
+    for i = 1, #tr do trees[tr[i]] = true end
+    for i = 1, #cd do cards[cd[i]] = true end
+    src = "file"
+  end)
+  if src ~= "file" then
+    trees, cards = {}, {}
+    for id in pairs(CF_DEFAULT_TREES) do trees[id] = true end
+  end
+  return trees, cards, src
+end
+
+local function cfSortedKeys(t)
+  local ks = {}
+  for id in pairs(t) do ks[#ks + 1] = id end
+  table.sort(ks)
+  return ks
+end
+
+local function cfJoinIds(t)
+  local ks = cfSortedKeys(t)
+  if #ks == 0 then return "none" end
+  local parts = {}
+  for i = 1, #ks do parts[i] = tostring(ks[i]) end
+  return table.concat(parts, ",")
+end
+
+local function cfBanNames()
+  local ks = cfSortedKeys(CF_BAN)
+  if #ks == 0 then return "none" end
+  local parts = {}
+  for i = 1, #ks do parts[i] = CF_TREE_NAMES[ks[i]] or tostring(ks[i]) end
+  return table.concat(parts, ";")
+end
+
+local function cfRefreshConfig()
+  local trees, cards, src = cfReadConfig()
+  local sig = src .. "|" .. cfJoinIds(trees) .. "|" .. cfJoinIds(cards)
+  if sig == CF_CFG_SIG then return false end
+  CF_CFG_SIG = sig
+  CF_BAN = trees
+  CF_BAN_CARDS = cards
+  CF_CFG_SRC = src
+  CF_BAN_CACHE = {}
+  cfLogLine("CF CFG | t=" .. logClock() .. " | src=" .. src
+    .. " | trees=" .. cfJoinIds(trees) .. " | cards=" .. cfJoinIds(cards))
+  return true
+end
+
+local function cfFieldIsTree(t, field)
+  -- Weapon trees are 1..13 and 99 is a special tree, so a tree field has a value above
+  -- 4 (the live _type tier tops out at 4) and no value above 99.
+  local maxV, badV = 0, false
+  for _, v in pairs(t) do
+    if type(v) == "table" then
+      local x = v[field]
+      if type(x) == "number" then
+        if x > maxV then maxV = x end
+        if x > 99 then badV = true end
+      end
+    end
+  end
+  return maxV > 4 and not badV
+end
+
+local function cfTreeOf(id)
+  local tree
+  pcall(function()
+    local D = g("D")
+    local t = type(D) == "table" and D._battleRougeCardConfig or nil
+    if type(t) ~= "table" or next(t) == nil then return end
+    local c = t[id]
+    if type(c) ~= "table" then return end
+    for _, field in ipairs({ "_belongWeapon", "_type" }) do
+      if CF_TREE_FLAGS[field] == nil then CF_TREE_FLAGS[field] = cfFieldIsTree(t, field) end
+      if CF_TREE_FLAGS[field] and type(c[field]) == "number" then
+        tree = c[field]
+        return
+      end
+    end
+  end)
+  return tree
+end
+
+local function cfIsBanned(id)
+  if type(id) ~= "number" then return false end
+  if CF_BAN_CARDS[id] or CF_BAN[id] then return true end
+  local hit = CF_BAN_CACHE[id]
+  if hit ~= nil then return hit end
+  local tree = cfTreeOf(id)
+  hit = tree ~= nil and CF_BAN[tree] == true
+  -- Only cache when the card config was there; a missing or empty config at chunk load
+  -- must not turn the tree ban off for the rest of the chunk.
+  if tree ~= nil then CF_BAN_CACHE[id] = hit end
+  return hit
+end
+
+local function cfHist(t, field)
+  local h, keys = {}, {}
+  for _, c in pairs(t) do
+    if type(c) == "table" and c[field] ~= nil then
+      local k = tostring(c[field])
+      if h[k] == nil then h[k] = 0 keys[#keys + 1] = k end
+      h[k] = h[k] + 1
+    end
+  end
+  if #keys == 0 then return "none" end
+  table.sort(keys)
+  local parts = {}
+  for i = 1, #keys do parts[i] = keys[i] .. ":" .. h[keys[i]] end
+  return table.concat(parts, ",")
+end
+
+local function cfLogReady(where)
+  pcall(cfRefreshConfig)
+  local cfg, rcfg, cards, banCards = 0, 0, 0, 0
+  local byId, byBelong, byEff, byType, byStage = 0, 0, 0, 0, 0
+  local belongHist, typeHist = "none", "none"
+  pcall(function()
+    local D = g("D")
+    local t = type(D) == "table" and D._battleRougeCardConfig or nil
+    local rc = type(D) == "table" and D._battleRougeConfig or nil
+    if type(rc) == "table" then rcfg = 1 end
+    if type(t) == "table" then
+      cfg = 1
+      belongHist = cfHist(t, "_belongWeapon")
+      typeHist = cfHist(t, "_type")
+      for id, c in pairs(t) do
+        cards = cards + 1
+        if CF_BAN[id] or CF_BAN_CARDS[id] then byId = byId + 1 end
+        if type(c) == "table" and CF_BAN[c._belongWeapon] then byBelong = byBelong + 1 end
+        if type(c) == "table" and CF_BAN[c._type] then byType = byType + 1 end
+        if type(c) == "table" and CF_BAN[c._stage] then byStage = byStage + 1 end
+        local r = type(rc) == "table" and rc[id] or nil
+        if type(r) == "table" and CF_BAN[r._addEffect] then byEff = byEff + 1 end
+        if cfIsBanned(id) then banCards = banCards + 1 end
+      end
+    end
+  end)
+  cfLogLine("CF READY | t=" .. logClock() .. " | where=" .. tostring(where)
+    .. " | cfg=" .. cfg .. " | rcfg=" .. rcfg .. " | cards=" .. cards
+    .. " | ban_cards=" .. banCards
+    .. " | by_id=" .. byId .. " | by_belong=" .. byBelong .. " | by_eff=" .. byEff
+    .. " | by_type=" .. byType .. " | by_stage=" .. byStage
+    .. " | ban_types=" .. cfJoinIds(CF_BAN)
+    .. " | ban_names=" .. cfBanNames()
+    .. " | belong_hist=" .. belongHist .. " | type_hist=" .. typeHist
+    .. " | cfg_src=" .. CF_CFG_SRC .. " | ban_ids=" .. cfJoinIds(CF_BAN_CARDS))
+end
+
+local function cfRefreshAndReport()
+  if cfRefreshConfig() then pcall(cfLogReady, "cfg") end
+end
+
+local function cfLogRoll(n, res, a2, a3, a4, a5)
+  local ids, names, badIds = {}, {}, {}
+  local bad = 0
+  if type(res) == "table" then
+    for i = 1, #res do
+      local id = res[i]
+      ids[i] = tostring(id)
+      names[i] = nm(id)
+      if cfIsBanned(id) then
+        bad = bad + 1
+        badIds[#badIds + 1] = tostring(id)
+      end
+    end
+  else
+    ids[1] = "none"
+    names[1] = tostring(res)
+  end
+  local BC = g("BattleCore")
+  local lv, rt, ms = "?", "?", "?"
+  pcall(function() if BC ~= nil then lv = tostring(BC:_lv()) end end)
+  pcall(function() if BC ~= nil then rt = tostring(BC._lastRougeSelectType) end end)
+  pcall(function() if BC ~= nil then ms = tostring(BC._msId) end end)
+  local line = "CF ROLL | t=" .. logClock()
+    .. " | n=" .. tostring(n)
+    .. " | a2=" .. tostring(a2) .. " | a3=" .. tostring(a3)
+    .. " | a4=" .. tostring(a4) .. " | a5=" .. tostring(a5)
+    .. " | rt=" .. rt .. " | lv=" .. lv .. " | ms=" .. ms
+    .. " | pool=" .. tostring(CF_POOL_N) .. " | cut=" .. tostring(CF_CUT)
+    .. " | ids=" .. table.concat(ids, ",")
+    .. " | names=" .. table.concat(names, ";")
+    .. " | bad=" .. tostring(bad)
+  if bad > 0 then line = line .. " | badids=" .. table.concat(badIds, ",") end
+  cfLogLine(line)
+end
+
+local function cfWrapDrop(orig)
+  if type(orig) ~= "function" or CF_MARKED[orig] == "drop" then return orig end
+  local function wrapped(self, ids, weights, ...)
+    if rvActive() ~= MY_GEN then return orig(self, ids, weights, ...) end
+    if CF_ACTIVE > 0 and type(ids) == "table" and type(weights) == "table" then
+      if CF_NEED_STATS then
+        CF_NEED_STATS = false
+        CF_POOL_N = #ids
+      end
+      for i = 1, #ids do
+        local id = ids[i]
+        if cfIsBanned(id) then
+          local w = weights[id]
+          if type(w) == "number" and w > 0 then
+            CF_CUT = CF_CUT + 1
+          end
+          weights[id] = 0
+        end
+      end
+    end
+    return orig(self, ids, weights, ...)
+  end
+  CF_MARKED[wrapped] = "drop"
+  return wrapped
+end
+
+local function cfWrapDraw(orig)
+  if type(orig) ~= "function" or CF_MARKED[orig] == "draw" then return orig end
+  local function wrapped(self, n, ...)
+    if rvActive() ~= MY_GEN then return orig(self, n, ...) end
+    pcall(hrCheck)
+    if rvActive() ~= MY_GEN then
+      local cur = self.randomCardsInPool
+      if type(cur) == "function" and cur ~= wrapped then return cur(self, n, ...) end
+    end
+    local outer = (CF_ACTIVE == 0)
+    if outer then
+      pcall(cfRefreshAndReport)
+      CF_NEED_STATS = true
+      CF_POOL_N = nil
+      CF_CUT = 0
+    end
+    CF_ACTIVE = CF_ACTIVE + 1
+    local ok, res = pcall(orig, self, n, ...)
+    CF_ACTIVE = CF_ACTIVE - 1
+    if not ok then
+      if outer then CF_NEED_STATS = false end
+      error(res, 0)
+    end
+    if outer then pcall(cfLogRoll, n, res, ...) end
+    return res
+  end
+  CF_MARKED[wrapped] = "draw"
+  return wrapped
+end
+
+local function cfPatchTable(t, where)
+  if type(t) ~= "table" or CF_PATCHED[t] == MY_GEN then return false end
+  local draw = t.randomCardsInPool
+  local drop = t.dropFromGroup
+  if type(draw) ~= "function" or type(drop) ~= "function" then return false end
+  CF_PATCHED[t] = MY_GEN
+  if CF_MARKED[draw] == "draw" and CF_MARKED[drop] == "drop" then return true end
+  local wd = cfWrapDraw(draw)
+  local wp = cfWrapDrop(drop)
+  if wd ~= draw then t.randomCardsInPool = wd end
+  if wp ~= drop then t.dropFromGroup = wp end
+  cfLogReady(where)
+  return true
+end
+
+local function cfModuleLoaded(name, m)
+  if type(m) ~= "table" then return end
+  local cls = m
+  if type(cls.randomCardsInPool) ~= "function" or type(cls.dropFromGroup) ~= "function" then
+    local c = cls.class
+    if type(c) == "table" then cls = c end
+  end
+  if type(cls.randomCardsInPool) == "function" and type(cls.dropFromGroup) == "function" then
+    cfPatchTable(cls, "module")
+  end
+end
+
+local function hookCardFilter()
+  if not CF_WRAP_LOGGED then
+    CF_WRAP_LOGGED = true
+    log("cf wrapped V6.30")
+  end
+  if not CF_READY_LOGGED then
+    CF_READY_LOGGED = true
+    cfLogReady("hook")
+  else
+    pcall(cfRefreshAndReport)
+  end
+  pcall(function()
+    local BC = g("BattleCore")
+    local ps = type(BC) == "table" and BC._playerSelf or nil
+    local br = type(ps) == "table" and ps._battleRouge or nil
+    local pool = type(br) == "table" and br._pool or nil
+    if type(pool) ~= "table" then return end
+    cfPatchTable(pool, "instance")
+    local mt = getmetatable(pool)
+    local ix = type(mt) == "table" and mt.__index or nil
+    if type(ix) == "table" then cfPatchTable(ix, "class") end
+  end)
+end
+
+-- ============ V6.30 CHIP GRANT / CHIP REMOVE (direct to bag) ============
+-- card_ui Chips tab writes chipfilter.cfg: chip=<id> = one exact chip item to add (0 =
+-- none); del=<id>[,<id>...] = one chip to remove for each listed id, in that order. The
+-- same file, pushed to app storage, is a one-shot order. cgCheck runs on SimpleEvent.emit
+-- and openPanel: it reads the file, checks that every id is a live gem (3000001..3999999,
+-- D.isGem, an entry in D._gemConfig), removes the del chips, then adds the chip, all
+-- through the game's own calls (P._playerAsset:decreaseAssetNum / increaseAssetNum ->
+-- PlayerRole:changeGemNum), saves the game data once (P:saveGameData(true) = remote +
+-- local), writes one CHIP DEL line per removed chip and one CHIP GRANT line for the added
+-- chip to chipgrant.log, then writes chip=0 back to the cfg so the order runs once. No
+-- chest, key or diamond is touched, no draw counter moves and the chest panel does not
+-- open. One order = one attempt: a terminal failure (bad id, not a live gem, count did not
+-- change as asked, save error) logs ok=0 and also clears the cfg to chip=0, so a failed
+-- order can never replay in a later session. If any id is not a live gem, no chip is
+-- touched at all. Only a game that is not ready yet (D or P missing) keeps the order: it
+-- logs CG WAIT once (no CHIP line) and the next hook call tries again.
+-- One closure keeps every helper local to it (the chunk is at its 200-local limit).
+cgCheck = (function()
+local CG = { busy = false, last = nil, ready = nil, waited = nil }
+local CG_CFG_FILE = "chipfilter.cfg"
+local CG_LOG_FILE = "chipgrant.log"
+local CG_MAX_OPS = 16
+
+local function cgLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/" .. CG_LOG_FILE, "a")
+    if f then f:write(tostring(line) .. "\n") f:close() end
+  end)
+end
+
+-- Parse the cfg text: return chip (0 = none), dels (array of ids), src ("file"|"bad").
+local function cgParseCfg(text)
+  local chip, dels, saw, bad = 0, {}, false, false
+  for line in string.gmatch(tostring(text or "") .. "\n", "([^\n]*)\n") do
+    local s = string.gsub(line, "\r", "")
+    if string.sub(s, 1, 1) ~= "#" then
+      local k, v = string.match(s, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+      if k == "chip" then
+        saw = true
+        local n = tonumber(v)
+        if not n or n < 0 or n ~= math.floor(n) then bad = true else chip = math.floor(n) end
+      elseif k == "del" then
+        saw = true
+        for tok in string.gmatch(v .. ",", "([^,]*),") do
+          local t = string.match(tok, "^%s*(.-)%s*$")
+          if t ~= "" then
+            local n = tonumber(t)
+            if not n or n < 1 or n ~= math.floor(n) or #dels >= CG_MAX_OPS then
+              bad = true
+            else
+              dels[#dels + 1] = math.floor(n)
+            end
+          end
+        end
+      end
+    end
+  end
+  if bad or not saw then return nil, {}, "bad" end
+  return chip, dels, "file"
+end
+
+local function cgReadCfg()
+  local chip, dels, src = nil, {}, "missing"
+  local ok = pcall(function()
+    local f = io.open(BASE .. "/" .. CG_CFG_FILE, "r")
+    if not f then return end
+    local data = f:read("*a")
+    f:close()
+    local c, d, s = cgParseCfg(data)
+    if s ~= "file" then src = s return end
+    chip, dels, src = c, d, "file"
+  end)
+  if not ok then return nil, {}, "bad" end
+  return chip, dels, src
+end
+
+local function cgLiveGems()
+  local n = nil
+  pcall(function()
+    local D = g("D")
+    local t = type(D) == "table" and D._gemConfig or nil
+    if type(t) == "table" then
+      n = 0
+      for _ in pairs(t) do n = n + 1 end
+    end
+  end)
+  return n
+end
+
+local function cgClear(tag)
+  local t = string.gsub(tostring(tag or "cleared"), "[\r\n]", " ")
+  writefile(CG_CFG_FILE, "# chipfilter.cfg - cleared by patch V6.30 (" .. t .. ")\nchip=0\n")
+  local back = readfile(CG_CFG_FILE)
+  if type(back) ~= "string" then return 0 end
+  local c, d, s = cgParseCfg(back)
+  return (s == "file" and c == 0 and #d == 0) and 1 or 0
+end
+
+local function cgOpBase(kind, where, id)
+  local q, slot, eff = nil, nil, nil
+  if type(id) == "number" and id >= 3000000 and id <= 3999999 then
+    q = math.floor(id / 100000) % 10
+    slot = math.floor(id / 10000) % 10
+    eff = id % 10000
+  end
+  return tostring(kind) .. " | t=" .. logClock() .. " | where=" .. tostring(where)
+    .. " | chip=" .. tostring(id) .. " | q=" .. tostring(q or "?")
+    .. " | slot=" .. tostring(slot or "?") .. " | eff=" .. tostring(eff or "?")
+end
+
+local function cgOpLine(kind, where, id, before, after, dirty, save, cleared, okv, err)
+  cgLogLine(cgOpBase(kind, where, id)
+    .. " | before=" .. tostring(before or "-") .. " | after=" .. tostring(after or "-")
+    .. " | delta=" .. tostring((type(before) == "number" and type(after) == "number") and (after - before) or "-")
+    .. " | dirty=" .. tostring(dirty or "-") .. " | save=" .. tostring(save or "-")
+    .. " | cleared=" .. tostring(cleared or 0) .. " | ok=" .. tostring(okv)
+    .. (err and (" | err=" .. tostring(err)) or ""))
+end
+
+local function cgOrderKey(chip, dels)
+  if #dels == 0 then return tostring(chip) end
+  local parts = {}
+  for i = 1, #dels do parts[i] = tostring(dels[i]) end
+  return "del:" .. table.concat(parts, ",") .. "|chip:" .. tostring(chip)
+end
+
+-- One order: the del ids in that order, then chip (if chip > 0). Returns ok, err, "ok" or
+-- "fail" for a used-up order, or false, reason, "defer" when the game is not ready yet.
+local function cgOrder(chip, dels, where)
+  local D = g("D")
+  if type(D) ~= "table" then return false, "D not ready", "defer" end
+  local gemTbl = D._gemConfig
+  if type(gemTbl) ~= "table" then return false, "D._gemConfig not ready", "defer" end
+  local P = g("P")
+  local pa = type(P) == "table" and P._playerAsset or nil
+  local pr = type(P) == "table" and P._playerRole or nil
+  if type(pa) ~= "table" or type(pa.increaseAssetNum) ~= "function"
+    or (#dels > 0 and type(pa.decreaseAssetNum) ~= "function")
+    or type(pr) ~= "table" or type(pr.getGemNum) ~= "function" then
+    return false, "P not ready", "defer"
+  end
+
+  local ops = {}
+  for i = 1, #dels do ops[#ops + 1] = { kind = "CHIP DEL", id = dels[i] } end
+  if chip > 0 then ops[#ops + 1] = { kind = "CHIP GRANT", id = chip } end
+
+  -- Check every id first: if one is not a live gem, the whole order is refused and no
+  -- chip is touched (a bad grant must not leave the dels half done, or the reverse).
+  for i = 1, #ops do
+    local op, id, err = ops[i], ops[i].id, nil
+    if id < 3000001 or id > 3999999 then
+      err = "not a gem id (3000001..3999999)"
+    else
+      local isGem = nil
+      pcall(function() if type(D.isGem) == "function" then isGem = D.isGem(id) end end)
+      if isGem == false then
+        err = "D.isGem is false"
+      elseif type(gemTbl[id]) ~= "table" then
+        err = "chip id not in live D._gemConfig (gem_cfg=" .. tostring(cgLiveGems()) .. ")"
+      end
+    end
+    if err then op.bad = err end
+  end
+  local bad = nil
+  for i = 1, #ops do if ops[i].bad and not bad then bad = ops[i].bad end end
+  if bad then
+    local cleared = cgClear("order refused: " .. string.sub(tostring(bad), 1, 50))
+    for i = 1, #ops do
+      local op = ops[i]
+      if op.bad then cgOpLine(op.kind, where, op.id, nil, nil, nil, nil, cleared, 0, op.bad) end
+    end
+    return false, bad, "fail", cleared
+  end
+
+  local logWay = nil
+  pcall(function() if type(D.LogWay) == "table" then logWay = D.LogWay.chip_merge end end)
+  -- The game's own paths: PlayerAsset:increaseAssetNum(id, 1) -> PlayerRole:changeGemNum(id, 1)
+  -- (bag table, GET_CHIP task, gem.new.dirty / gems.dirty, red dot, _gemsDirty) and
+  -- PlayerAsset:decreaseAssetNum(id, 1) -> increaseAssetNum(id, -1) -> changeGemNum(id, -1).
+  for i = 1, #ops do
+    local op = ops[i]
+    local id = op.id
+    local before, after, dirty = nil, nil, nil
+    local okv, err = true, nil
+    pcall(function() before = pr:getGemNum(id) end)
+    if type(before) ~= "number" then before = nil end
+    local delta = (op.kind == "CHIP DEL") and -1 or 1
+    if op.kind == "CHIP DEL" and before == nil then
+      okv, err = false, "getGemNum failed"
+    elseif op.kind == "CHIP DEL" and before < 1 then
+      okv, err = false, "gem count is 0 (nothing to remove)"
+    else
+      local call = (op.kind == "CHIP DEL") and "decreaseAssetNum" or "increaseAssetNum"
+      local cok, cerr = pcall(function()
+        if op.kind == "CHIP DEL" then pa:decreaseAssetNum(id, 1, logWay)
+        else pa:increaseAssetNum(id, 1, logWay) end
+      end)
+      if not cok then
+        local e = string.gsub(tostring(cerr), "[\r\n]", " ")
+        okv, err = false, call .. ": " .. string.sub(e, 1, 130)
+      end
+    end
+    if okv then
+      pcall(function() after = pr:getGemNum(id) end)
+      if type(after) ~= "number" then after = nil end
+      pcall(function() dirty = (pr._gemsDirty and 1) or 0 end)
+      if before == nil or after == nil or after - before ~= delta then
+        okv = false
+        if delta < 0 then err = "gem count did not go down by 1"
+        else err = "gem count did not go up by 1" end
+      else
+        op.changed = true
+      end
+    end
+    op.before, op.after, op.dirty, op.ok, op.err = before, after, dirty, okv, err
+  end
+
+  -- Save once for the whole order: true = C:saveGameDataToRemote() then ...ToLocal().
+  local save, saveErr = "-", nil
+  local anyChanged = false
+  for i = 1, #ops do if ops[i].changed then anyChanged = true end end
+  if anyChanged then
+    local sok, serr = pcall(function() P:saveGameData(true) end)
+    if sok then
+      save = "ok"
+    else
+      save = "err"
+      local e = string.gsub(tostring(serr), "[\r\n]", " ")
+      saveErr = "saveGameData: " .. string.sub(e, 1, 130)
+      -- The bag table already changed: the order is used up, never replayed.
+      for i = 1, #ops do
+        local op = ops[i]
+        if op.changed then op.ok, op.err = false, saveErr end
+      end
+    end
+  end
+
+  local firstErr = saveErr
+  for i = 1, #ops do
+    local op = ops[i]
+    if not op.ok and not firstErr then firstErr = op.err end
+  end
+  local tag = "order done"
+  if firstErr then tag = "order failed: " .. string.sub(tostring(firstErr), 1, 50) end
+  local cleared = cgClear(tag)
+  for i = 1, #ops do
+    local op = ops[i]
+    cgOpLine(op.kind, where, op.id, op.before, op.after, op.dirty,
+      (op.changed and save) or "-", cleared, op.ok and 1 or 0, op.err)
+  end
+  if firstErr then return false, firstErr, "fail", cleared end
+  return true, nil, "ok", cleared
+end
+
+return function(where)
+  if rvActive() ~= MY_GEN then return end
+  if CG.busy then return end
+  local chip, dels, src = cgReadCfg()
+  if not CG.ready then
+    CG.ready = true
+    local live = 0
+    pcall(function()
+      local D = g("D")
+      local t = type(D) == "table" and D._gemConfig or nil
+      if type(t) == "table" and type(chip) == "number" and chip > 0 and t[chip] ~= nil then live = 1 end
+    end)
+    local dtext = "-"
+    if #dels > 0 then
+      local parts = {}
+      for i = 1, #dels do parts[i] = tostring(dels[i]) end
+      dtext = table.concat(parts, ",")
+    end
+    cgLogLine("CG READY | t=" .. logClock() .. " | where=" .. tostring(where)
+      .. " | gem_cfg=" .. tostring(cgLiveGems() or "none") .. " | src=" .. tostring(src)
+      .. " | chip=" .. tostring(chip or "-") .. " | live_chip=" .. tostring(live)
+      .. " | del=" .. dtext)
+  end
+  if src ~= "file" then return end
+  if chip == 0 and #dels == 0 then CG.last = nil CG.waited = nil return end
+  local key = cgOrderKey(chip, dels)
+  if CG.last == key then return end
+  CG.busy = true
+  local pok, ok, err, st, cleared = pcall(cgOrder, chip, dels, where)
+  CG.busy = false
+  if not pok then
+    -- Unexpected throw: use the order up so it cannot replay in a later session.
+    err = string.gsub(tostring(ok), "[\r\n]", " ")
+    st = "fail"
+    ok = false
+    cleared = 0
+    pcall(function()
+      cleared = cgClear("order error")
+      local e = "order error: " .. string.sub(tostring(err), 1, 110)
+      for i = 1, #dels do
+        cgOpLine("CHIP DEL", where, dels[i], nil, nil, nil, nil, cleared, 0, e)
+      end
+      if chip > 0 then cgOpLine("CHIP GRANT", where, chip, nil, nil, nil, nil, cleared, 0, e) end
+    end)
+  end
+  if st == "defer" then
+    -- Not ready: keep the order; the next hook call tries again (CG WAIT once per chunk).
+    if CG.waited ~= key then
+      CG.waited = key
+      cgLogLine("CG WAIT | t=" .. logClock() .. " | where=" .. tostring(where)
+        .. " | chip=" .. key .. " | reason=" .. tostring(err))
+    end
+    return
+  end
+  CG.waited = nil
+  -- cgClear verified chip=0 on disk (cleared=1): forget the key, so a later identical
+  -- order runs again even when no hook read chip=0 in between. Keep the key only when
+  -- the cfg still holds this order (clear failed), so it cannot replay in this chunk.
+  if cleared == 1 then CG.last = nil else CG.last = key end
+  if not ok then log("cg err " .. tostring(err)) end
+end
+end)()
+
 -- ============ INIT ============
 local function hookUI()
+  if rvActive() ~= MY_GEN then return end
   pcall(hookAdSkip)
+  pcall(hookFastForward)
   pcall(forceAdReady)
   pcall(wrapSaveWriter)
+  pcall(hookCardFilter)
   local U = g("UIManager")
-  if type(U) ~= "table" or U.__rv5 then return end
+  if type(U) ~= "table" or U.__rv5 == MY_GEN then return end
   local OP = U.openPanel
   if type(OP) ~= "function" then return end
-  U.__rv5 = true
-  U.openPanel = function(name, ...)
+  U.__rv5 = MY_GEN
+  local function opWrap(name, ...)
+    if rvActive() ~= MY_GEN then return OP(name, ...) end
+    pcall(hrCheck)
+    pcall(cgCheck, "panel")
+    if rvActive() ~= MY_GEN then
+      local U2 = g("UIManager")
+      local cur = type(U2) == "table" and U2.openPanel or nil
+      if type(cur) == "function" and cur ~= opWrap then return cur(name, ...) end
+    end
     pcall(hookAdSkip)
     pcall(forceAdReady)
+    pcall(hookCardFilter)
+    -- V6.24: battle fast-forward paywall -> skip the SVIP shop, toggle the game's own speed
+    local ffOk, ffHit = pcall(ffIntercept, name, ...)
+    if ffOk and ffHit then return nil end
+    if not ffOk then
+      local fe = tostring(ffHit):gsub("[\r\n]", " ")
+      ffLogLine("FF ERR | t=" .. logClock() .. " | where=intercept | err=" .. string.sub(fe, 1, 160))
+    end
     local ok, p = pcall(OP, name, ...)
     if ok then pcall(forceAdReady) end
     if not ok then error(p, 0) end
+    -- V6.24: remember the live BattlePanel (it carries updateFaster for the fast-forward arrow)
+    if type(p) == "table" and p.updateFaster ~= nil and p._btnFaster ~= nil then
+      if FF_BATTLE_PANEL ~= p then
+        FF_BATTLE_PANEL = p
+        pcall(ffBattleReady, p)
+      end
+    end
     pcall(lever_keep)
     pcall(encodeNext)
     WIDGET_TICK = WIDGET_TICK + 1   -- V5.6: one UI tick = one candidate WIDGETS line
@@ -2959,23 +3991,33 @@ local function hookUI()
     end
     return p
   end
-  log("openPanel wrapped V6.23")
+  U.openPanel = opWrap
+  log("openPanel wrapped V6.30")
 end
 
 hookUI()
 pcall(function()
   local RL = g("requireLua")
   if type(RL) ~= "function" then return end
-  _G.requireLua = function(name, ...)
+  local function rlWrap(name, ...)
+    if rvActive() ~= MY_GEN then return RL(name, ...) end
+    pcall(hrCheck)
+    if rvActive() ~= MY_GEN then
+      local cur
+      pcall(function() cur = _G.requireLua end)
+      if type(cur) == "function" and cur ~= rlWrap then return cur(name, ...) end
+    end
     local m = RL(name, ...)
     pcall(hookAdSkip)
     pcall(forceAdReady)
     pcall(hookUI)
+    pcall(cfModuleLoaded, name, m)
     pcall(lever_keep)
     pcall(wrapSaveWriter)
     pcall(encodeNext)
     return m
   end
+  _G.requireLua = rlWrap
 end)
 
 pcall(lever_keep)
@@ -2983,8 +4025,15 @@ pcall(wrapSaveWriter)
 pcall(encodeNext)
 pcall(hookAdSkip)
 pcall(forceAdReady)
+pcall(hookCardFilter)
 pcall(boardAttempt, "boot")
 pcall(function()
-  mon("EV=BOOT | v=6.23 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
+  if MY_GEN > 1 then
+    mon("EV=HOT | v=6.28 | gen=" .. tostring(MY_GEN) .. " | src="
+      .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
+  else
+    mon("EV=BOOT | v=6.28 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
+  end
 end)
-log("hook ready V6.23 src=" .. #(readfile("src.lua") or "?"))
+log("hook ready V6.30 src=" .. #(readfile("src.lua") or "?") .. " gen=" .. tostring(MY_GEN))
+log("hr armed V6.30 gen=" .. tostring(MY_GEN))

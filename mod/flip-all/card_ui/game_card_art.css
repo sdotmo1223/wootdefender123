@@ -1,0 +1,46 @@
+/* game_card_art.css - styles for the game-style art made by game_card_art.js.
+ * Only gc- classes (plus contextual rules that keep the existing .crow/.panel state). */
+
+.gc-weapon-art {
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(64, 190, 255, 0.5)) drop-shadow(0 2px 3px rgba(0, 6, 18, 0.6));
+}
+
+.gc-card-art {
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 8, 24, 0.6));
+  transform-origin: 50% 60%;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.crow:hover .gc-card-art,
+.crow:focus-within .gc-card-art {
+  transform: translateY(-1px) scale(1.05);
+  filter: drop-shadow(0 0 8px rgba(80, 205, 255, 0.7)) drop-shadow(0 2px 4px rgba(0, 8, 24, 0.6));
+}
+
+.crow.banned .gc-card-art {
+  filter: grayscale(0.85) brightness(0.8);
+  opacity: 0.55;
+}
+
+.crow.banned:hover .gc-card-art {
+  transform: none;
+}
+
+.panel.off .gc-weapon-art {
+  filter: grayscale(0.7) brightness(0.85) drop-shadow(0 0 3px rgba(255, 90, 90, 0.35));
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-card-art {
+    transition: none;
+  }
+  .crow:hover .gc-card-art,
+  .crow:focus-within .gc-card-art {
+    transform: none;
+  }
+}

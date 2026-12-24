@@ -17,7 +17,7 @@
 | `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
-| `mod/flip-all/` | 762 KB | the flip-all mod — V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
+| `mod/flip-all/` | 1221 KB | the flip-all mod — V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme, card/chip art and weapon medallions, browser test 21 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
@@ -426,7 +426,99 @@ publish no cap.
 `PlayerAd.onFinishRewardAd`, so a reward-ad tap grants the normal reward with no video
 (one `ad_skip.log` line per claim). `PlayerAd.lua` fires `onFinishRewardAd` and keeps a
 per-ad watch count. The repo holds no net code, so the grant transport is not shown here.
+V6.24 (2026-12-20) adds the in-battle fast-forward bypass: the `openPanel` wrapper catches
+the `RightCardPanel` / `Battle` / callback call that the paywalled button makes, keeps the
+SVIP shop closed, and calls `BattleCore:pauseBattle(false, true)` (the call the game's
+resume callback makes), `dealSpeedUp()` / `revertSpeedUp()` and `updateFaster(on)` instead
+(one `speedup.log` line per toggle). A live test on 2026-12-20 (build 8.3.1, no SVIP)
+toggled speed on and off with `ok=1`, turned the arrow on and off, and opened no shop.
+V6.25 (2026-12-22) adds the card filter: while `BattleRougePool:randomCardsInPool` draws,
+the weight of every card of Thunder Core, Phantom Dart, Traction Field, Matrix Drone and
+Power Singularity is set to 0 before the pick (weapon card and upgrades; 98 of 264 cards in
+the repo 8.2.0 data). Each roll writes one `CF ROLL` line with the hand and `bad=0` to
+`cardfilter.log`. V6.27 (2026-12-22) adds Beam (type 2): six weapon trees, 118 of 264 cards.
+On the live 8.3.1 build the tree of a card is `_battleRougeCardConfig[id]._belongWeapon`
+(`getWeaponIdByRogueId` returns it; live `_type` is a 1..4 tier and `_stage` a 1..3 unlock
+step), and the repo 8.2.0 data and the mock use `_type`, kept as a fallback. Live
+`CF READY` on 2026-12-22 (hidden display, hot reload): `ban_cards=118 | by_belong=118`
+with `belong_hist=1:24,10:19,11:19,12:20,13:19,2:20,3:21,4:21,5:21,6:20,7:19,8:19,9:19,99:3`.
+V6.28 (2026-12-22) moves the ban set to `cardfilter.cfg` in app storage, written by the local
+`card_ui` HTML deck builder (`mod/flip-all/card_ui/start.sh`, http://127.0.0.1:8765/). The
+page toggles whole weapon trees or single cards; `Deploy to phone` pushes the file via adb
+(size + sha256 checked) and the live patch reads it on the next draw or panel open (`CF CFG`,
+`CF READY | where=cfg`) — no restart, no hot reload. Live proof on a hidden display: default
+boot `ban_cards=118 | cfg_src=default`; override `trees=4,9,11,12,13 cards=101` gave
+`ban_cards=99 | ban_ids=101 | cfg_src=file`; final file-backed default `ban_cards=118 |
+by_belong=118 | cfg_src=file`. Details in `mod/flip-all/README.md` ("V6.28 live test").
+Headless test: `test_cardfilter.py` (33 checks).
+V6.30 (2026-12-23) adds chip removal to the direct-to-bag order. `chipfilter.cfg` takes an
+optional one-shot `del=<id>[,<id>…]` key next to `chip=<id>`: the patch checks every id is a
+live gem (any bad id refuses the whole order, no chip touched), removes one chip of each id
+in order (`P._playerAsset:decreaseAssetNum(id, 1, D.LogWay.chip_merge)` →
+`increaseAssetNum(id, -1)` → `PlayerRole:changeGemNum(id, -1)`), logs one `CHIP DEL` line per
+chip, then adds the `chip=` chip (`CHIP GRANT` line); one `P:saveGameData(true)` and one cfg
+clear (`chip=0`) cover the order. `CG READY` has a new `del=` field, and `card_ui`
+`POST /api/chip_deploy` accepts `"del": [chip ids]`. Live on 2026-12-23 (hidden display,
+cold boot with the V6.30 craft): `CG READY | where=emit | gem_cfg=1375 | src=file | chip=0 |
+live_chip=0 | del=-`; `{"chip":3440025,"del":[3710012,3740025]}` → `CHIP DEL … chip=3710012 |
+q=7 | slot=1 | eff=12 | before=1 | after=0 | delta=-1 | dirty=1 | save=ok | cleared=1 | ok=1`,
+`CHIP DEL … chip=3740025 | q=7 | slot=4 | eff=25 | before=1 | after=0 | delta=-1 … ok=1`,
+`CHIP GRANT … chip=3440025 | q=4 | slot=4 | eff=25 | before=0 | after=1 | delta=1 | dirty=1 |
+save=ok | cleared=1 | ok=1`, phone cfg `chip=0`; the bag then shows Controller chip · Epic ·
+Restore shield HP by 2 for each enemy killed (NEW) and no Ultimate (Q7) chip. The game's
+guide tip "Congrats! You've got a Epic Chip!" also showed for the Epic chip (the guide does
+not tell Ultimate from Epic). Payload 154,106 B, sha `b5f95f9d…`, craft 93,464 B sha
+`971dbe87…` (the live order ran on the 153,751 B build, sha `b8fea6ea…`, craft 93,164 B sha
+`349ace82…`; the audit fix only changes the resent-order check and the file header). Details
+in `mod/flip-all/README.md` ("V6.30 live test"). Headless test: `test_chipgrant.py` (48 checks).
+V6.30 UI (2026-12-24): the `card_ui` Chips tab adds a **Remove** button on every slot
+option (puts one chip of that item in the order list, up to 16), an **Order** box (remove
+rows in order, then the picked chip as the add row, each with a `×` button), one **Send
+order** / **Send to bag** button for the whole order (`POST /api/chip_deploy` with `chip`
+and `del`), the server clears the local pick to `chip=0` and the page clears the list after a good
+Send, and a poll of `GET /api/chips` (24 polls, 2 s apart) that shows `Order done in the
+bag (...)` only when the phone cfg is cleared and a new `CHIP GRANT` / `CHIP DEL` line
+matches the order. A remove-only order is allowed. The page now
+uses the game look: `card_ui/game_theme.css`, `game_card_art.css`, `game_chip_art.js`,
+`game_card_art.js` and `game_fx.js` (card art on Cards, chip art on chip rows and slot
+options, weapon medallions on panel headers, canvas backdrop), served by `server.py` from
+loopback only. Verified with a headless browser against a fake-phone server (21 checks:
+order list, Remove button, one push with `del=` then `chip=`, clear after Send, poll done
+for add and remove-only orders, 390 px width, no console errors); no live-phone run of the
+new page was done.
+V6.29 (2026-12-23) adds the direct-to-bag chip grant. The `card_ui` Chips tab picks one exact
+chip item and `Send to bag` pushes `chipfilter.cfg` (`chip=<id>`) to the phone (size + sha256
+checked; the phone `src.lua` must be the V6.29 payload). The live patch reads the file on the
+next `SimpleEvent.emit` or `openPanel` hook (`CG READY` once per chunk: `gem_cfg=`, `src=`,
+`chip=`, `live_chip=`), checks the id is a live gem (`3000001..3999999`, `D.isGem`, an entry in
+`D._gemConfig`), grants exactly one chip through the game's own calls
+(`P._playerAsset:increaseAssetNum(id, 1, D.LogWay.chip_merge)` → `PlayerRole:changeGemNum`),
+saves with `P:saveGameData(true)`, writes one `CHIP GRANT` line to `chipgrant.log`, and
+rewrites the phone cfg to `chip=0`. Every terminal failure logs `ok=0` and also clears the
+cfg (one order = one attempt); a game that is not ready yet keeps the order and retries
+(`CG WAIT`). No chest, key or diamond is used and the chest panel does not open. Live on
+2026-12-23 (hidden display, hot reload from V6.28): `HR OK | gen=1->2 | src=148629B`; Send to
+bag chip 3231001 (Q2 Great "Lightning Bomb DMG +14%", Processor) → `CHIP GRANT | where=emit |
+chip=3231001 | q=2 | slot=3 | eff=1001 | before=1 | after=2 | delta=1 | dirty=1 | save=ok |
+cleared=1 | ok=1`, phone cfg `chip=0`; after a cold restart the game's chip bag shows the chip
+`Owned: 2`. The final payload (149,858 B, sha `8ed93593…`, after the audit fix) was hot
+reloaded on the phone again (`HR OK | gen=1->2 | src=149858B`, `CG READY | gem_cfg=1375`,
+`card_ui` `src_ok=true`). Payload 149,858 B, sha `8ed93593…`. Details in
+`mod/flip-all/README.md` ("V6.29 live test"). Headless test: `test_chipgrant.py` (29 checks).
+V6.26 (2026-12-22) adds the in-game hot reload: `hot_reload.sh` pushes a new source to
+`src.lua`, verifies size and sha256, writes `reload.flag`, and the running patch swaps
+itself for the new source at its next hook call (`hotreload.log`: `HR START`, `HR OK`
+`gen=a->b`, `HR ERR`, `HR ROLLBACK`). Generation gates make old wrapper layers
+pass-throughs; a bad source is rolled back and the old craft is restored. One
+`deploy_v68.sh` installs V6.26 (V6.25 has no watcher); after that a source change needs no
+two-boot deploy. Deployed on 2026-12-22 (craft 80,536 B, sha `e91f0c19…`). A live test on
+a hidden display pushed a V6.27-marked source; one tap on "Tap to Start" gave
+`HR OK | gen=1->2` and `hook ready V6.27 src=133420 gen=2`. Pushing the real V6.26 back
+gave `HR OK | gen=2->3` and `hook ready V6.26 src=133420 gen=3` with no extra input.
+Details in `mod/flip-all/README.md` ("V6.26 live test"). Headless test: `test_hotreload.py`
+(34 checks).
 See `mod/flip-all/README.md`.
+
 
 **Frida — still unavailable, and no longer needed.** US S918U, locked bootloader, no `su`.
 The advisor reads extracted data + screen, so no injection, no root detection, no
