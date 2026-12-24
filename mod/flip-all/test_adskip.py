@@ -1,4 +1,4 @@
-"""Headless test of the V6.31 ad-skip hook (carried from V6.23/V6.24; no phone, no game files).
+"""Headless test of the V6.32 ad-skip hook (carried from V6.23/V6.24; no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_adskip.py
@@ -232,10 +232,10 @@ def check(label, cond, detail=""):
     ok = ok and cond
 
 
-check("boot markers V6.31",
-      any("adskip wrapped V6.31" in l for l in rev)
-      and any("openPanel wrapped V6.31" in l for l in rev)
-      and any(l.startswith("hook ready V6.31 src=") for l in rev),
+check("boot markers V6.32",
+      any("adskip wrapped V6.32" in l for l in rev)
+      and any("openPanel wrapped V6.32" in l for l in rev)
+      and any(l.startswith("hook ready V6.32 src=") for l in rev),
       str(rev[:8]))
 check("boot monitor v6.27", any(l.startswith("EV=BOOT | v=6.28") for l in mon), str(mon[:3]))
 check("no native ad show", g.nativeAdShows == 0, str(g.nativeAdShows))

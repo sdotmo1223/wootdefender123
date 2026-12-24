@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Card filter, chip picker &amp; resources</title>
+<title>Card filter, chip picker, resources &amp; loadouts</title>
 <link rel="icon" type="image/x-icon" href="card_ui.ico">
 <link rel="stylesheet" href="game_theme.css">
 <link rel="stylesheet" href="game_card_art.css">
@@ -12,11 +12,12 @@
 <header>
   <div class="top">
     <div>
-      <h1>Card filter, chip picker &amp; resources</h1>
+      <h1>Card filter, chip picker, resources &amp; loadouts</h1>
       <nav class="tabs" role="tablist" aria-label="Sections">
         <button type="button" class="tab active" id="tabCards" role="tab" aria-selected="true">Cards</button>
         <button type="button" class="tab" id="tabChips" role="tab" aria-selected="false">Chips</button>
         <button type="button" class="tab" id="tabRes" role="tab" aria-selected="false">Resources</button>
+        <button type="button" class="tab" id="tabLoad" role="tab" aria-selected="false">Loadouts</button>
       </nav>
     </div>
     <div class="actions" id="cardActions">
@@ -33,6 +34,10 @@
     <div class="actions" id="resActions" hidden>
       <button id="btnResClear">Clear order</button>
       <button id="btnResSend" class="primary">Send order</button>
+    </div>
+    <div class="actions" id="loadActions" hidden>
+      <button id="btnLoadRefresh">Refresh</button>
+      <button id="btnLoadSend" class="primary">Submit loadout</button>
     </div>
   </div>
   <div id="view-cards">
@@ -72,10 +77,31 @@
     <div id="resPhone" class="phone"></div>
     <div id="resOrderBox" class="order-box"></div>
   </div>
+  <div id="view-load" hidden>
+    <p class="sub">The game's loadout page in the phone's own layout: pick a loadout tab, look at its gear and chips, its Role / Core / Dome skills and its ranger docks, then pick owned chips, skills and rangers (or rename it) and press <b>Submit loadout</b>. <b>Refresh</b> asks the live patch for a snapshot of the loadouts on the phone (<code>loadout.req</code> &rarr; <code>loadout_state.txt</code>). <b>Submit loadout</b> pushes <code>loadout.cfg</code> to the phone: the live patch checks every line against the game tables, switches to that loadout (as a tab click does), applies the changes with the game's own calls, saves the game once and clears the phone cfg. <code>loadout.log</code> holds the <code>LD SET</code> lines. No chest, key or diamond is used; locked loadouts, slots and skills are refused, not bought. If the game is open and idle, open or close a panel in it once after Refresh or Submit so the patch can run.</p>
+    <div class="bar">
+      <div id="loadTabs" class="ld-tabs" role="tablist" aria-label="Loadouts"></div>
+      <span id="loadState" class="state"></span>
+    </div>
+    <div id="loadStatus" class="status"></div>
+    <div id="loadPhone" class="phone"></div>
+    <div id="loadBox" class="ld-box"></div>
+  </div>
 </header>
 <main id="grid"></main>
 <main id="chipGrid" hidden></main>
 <main id="resGrid" hidden></main>
+<div id="ldModal" class="ld-modal" hidden>
+  <div class="ld-modal-box" role="dialog" aria-modal="true" aria-labelledby="ldModalTitle">
+    <div class="ld-modal-head">
+      <span id="ldModalTitle" class="ld-modal-title"></span>
+      <button type="button" id="ldModalClose" class="ld-modal-x" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <div id="ldModalTop" class="ld-modal-top"></div>
+    <input id="ldPickQ" class="ld-pick-q" type="search" placeholder="Search…" autocomplete="off">
+    <div id="ldPickList" class="ld-pick-list"></div>
+  </div>
+</div>
 <script src="game_fx.js"></script>
 <script src="game_chip_art.js"></script>
 <script src="game_card_art.js"></script>
@@ -113,8 +139,8 @@ function updatePhone(p) {
   else if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
   else {
     bits.push("Phone: connected (" + p.serial + ")");
-    if (p.src_ok) bits.push("src.lua " + p.src + " B (V6.31 patch)");
-    else if (p.src) bits.push("src.lua " + p.src + " B — WARNING: not the V6.31 patch; hot reload or deploy the patch first");
+    if (p.src_ok) bits.push("src.lua " + p.src + " B (V6.32 patch)");
+    else if (p.src) bits.push("src.lua " + p.src + " B — WARNING: not the V6.32 patch; hot reload or deploy the patch first");
     if (p.cfg_sel) bits.push(p.cfg_matches ? "config on phone = saved selection" : "config on phone differs from saved selection");
     else bits.push("no cardfilter.cfg on phone (patch default set)");
   }
@@ -904,8 +930,8 @@ function renderChipPhone() {
   if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
   else {
     bits.push("Phone: connected (" + p.serial + ")");
-    if (p.src_ok) bits.push("src.lua = V6.31 patch");
-    else bits.push("src.lua is NOT the V6.31 patch — run hot_reload.sh first");
+    if (p.src_ok) bits.push("src.lua = V6.32 patch");
+    else bits.push("src.lua is NOT the V6.32 patch — run hot_reload.sh first");
     const delTxt = (p.phone_del && p.phone_del.length) ? "remove " + p.phone_del.map((x) => "#" + x).join(", ") : "";
     if (p.phone_chip === 0 && !delTxt) bits.push("phone cfg: chip=0 (no pending chip)");
     else if (p.phone_chip || delTxt) bits.push("phone cfg: " + (delTxt ? delTxt + (p.phone_chip ? " then " : "") : "") + (p.phone_chip ? "chip=" + p.phone_chip : "") + " (order pending)");
@@ -1056,6 +1082,7 @@ function applyChipState(d) {
   refreshChipUI();
   renderChipPhone();
   applyChipSearch();
+  if (ldState) { renderLoadTabs(); renderLoadBox(); refreshLoadUI(); }
 }
 
 async function loadChips() {
@@ -1360,8 +1387,8 @@ function renderResPhone() {
   if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
   else {
     bits.push("Phone: connected (" + p.serial + ")");
-    if (p.src_ok) bits.push("src.lua = V6.31 patch");
-    else bits.push("src.lua is NOT the V6.31 patch — run hot_reload.sh first");
+    if (p.src_ok) bits.push("src.lua = V6.32 patch");
+    else bits.push("src.lua is NOT the V6.32 patch — run hot_reload.sh first");
     if (p.phone_ops === null || p.phone_ops === undefined) bits.push("no readable resgrant.cfg on phone");
     else if (p.phone_ops.length) bits.push("phone cfg: " + p.phone_ops.map((o) => "#" + o.id + " ×" + o.qty).join(", ") + " (order pending)");
     else bits.push("phone cfg: add= (no pending order)");
@@ -1544,28 +1571,946 @@ async function loadResources() {
   }
 }
 
+// ---------------- Loadouts tab ----------------
+
+let ldPhone = null;
+let ldState = null;
+let ldSel = 1;
+let ldEdits = {};
+let ldIdx = { names: {}, gear: {}, chips: {}, skills: {}, rangers: {}, rangerNames: {}, askills: {}, arangers: [], bag: {} };
+let ldPick = null;
+let ldSending = false;
+let ldRefreshing = false;
+let ldPollGen = 0;
+const LD_TYPES = ["role", "core", "dome"];
+const LD_TYPE_TITLE = { role: "Role skills", core: "Core skills", dome: "Dome skills" };
+
+function ldEl(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+
+function ldDefaultName(g) { return "Loadout" + g; }
+
+function ldBuildIndex() {
+  const ix = { names: {}, gear: {}, chips: {}, skills: {}, rangers: {}, rangerNames: {}, askills: {}, arangers: [], bag: {} };
+  const s = ldState;
+  if (s) {
+    for (const g of Object.keys(s.names || {})) ix.names[g] = s.names[g];
+    for (const x of s.gear || []) ix.gear[x.g + ":" + x.part] = x;
+    for (const x of s.chips || []) ix.chips[x.g + ":" + x.part + ":" + x.slot] = x;
+    for (const x of s.skills || []) ix.skills[x.g + ":" + x.type + ":" + x.slot] = x;
+    for (const x of s.rangers || []) {
+      ix.rangers[x.g + ":" + x.dock] = x;
+      if (x.id && x.name && !ix.rangerNames[String(x.id)]) ix.rangerNames[String(x.id)] = x.name;
+    }
+    for (const x of s.askills || []) (ix.askills[x.type] = ix.askills[x.type] || []).push(x);
+    for (const t of Object.keys(ix.askills)) ix.askills[t].sort((a, b) => (b.q - a.q) || (a.id - b.id));
+    ix.arangers = (s.arangers || []).slice().sort((a, b) => (b.star - a.star) || (a.id - b.id));
+    ix.bag = s.bag || {};
+  }
+  ldIdx = ix;
+}
+
+function ldBaseName(g) { return ldIdx.names[String(g)] || ""; }
+function ldBaseChip(g, part, slot) { const x = ldIdx.chips[g + ":" + part + ":" + slot]; return x ? x.id : 0; }
+function ldBaseSkill(g, type, slot) { const x = ldIdx.skills[g + ":" + type + ":" + slot]; return (x && x.ids && x.ids[0]) || 0; }
+function ldSkillIds(g, type, slot) {
+  const key = type + ":" + slot;
+  const ed = ldEdits[g];
+  if (ed && ed.skills && Object.prototype.hasOwnProperty.call(ed.skills, key)) {
+    const v = ed.skills[key];
+    return v ? [v] : [];
+  }
+  const x = ldIdx.skills[g + ":" + type + ":" + slot];
+  return (x && x.ids) ? x.ids.slice() : [];
+}
+function ldBaseRanger(g, dock) { const x = ldIdx.rangers[g + ":" + dock]; return x ? x.id : 0; }
+function ldSlotValid(g, part, slot) { const x = ldIdx.chips[g + ":" + part + ":" + slot]; return !!(x && x.valid); }
+
+function ldBucket(kind) { return kind + "s"; }
+
+function ldVal(g, kind, key) {
+  const ed = ldEdits[g];
+  if (ed) {
+    if (kind === "name") { if (ed.name !== undefined) return ed.name; }
+    else if (ed[ldBucket(kind)] && Object.prototype.hasOwnProperty.call(ed[ldBucket(kind)], key)) return ed[ldBucket(kind)][key];
+  }
+  if (kind === "name") return ldBaseName(g);
+  if (kind === "chip") { const a = key.split(":"); return ldBaseChip(g, Number(a[0]), Number(a[1])); }
+  if (kind === "skill") { const a = key.split(":"); return ldBaseSkill(g, a[0], Number(a[1])); }
+  if (kind === "ranger") return ldBaseRanger(g, Number(key));
+  return 0;
+}
+
+function ldPruneEdits(g) {
+  const ed = ldEdits[g];
+  if (!ed) return;
+  if (ed.name === undefined && Object.keys(ed.chips).length === 0
+    && Object.keys(ed.skills).length === 0 && Object.keys(ed.rangers).length === 0) delete ldEdits[g];
+}
+
+function ldSetEdit(g, kind, key, value) {
+  if (!ldEdits[g]) ldEdits[g] = { chips: {}, skills: {}, rangers: {} };
+  const ed = ldEdits[g];
+  if (kind === "name") {
+    if (value === ldBaseName(g)) delete ed.name; else ed.name = value;
+  } else {
+    const bk = ldBucket(kind);
+    if (!ed[bk]) ed[bk] = {};
+    const base = kind === "chip" ? ldBaseChip(g, Number(key.split(":")[0]), Number(key.split(":")[1]))
+      : kind === "skill" ? ldBaseSkill(g, key.split(":")[0], Number(key.split(":")[1]))
+      : ldBaseRanger(g, Number(key));
+    if (value === base) delete ed[bk][key]; else ed[bk][key] = value;
+  }
+  ldPruneEdits(g);
+}
+
+function ldClearEdit(g, kind, key) {
+  const ed = ldEdits[g];
+  if (!ed) return;
+  if (kind === "name") delete ed.name;
+  else if (ed[ldBucket(kind)]) delete ed[ldBucket(kind)][key];
+  ldPruneEdits(g);
+  renderLoadTabs();
+  renderLoadBox();
+  refreshLoadUI();
+  clearLoadStatus();
+}
+
+function ldDiff(g) {
+  const ed = ldEdits[g];
+  const out = { name: undefined, chips: [], skills: [], rangers: [], total: 0 };
+  if (!ed) return out;
+  if (ed.name !== undefined) out.name = ed.name;
+  for (const key of Object.keys(ed.chips).sort()) {
+    const a = key.split(":");
+    out.chips.push({ part: Number(a[0]), slot: Number(a[1]), id: ed.chips[key] });
+  }
+  out.chips.sort((a, b) => (a.part - b.part) || (a.slot - b.slot));
+  for (const type of LD_TYPES) {
+    for (let slot = 1; slot <= 9; slot++) {
+      const k = type + ":" + slot;
+      if (Object.prototype.hasOwnProperty.call(ed.skills, k)) out.skills.push({ type: type, slot: slot, id: ed.skills[k] });
+    }
+  }
+  for (const key of Object.keys(ed.rangers).sort((a, b) => Number(a) - Number(b))) {
+    out.rangers.push({ dock: Number(key), id: ed.rangers[key] });
+  }
+  out.total = out.chips.length + out.skills.length + out.rangers.length + (out.name !== undefined ? 1 : 0);
+  return out;
+}
+
+function ldChipLabel(id) {
+  if (!id) return "Empty";
+  const it = findChipItem(id);
+  if (it) return "#" + id + " " + it.tier.text + " (" + qualityName(it.tier.q) + ")";
+  return "Chip #" + id;
+}
+function ldChipShort(id) {
+  if (!id) return "";
+  const it = findChipItem(id);
+  return it ? it.tier.text : ("Chip #" + id);
+}
+function ldChipQuality(id) {
+  const it = findChipItem(id);
+  if (it) return it.tier.q;
+  return Math.floor((id % 1000000) / 100000) || 1;
+}
+function ldChipPart(id) {
+  const it = findChipItem(id);
+  if (it) return it.chip.part;
+  return Math.floor((id % 100000) / 10000) || 0;
+}
+function ldChipArt(id, part) { return chipArt(part || ldChipPart(id), ldChipQuality(id)); }
+function ldSkillInfo(type, id) { return (ldIdx.askills[type] || []).find((x) => x.id === id) || null; }
+function ldSkillLabel(type, id) {
+  if (!id) return "Empty";
+  const x = ldSkillInfo(type, id);
+  return "#" + id + " " + ((x && x.name) || "Skill");
+}
+function ldSkillQual(x) { return x && x.q ? ("Q" + x.q + " " + qualityName(x.q)) : ""; }
+function ldRangerInfo(id) { return ldIdx.arangers.find((x) => x.id === id) || null; }
+function ldRangerLabel(id) {
+  if (!id) return "Empty";
+  const x = ldRangerInfo(id);
+  return "#" + id + " " + ((x && x.name) || ldIdx.rangerNames[String(id)] || "Ranger");
+}
+
+function renderLoadTabs() {
+  const bar = $("loadTabs");
+  if (!bar) return;
+  bar.innerHTML = "";
+  if (!ldState) return;
+  const st = ldState;
+  // like the game's loadout page: real loadouts 1..unlocked, then one disabled unlock tab (+); later tabs hidden
+  const maxg = Math.max(st.unlocked, Math.min(st.max || 10, st.unlocked + 1));
+  for (let g = 1; g <= maxg; g++) {
+    const locked = g > st.unlocked;
+    const b = ldEl("button", "ld-tab", locked ? "+" : (ldIdx.names[String(g)] || ldDefaultName(g)));
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.dataset.g = String(g);
+    b.classList.toggle("active", g === ldSel);
+    b.classList.toggle("locked", locked);
+    b.classList.toggle("current", g === st.cur);
+    b.classList.toggle("edited", !!ldEdits[g]);
+    b.setAttribute("aria-selected", String(g === ldSel));
+    b.disabled = locked || ldSending;
+    b.title = locked
+      ? "Unlock tab in the game (unlock loadout " + g + " on the phone first)"
+      : ("Loadout " + g + (ldIdx.names[String(g)] ? " (" + ldIdx.names[String(g)] + ")" : "")
+        + (g === st.cur ? " · current in game" : "") + (ldEdits[g] ? " · unsent changes" : ""));
+    if (!locked) b.addEventListener("click", () => { ldSel = g; renderLoadTabs(); renderLoadBox(); refreshLoadUI(); });
+    bar.append(b);
+  }
+}
+
+function ldHeaderEl(g) {
+  const st = ldState;
+  const wrap = ldEl("div", "ld-head");
+  const left = ldEl("div", "ld-head-main");
+  const title = ldEl("div", "ld-head-title");
+  const nameSpan = ldEl("span", "ld-head-name", ldVal(g, "name", "") || ldDefaultName(g));
+  title.append(nameSpan);
+  if (g === st.cur) title.append(ldEl("span", "ld-badge cur", "Current in game"));
+  if (ldEdits[g]) title.append(ldEl("span", "ld-badge edit", "Unsent changes"));
+  left.append(title);
+  left.append(ldEl("div", "ld-head-sub", "Loadout " + g + " · " + st.unlocked + " of " + st.max
+    + " unlocked in the game · skills and rangers on this tab belong to this loadout"));
+  wrap.append(left);
+  const nameBox = ldEl("label", "ld-name-box");
+  nameBox.append(ldEl("span", "ld-name-cap", "Name"));
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.id = "ldNameInput";
+  inp.className = "ld-name-input";
+  inp.value = ldVal(g, "name", "");
+  inp.placeholder = ldDefaultName(g);
+  inp.autocomplete = "off";
+  inp.setAttribute("aria-label", "Loadout name (empty = default " + ldDefaultName(g) + ")");
+  inp.title = "Custom loadout name, " + st.name_len + " characters at most. Empty = " + ldDefaultName(g) + ".";
+  inp.addEventListener("input", () => {
+    ldSetEdit(g, "name", "", inp.value.trim());
+    inp.classList.toggle("over", Array.from(inp.value.trim()).length > (st.name_len || 16));
+    nameSpan.textContent = ldVal(g, "name", "") || ldDefaultName(g);
+    renderLoadTabs();
+    renderLdChangeBox();
+    refreshLoadUI();
+  });
+  nameBox.append(inp);
+  nameBox.append(ldEl("span", "ld-name-hint", "max " + st.name_len + " characters · empty = " + ldDefaultName(g)));
+  wrap.append(nameBox);
+  return wrap;
+}
+
+function ldGearSection(g) {
+  const st = ldState;
+  const sec = ldEl("section", "ld-sec");
+  const head = ldEl("div", "ld-sec-head");
+  head.append(ldEl("h2", "ld-sec-title", "Gear & Chips"));
+  head.append(ldEl("span", "ld-sec-hint", st.parts + " gear parts · " + st.slots + " chip slots each ("
+    + (st.slots - 1) + " normal + 1 diamond slot). Click a slot to pick an owned chip or empty it. Gear itself is read only here."));
+  sec.append(head);
+  const grid = ldEl("div", "ld-gear-grid");
+  for (let part = 1; part <= st.parts; part++) {
+    const gear = ldIdx.gear[g + ":" + part];
+    const card = ldEl("div", "ld-gear" + (gear && gear.eid ? " has-gear" : ""));
+    card.dataset.part = String(part);
+    const chead = ldEl("div", "ld-gear-head");
+    chead.append(ldEl("div", "ld-gear-part", partName(part)));
+    if (gear && gear.eid) {
+      if (gear.name) chead.append(ldEl("div", "ld-gear-name", gear.name));
+      const bits = [];
+      if (gear.q) bits.push("Q" + gear.q + " " + qualityName(gear.q));
+      if (gear.grade) bits.push("Grade " + gear.grade);
+      if (gear.lvl) bits.push("Lv." + gear.lvl);
+      if (gear.star) bits.push("★" + gear.star + (gear.maxstar ? "/" + gear.maxstar : ""));
+      const gline = ldEl("div", "ld-gear-line", bits.join(" · ") || ("Gear #" + gear.eid));
+      gline.title = "Equipped gear: eid " + gear.eid + (gear.cid ? " · cid " + gear.cid : "") + " · part " + part;
+      chead.append(gline);
+    } else {
+      chead.append(ldEl("div", "ld-gear-line none", "No gear"));
+    }
+    card.append(chead);
+    const slots = ldEl("div", "ld-chip-slots");
+    for (let slot = 1; slot <= st.slots; slot++) {
+      const key = part + ":" + slot;
+      const id = ldVal(g, "chip", key);
+      const valid = ldSlotValid(g, part, slot) || id > 0;
+      const changed = !!(ldEdits[g] && ldEdits[g].chips && Object.prototype.hasOwnProperty.call(ldEdits[g].chips, key));
+      const isDiamond = slot === st.slots;
+      const b = ldEl("button", "ld-slot" + (id ? " filled" : " empty") + (valid ? "" : " locked")
+        + (changed ? " changed" : "") + (isDiamond ? " diamond" : ""));
+      b.type = "button";
+      b.dataset.part = String(part);
+      b.dataset.slot = String(slot);
+      if (id) {
+        const art = ldEl("span", "ld-slot-art");
+        art.innerHTML = ldChipArt(id, part);
+        const txt = ldEl("span", "ld-slot-txt");
+        txt.append(ldEl("span", "ld-slot-name", ldChipShort(id)));
+        txt.append(ldEl("span", "ld-slot-meta", "#" + id + " · Q" + ldChipQuality(id) + " " + qualityName(ldChipQuality(id))));
+        b.append(art, txt);
+        b.title = partName(part) + " slot " + slot + ": " + ldChipLabel(id) + (changed ? " (unsent change)" : "") + " · click to change";
+      } else if (valid) {
+        const txt = ldEl("span", "ld-slot-txt");
+        txt.append(ldEl("span", "ld-slot-name", "Empty"));
+        txt.append(ldEl("span", "ld-slot-meta", isDiamond ? "diamond slot" : "slot " + slot));
+        b.append(txt);
+        b.title = partName(part) + " slot " + slot + ": empty · click to pick a chip";
+      } else {
+        const txt = ldEl("span", "ld-slot-txt");
+        txt.append(ldEl("span", "ld-slot-name", "Locked"));
+        txt.append(ldEl("span", "ld-slot-meta", isDiamond ? "requires unlock in game" : "unlock in game"));
+        b.append(txt);
+        b.title = partName(part) + " slot " + slot + " is locked in the game" + (isDiamond ? " (diamond slot)" : "") + " · unlock it in the game first";
+      }
+      b.addEventListener("click", () => {
+        if (!valid && !id) {
+          showLoadStatus("warn", partName(part) + " slot " + slot + " is locked in the game"
+            + (isDiamond ? " (diamond slot)" : "") + ". Unlock it in the game first.");
+          return;
+        }
+        openLdPicker({ kind: "chip", part: part, slot: slot });
+      });
+      slots.append(b);
+    }
+    card.append(slots);
+    grid.append(card);
+  }
+  sec.append(grid);
+  return sec;
+}
+
+function ldSkillSection(g) {
+  const st = ldState;
+  const sec = ldEl("section", "ld-sec");
+  const head = ldEl("div", "ld-sec-head");
+  head.append(ldEl("h2", "ld-sec-title", "Skills"));
+  head.append(ldEl("span", "ld-sec-hint", st.skillmax + " slots each for Role, Core and Dome skills of this loadout. Click a slot to pick an owned skill (one skill per slot) or empty it. A slot can hold sub-skills in the game; picking a skill or emptying the slot replaces the whole slot."));
+  sec.append(head);
+  const grid = ldEl("div", "ld-skill-grid");
+  for (const type of LD_TYPES) {
+    const grp = ldEl("div", "ld-skill-group");
+    const gh = ldEl("div", "ld-skill-head");
+    gh.append(ldEl("span", "ld-skill-title", LD_TYPE_TITLE[type]));
+    gh.append(ldEl("span", "ld-skill-avail", (ldIdx.askills[type] || []).length + " owned"));
+    grp.append(gh);
+    for (let slot = 1; slot <= st.skillmax; slot++) {
+      const key = type + ":" + slot;
+      const ids = ldSkillIds(g, type, slot);
+      const id = ids[0] || 0;
+      const extra = Math.max(0, ids.length - 1);
+      const info = id ? ldSkillInfo(type, id) : null;
+      const changed = !!(ldEdits[g] && ldEdits[g].skills && Object.prototype.hasOwnProperty.call(ldEdits[g].skills, key));
+      const b = ldEl("button", "ld-skill-slot" + (id ? " filled" : " empty") + (changed ? " changed" : "")
+        + (id && !info ? " unknown" : ""));
+      b.type = "button";
+      b.dataset.type = type;
+      b.dataset.slot = String(slot);
+      b.append(ldEl("span", "ld-skill-name", id ? ((info && info.name) || ("Skill #" + id)) : "Empty"));
+      const meta = id
+        ? ("#" + id + (info ? (" · " + (info.weapon ? "Wpn " + info.weapon + " · " : "") + ldSkillQual(info)) : " · not in the owned list")
+          + (extra ? " · +" + extra + " more in this slot" : ""))
+        : (LD_TYPE_TITLE[type].split(" ")[0] + " slot " + slot);
+      b.append(ldEl("span", "ld-skill-meta", meta));
+      b.title = (id ? LD_TYPE_TITLE[type] + " slot " + slot + ": " + ldSkillLabel(type, id)
+        : LD_TYPE_TITLE[type] + " slot " + slot + ": empty") + " · click to pick an owned skill";
+      b.addEventListener("click", () => openLdPicker({ kind: "skill", type: type, slot: slot }));
+      grp.append(b);
+    }
+    grid.append(grp);
+  }
+  sec.append(grid);
+  return sec;
+}
+
+function ldRangerSection(g) {
+  const st = ldState;
+  const sec = ldEl("section", "ld-sec");
+  const head = ldEl("div", "ld-sec-head");
+  head.append(ldEl("h2", "ld-sec-title", "Rangers"));
+  head.append(ldEl("span", "ld-sec-hint", st.docks + " ranger docks of this loadout. Click a dock to pick an owned ranger or empty it."));
+  sec.append(head);
+  const grid = ldEl("div", "ld-ranger-grid");
+  if (!st.docks) {
+    grid.append(ldEl("div", "ld-sec-hint", "No ranger docks in this snapshot (ranger system not unlocked or not in this game version)."));
+    sec.append(grid);
+    return sec;
+  }
+  for (let dock = 1; dock <= st.docks; dock++) {
+    const key = String(dock);
+    const id = ldVal(g, "ranger", key);
+    const info = id ? ldRangerInfo(id) : null;
+    const rs = id ? ldIdx.rangers[g + ":" + dock] : null;
+    const changed = !!(ldEdits[g] && ldEdits[g].rangers && Object.prototype.hasOwnProperty.call(ldEdits[g].rangers, key));
+    const b = ldEl("button", "ld-ranger-slot" + (id ? " filled" : " empty") + (changed ? " changed" : ""));
+    b.type = "button";
+    b.dataset.dock = key;
+    const name = id ? ((info && info.name) || (rs && rs.name) || ldIdx.rangerNames[String(id)] || "Ranger") : "Empty";
+    b.append(ldEl("span", "ld-skill-name", name));
+    b.append(ldEl("span", "ld-skill-meta", id
+      ? ("#" + id + " · ★" + ((info && info.star) || (rs && rs.star) || 0) + " · Lv." + ((info && info.lvl) || (rs && rs.lvl) || 0))
+      : ("dock " + dock)));
+    b.title = id ? ("Dock " + dock + ": " + ldRangerLabel(id)) : ("Dock " + dock + ": empty");
+    b.addEventListener("click", () => openLdPicker({ kind: "ranger", dock: dock }));
+    grid.append(b);
+  }
+  sec.append(grid);
+  return sec;
+}
+
+function ldExpectList(diff) {
+  const out = [];
+  if (diff.name !== undefined) out.push({ kind: "name", at: "name", label: "name" });
+  for (const c of diff.chips) out.push({ kind: "chip", at: c.part + ":" + c.slot, label: partName(c.part) + " slot " + c.slot });
+  for (const c of diff.skills) out.push({ kind: "skill", at: c.type + ":" + c.slot, label: LD_TYPE_TITLE[c.type] + " slot " + c.slot });
+  for (const c of diff.rangers) out.push({ kind: "ranger", at: "dock " + c.dock, label: "Ranger dock " + c.dock });
+  return out;
+}
+
+function ldDiffSummary(diff, g) {
+  const bits = [];
+  if (diff.name !== undefined) bits.push("name → \"" + (diff.name || ldDefaultName(g)) + "\"");
+  if (diff.chips.length) bits.push(diff.chips.length + (diff.chips.length === 1 ? " chip" : " chips"));
+  if (diff.skills.length) bits.push(diff.skills.length + (diff.skills.length === 1 ? " skill" : " skills"));
+  if (diff.rangers.length) bits.push(diff.rangers.length + (diff.rangers.length === 1 ? " ranger" : " rangers"));
+  return bits.join(", ");
+}
+
+function fillLdChangeBox(box, g) {
+  box.innerHTML = "";
+  const diff = ldDiff(g);
+  const head = ldEl("div", "order-head");
+  const title = ldEl("div", "order-title", "Changes for " + (ldBaseName(g) || ldDefaultName(g)));
+  const right = ldEl("div", "ld-change-head-right");
+  right.append(ldEl("div", "order-count", diff.total
+    ? diff.total + (diff.total === 1 ? " change" : " changes") + " · one save, one clear"
+    : "no changes"));
+  const rev = ldEl("button", "ld-revert", "Revert all");
+  rev.type = "button";
+  rev.disabled = !diff.total || ldSending;
+  rev.addEventListener("click", () => { delete ldEdits[g]; renderLoadTabs(); renderLoadBox(); refreshLoadUI(); clearLoadStatus(); });
+  right.append(rev);
+  head.append(title, right);
+  box.append(head);
+  if (!diff.total) {
+    box.append(ldEl("div", "order-empty", "No changes yet for " + (ldBaseName(g) || ldDefaultName(g))
+      + ". Click a chip slot, a skill slot, a ranger dock or type a new name above; then press Submit loadout."));
+    return;
+  }
+  const ol = ldEl("ol", "order-items");
+  const addRow = (kindLabel, kind, key, main, sub, label) => {
+    const li = ldEl("li", "order-item add");
+    li.append(ldEl("span", "order-op", kindLabel));
+    const text = ldEl("span", "order-text");
+    text.append(ldEl("span", "order-name", main));
+    text.append(ldEl("span", "order-sub", sub));
+    const x = ldEl("button", "order-x", "×");
+    x.type = "button";
+    x.title = "Take this change out";
+    x.setAttribute("aria-label", label);
+    x.addEventListener("click", () => ldClearEdit(g, kind, key));
+    li.append(text, x);
+    ol.append(li);
+  };
+  const ed = ldEdits[g] || { chips: {}, skills: {}, rangers: {} };
+  if (diff.name !== undefined) {
+    addRow("Name", "name", "", "Name: \"" + (ldBaseName(g) || ldDefaultName(g)) + "\" → \""
+      + (diff.name || ldDefaultName(g)) + "\"", "name= in loadout.cfg (empty = default name)", "Take the name change out");
+  }
+  for (const c of diff.chips) {
+    addRow("Chip", "chip", c.part + ":" + c.slot,
+      partName(c.part) + " slot " + c.slot + ": " + ldChipLabel(ldBaseChip(g, c.part, c.slot)) + " → " + ldChipLabel(c.id),
+      "chip=" + c.part + "|" + c.slot + "|" + c.id + " (target Loadout " + g + ")", "Take the chip change out");
+  }
+  for (const c of diff.skills) {
+    addRow("Skill", "skill", c.type + ":" + c.slot,
+      LD_TYPE_TITLE[c.type].split(" ")[0] + " skill " + c.slot + ": " + ldSkillLabel(c.type, ldBaseSkill(g, c.type, c.slot))
+      + " → " + ldSkillLabel(c.type, c.id),
+      "skill=" + c.type + "|" + c.slot + "|" + c.id, "Take the skill change out");
+  }
+  for (const c of diff.rangers) {
+    addRow("Ranger", "ranger", String(c.dock),
+      "Ranger dock " + c.dock + ": " + ldRangerLabel(ldBaseRanger(g, c.dock)) + " → " + ldRangerLabel(c.id),
+      "ranger=" + c.dock + "|" + c.id, "Take the ranger change out");
+  }
+  box.append(ol);
+  const foot = ldEl("div", "order-foot", "One Submit sends this whole change list for Loadout " + g + ". The game checks every line first ("
+    + "if one line fails, nothing is changed and the loadout switch is put back), switches to Loadout " + g
+    + " like the game's loadout tab, applies the changes with the game's own calls, saves the game once and clears the phone order in the same step. An error in a game call mid-order keeps the changes made before it and is shown as a warning.");
+  box.append(foot);
+  if (ed && ed.name !== undefined && Array.from(ed.name).length > (ldState.name_len || 16)) {
+    box.append(ldEl("div", "ld-warn-line", "The name is longer than " + ldState.name_len + " characters: the game will refuse it. Shorten it before Submit."));
+  }
+}
+
+function renderLdChangeBox() {
+  const box = $("ldChangeBox");
+  if (box) fillLdChangeBox(box, ldSel);
+}
+
+function renderLoadBox() {
+  const box = $("loadBox");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!ldState) {
+    const empty = ldEl("div", "ld-empty");
+    const b = ldEl("b", "", "No loadout snapshot yet. ");
+    empty.append(b, document.createTextNode("Press Refresh: the page asks the live patch for a snapshot of the loadouts on the phone (loadout.req → loadout_state.txt). If the game is open and idle, open or close a panel in the game so the patch can run the request."));
+    box.append(empty);
+    return;
+  }
+  if (ldSel < 1 || ldSel > ldState.unlocked) ldSel = Math.min(Math.max(1, ldState.cur || 1), Math.max(1, ldState.unlocked));
+  const g = ldSel;
+  box.append(ldHeaderEl(g), ldGearSection(g), ldSkillSection(g), ldRangerSection(g));
+  const cb = ldEl("div", "order-box ld-change-box");
+  cb.id = "ldChangeBox";
+  fillLdChangeBox(cb, g);
+  box.append(cb);
+}
+
+// ---- picker modal ----
+
+function ldOtherGroupsWithChip(g, part, id) {
+  const out = [];
+  for (const key of Object.keys(ldIdx.chips)) {
+    const a = key.split(":");
+    const gg = Number(a[0]);
+    if (gg === g || Number(a[1]) !== part) continue;
+    if (ldIdx.chips[key].id === id && out.indexOf(gg) < 0) out.push(gg);
+  }
+  return out.sort((x, y) => x - y);
+}
+
+function addPickTop(top, g, kind, key, cur, curLabel) {
+  const curEl = ldEl("div", "ld-pick-cur");
+  curEl.append(ldEl("span", "ld-pick-cur-label", "Now: "));
+  curEl.append(ldEl("span", "ld-pick-cur-val", cur ? curLabel : "Empty"));
+  top.append(curEl);
+  const btn = ldEl("button", "ld-pick-empty-btn", cur ? "Empty this slot" : "Already empty");
+  btn.type = "button";
+  btn.disabled = !cur;
+  btn.addEventListener("click", () => {
+    ldSetEdit(g, kind, key, 0);
+    ldClosePicker();
+    renderLoadTabs();
+    renderLoadBox();
+    refreshLoadUI();
+    clearLoadStatus();
+  });
+  top.append(btn);
+}
+
+function ldPickRow(cls, search, artHtml, badge, name, meta, desc, disabled, title, onPick, dataKey, dataVal) {
+  const row = ldEl("button", "ld-pick-row" + cls);
+  row.type = "button";
+  row.dataset.search = search.toLowerCase();
+  if (dataKey) row.dataset[dataKey] = dataVal;
+  const art = ldEl("span", "ld-pick-art" + (badge ? " ld-pick-badge" : ""));
+  if (artHtml) art.innerHTML = artHtml; else art.textContent = badge || "";
+  const txt = ldEl("span", "ld-pick-txt");
+  txt.append(ldEl("span", "ld-pick-name", name));
+  txt.append(ldEl("span", "ld-pick-meta", meta));
+  if (desc) txt.append(ldEl("span", "ld-pick-desc", desc));
+  row.append(art, txt);
+  if (disabled) {
+    row.disabled = true;
+    row.classList.add("disabled");
+    if (title) row.title = title;
+  } else {
+    row.addEventListener("click", onPick);
+  }
+  return row;
+}
+
+function ldPickSet(g, kind, key, value) {
+  ldSetEdit(g, kind, key, value);
+  ldClosePicker();
+  renderLoadTabs();
+  renderLoadBox();
+  refreshLoadUI();
+  clearLoadStatus();
+}
+
+function openLdPicker(pick) {
+  if (!ldState) return;
+  ldPick = pick;
+  const g = ldSel;
+  const title = $("ldModalTitle");
+  const top = $("ldModalTop");
+  const list = $("ldPickList");
+  const q = $("ldPickQ");
+  q.value = "";
+  top.innerHTML = "";
+  list.innerHTML = "";
+  if (pick.kind === "chip") {
+    const key = pick.part + ":" + pick.slot;
+    const cur = ldVal(g, "chip", key);
+    title.textContent = "Pick a chip · " + partName(pick.part) + " slot " + pick.slot;
+    addPickTop(top, g, "chip", key, cur, ldChipLabel(cur));
+    q.placeholder = "Search weapon, chip text, effect or chip id…";
+    const rows = [];
+    for (const idStr of Object.keys(ldIdx.bag)) {
+      const id = Number(idStr);
+      if ((ldIdx.bag[idStr] || 0) <= 0) continue;
+      if (ldChipPart(id) !== pick.part) continue;
+      rows.push(id);
+    }
+    rows.sort((a, b) => (ldChipQuality(b) - ldChipQuality(a)) || (a - b));
+    const usedHere = {};
+    for (let s = 1; s <= ldState.slots; s++) {
+      if (s === pick.slot) continue;
+      const v = ldVal(g, "chip", pick.part + ":" + s);
+      if (v) usedHere[v] = (usedHere[v] || 0) + 1;
+    }
+    for (const id of rows) {
+      const item = findChipItem(id);
+      const owned = ldIdx.bag[String(id)] || 0;
+      const here = usedHere[id] || 0;
+      const others = ldOtherGroupsWithChip(g, pick.part, id);
+      const free = owned - here;
+      const metaBits = ["#" + id, "Q" + ldChipQuality(id) + " " + qualityName(ldChipQuality(id)), "owned " + owned];
+      if (here) metaBits.push("in this loadout ×" + here);
+      if (others.length) metaBits.push("also in Loadout " + others.join(", "));
+      if (free <= 0 && id !== cur) metaBits.push("no free copy");
+      if (item) metaBits.push(item.weapon.name);
+      const search = "#" + id + " " + (item ? (item.weapon.name + " " + item.effect.template + " " + item.tier.text + " " + qualityName(item.tier.q)) : "") + " " + partName(pick.part);
+      const blocked = free <= 0 && id !== cur;
+      list.append(ldPickRow(id === cur ? " picked" : "", search, ldChipArt(id, pick.part), "", item ? item.tier.text : ("Chip #" + id),
+        metaBits.join(" · "), item ? ("Q" + item.tier.q + ": " + item.tier.text) : "not in the chip catalog (id still checked by the patch)",
+        blocked, "No free copy: owned " + owned + ", already embedded " + here + " time(s) in this loadout",
+        () => ldPickSet(g, "chip", key, id), "chip", String(id)));
+    }
+    if (!rows.length) list.append(ldEl("div", "ld-pick-empty", "No owned " + partName(pick.part) + " chips in the bag snapshot."));
+  } else if (pick.kind === "skill") {
+    const key = pick.type + ":" + pick.slot;
+    const cur = ldVal(g, "skill", key);
+    title.textContent = "Pick a skill · " + LD_TYPE_TITLE[pick.type] + " slot " + pick.slot;
+    addPickTop(top, g, "skill", key, cur, ldSkillLabel(pick.type, cur));
+    q.placeholder = "Search skill name, id or weapon…";
+    const inSlot = {};
+    for (let s = 1; s <= ldState.skillmax; s++) {
+      if (s === pick.slot) continue;
+      for (const v of ldSkillIds(g, pick.type, s)) inSlot[v] = s;
+    }
+    for (const x of ldIdx.askills[pick.type] || []) {
+      const blocked = !!inSlot[x.id] && x.id !== cur;
+      const art = (x.weapon && typeof GameArt !== "undefined" && GameArt.weaponIcon) ? GameArt.weaponIcon(x.weapon, 30) : "";
+      const metaBits = ["#" + x.id, x.weapon ? ("Wpn " + x.weapon) : "any weapon", ldSkillQual(x), "effect " + x.effect].filter(Boolean);
+      if (inSlot[x.id] && x.id !== cur) metaBits.push("already in slot " + inSlot[x.id]);
+      list.append(ldPickRow(x.id === cur ? " picked" : "", "#" + x.id + " " + (x.name || "Skill") + " " + pick.type + " " + metaBits.join(" "),
+        art, art ? "" : pick.type.slice(0, 1).toUpperCase(), x.name || ("Skill #" + x.id), metaBits.join(" · "),
+        "owned " + pick.type + " skill", blocked, "Already in " + pick.type + " slot " + inSlot[x.id] + " of this loadout",
+        () => ldPickSet(g, "skill", key, x.id)));
+    }
+    if (!(ldIdx.askills[pick.type] || []).length) {
+      list.append(ldEl("div", "ld-pick-empty", "No owned " + pick.type + " skills in the snapshot. (The snapshot lists the skills the game reports as available for this account.)"));
+    }
+  } else {
+    const key = String(pick.dock);
+    const cur = ldVal(g, "ranger", key);
+    title.textContent = "Pick a ranger · dock " + pick.dock;
+    addPickTop(top, g, "ranger", key, cur, ldRangerLabel(cur));
+    q.placeholder = "Search ranger name or id…";
+    const inDock = {};
+    for (let d = 1; d <= ldState.docks; d++) {
+      if (d === pick.dock) continue;
+      const v = ldVal(g, "ranger", String(d));
+      if (v) inDock[v] = d;
+    }
+    for (const x of ldIdx.arangers) {
+      const blocked = !!inDock[x.id] && x.id !== cur;
+      const metaBits = ["#" + x.id, "★" + x.star, "Lv." + x.lvl];
+      if (inDock[x.id] && x.id !== cur) metaBits.push("already in dock " + inDock[x.id]);
+      list.append(ldPickRow(x.id === cur ? " picked" : "", "#" + x.id + " " + (x.name || "Ranger") + " ranger " + metaBits.join(" "),
+        "", "R", x.name || ("Ranger #" + x.id), metaBits.join(" · "), "owned ranger", blocked,
+        "Already in dock " + inDock[x.id] + " of this loadout", () => ldPickSet(g, "ranger", key, x.id)));
+    }
+    if (!ldIdx.arangers.length) list.append(ldEl("div", "ld-pick-empty", "No owned rangers in the snapshot."));
+  }
+  $("ldModal").hidden = false;
+  applyLdPickFilter();
+  q.focus();
+}
+
+function ldClosePicker() {
+  ldPick = null;
+  const m = $("ldModal");
+  if (m) m.hidden = true;
+}
+
+function applyLdPickFilter() {
+  const q = (($("ldPickQ") || {}).value || "").trim().toLowerCase();
+  document.querySelectorAll("#ldPickList .ld-pick-row").forEach((row) => {
+    row.style.display = (!q || (row.dataset.search || "").includes(q)) ? "" : "none";
+  });
+}
+
+// ---- phone line, status, send / refresh / poll ----
+
+function showLoadStatus(kind, text) {
+  const st = $("loadStatus");
+  st.className = "status show " + kind;
+  st.textContent = text || "";
+}
+
+function clearLoadStatus() {
+  const st = $("loadStatus");
+  if (!st) return;
+  st.className = "status";
+  st.textContent = "";
+}
+
+function renderLoadPhone() {
+  const el = $("loadPhone");
+  if (!el) return;
+  const p = ldPhone;
+  if (!p) { el.textContent = ""; el.title = ""; return; }
+  const bits = [];
+  if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
+  else {
+    bits.push("Phone: connected (" + p.serial + ")");
+    if (p.src_ok) bits.push("src.lua = V6.32 patch");
+    else bits.push("src.lua is NOT the V6.32 patch — run hot_reload.sh first");
+    if (p.phone_ops === null || p.phone_ops === undefined) bits.push("no readable loadout.cfg on phone");
+    else if (p.phone_ops > 0) bits.push("phone loadout.cfg: order pending (" + p.phone_ops + (p.phone_ops === 1 ? " change" : " changes") + ")");
+    else bits.push("phone loadout.cfg: ops=0 (no pending order)");
+    if (ldState) bits.push("snapshot: " + (ldState.t || "?") + " · current Loadout " + ldState.cur + " · " + ldState.unlocked + " unlocked");
+    else bits.push("no loadout snapshot yet — press Refresh");
+  }
+  let line = bits.join(" · ");
+  if (p.last_log) line += "\nLast loadout.log: " + p.last_log;
+  el.textContent = line;
+  el.title = line;
+}
+
+function refreshLoadUI() {
+  const el = $("loadState");
+  const btnSend = $("btnLoadSend");
+  const btnRef = $("btnLoadRefresh");
+  const diff = ldDiff(ldSel);
+  if (el) {
+    if (ldSending) { el.textContent = "Sending…"; el.className = "state"; }
+    else if (!ldState) { el.textContent = "No snapshot"; el.className = "state warn"; }
+    else if (diff.total) {
+      el.textContent = (ldBaseName(ldSel) || ldDefaultName(ldSel)) + " · " + diff.total + (diff.total === 1 ? " pending change" : " pending changes");
+      el.className = "state warn";
+    } else { el.textContent = ldBaseName(ldSel) || ldDefaultName(ldSel); el.className = "state"; }
+  }
+  if (btnSend) btnSend.disabled = ldSending || !ldState || !diff.total || ldSel > ldState.unlocked;
+  if (btnRef) btnRef.disabled = ldSending || ldRefreshing;
+}
+
+function applyLoadoutState(d) {
+  if (d.phone) ldPhone = d.phone;
+  if (d.state) {
+    ldState = d.state;
+    ldBuildIndex();
+    for (const k of Object.keys(ldEdits)) if (Number(k) > ldState.unlocked) delete ldEdits[k];
+    if (ldSel < 1 || ldSel > ldState.unlocked) {
+      ldSel = Math.min(Math.max(1, ldState.cur || 1), Math.max(1, ldState.unlocked || 1));
+    }
+  }
+  renderLoadTabs();
+  renderLoadBox();
+  renderLoadPhone();
+  refreshLoadUI();
+}
+
+async function loadLoadouts() {
+  try {
+    const r = await fetch("/api/loadouts");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "loadouts failed");
+    applyLoadoutState(d);
+  } catch (e) {
+    applyLoadoutState({});
+    showLoadStatus("err", "Could not load the loadouts: " + e.message);
+  }
+}
+
+async function refreshLoadouts(quiet) {
+  if (ldRefreshing || ldSending) return;
+  ldRefreshing = true;
+  refreshLoadUI();
+  if (!quiet) showLoadStatus("info", "Asking the phone patch for the live loadouts (loadout.req → loadout_state.txt)…");
+  try {
+    const r = await fetch("/api/loadout_refresh", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "refresh failed");
+    applyLoadoutState(d);
+    if (!quiet) showLoadStatus("ok", d.message || "Loaded the live loadouts from the phone.");
+  } catch (e) {
+    if (!quiet) showLoadStatus("err", "Refresh failed: " + e.message);
+  } finally {
+    ldRefreshing = false;
+    refreshLoadUI();
+  }
+}
+
+function ldSetLinesFor(p, token) {
+  return (p.recent_log || []).filter((ln) => ln.indexOf(" | tk=" + token + " |") >= 0);
+}
+
+function loadOrderResult(p, sent) {
+  // null while the order has not run yet. When the phone cfg is cleared (ops=0, no g=)
+  // judge EVERY expected change from the LD SET lines with this order's token:
+  // {ok: true, line} only when all of them have ok=1; else {ok: false, failed, missing}.
+  if (!p.connected || p.phone_ops !== 0) return null;
+  const lines = ldSetLinesFor(p, sent.token);
+  if (!lines.length) return null;
+  const last = {};
+  for (const ln of lines) {
+    const km = ln.match(/ \| kind=([a-z]+) \| at=([^|]+) \|/);
+    const okm = ln.match(/ \| ok=([01])(?: \||$)/);
+    if (!km) continue;
+    last[km[1] + "|" + km[2].trim()] = { ok: !!(okm && okm[1] === "1"), line: ln };
+  }
+  const failed = [], missing = [];
+  for (const c of sent.expect) {
+    const f = last[c.kind + "|" + c.at];
+    if (!f) missing.push(c.label);
+    else if (!f.ok) failed.push(f.line);
+  }
+  if (!missing.length && !failed.length) return { ok: true, line: lines[lines.length - 1] };
+  return { ok: false, failed: failed, missing: missing };
+}
+
+function showLoadOrderResult(res, sent) {
+  // true when the order reached a final state (done or failed); false = not run yet.
+  if (!res) return false;
+  if (res.ok) {
+    showLoadStatus("ok", "Loadout " + sent.g + " done on the phone (" + sent.desc + "): " + res.line);
+    return true;
+  }
+  const parts = [];
+  if (res.failed.length) parts.push(res.failed.slice(0, 2).join(" ; "));
+  if (res.missing.length) parts.push("no LD SET line for " + res.missing.join(", "));
+  showLoadStatus("warn", "The game did not apply the whole order for Loadout " + sent.g + " (" + sent.desc + "): " + parts.join(" ; "));
+  return true;
+}
+
+async function pollLoadOrder(sent) {
+  // 24 polls, 2 s apart (each poll also waits for the adb calls on the phone). The order
+  // is judged when the phone cfg is cleared (ops=0) and new LD SET lines with the token arrive.
+  const gen = ++ldPollGen;
+  for (let i = 0; i < 24; i++) {
+    await new Promise((res) => setTimeout(res, 2000));
+    if (gen !== ldPollGen) return;
+    let p = null;
+    try {
+      const r = await fetch("/api/loadouts");
+      const d = await r.json();
+      p = d.ok ? (d.phone || null) : null;
+    } catch (e) { return; }
+    if (!p) return;
+    ldPhone = p;
+    renderLoadPhone();
+    if (!p.connected) continue;
+    if (p.phone_ops === null || p.phone_ops === undefined) continue;
+    if (p.phone_ops > 0) continue;
+    if (showLoadOrderResult(loadOrderResult(p, sent), sent)) { refreshLoadouts(true); return; }
+  }
+  if (gen !== ldPollGen) return;
+  showLoadStatus("info", "The loadout order is on the phone, but no new LD SET line for it is in loadout.log yet. It runs on the next game event or panel open; check loadout.log.");
+}
+
+async function submitLoadout() {
+  if (!ldState) {
+    showLoadStatus("warn", "Press Refresh first to pull the live loadouts from the phone.");
+    return;
+  }
+  const g = ldSel;
+  if (g > ldState.unlocked) {
+    showLoadStatus("warn", "Loadout " + g + " is locked in the game.");
+    return;
+  }
+  const diff = ldDiff(g);
+  if (!diff.total) {
+    showLoadStatus("warn", "No changes yet: pick a chip, skill, ranger or name for " + (ldBaseName(g) || ldDefaultName(g)) + " first.");
+    return;
+  }
+  if (diff.name !== undefined && Array.from(diff.name).length > (ldState.name_len || 16)) {
+    showLoadStatus("warn", "The loadout name must be " + ldState.name_len + " characters or fewer.");
+    return;
+  }
+  if (ldSending) return;
+  ldSending = true;
+  refreshLoadUI();
+  renderLoadTabs();
+  const body = { g: g, chips: diff.chips, skills: diff.skills, rangers: diff.rangers };
+  if (diff.name !== undefined) body.name = diff.name;
+  const sent = { token: "", g: g, baseLog: (ldPhone && ldPhone.last_log) || "", expect: ldExpectList(diff), desc: ldDiffSummary(diff, g) };
+  showLoadStatus("info", "Sending Loadout " + g + " to the phone: " + sent.desc + "…");
+  try {
+    const r = await fetch("/api/loadout_deploy", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "send failed");
+    sent.token = d.token || "";
+    if (d.phone) ldPhone = d.phone;
+    if (d.state) { ldState = d.state; ldBuildIndex(); }
+    delete ldEdits[g];
+    ldSending = false;
+    renderLoadTabs();
+    renderLoadBox();
+    renderLoadPhone();
+    refreshLoadUI();
+    showLoadStatus("ok", d.message || "Loadout sent to the phone.");
+    const p0 = d.phone || null;
+    sent.baseLog = (p0 && p0.last_log) || "";
+    if (p0 && showLoadOrderResult(loadOrderResult(p0, sent), sent)) { refreshLoadouts(true); return; }
+    pollLoadOrder(sent);
+  } catch (e) {
+    showLoadStatus("err", "Send failed: " + e.message);
+  } finally {
+    ldSending = false;
+    refreshLoadUI();
+    renderLoadTabs();
+  }
+}
+
 function setTab(name) {
-  const cards = name === "cards", chips = name === "chips", res = name === "res";
+  const cards = name === "cards", chips = name === "chips", res = name === "res", load = name === "load";
   $("view-cards").hidden = !cards;
   $("view-chips").hidden = !chips;
   $("view-res").hidden = !res;
+  $("view-load").hidden = !load;
   $("cardActions").hidden = !cards;
   $("chipActions").hidden = !chips;
   $("resActions").hidden = !res;
+  $("loadActions").hidden = !load;
   $("grid").hidden = !cards;
   $("chipGrid").hidden = !chips;
   $("resGrid").hidden = !res;
   $("tabCards").classList.toggle("active", cards);
   $("tabChips").classList.toggle("active", chips);
   $("tabRes").classList.toggle("active", res);
+  $("tabLoad").classList.toggle("active", load);
   $("tabCards").setAttribute("aria-selected", String(cards));
   $("tabChips").setAttribute("aria-selected", String(chips));
   $("tabRes").setAttribute("aria-selected", String(res));
+  $("tabLoad").setAttribute("aria-selected", String(load));
+  if (!load) ldClosePicker();
   try { sessionStorage.setItem("cardTab", name); } catch (e) { /* private mode */ }
 }
 $("tabCards").addEventListener("click", () => setTab("cards"));
 $("tabChips").addEventListener("click", () => setTab("chips"));
 $("tabRes").addEventListener("click", () => setTab("res"));
+$("tabLoad").addEventListener("click", () => setTab("load"));
+$("btnLoadRefresh").addEventListener("click", () => refreshLoadouts(false));
+$("btnLoadSend").addEventListener("click", submitLoadout);
+$("ldPickQ").addEventListener("input", applyLdPickFilter);
+$("ldModalClose").addEventListener("click", ldClosePicker);
+$("ldModal").addEventListener("click", (ev) => { if (ev.target === $("ldModal")) ldClosePicker(); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && ldPick) ldClosePicker(); });
 $("btnChipClear").addEventListener("click", () => {
   chipDelIds = [];
   if (chipSelId) pickChipItem(0);
@@ -1586,10 +2531,11 @@ $("resQ").addEventListener("input", applyResSearch);
 (async function init() {
   try {
     const t = sessionStorage.getItem("cardTab");
-    if (t === "chips" || t === "res" || t === "cards") setTab(t);
+    if (t === "chips" || t === "res" || t === "load" || t === "cards") setTab(t);
   } catch (e) { /* private mode */ }
   loadChips();
   loadResources();
+  loadLoadouts();
   try {
     const r = await fetch("/api/state");
     const d = await r.json();

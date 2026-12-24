@@ -1,4 +1,4 @@
--- Flip-all v6.31 - hot reload (hot_reload.sh: push src.lua + reload.flag, hotreload.log) + resource grant (resgrant.cfg: currencies and items directly into the bag, resgrant.log) + chip grant / chip remove (chipfilter.cfg: one chip directly to the bag, chipgrant.log) + card filter (cardfilter.cfg from card_ui, default 6 weapon types; cardfilter.log) + battle fast-forward bypass (no SVIP, speedup.log) + ad skip (normal reward, no video, ad_skip.log)
+-- Flip-all v6.32 - hot reload (hot_reload.sh: push src.lua + reload.flag, hotreload.log) + loadouts (loadout.cfg order, loadout.req refresh -> loadout_state.txt; loadout.log) + resource grant (resgrant.cfg: currencies and items directly into the bag, resgrant.log) + chip grant / chip remove (chipfilter.cfg: one chip directly to the bag, chipgrant.log) + card filter (cardfilter.cfg from card_ui, default 6 weapon types; cardfilter.log) + battle fast-forward bypass (no SVIP, speedup.log) + ad skip (normal reward, no video, ad_skip.log)
 -- + elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
 -- + All Assemble board read + self-healing lever + future-version encoder. Every global read is pcall-guarded
 -- (the game's module env may throw on undefined globals). Chunk returns nil: no save propagation.
@@ -40,7 +40,7 @@ local function writefile(name, data)
   end)
 end
 
--- ============ V6.31 HOT RELOAD ============
+-- ============ V6.32 HOT RELOAD ============
 -- Swap the running patch for a new src.lua without a restart (hot_reload.sh). Each loaded
 -- chunk takes a fresh generation number MY_GEN and sets _G.__RV_GEN (load counter, never
 -- rolled back) and _G.__RV_ACTIVE (the generation that acts). Every wrapper starts with
@@ -176,7 +176,7 @@ function HR.check()
 end
 
 local function hrCheck() HR.check() end
-local cgCheck -- V6.31 chip + resource grant poll; assigned in the CHIP GRANT / RESOURCE GRANT sections
+local cgCheck -- V6.32 chip + resource grant + loadout poll; assigned in the CHIP GRANT / RESOURCE GRANT sections
 
 local function serItem(it)
   if type(it) ~= "table" then return tostring(it) end
@@ -2509,7 +2509,7 @@ local function wrapSaveWriter()
     SAVE_WRAP_DONE = true
     if not SAVE_WRAP_LOGGED then
       SAVE_WRAP_LOGGED = true
-      log("save-writer wrapped V6.31")
+      log("save-writer wrapped V6.32")
     end
   end
 end
@@ -3032,7 +3032,7 @@ local function hookAdSkip()
     Cc.tryStartAd = adWrap
     if not AD_WRAP_LOGGED then
       AD_WRAP_LOGGED = true
-      log("adskip wrapped V6.31")
+      log("adskip wrapped V6.32")
     end
   end
   pcall(function()
@@ -3206,7 +3206,7 @@ end
 local function hookFastForward()
   if FF_WRAP_LOGGED then return end
   FF_WRAP_LOGGED = true
-  log("ff wrapped V6.31")
+  log("ff wrapped V6.32")
 end
 
 -- ============ V6.25 CARD FILTER (V6.30: cardfilter.cfg from card_ui; default 6 weapon types) ============
@@ -3579,7 +3579,7 @@ end
 local function hookCardFilter()
   if not CF_WRAP_LOGGED then
     CF_WRAP_LOGGED = true
-    log("cf wrapped V6.31")
+    log("cf wrapped V6.32")
   end
   if not CF_READY_LOGGED then
     CF_READY_LOGGED = true
@@ -3693,7 +3693,7 @@ end
 
 local function cgClear(tag)
   local t = string.gsub(tostring(tag or "cleared"), "[\r\n]", " ")
-  writefile(CG_CFG_FILE, "# chipfilter.cfg - cleared by patch V6.31 (" .. t .. ")\nchip=0\n")
+  writefile(CG_CFG_FILE, "# chipfilter.cfg - cleared by patch V6.32 (" .. t .. ")\nchip=0\n")
   local back = readfile(CG_CFG_FILE)
   if type(back) ~= "string" then return 0 end
   local c, d, s = cgParseCfg(back)
@@ -3919,7 +3919,7 @@ return function(where)
 end
 end)()
 
--- ===== V6.31 RESOURCE GRANT (currencies and items) =====
+-- ===== V6.32 RESOURCE GRANT (currencies and items) =====
 -- card_ui Resources tab writes resgrant.cfg: add=<id>:<qty>[,<id>:<qty>...] = the
 -- items to add, in order (max 32 pairs, qty 1..9999999, no duplicate id). The same
 -- file, pushed to app storage, is a one-shot order. rgRun (run from cgCheck on
@@ -4001,7 +4001,7 @@ end
 
 local function rgClear(tag)
   local t = string.gsub(tostring(tag or "cleared"), "[\r\n]", " ")
-  writefile(RG_CFG_FILE, "# resgrant.cfg - cleared by patch V6.31 (" .. t .. ")\nadd=\n")
+  writefile(RG_CFG_FILE, "# resgrant.cfg - cleared by patch V6.32 (" .. t .. ")\nadd=\n")
   local back = readfile(RG_CFG_FILE)
   if type(back) ~= "string" then return 0 end
   local ops, s = rgParseCfg(back)
@@ -4230,11 +4230,1026 @@ return function(where)
 end
 end)()
 
--- Both orders run from the same hook call: chips first, then resources.
+-- ===== V6.32 LOADOUTS (chips, skills and rangers in each loadout) =====
+-- card_ui Loadouts tab: Refresh = loadout.req (token=<t>); ldRun writes loadout_state.txt
+-- (token=<t>, end=1) with the live loadouts + owned chips, skills and rangers.
+-- Submit = loadout.cfg (token, g=<loadout>, name=<text>, ops=<n>,
+-- chip=<part>|<slot>|<gid>, skill=<role|core|dome>|<slot>|<id>, ranger=<dock>|<id>),
+-- one-shot. ldRun (from cgCheck on SimpleEvent.emit and openPanel) checks every line
+-- against the live game tables first (loadout unlocked, chip in D._gemConfig of that
+-- part, enough owned copies in _gems, slot valid, skill owned for that type, ranger
+-- owned, name text and length), switches to the loadout (PlayerRole:setGemGroup +
+-- PlayerSkin:setSkillsGroup, like a Loadout tab click), applies the changes
+-- (PlayerRole:equipGem / unequipGem, the skill slot tables + skin.skill.dirty, the
+-- ranger dock table + ranger.deploy), checks the readback, saves the game once
+-- (P:saveGameData(true)), writes one LD SET line per change to loadout.log and clears
+-- the cfg to ops=0. A failed check changes nothing (the loadout switch is put back)
+-- and clears the cfg with ok=0, so a failed order cannot replay. Game not ready yet:
+-- LD WAIT once and the next hook call tries again.
+local ldRun = (function()
+local LD = { busy = false, last = nil, waited = nil, reqDone = nil, reqWait = nil, ready = nil }
+local LD_CFG_FILE = "loadout.cfg"
+local LD_STATE_FILE = "loadout_state.txt"
+local LD_REQ_FILE = "loadout.req"
+local LD_LOG_FILE = "loadout.log"
+local LD_MAX_CHANGES = 96
+local LD_NAME_LIMIT = 16
+local LD_TYPE_KEYS = { "role", "core", "dome" }
+
+local function ldLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/" .. LD_LOG_FILE, "a")
+    if f then f:write(tostring(line) .. "\n") f:close() end
+  end)
+end
+
+local function ldClean(v, maxn)
+  local t = tostring(v == nil and "" or v)
+  t = string.gsub(t, "[%c|]", " ")
+  t = string.gsub(t, "^%s+", "")
+  t = string.gsub(t, "%s+$", "")
+  if maxn and #t > maxn then t = string.sub(t, 1, maxn) end
+  return t
+end
+
+local function ldInt(v)
+  local n = tonumber(v)
+  if not n or n ~= n or n == math.huge or n == -math.huge then return nil end
+  if n ~= math.floor(n) then return nil end
+  return math.floor(n)
+end
+
+local function ldContains(list, v)
+  if type(list) ~= "table" then return false end
+  for i = 1, #list do if list[i] == v then return true end end
+  return false
+end
+
+local function ldLoc(sid)
+  local out = ""
+  if type(sid) == "string" and sid ~= "" then
+    pcall(function()
+      local S = g("STR")
+      if type(S) == "table" then
+        local v = S[sid]
+        if type(v) == "string" then out = v end
+      end
+    end)
+  end
+  return ldClean(out, 60)
+end
+
+local function ldSkinType(D)
+  local st = nil
+  pcall(function()
+    if type(D) == "table" and type(D.SkinType) == "table" then st = D.SkinType end
+  end)
+  if type(st) ~= "table" then pcall(function() st = g("SkinType") end) end
+  if type(st) == "table" and st.Role ~= nil and st.Weapon ~= nil and st.Dome ~= nil then return st end
+  return nil
+end
+
+local function ldTypeVal(st, tkey)
+  if tkey == "role" then return st.Role end
+  if tkey == "core" then return st.Weapon end
+  return st.Dome
+end
+
+local function ldUtf8()
+  local u8 = nil
+  pcall(function() u8 = g("utf8") end)
+  return u8
+end
+
+local function ldEmit(ev, a)
+  pcall(function()
+    local E = g("SimpleEvent")
+    if type(E) == "table" and type(E.emit) == "function" then E.emit(ev, a) end
+  end)
+end
+
+local function ldCurGroup(pr)
+  local cur = 1
+  pcall(function() cur = ldInt(pr:getGemGroup()) or 1 end)
+  return cur
+end
+
+local function ldUnlocked(D, pr)
+  local maxg = ldInt(D.MAX_LOADOUT) or 10
+  local gn = 1
+  pcall(function() gn = ldInt(pr:getGroupNum()) or 1 end)
+  -- getGroupNum() = #pr._gemSlots: only those are real loadouts. The next tab is the
+  -- game's unlock tab (LoadoutPanel: i > getGroupNum() -> tryUnlockGroup), not a loadout
+  return math.min(math.max(gn, 1), maxg)
+end
+
+local function ldNameLimit(D)
+  local n = LD_NAME_LIMIT
+  pcall(function()
+    local gc = D._globalConfig
+    if type(gc) == "table" and ldInt(gc._loadout_name_len_limit) then
+      n = ldInt(gc._loadout_name_len_limit)
+    end
+  end)
+  return n
+end
+
+-- Read-only snapshot of the live loadouts for the card_ui Loadouts tab.
+local function ldWriteState(where, token)
+  local D = g("D")
+  local P = g("P")
+  if type(D) ~= "table" or type(P) ~= "table" then return false, "D or P not ready" end
+  local pr, ps = P._playerRole, P._playerSkin
+  if type(pr) ~= "table" or type(ps) ~= "table" then return false, "player role/skin not ready" end
+  local st = ldSkinType(D)
+  if not st then return false, "SkinType not ready" end
+  if type(pr._gemSlots) ~= "table" or type(pr._gems) ~= "table" then return false, "loadout tables not ready" end
+  if type(ps.getAvailableSkills) ~= "function" or type(ps.getCfg) ~= "function" then
+    return false, "skill methods not ready"
+  end
+  local parts = ldInt(D.PART_NUM) or 6
+  local slotn = ldInt(D.CHIP_SLOT_NUM) or 6
+  local skillmax = ldInt(D.MAX_SKIN_SKILL) or 3
+  local maxg = ldInt(D.MAX_LOADOUT) or 10
+  local nameLen = ldNameLimit(D)
+  local unlocked = ldUnlocked(D, pr)
+  local cur = ldCurGroup(pr)
+  local lines = {}
+  local function add(s) lines[#lines + 1] = s end
+
+  for gi = 1, unlocked do
+    local nm = ""
+    pcall(function() nm = ldClean(pr:getGroupName(gi) or "", nameLen) end)
+    add("name=" .. gi .. "|" .. nm)
+    local es = type(pr._equipSlotsNew) == "table" and pr._equipSlotsNew[gi] or nil
+    for part = 1, parts do
+      local eid = 0
+      if type(es) == "table" then eid = ldInt(es[part]) or 0 end
+      local eq = (eid > 0 and type(pr._equips) == "table") and pr._equips[eid] or nil
+      if eid > 0 and type(eq) == "table" then
+        local cid, q, grade, star, maxstar, lvl, ename = 0, 0, 0, 0, 0, 0, ""
+        cid = ldInt(eq.cid) or ldInt(eq._cid) or 0
+        pcall(function() q = ldInt(eq:quality()) or 0 end)
+        pcall(function() grade = ldInt(eq:grade()) or 0 end)
+        pcall(function() star = ldInt(eq:getRefineStar()) or 0 end)
+        pcall(function() maxstar = ldInt(eq:getMaxStar()) or 0 end)
+        lvl = ldInt(eq._partLevel) or 0
+        if lvl == 0 then pcall(function() lvl = ldInt(pr:getEquipPartLevel(part)) or 0 end) end
+        pcall(function()
+          local ec = cid > 0 and type(D._equipConfig) == "table" and D._equipConfig[cid] or nil
+          if type(ec) == "table" then ename = ldLoc(ec._nameSid) end
+        end)
+        add("gear=" .. gi .. "|" .. part .. "|" .. eid .. "|" .. cid .. "|" .. q .. "|" .. grade
+          .. "|" .. star .. "|" .. maxstar .. "|" .. (lvl + 1) .. "|" .. ename)
+      else
+        add("gear=" .. gi .. "|" .. part .. "|0|0|0|0|0|0|0|")
+      end
+    end
+  end
+
+  for gi = 1, unlocked do
+    local gslots = pr._gemSlots[gi]
+    for part = 1, parts do
+      local arr = type(gslots) == "table" and gslots[part] or nil
+      local unlocks = type(pr._gemSlotUnlocks) == "table" and pr._gemSlotUnlocks or nil
+      for slot = 1, slotn do
+        local id = type(arr) == "table" and ldInt(arr[slot]) or 0
+        if id < 0 then id = 0 end
+        -- the game's own rule (PlayerRole:isGemSlotValid): slot 1..CHIP_SLOT_NUM-1 is valid
+        -- when the slot table has the entry (not locked); the last slot needs the part in
+        -- the flat _gemSlotUnlocks list ({ part, ... }, one entry per unlocked diamond slot)
+        local valid = 0
+        if slot < slotn then
+          if type(arr) == "table" and arr[slot] ~= nil then valid = 1 end
+        else
+          if ldContains(unlocks, part) then valid = 1 end
+        end
+        add("chip=" .. gi .. "|" .. part .. "|" .. slot .. "|" .. id .. "|" .. valid)
+      end
+    end
+  end
+
+  local psMaps = type(ps._equippedTypeSkinSkillMaps) == "table" and ps._equippedTypeSkinSkillMaps or nil
+  for gi = 1, unlocked do
+    for _, tkey in ipairs(LD_TYPE_KEYS) do
+      local stype = ldTypeVal(st, tkey)
+      local slots = nil
+      if psMaps then
+        local maps = psMaps[stype]
+        slots = type(maps) == "table" and maps[gi] or nil
+      end
+      if type(slots) ~= "table" then
+        pcall(function()
+          local r = ps:getEquippedSkinSkills(stype, gi)
+          if type(r) == "table" then slots = r end
+        end)
+      end
+      for slot = 1, skillmax do
+        local ids = {}
+        local arr = type(slots) == "table" and slots[slot] or nil
+        if type(arr) == "table" then
+          for k = 1, #arr do
+            local id = ldInt(arr[k])
+            if id and id > 0 then ids[#ids + 1] = tostring(id) end
+          end
+        end
+        add("skill=" .. gi .. "|" .. tkey .. "|" .. slot .. "|" .. table.concat(ids, ","))
+      end
+    end
+  end
+
+  local rd = P._playerRanger
+  local docksN = 2
+  if type(rd) == "table" then
+    pcall(function() docksN = ldInt(rd:getDockNum()) or 2 end)
+  else
+    docksN = 0
+  end
+  for gi = 1, unlocked do
+    local dk = type(rd) == "table" and type(rd._docks) == "table" and rd._docks[gi] or nil
+    for di = 1, docksN do
+      local id = type(dk) == "table" and ldInt(dk[di]) or 0
+      if id < 0 then id = 0 end
+      local star, lvl, rname = 0, 0, ""
+      if id > 0 then
+        pcall(function() star = ldInt(rd:getRangerStar(id)) or 0 end)
+        pcall(function() lvl = ldInt(rd:getRangerLevel(id)) or 0 end)
+        pcall(function()
+          local rc = type(D._rangerConfig) == "table" and D._rangerConfig[id] or nil
+          if type(rc) == "table" then rname = ldLoc(rc._nameSid) end
+        end)
+      end
+      add("ranger=" .. gi .. "|" .. di .. "|" .. id .. "|" .. star .. "|" .. lvl .. "|" .. rname)
+    end
+  end
+
+  local bagIds = {}
+  for id, num in pairs(pr._gems) do
+    local key = tonumber(id) or 0
+    if key > 0 and (tonumber(num) or 0) > 0 then bagIds[#bagIds + 1] = key end
+  end
+  table.sort(bagIds)
+  local gp = {}
+  for i = 1, #bagIds do
+    local key = bagIds[i]
+    gp[#gp + 1] = tostring(key) .. ":" .. tostring(math.floor(tonumber(pr._gems[key]) or 0))
+  end
+  add("bag=" .. table.concat(gp, ","))
+
+  local askCount = 0
+  for _, tkey in ipairs(LD_TYPE_KEYS) do
+    local stype = ldTypeVal(st, tkey)
+    local list = nil
+    pcall(function()
+      local r = ps:getAvailableSkills(stype)
+      if type(r) == "table" then list = r end
+    end)
+    if type(list) == "table" then
+      for i = 1, #list do
+        local id = ldInt(list[i])
+        if id and id > 0 then
+          local cfg = nil
+          pcall(function() cfg = ps:getCfg(id) end)
+          if type(cfg) == "table" then
+            local weapon = ldInt(cfg._weapon) or 0
+            local q = ldInt(cfg._quality) or 0
+            local eff = ldInt(cfg._effect) or 0
+            add("askill=" .. tkey .. "|" .. id .. "|" .. weapon .. "|" .. q .. "|" .. ldLoc(cfg._nameSid) .. "|" .. eff)
+            askCount = askCount + 1
+          end
+        end
+      end
+    end
+  end
+
+  local arCount = 0
+  if type(rd) == "table" and type(rd._rangers) == "table" then
+    local rids = {}
+    for id in pairs(rd._rangers) do
+      local key = tonumber(id) or 0
+      if key > 0 then rids[#rids + 1] = key end
+    end
+    table.sort(rids)
+    for i = 1, #rids do
+      local id = rids[i]
+      local star, lvl, rname = 0, 0, ""
+      pcall(function() star = ldInt(rd:getRangerStar(id)) or 0 end)
+      pcall(function() lvl = ldInt(rd:getRangerLevel(id)) or 0 end)
+      pcall(function()
+        local rc = type(D._rangerConfig) == "table" and D._rangerConfig[id] or nil
+        if type(rc) == "table" then rname = ldLoc(rc._nameSid) end
+      end)
+      add("aranger=" .. id .. "|" .. star .. "|" .. lvl .. "|" .. rname)
+      arCount = arCount + 1
+    end
+  end
+
+  local hdr = "LD STATE | v=1 | t=" .. logClock() .. " | where=" .. ldClean(where, 40)
+    .. " | token=" .. token .. " | cur=" .. cur .. " | unlocked=" .. unlocked
+    .. " | max=" .. maxg .. " | parts=" .. parts .. " | slots=" .. slotn
+    .. " | skillmax=" .. skillmax .. " | docks=" .. docksN .. " | name_len=" .. nameLen
+    .. " | bag=" .. #bagIds .. " | askill=" .. askCount .. " | aranger=" .. arCount
+  local out = { hdr }
+  for i = 1, #lines do out[#out + 1] = lines[i] end
+  out[#out + 1] = "end=1"
+  writefile(LD_STATE_FILE, "# loadout_state.txt - written by patch V6.32 (snapshot, read only)\n"
+    .. table.concat(out, "\n") .. "\n")
+  local back = readfile(LD_STATE_FILE)
+  local okv = type(back) == "string" and string.find(back, "end=1", 1, true) ~= nil
+  ldLogLine(hdr .. " | ok=" .. (okv and "1" or "0"))
+  if not okv then return false, "state file write failed" end
+  return true
+end
+
+-- loadout.req: token=<t> asks for a fresh state snapshot. The req is cleared only when
+-- the snapshot is on disk; while the game is not ready it stays and is tried again.
+local function ldCheckReq(where)
+  local text = readfile(LD_REQ_FILE)
+  if type(text) ~= "string" then return end
+  local tok = string.match(text, "token=([%w_%-]+)")
+  if not tok or tok == "" or tok == LD.reqDone then return end
+  local okv, err = ldWriteState(where, tok)
+  if okv then
+    LD.reqDone = tok
+    LD.reqWait = nil
+    writefile(LD_REQ_FILE, "# loadout.req - cleared by patch V6.32 (state written)\ntoken=\n")
+  elseif LD.reqWait ~= tok then
+    LD.reqWait = tok
+    ldLogLine("LD WAIT | t=" .. logClock() .. " | where=" .. ldClean(where, 40)
+      .. " | token=" .. tok .. " | reason=" .. ldClean(err, 90))
+  end
+end
+
+local function ldClearCfg(tag)
+  local t = ldClean(tag or "cleared", 80)
+  writefile(LD_CFG_FILE, "# loadout.cfg - cleared by patch V6.32 (" .. t .. ")\nops=0\n")
+  local back = readfile(LD_CFG_FILE)
+  if type(back) ~= "string" then return 0 end
+  if string.find(back, "ops=0", 1, true) and not string.find(back, "\ng=", 1, true) then return 1 end
+  return 0
+end
+
+local function ldParseCfg(text)
+  local o = { chips = {}, skills = {}, rangers = {}, nameGiven = false, name = "",
+    g = nil, n = 0, bad = nil, token = "" }
+  local s = string.gsub(tostring(text or ""), "\r", "")
+  for line in string.gmatch(s .. "\n", "([^\n]*)\n") do
+    if string.sub(line, 1, 1) ~= "#" then
+      local k, v = string.match(line, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+      local n = #o.chips + #o.skills + #o.rangers
+      if k == "token" then
+        local t = string.match(v, "^([%w_%-]+)$")
+        if t then o.token = t else o.bad = o.bad or "bad token line" end
+      elseif k == "g" then
+        local gi = ldInt(v)
+        if gi and gi >= 1 and gi <= 64 then o.g = gi else o.bad = o.bad or ("bad loadout number: " .. ldClean(v, 20)) end
+      elseif k == "name" then
+        if o.nameGiven then o.bad = o.bad or "name line twice" end
+        o.nameGiven = true
+        o.name = v
+      elseif k == "ops" then
+        -- count line, ignored by the patch
+      elseif k == "chip" then
+        local p, sl, id = string.match(v, "^(%d+)|(%d+)|(%d+)$")
+        if not p or not sl or not id then
+          o.bad = o.bad or ("bad chip line: " .. ldClean(v, 30))
+        elseif n >= LD_MAX_CHANGES then
+          o.bad = o.bad or ("too many changes (max " .. LD_MAX_CHANGES .. ")")
+        else
+          o.chips[#o.chips + 1] = { part = tonumber(p), slot = tonumber(sl), id = tonumber(id) }
+        end
+      elseif k == "skill" then
+        local tk, sl, id = string.match(v, "^(%a+)|(%d+)|(%d+)$")
+        if not tk or not sl or not id then
+          o.bad = o.bad or ("bad skill line: " .. ldClean(v, 30))
+        elseif n >= LD_MAX_CHANGES then
+          o.bad = o.bad or ("too many changes (max " .. LD_MAX_CHANGES .. ")")
+        else
+          o.skills[#o.skills + 1] = { t = string.lower(tk), slot = tonumber(sl), id = tonumber(id) }
+        end
+      elseif k == "ranger" then
+        local dk, id = string.match(v, "^(%d+)|(%d+)$")
+        if not dk or not id then
+          o.bad = o.bad or ("bad ranger line: " .. ldClean(v, 30))
+        elseif n >= LD_MAX_CHANGES then
+          o.bad = o.bad or ("too many changes (max " .. LD_MAX_CHANGES .. ")")
+        else
+          o.rangers[#o.rangers + 1] = { dock = tonumber(dk), id = tonumber(id) }
+        end
+      elseif k then
+        o.bad = o.bad or ("unknown key: " .. ldClean(k, 20))
+      elseif not string.match(line, "^%s*$") then
+        o.bad = o.bad or ("bad line: " .. ldClean(line, 30))
+      end
+    end
+  end
+  o.n = #o.chips + #o.skills + #o.rangers + (o.nameGiven and 1 or 0)
+  return o
+end
+
+local function ldSetLine(where, tk, g, kind, at, before, after, save, cleared, okv, err)
+  ldLogLine("LD SET | t=" .. logClock() .. " | where=" .. ldClean(where, 40)
+    .. " | tk=" .. tostring(tk ~= "" and tk or "-") .. " | g=" .. tostring(g or "-")
+    .. " | kind=" .. tostring(kind) .. " | at=" .. tostring(at)
+    .. " | before=" .. ldClean(before, 80) .. " | after=" .. ldClean(after, 80)
+    .. " | save=" .. tostring(save or "-") .. " | cleared=" .. tostring(cleared or 0)
+    .. " | ok=" .. tostring(okv) .. (err and (" | err=" .. ldClean(err, 130)) or ""))
+end
+
+local function ldRefuseLines(o, where, err, cleared)
+  local e = ldClean(err, 120)
+  local g = o.g
+  local n = 0
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    ldSetLine(where, o.token, g, "chip", c.part .. ":" .. c.slot, c.before or "-", c.id, "-", cleared, 0, e)
+    n = n + 1
+  end
+  for i = 1, #o.skills do
+    local c = o.skills[i]
+    ldSetLine(where, o.token, g, "skill", c.t .. ":" .. c.slot, c.before or "-", c.id, "-", cleared, 0, e)
+    n = n + 1
+  end
+  for i = 1, #o.rangers do
+    local c = o.rangers[i]
+    ldSetLine(where, o.token, g, "ranger", "dock " .. c.dock, c.before or "-", c.id, "-", cleared, 0, e)
+    n = n + 1
+  end
+  if o.nameGiven then
+    ldSetLine(where, o.token, g, "name", "name", "-", o.name, "-", cleared, 0, e)
+    n = n + 1
+  end
+  if n == 0 then ldSetLine(where, o.token, g, "order", "-", "-", "-", "-", cleared, 0, e) end
+  return false, e, "fail", cleared
+end
+
+local function ldReadyLine(where, src, o)
+  local info = { groups = "-", cur = "-", bag = "-", askill = "-", aranger = "-", name_len = "-" }
+  pcall(function()
+    local D, P = g("D"), g("P")
+    if type(D) ~= "table" or type(P) ~= "table" then return end
+    local pr, ps = P._playerRole, P._playerSkin
+    if type(pr) == "table" then
+      info.cur = tostring(ldCurGroup(pr))
+      info.groups = tostring(ldUnlocked(D, pr))
+      if type(pr._gems) == "table" then
+        local n = 0
+        for _, v in pairs(pr._gems) do if (tonumber(v) or 0) > 0 then n = n + 1 end end
+        info.bag = tostring(n)
+      end
+    end
+    if type(ps) == "table" then
+      local st = ldSkinType(D)
+      if st then
+        local n = 0
+        for _, tkey in ipairs(LD_TYPE_KEYS) do
+          pcall(function()
+            local l = ps:getAvailableSkills(ldTypeVal(st, tkey))
+            if type(l) == "table" then n = n + #l end
+          end)
+        end
+        info.askill = tostring(n)
+      end
+    end
+    local rd = P._playerRanger
+    if type(rd) == "table" and type(rd._rangers) == "table" then
+      local n = 0
+      for _ in pairs(rd._rangers) do n = n + 1 end
+      info.aranger = tostring(n)
+    end
+    info.name_len = tostring(ldNameLimit(D))
+  end)
+  ldLogLine("LD READY | t=" .. logClock() .. " | where=" .. ldClean(where, 40)
+    .. " | src=" .. tostring(src) .. " | ops=" .. tostring(o and o.n or "-")
+    .. " | groups=" .. info.groups .. " | cur=" .. info.cur .. " | bag=" .. info.bag
+    .. " | askill=" .. info.askill .. " | aranger=" .. info.aranger .. " | name_len=" .. info.name_len)
+end
+
+-- One order. Returns ok, err, "ok"|"fail"|"defer", cleared.
+local function ldOrder(o, where)
+  local D = g("D")
+  if type(D) ~= "table" then return false, "D not ready", "defer" end
+  local P = g("P")
+  if type(P) ~= "table" then return false, "P not ready", "defer" end
+  local pr, ps = P._playerRole, P._playerSkin
+  if type(pr) ~= "table" or type(ps) ~= "table" then return false, "player role/skin not ready", "defer" end
+  local st = ldSkinType(D)
+  if not st then return false, "SkinType not ready", "defer" end
+  local gemCfg = D._gemConfig
+  if type(gemCfg) ~= "table" then return false, "D._gemConfig not ready", "defer" end
+  if type(pr._gemSlots) ~= "table" or type(pr._gems) ~= "table" then
+    return false, "loadout tables not ready", "defer"
+  end
+  if type(pr.getGemGroup) ~= "function" or type(pr.setGemGroup) ~= "function"
+    or type(pr.getGroupNum) ~= "function" or type(pr.equipGem) ~= "function"
+    or type(pr.unequipGem) ~= "function" or type(pr.isGemSlotValid) ~= "function" then
+    return false, "player role methods not ready", "defer"
+  end
+  if type(ps.setSkillsGroup) ~= "function" or type(ps.getEquippedSkinSkills) ~= "function"
+    or type(ps.getAvailableSkills) ~= "function" or type(ps.getCfg) ~= "function" then
+    return false, "player skin methods not ready", "defer"
+  end
+
+  local g = o.g
+  local function refuse(e)
+    local cleared = ldClearCfg("refused: " .. string.sub(ldClean(e, 60), 1, 60))
+    return ldRefuseLines(o, where, e, cleared)
+  end
+  if o.bad then return refuse("bad cfg: " .. o.bad) end
+  if not g then return refuse("no loadout number (g=) in the order") end
+
+  local parts = ldInt(D.PART_NUM) or 6
+  local slotn = ldInt(D.CHIP_SLOT_NUM) or 6
+  local skillmax = ldInt(D.MAX_SKIN_SKILL) or 3
+  local maxg = ldInt(D.MAX_LOADOUT) or 10
+  local nameLimit = ldNameLimit(D)
+  local unlocked = ldUnlocked(D, pr)
+  if g < 1 or g > maxg then return refuse("loadout number out of range: " .. tostring(g)) end
+  if g > unlocked then
+    return refuse("loadout " .. g .. " is locked in the game (unlocked: " .. unlocked .. ")")
+  end
+
+  -- name
+  local curName = ""
+  pcall(function() curName = ldClean(pr:getGroupName(g) or "", 200) end)
+  local newName, nameChange = nil, false
+  if o.nameGiven then
+    local tn = string.gsub(tostring(o.name), "%s+$", "")
+    tn = string.gsub(tn, "^%s+", "")
+    if string.find(tn, "[%c|]") then return refuse("loadout name has a control character or |") end
+    local U8 = ldUtf8()
+    local ul, ubad = nil, false
+    if type(U8) == "table" and type(U8.len) == "function" then
+      local uok, ures = pcall(U8.len, tn)
+      if uok then ul = ures else ubad = true end
+      if not ubad and ul == nil then ubad = true end
+    end
+    if ubad then return refuse("loadout name is not valid text") end
+    local len = ul or #tn
+    if len > nameLimit then
+      return refuse("loadout name is too long (" .. len .. " > " .. nameLimit .. " characters)")
+    end
+    if tn ~= curName then
+      newName = (tn ~= "") and tn or nil
+      nameChange = true
+    end
+  end
+
+  -- chips: final layout of the target loadout after this order
+  local final = {}
+  local gslots = pr._gemSlots[g]
+  for part = 1, parts do
+    final[part] = {}
+    local arr = type(gslots) == "table" and gslots[part] or nil
+    for slot = 1, slotn do
+      local v = type(arr) == "table" and ldInt(arr[slot]) or 0
+      if v < 0 then v = 0 end
+      final[part][slot] = v
+    end
+  end
+  local dupKey = {}
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    if c.part < 1 or c.part > parts then return refuse("chip part out of range: " .. c.part) end
+    if c.slot < 1 or c.slot > slotn then return refuse("chip slot out of range: " .. c.slot) end
+    local key = c.part .. ":" .. c.slot
+    if dupKey[key] then return refuse("chip " .. key .. " is in the order twice") end
+    dupKey[key] = true
+    c.before = final[c.part][c.slot]
+    if c.id ~= c.before then
+      if c.id > 0 then
+        local cfg = gemCfg[c.id]
+        if type(cfg) ~= "table" then return refuse("chip #" .. c.id .. " is not in the live chip config") end
+        if ldInt(cfg._part) ~= c.part then
+          return refuse("chip #" .. c.id .. " is a part " .. tostring(cfg._part) .. " chip, not part " .. c.part)
+        end
+      end
+      final[c.part][c.slot] = c.id
+      c.change = true
+    end
+  end
+  local used = {}
+  for part = 1, parts do for slot = 1, slotn do
+    local id = final[part][slot]
+    if id > 0 then used[id] = (used[id] or 0) + 1 end
+  end end
+  local checkIds = {}
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    if c.change and c.id > 0 then checkIds[c.id] = true end
+  end
+  for id in pairs(checkIds) do
+    local owned = math.floor(tonumber(pr._gems[id]) or 0)
+    if owned < used[id] then
+      return refuse("not enough copies of chip #" .. id .. ": own " .. owned .. ", loadout would use " .. used[id])
+    end
+  end
+
+  -- skills: final slot layout (a slot holds a list of ids in the game; this tab sets one
+  -- skill per slot and replaces the whole list of the slot)
+  local psMaps = type(ps._equippedTypeSkinSkillMaps) == "table" and ps._equippedTypeSkinSkillMaps or nil
+  local finalSkill = {}
+  local availCache = {}
+  local function availSet(tkey)
+    if availCache[tkey] then return availCache[tkey] end
+    local set = {}
+    pcall(function()
+      local list = ps:getAvailableSkills(ldTypeVal(st, tkey))
+      if type(list) == "table" then
+        for i = 1, #list do
+          local v = ldInt(list[i])
+          if v and v > 0 then set[v] = true end
+        end
+      end
+    end)
+    availCache[tkey] = set
+    return set
+  end
+  for _, tkey in ipairs(LD_TYPE_KEYS) do
+    finalSkill[tkey] = {}
+    local slots = nil
+    if psMaps then
+      local maps = psMaps[ldTypeVal(st, tkey)]
+      slots = type(maps) == "table" and maps[g] or nil
+    end
+    if type(slots) ~= "table" then
+      pcall(function()
+        local r = ps:getEquippedSkinSkills(ldTypeVal(st, tkey), g)
+        if type(r) == "table" then slots = r end
+      end)
+    end
+    for slot = 1, skillmax do
+      local arr = type(slots) == "table" and slots[slot] or nil
+      local ids = {}
+      if type(arr) == "table" then
+        for k = 1, #arr do
+          local v = ldInt(arr[k])
+          if v and v > 0 then ids[#ids + 1] = v end
+        end
+      end
+      finalSkill[tkey][slot] = ids
+    end
+  end
+  local dupSkill = {}
+  for i = 1, #o.skills do
+    local c = o.skills[i]
+    local known = false
+    for _, tkey in ipairs(LD_TYPE_KEYS) do if tkey == c.t then known = true end end
+    if not known then return refuse("unknown skill type: " .. tostring(c.t)) end
+    if c.slot < 1 or c.slot > skillmax then return refuse("skill slot out of range: " .. c.slot) end
+    local key = c.t .. ":" .. c.slot
+    if dupSkill[key] then return refuse("skill " .. key .. " is in the order twice") end
+    dupSkill[key] = true
+    c.before = finalSkill[c.t][c.slot][1] or 0
+    if c.id ~= c.before then
+      if c.id > 0 then
+        local cfg = nil
+        pcall(function() cfg = ps:getCfg(c.id) end)
+        if type(cfg) ~= "table" then return refuse("skill #" .. c.id .. " has no live skin config") end
+        if not availSet(c.t)[c.id] then
+          return refuse("skill #" .. c.id .. " is not an owned " .. c.t .. " skill")
+        end
+      end
+      finalSkill[c.t][c.slot] = (c.id > 0) and { c.id } or {}
+      c.change = true
+    end
+  end
+  for i = 1, #o.skills do
+    local c = o.skills[i]
+    if c.change and c.id > 0 then
+      for sl = 1, skillmax do
+        if sl ~= c.slot and ldContains(finalSkill[c.t][sl], c.id) then
+          return refuse("skill #" .. c.id .. " is already in " .. c.t .. " slot " .. sl .. " of this loadout")
+        end
+      end
+    end
+  end
+
+  -- rangers
+  local rd = P._playerRanger
+  local haveRD = type(rd) == "table" and type(rd._docks) == "table"
+  local docksN = 2
+  if haveRD then pcall(function() docksN = ldInt(rd:getDockNum()) or 2 end) end
+  local finalDock = {}
+  local dg = haveRD and rd._docks[g] or nil
+  for d = 1, docksN do
+    local v = type(dg) == "table" and ldInt(dg[d]) or 0
+    if v < 0 then v = 0 end
+    finalDock[d] = v
+  end
+  local dupDock = {}
+  for i = 1, #o.rangers do
+    local c = o.rangers[i]
+    if c.dock < 1 or c.dock > docksN then return refuse("ranger dock out of range: " .. c.dock) end
+    if dupDock[c.dock] then return refuse("ranger dock " .. c.dock .. " is in the order twice") end
+    dupDock[c.dock] = true
+    if not haveRD then return refuse("ranger tables not found (P._playerRanger._docks)") end
+    c.before = finalDock[c.dock]
+    if c.id ~= c.before then
+      if c.id > 0 and (type(rd._rangers) ~= "table" or rd._rangers[c.id] == nil) then
+        return refuse("ranger #" .. c.id .. " is not owned")
+      end
+      finalDock[c.dock] = c.id
+      c.change = true
+    end
+  end
+  for i = 1, #o.rangers do
+    local c = o.rangers[i]
+    if c.change and c.id > 0 then
+      for d = 1, docksN do
+        if d ~= c.dock and finalDock[d] == c.id then
+          return refuse("ranger #" .. c.id .. " is already in dock " .. d .. " of this loadout")
+        end
+      end
+    end
+  end
+
+  local todo = 0
+  for i = 1, #o.chips do if o.chips[i].change then todo = todo + 1 end end
+  for i = 1, #o.skills do if o.skills[i].change then todo = todo + 1 end end
+  for i = 1, #o.rangers do if o.rangers[i].change then todo = todo + 1 end end
+  if not nameChange and todo == 0 then
+    return refuse("no changes to apply (the loadout already matches the order)")
+  end
+
+  -- switch to the loadout like the Loadout tab click (PlayerRole + PlayerSkin)
+  local cur = ldCurGroup(pr)
+  local switched, skillSwitched = false, false
+  local oldSkill = {}
+  local haveOld = false
+  if type(ps.getSkinSkillGroup) == "function" then
+    pcall(function()
+      for _, tkey in ipairs(LD_TYPE_KEYS) do oldSkill[tkey] = ps:getSkinSkillGroup(ldTypeVal(st, tkey)) end
+      haveOld = true
+    end)
+  end
+  local needSkill = true
+  if haveOld and oldSkill.role == g and oldSkill.core == g and oldSkill.dome == g then needSkill = false end
+  local function revert()
+    if switched then pcall(function() pr:setGemGroup(cur) end) end
+    if skillSwitched then
+      if haveOld and type(ps.setSkinSkillGroup) == "function" then
+        for _, tkey in ipairs(LD_TYPE_KEYS) do
+          local v = oldSkill[tkey]
+          if v ~= nil then pcall(function() ps:setSkinSkillGroup(ldTypeVal(st, tkey), v) end) end
+        end
+      else
+        pcall(function() ps:setSkillsGroup(cur) end)
+      end
+    end
+  end
+  if cur ~= g then
+    local sok, serr = pcall(function() pr:setGemGroup(g) end)
+    if not sok then return refuse("setGemGroup: " .. ldClean(serr, 90)) end
+    switched = true
+  end
+  if needSkill then
+    local sok2, serr2 = pcall(function() ps:setSkillsGroup(g) end)
+    if not sok2 then
+      revert()
+      return refuse("setSkillsGroup: " .. ldClean(serr2, 90))
+    end
+    skillSwitched = true
+  end
+
+  -- slot validity is checked after the switch so it is the game's own check
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    if c.change then
+      local vok, valid = pcall(function() return pr:isGemSlotValid(c.part, c.slot) end)
+      if not vok or not valid then
+        revert()
+        return refuse("chip slot " .. c.part .. ":" .. c.slot
+          .. " is locked in this loadout (unlock it in the game first)")
+      end
+    end
+  end
+
+  -- apply: chips through PlayerRole:equipGem / unequipGem, with readback
+  local anyChanged = false
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    if c.change then
+      local okv, err, after = true, nil, nil
+      local aok, aerr = pcall(function()
+        if c.id == 0 then pr:unequipGem(c.part, c.slot) else pr:equipGem(c.id, c.slot) end
+      end)
+      if not aok then
+        okv, err = false, "game call: " .. ldClean(aerr, 90)
+      else
+        anyChanged = true
+        pcall(function() after = ldInt(pr:getEquippedGems(c.part)[c.slot]) or 0 end)
+        if after ~= c.id then okv, err = false, "readback " .. tostring(after) .. " ~= " .. tostring(c.id) end
+      end
+      c.ok, c.err, c.after = okv, err, after
+    end
+  end
+
+  -- apply: skills (this tab sets one skill per slot: each old id leaves with the game's
+  -- removeSkinSkill, then the skill goes in with tryEquipSkinSkill, which also emits
+  -- skin.skill.dirty; direct table edit only when those methods are missing)
+  for i = 1, #o.skills do
+    local c = o.skills[i]
+    if c.change then
+      local stype = ldTypeVal(st, c.t)
+      local okv, err, after = true, nil, nil
+      local aok, aerr = pcall(function()
+        local slots = ps:getEquippedSkinSkills(stype, g)
+        local arr = slots[c.slot]
+        local old = {}
+        if type(arr) == "table" then for k = 1, #arr do old[#old + 1] = arr[k] end end
+        if type(ps.removeSkinSkill) == "function" and type(ps.tryEquipSkinSkill) == "function" then
+          for k = 1, #old do ps:removeSkinSkill(stype, c.slot, old[k]) end
+          if c.id > 0 then
+            local added = ps:tryEquipSkinSkill(stype, c.slot, c.id)
+            if added == false then error("tryEquipSkinSkill refused #" .. tostring(c.id), 0) end
+          end
+        else
+          if type(arr) ~= "table" then arr = {} slots[c.slot] = arr end
+          for k = #arr, 1, -1 do arr[k] = nil end
+          if c.id > 0 then arr[1] = c.id end
+          ldEmit("skin.skill.dirty", stype)
+        end
+      end)
+      if not aok then
+        okv, err = false, "skill edit: " .. ldClean(aerr, 90)
+      else
+        anyChanged = true
+        local cnt = 0
+        pcall(function()
+          local slots = ps:getEquippedSkinSkills(stype, g)
+          local arr = slots[c.slot]
+          if type(arr) == "table" then after = ldInt(arr[1]) or 0 cnt = #arr end
+        end)
+        after = after or 0
+        if after ~= c.id or cnt ~= ((c.id > 0) and 1 or 0) then
+          okv, err = false, "readback " .. tostring(after) .. " (" .. tostring(cnt) .. " ids) ~= " .. tostring(c.id)
+        end
+      end
+      c.ok, c.err, c.after = okv, err, after
+    end
+  end
+
+  -- apply: rangers (the loadout dock table) + ranger.deploy
+  for i = 1, #o.rangers do
+    local c = o.rangers[i]
+    if c.change then
+      local okv, err, after = true, nil, nil
+      local aok, aerr = pcall(function()
+        local dk = rd._docks[g]
+        if type(dk) ~= "table" then dk = {} rd._docks[g] = dk end
+        dk[c.dock] = (c.id > 0) and c.id or nil
+        ldEmit("ranger.deploy", c.id > 0 and c.id or c.before)
+      end)
+      if not aok then
+        okv, err = false, "ranger edit: " .. ldClean(aerr, 90)
+      else
+        anyChanged = true
+        pcall(function()
+          local dk = rd._docks[g]
+          after = (type(dk) == "table" and ldInt(dk[c.dock])) or 0
+        end)
+        after = after or 0
+        if after ~= c.id then okv, err = false, "readback " .. tostring(after) .. " ~= " .. tostring(c.id) end
+      end
+      c.ok, c.err, c.after = okv, err, after
+    end
+  end
+
+  -- apply: name
+  if nameChange then
+    local nok, nerr = true, nil
+    local aok, aerr = pcall(function() pr:setGroupName(g, newName) end)
+    if not aok then
+      nok, nerr = false, "setGroupName: " .. ldClean(aerr, 90)
+    else
+      anyChanged = true
+      local back = ""
+      pcall(function() back = ldClean(pr:getGroupName(g) or "", 200) end)
+      if back ~= (newName or "") then nok, nerr = false, "name readback '" .. back .. "'" end
+    end
+    o.nameOk, o.nameErr = nok, nerr
+  end
+
+  -- one save for the whole order (true = remote save, then local save)
+  local save, saveErr = "-", nil
+  if anyChanged then
+    local sok3, serr3 = pcall(function() P:saveGameData(true) end)
+    if sok3 then
+      save = "ok"
+    else
+      save = "err"
+      saveErr = "saveGameData: " .. ldClean(serr3, 100)
+      for i = 1, #o.chips do
+        local c = o.chips[i]
+        if c.change then c.ok, c.err, c.saveErr = false, saveErr, true end
+      end
+      for i = 1, #o.skills do
+        local c = o.skills[i]
+        if c.change then c.ok, c.err, c.saveErr = false, saveErr, true end
+      end
+      for i = 1, #o.rangers do
+        local c = o.rangers[i]
+        if c.change then c.ok, c.err, c.saveErr = false, saveErr, true end
+      end
+      if nameChange then o.nameOk, o.nameErr, o.nameSaveErr = false, saveErr, true end
+    end
+  end
+
+  local firstErr = saveErr
+  for i = 1, #o.chips do local c = o.chips[i]; if c.change and not c.ok and not firstErr then firstErr = c.err end end
+  for i = 1, #o.skills do local c = o.skills[i]; if c.change and not c.ok and not firstErr then firstErr = c.err end end
+  for i = 1, #o.rangers do local c = o.rangers[i]; if c.change and not c.ok and not firstErr then firstErr = c.err end end
+  if nameChange and not o.nameOk and not firstErr then firstErr = o.nameErr end
+  local cleared = ldClearCfg(firstErr and ("failed: " .. string.sub(ldClean(firstErr, 50), 1, 50)) or "done")
+  for i = 1, #o.chips do
+    local c = o.chips[i]
+    ldSetLine(where, o.token, g, "chip", c.part .. ":" .. c.slot, c.before, (c.after or c.id),
+      (c.change and (c.ok or c.saveErr) and save) or "-", cleared, (c.change and c.ok) and 1 or (c.change and 0 or 1), c.err)
+  end
+  for i = 1, #o.skills do
+    local c = o.skills[i]
+    ldSetLine(where, o.token, g, "skill", c.t .. ":" .. c.slot, c.before, (c.after or c.id),
+      (c.change and (c.ok or c.saveErr) and save) or "-", cleared, (c.change and c.ok) and 1 or (c.change and 0 or 1), c.err)
+  end
+  for i = 1, #o.rangers do
+    local c = o.rangers[i]
+    ldSetLine(where, o.token, g, "ranger", "dock " .. c.dock, c.before, (c.after or c.id),
+      (c.change and (c.ok or c.saveErr) and save) or "-", cleared, (c.change and c.ok) and 1 or (c.change and 0 or 1), c.err)
+  end
+  if nameChange then
+    ldSetLine(where, o.token, g, "name", "name", curName, newName or "",
+      ((o.nameOk or o.nameSaveErr) and save) or "-", cleared, o.nameOk and 1 or 0, o.nameErr)
+  end
+  if firstErr then return false, firstErr, "fail", cleared end
+  return true, nil, "ok", cleared
+end
+
+local function ldOrderKey(o)
+  return tostring(o.g) .. "|" .. tostring(o.token) .. "|" .. #o.chips .. "|" .. #o.skills
+    .. "|" .. #o.rangers .. "|" .. (o.nameGiven and tostring(o.name) or "-") .. "|" .. tostring(o.bad or "")
+end
+
+return function(where)
+  if rvActive() ~= MY_GEN then return end
+  if LD.busy then return end
+  LD.busy = true
+  local pok, perr = pcall(function()
+    ldCheckReq(where)
+    local text = readfile(LD_CFG_FILE)
+    local src = "missing"
+    local o = nil
+    if type(text) == "string" then src = "file" o = ldParseCfg(text) end
+    if not LD.ready then
+      LD.ready = true
+      ldReadyLine(where, src, o)
+    end
+    if src ~= "file" or not o then
+      LD.last, LD.waited = nil, nil
+      return
+    end
+    -- cleared cfg (ops=0, no g=): nothing to do
+    if not o.bad and not o.g and o.n == 0 then
+      LD.last, LD.waited = nil, nil
+      return
+    end
+    local key = ldOrderKey(o)
+    if LD.last == key then return end
+    local aok, okv, err, stt, cleared = pcall(ldOrder, o, where)
+    if not aok then
+      err = string.gsub(tostring(okv), "[\r\n]", " ")
+      stt = "fail"
+      okv = false
+      cleared = 0
+      pcall(function()
+        cleared = ldClearCfg("order error")
+        ldRefuseLines(o, where, "order error: " .. string.sub(ldClean(err, 110), 1, 110), cleared)
+      end)
+    end
+    if stt == "defer" then
+      if LD.waited ~= key then
+        LD.waited = key
+        ldLogLine("LD WAIT | t=" .. logClock() .. " | where=" .. ldClean(where, 40)
+          .. " | token=" .. tostring(o.token ~= "" and o.token or "-")
+          .. " | reason=" .. tostring(err))
+      end
+      return
+    end
+    LD.waited = nil
+    if cleared == 1 then LD.last = nil else LD.last = key end
+    if not okv then log("ld err " .. tostring(err)) end
+  end)
+  LD.busy = false
+  if not pok then log("ld run err " .. tostring(perr)) end
+end
+end)()
+
+-- All orders run from the same hook call: chips first, resources, then loadouts.
 return function(where)
   if rvActive() ~= MY_GEN then return end
   cgRun(where)
   rgRun(where)
+  ldRun(where)
 end
 end)()
 
@@ -4313,7 +5328,7 @@ local function hookUI()
     return p
   end
   U.openPanel = opWrap
-  log("openPanel wrapped V6.31")
+  log("openPanel wrapped V6.32")
 end
 
 hookUI()
@@ -4356,5 +5371,5 @@ pcall(function()
     mon("EV=BOOT | v=6.28 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
   end
 end)
-log("hook ready V6.31 src=" .. #(readfile("src.lua") or "?") .. " gen=" .. tostring(MY_GEN))
-log("hr armed V6.31 gen=" .. tostring(MY_GEN))
+log("hook ready V6.32 src=" .. #(readfile("src.lua") or "?") .. " gen=" .. tostring(MY_GEN))
+log("hr armed V6.32 gen=" .. tostring(MY_GEN))

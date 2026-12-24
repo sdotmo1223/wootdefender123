@@ -1,6 +1,6 @@
-# card_ui: card filter deck builder + chip picker + resources (V6.31)
+# card_ui: card filter deck builder + chip picker + resources + loadouts (V6.32)
 
-A local web page on this computer with three tabs: **Cards** picks which card types (and
+A local web page on this computer with four tabs: **Cards** picks which card types (and
 single cards) stay in the skill roll, then pushes the choice to the phone without a
 restart or a hot reload; **Chips** lists every chip type in the game and builds one
 order with the real game sprites and the game UI colors: press **Remove** on any slot to put
@@ -9,8 +9,12 @@ slot) to add, then press **Send order** (or **Send to bag** when the remove list
 empty). The live V6.31 patch removes the listed chips first, then adds the pick, in one
 step (one save, one clear) and logs the result. **Resources** lists 65 currencies, points,
 keys, materials and shapers with a quantity box on each row: type how many to add, then
-press **Send order** to push `resgrant.cfg`; the live V6.31 patch checks every item,
+press **Send order** to push `resgrant.cfg`; the live patch checks every item,
 adds them through the game's own calls, saves the game once and clears the phone order.
+**Loadouts** shows each loadout on the phone in the game's loadout layout (gear and chip
+slots, Role / Core / Dome skills, ranger docks, name), pulls a live snapshot with
+**Refresh**, keeps a change list per loadout and sends it with **Submit loadout**; the
+live V6.32 patch switches to that loadout and applies the changes as if done on the phone.
 
 ## Run
 
@@ -246,13 +250,112 @@ then writes `# resgrant.cfg - cleared by patch V6.31 (…)` / `add=` back. The c
 from `kb/resources.json`, made by `python recon/reskb.py --emit` from the 8.2.0 Lua
 payload (`item.lua`, the `ResType` table, en_us text) plus `card_ui/game_art/res_<id>.png`.
 
+## Loadouts tab
+
+Open the page and click the **Loadouts** tab. It mirrors the game's loadout page:
+
+- **Loadout tabs**: one button per loadout (base name or `Loadout<N>`, `current` marked,
+  the next tab is the game's unlock tab, shown as a disabled `+`; later tabs are hidden).
+  Click one to view it; the change list is
+  kept per loadout, so you can prepare changes for more than one.
+- **Header**: the loadout name (or `Loadout<N>`), a `Current in game` badge, a `Unsent
+  changes` badge when the loadout has edits, and the **Name** box (empty = default name,
+  limit from the snapshot `name_len`, usually 16 characters).
+- **Gear & Chips**: the 6 gear parts (Emitter, LiDAR, Processor, Controller, Database,
+  Battery) with the equipped gear (quality, grade, level, star, name) and 6 chip slots
+  each (5 normal + the diamond slot). A slot shows the real chip art, the chip text, the
+  chip id and quality. Locked slots say `Locked`; clicking one tells you to unlock it in
+  the game first. Click any other slot to open the picker.
+- **Skills**: 3 slots for Role, Core and Dome skills. Click a slot to pick one owned skill
+  of that type (one skill per slot) or **Empty this slot**. In the game a slot holds a
+  list of ids (main skill + sub-skills); the slot shows the main skill and `+N more in
+  this slot`, and picking a skill or emptying the slot replaces the whole list through
+  the game's `removeSkinSkill` / `tryEquipSkinSkill` calls.
+- **Rangers**: 2 ranger docks. Click a dock to pick an owned ranger or empty it.
+- **Picker modal**: lists only what the snapshot says the account owns: chips of that
+  part (with quality, owned count, `in this loadout ×N`, `also in Loadout N`, weapon) or
+  skills of that type or owned rangers. A chip with no free copy (all owned copies already
+  embedded in this loadout), a skill already in another slot of the same type, and a
+  ranger already in the other dock are shown disabled with the reason. The search box
+  filters the rows; **×**, Escape or a click outside closes the modal. **Empty this slot**
+  clears the slot.
+- **Changes box**: one row per change (Name, Chip, Skill, Ranger) with a `×` to take it
+  out, the `target Loadout N` and the exact `loadout.cfg` line, a count
+  (`N changes · one save, one clear`) and **Revert all**. Nothing is sent until you press
+  **Submit loadout**.
+- **Refresh** (`POST /api/loadout_refresh`) pushes `loadout.req` (`token=<hex>`) to app
+  storage and waits up to 9 s for `loadout_state.txt` with that token. The live V6.32
+  patch answers it on the next game event or panel open (if the game is idle, open or
+  close a panel once), writes the snapshot and clears `loadout.req` to `token=`. The page
+  keeps the snapshot from `GET /api/loadouts` (cached by the server; a fresh server pulls
+  `loadout_state.txt` from the phone once on the first request).
+- **Submit loadout** (`POST /api/loadout_deploy`) posts
+  `{"g":2,"name":"Farm","chips":[{"part":1,"slot":2,"id":3231001}],"skills":[{"type":"core","slot":1,"id":120101}],"rangers":[{"dock":2,"id":19}]}`
+  (only the changed entries). A bad order gets a 400 and nothing is pushed. If a loadout order is still pending on
+  the phone (`phone_ops > 0`), Submit fails with a message and nothing is pushed. A good
+  order pushes `loadout.cfg` (size + sha256 checked), clears the edits of that loadout and
+  polls `GET /api/loadouts` 24 times, 2 s apart until the phone cfg is cleared (`ops=0`,
+  no `g=`) and every expected change has a `LD SET` line with the order token: all
+  `ok=1` gives `Loadout N done on the phone (…): LD SET | …`, any `ok=0` or missing line
+  gives a warning with the failed line(s). After a done order the page asks for a fresh
+  snapshot (Refresh).
+- The live patch (`ldRun`, `loadout.log`: `LD READY`, `LD STATE`, `LD WAIT`, `LD SET`)
+  checks the whole order against the live tables before it changes anything (loadout
+  unlocked, chip id in `D._gemConfig` for that part, enough owned copies in
+  `_playerRole._gems` for the final layout, slot validity after the loadout switch,
+  skill in `ps:getAvailableSkills(type)` with no duplicate id in one type, ranger owned
+  and not in both docks, name characters / UTF-8 length). A refused order changes nothing,
+  puts the loadout switch back, clears `loadout.cfg` with `ok=0` lines and cannot replay.
+  A good order switches to the loadout like the game's loadout tab (`setGemGroup` +
+  `setSkillsGroup`), applies each change with the game's own calls (`equipGem` /
+  `unequipGem`, the skill slots through `removeSkinSkill` + `tryEquipSkinSkill`, the
+  ranger dock table +
+  `ranger.deploy`, `setGroupName`), reads each change back, saves once
+  (`P:saveGameData(true)`), logs one `LD SET` line per change and clears the cfg to
+  `ops=0`. Gear is read only on this tab. No chest, key or diamond is used; chips are
+  never added or removed from the bag, only moved inside the loadout from the copies the
+  account already owns.
+- The same order can be sent by the API alone: `POST /api/loadout_deploy` with the JSON
+  shown above; `GET /api/loadouts` returns the snapshot + phone state (`connected`,
+  `serial`, `src_sha`, `src_ok`, `phone_ops`, `phone_token`, `recent_log`, `last_log`).
+- Unlocked loadouts: `unlocked` is `pr:getGroupNum()` = `#pr._gemSlots`; the next tab in
+  the game is its unlock tab and is not shown as a loadout here.
+- Limits: the live 8.3.1 loadout tables were not probed for V6.32 (no tap/live test on
+  the phone); the patch guards every read with `pcall` and keeps the order with `LD WAIT`
+  if a table or method is missing. The browser test covers the page against a fake phone
+  only.
+
+`loadout.cfg` format:
+
+```
+# loadout.cfg - written by card_ui Loadouts tab (one-shot order: set loadout g and replace the listed entries)
+# the V6.32 patch checks every line against the live game tables, applies it, saves once and clears the cfg
+token=8ff785e5
+g=1
+name=Farm2
+ops=5
+chip=1|2|3710001
+skill=dome|1|0
+skill=dome|2|130101
+ranger=2|20
+```
+
+`g=` is the loadout (1..10), `name=` is optional (empty = default name), `ops=` counts the
+lines, `chip=part|slot|gid` sets a chip slot (gid 0 = empty), `skill=role|core|dome|slot|id`
+sets a skill slot (id 0 = empty; the whole slot list is replaced with this one skill), `ranger=dock|id` sets a ranger dock
+(id 0 = empty). A cleared file has no `g=` and `ops=0`. On the phone this file is a
+one-shot order: the V6.32 patch reads it, runs the checks and the changes, then writes
+`# loadout.cfg - cleared by patch V6.32 (…)` / `ops=0` back and one `LD SET` line per
+change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh and
+`loadout.req` carries its token.
+
 ## Files
 
 | file | role |
 |---|---|
-| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`) |
-| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) and Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) |
-| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, FX canvas |
+| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`, `/api/loadouts`, `/api/loadout_refresh`, `/api/loadout_deploy`) |
+| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) and Loadouts tab (loadout tabs, header with name box, gear and chip slots with real chip art, Role / Core / Dome skill slots, ranger docks, change list box, chip / skill / ranger picker modal, Refresh / Submit buttons, phone status) |
+| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, Loadouts view, change list and picker modal, FX canvas |
 | `game_card_art.css` | styles for the sprite cells: weapon emblem (`.gc-weapon-art`, `.gc-card-art`) and chip cell (`.gc-chip`, frame, chip art, slot glyph) |
 | `game_chip_art.js` | `GameArt.chipIcon({part, q, id})` → HTML of the game chip cell (`<span class="gc-chip">` with frame, chip art and slot glyph `<img>`); `GameArt.qualityName(q)` (quality colors are the `--q1..--q7` tokens in `game_theme.css`; slot names come from the catalog in the page) |
 | `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → game weapon emblem `<img>` (`weapon_0` = no weapon); `GameArt.cardArt(card, weaponId, opts)` → the same emblem, as the game skill card does; `GameArt.weaponHue(weaponId)` → panel stripe color (weapon names come from the catalog) |
@@ -264,6 +367,7 @@ payload (`item.lua`, the `ResType` table, en_us text) plus `card_ui/game_art/res
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
 | `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
+| `../loadout.cfg.push.tmp`, `../loadout.req.push.tmp` | temporary local copies of a loadout order (`loadout.cfg`) and a refresh request (`loadout.req`), written by the Loadouts tab, pushed to the phone, then deleted; the patch clears the phone copies (`ops=0`, `token=`) |
 | `../resgrant.cfg.push.tmp` | temporary local copy of a resource order (`add=<id>:<qty>[,<id>:<qty>…]`), written by the Resources tab **Send order**, pushed to the phone `resgrant.cfg`, then deleted; the patch clears the phone copy |
 | `../../../kb/chips.json` | the chip catalog (133 types, 1375 chip items, 552 tiers) |
 | `../../../recon/chipkb.py` | builds `kb/chips.json` from the Lua payload (`--emit` writes it) |
@@ -278,8 +382,9 @@ payload (`item.lua`, the `ResType` table, en_us text) plus `card_ui/game_art/res
 - The catalog comes from `kb/upgrades.json` (264 cards, `type` is the weapon tree; on
   live 8.3.1 this is `_belongWeapon`). The counts match the live `CF READY`
   `belong_hist`.
-- A phone running the V6.31 patch is needed for resource orders and chip grants / chip
-  removals (`del`) / **Send order** / **Send to bag**, and V6.28+ for card filter deploys.
+- A phone running the V6.32 patch is needed for loadout orders, V6.31+ for resource orders
+  and chip grants / chip removals (`del`) / **Send order** / **Send to bag**, and V6.28+ for
+  card filter deploys.
   All deploys check the phone's `src.lua` sha256 against `patch_flipall_v5.lua` and refuse
   with a message if the phone is on an older patch; run `hot_reload.sh` first. A V6.27
   patch still applies its hard-coded six-type ban.

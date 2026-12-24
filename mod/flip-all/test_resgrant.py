@@ -1,4 +1,4 @@
-"""Headless test of the V6.31 resource grant, currencies and items (no phone, no game files).
+"""Headless test of the V6.32 resource grant, currencies and items (no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_resgrant.py
@@ -35,7 +35,7 @@ getAssetNum and the plain _props path of increaseAssetNum) and checks:
   - save error: both lines ok=0 save=err, the counts stay changed, cleared=1, no replay
   - game not ready (D nil, P without getAssetNum, D._itemConfig nil): RG WAIT once per
     order, the order is kept, and the next hook call after the game is ready grants it
-  - boot markers V6.31 in reveal.log; CG READY still logged (the chip check still runs)
+  - boot markers V6.32 in reveal.log; CG READY still logged (the chip check still runs)
 """
 import json
 import os
@@ -213,9 +213,9 @@ def hook_emit():
 hook_panel()
 ready = [l for l in read_log() if l.startswith("RG READY | ")]
 rev = Path(os.path.join(TMP, "reveal.log")).read_text(encoding="utf-8").splitlines()
-check("boot markers V6.31 in reveal.log",
-      any("hook ready V6.31 src=" in l for l in rev)
-      and any("hr armed V6.31 gen=1" in l for l in rev), str(rev[:8]))
+check("boot markers V6.32 in reveal.log",
+      any("hook ready V6.32 src=" in l for l in rev)
+      and any("hr armed V6.32 gen=1" in l for l in rev), str(rev[:8]))
 cglog = Path(os.path.join(TMP, "chipgrant.log")).read_text(encoding="utf-8").splitlines()
 check("chip check still runs from the shared hook (CG READY logged)",
       any(l.startswith("CG READY | ") and " | gem_cfg=none | src=missing " in l for l in cglog),
@@ -254,8 +254,8 @@ check("increaseAssetNum args: (10001,50000,claim_mail) then (10002,500,claim_mai
 check("save: P:saveGameData(true) once for the whole order (remote + local)",
       n("G.saveCalls") == 1 and n("G.remoteCalls") == 1 and n("G.localCalls") == 1)
 cfg_after = read_cfg() or ""
-check("phone cfg rewritten to add= with no pairs (patch V6.31 order done)",
-      "cleared by patch V6.31 (order done)" in cfg_after and "add=\n" in cfg_after
+check("phone cfg rewritten to add= with no pairs (patch V6.32 order done)",
+      "cleared by patch V6.32 (order done)" in cfg_after and "add=\n" in cfg_after
       and "10001" not in cfg_after, cfg_after)
 check("no call reached the game _checkVal ceiling", n("G.capHit") == 0)
 

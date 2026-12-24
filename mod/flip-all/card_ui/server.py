@@ -32,7 +32,7 @@ Resources: review every currency and resource item from kb/resources.json (made 
 recon/reskb.py: 65 items in 5 groups, with the real game icons game_art/res_<id>.png)
 and type a quantity next to each item to add. The page builds the order from the
 quantities (max 32 items, no duplicate item). Send order pushes resgrant.cfg to the
-game's app storage: add=<id>:<qty>[,<id>:<qty>...]. The live V6.31 patch reads it on
+game's app storage: add=<id>:<qty>[,<id>:<qty>...]. The live V6.32 patch reads it on
 the next game event or panel open, checks every id against the live D._itemConfig
 (currency items, plus 11001 Turret Amplifier) and checks that the new balance stays
 below the item's game limit (_checkVal: Gold 500,000; Diamond 50,000; Stamina 5,000;
@@ -56,6 +56,13 @@ API:
                               (phone_ops = pending add= pairs, recent_log = last RES ADD lines)
     POST /api/res_deploy      {"add": [{"id": 10001, "qty": 50000}, ...]} ->
                               validate + push resgrant.cfg to phone + verify
+    GET  /api/loadouts        live loadout snapshot (cached loadout_state.txt) + loadout phone status
+                              (phone_ops = pending changes in loadout.cfg, recent_log = last LD SET lines)
+    POST /api/loadout_refresh push loadout.req (token), wait for loadout_state.txt with that token
+    POST /api/loadout_deploy  {"g": 2, "name": "Farm", "chips": [{"part": 1, "slot": 2, "id": 3231001}],
+                              "skills": [{"type": "core", "slot": 1, "id": 120101}],
+                              "rangers": [{"dock": 2, "id": 19}]} ->
+                              validate + push loadout.cfg to phone + verify
 
 cfg format (cardfilter.cfg, ASCII text):
     # comment
@@ -73,16 +80,33 @@ resgrant.cfg (ASCII text):
     # comment
     add=10001:50000,10002:500   item id:count pairs to add once, in order (max 32, no
                             duplicate id, count 1..9999999); add= with no pairs = cleared
+
+loadout.cfg (ASCII text, one-shot):
+    # comment
+    token=1a2b3c4d            order token (echoed as tk= in the LD SET lines of loadout.log)
+    g=2                     loadout number 1..10 (it becomes the current loadout, as a tab click)
+    name=Farm               optional: custom loadout name (empty = default name)
+    ops=3                   number of change lines (name + chip + skill + ranger)
+    chip=1|2|3231001        part|slot|chip id to embed (id 0 = empty slot)
+    skill=core|1|120101     role|core|dome|slot|skill id (id 0 = empty slot)
+    ranger=2|19             dock|ranger id (id 0 = empty dock)
+    ops=0 with no g= line = cleared
+
+loadout.req (ASCII text): token=<hex> asks the live patch for a fresh loadout_state.txt.
+loadout_state.txt (written by the patch): LD STATE header, name/gear/chip/skill/ranger/
+    bag/askill/aranger lines and end=1; read only snapshot, the server caches it.
 """
 import argparse
 import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import sys
 import threading
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -98,7 +122,14 @@ CHIPS_FILE = ROOT / "kb" / "chips.json"
 RESOURCES_FILE = ROOT / "kb" / "resources.json"
 RES_CFG_NAME = "resgrant.cfg"
 MAX_RES_OPS = 32          # matches RG_MAX_OPS in the payload
-PATCH_VERSION = "V6.31"
+LOADOUT_CFG_NAME = "loadout.cfg"
+LOADOUT_STATE_NAME = "loadout_state.txt"
+LOADOUT_REQ_NAME = "loadout.req"
+LOADOUT_LOG_NAME = "loadout.log"
+MAX_LOADOUT = 10
+MAX_LOADOUT_CHANGES = 96  # matches LD_MAX_CHANGES in the payload
+LOADOUT_SKILL_TYPES = ("role", "core", "dome")
+PATCH_VERSION = "V6.32"
 INDEX_FILE = HERE / "index.html"
 STATIC_FILES = {
     "/game_theme.css": ("game_theme.css", "text/css; charset=utf-8"),
@@ -121,6 +152,7 @@ LOCK = threading.Lock()
 _CATALOG = None
 _CHIP_CATALOG = None
 _RES_CATALOG = None
+_LOADOUT_STATE = None
 
 
 # ---------------- catalog ----------------
@@ -596,7 +628,7 @@ def res_order_summary(ops, res_catalog):
 
 
 def deploy_res_to_phone(ops, res_catalog):
-    """Push a resource order to the phone; the V6.31 patch checks every item and adds it
+    """Push a resource order to the phone; the V6.32 patch checks every item and adds it
     once through the game's own calls (one save, one cfg clear)."""
     if not ops:
         return {"ok": False, "error": "no items in the order (type a quantity first)"}
@@ -650,6 +682,415 @@ def deploy_res_to_phone(ops, res_catalog):
                     % (local_bytes, res_order_summary(ops, res_catalog), PATCH_VERSION)),
     }
     res.update(st)
+    return res
+
+
+# ---------------- loadouts ----------------
+
+def parse_loadout_state(text):
+    """Parse loadout_state.txt (written by the V6.32 patch). None when incomplete."""
+    if not text:
+        return None
+    head = None
+    names, gear, chips, skills, rangers, askills, arangers = {}, [], [], [], [], [], []
+    bag = {}
+    ended = False
+    for raw in text.replace("\r", "").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("LD STATE | "):
+            head = {}
+            for part in line[len("LD STATE | "):].split(" | "):
+                if "=" in part:
+                    k, v = part.split("=", 1)
+                    head[k.strip()] = v.strip()
+            continue
+        if line == "end=1":
+            ended = True
+            continue
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        f = val.split("|")
+        try:
+            if key == "name" and len(f) == 2:
+                names[int(f[0])] = f[1]
+            elif key == "gear" and len(f) >= 10:
+                gear.append({"g": int(f[0]), "part": int(f[1]), "eid": int(f[2]), "cid": int(f[3]),
+                             "q": int(f[4]), "grade": int(f[5]), "star": int(f[6]),
+                             "maxstar": int(f[7]), "lvl": int(f[8]), "name": f[9]})
+            elif key == "chip" and len(f) >= 5:
+                chips.append({"g": int(f[0]), "part": int(f[1]), "slot": int(f[2]),
+                              "id": int(f[3]), "valid": int(f[4])})
+            elif key == "skill" and len(f) >= 4:
+                ids = [int(x) for x in f[3].split(",") if x.strip().isdigit()]
+                skills.append({"g": int(f[0]), "type": f[1], "slot": int(f[2]), "ids": ids})
+            elif key == "ranger" and len(f) >= 6:
+                rangers.append({"g": int(f[0]), "dock": int(f[1]), "id": int(f[2]),
+                                "star": int(f[3]), "lvl": int(f[4]), "name": f[5]})
+            elif key == "askill" and len(f) >= 6:
+                askills.append({"type": f[0], "id": int(f[1]), "weapon": int(f[2]),
+                                "q": int(f[3]), "name": f[4], "effect": int(f[5])})
+            elif key == "aranger" and len(f) >= 4:
+                arangers.append({"id": int(f[0]), "star": int(f[1]), "lvl": int(f[2]), "name": f[3]})
+            elif key == "bag":
+                for pair in val.split(","):
+                    if ":" in pair:
+                        a, b = pair.split(":", 1)
+                        if a.strip().isdigit() and b.strip().isdigit():
+                            bag[int(a)] = int(b)
+        except (ValueError, IndexError):
+            continue
+    if not ended or not head:
+        return None
+    hi = lambda k, d: int(head[k]) if str(head.get(k, "")).isdigit() else d
+    return {
+        "header": head, "token": head.get("token", ""), "t": head.get("t", ""),
+        "cur": hi("cur", 1), "unlocked": hi("unlocked", 1), "max": hi("max", MAX_LOADOUT),
+        "parts": hi("parts", 6), "slots": hi("slots", 6), "skillmax": hi("skillmax", 3),
+        "docks": hi("docks", 2), "name_len": hi("name_len", 16),
+        "names": {str(k): v for k, v in names.items()}, "gear": gear, "chips": chips,
+        "skills": skills, "rangers": rangers, "bag": {str(k): v for k, v in bag.items()},
+        "askills": askills, "arangers": arangers,
+    }
+
+
+def count_loadout_cfg(text):
+    """Pending changes in a phone loadout.cfg: 0 when cleared (no g= line), None when unreadable."""
+    g_line = False
+    ops = None
+    cnt = 0
+    saw = False
+    for raw in (text or "").replace("\r", "").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = re.match(r"^([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$", line)
+        if not m:
+            continue
+        saw = True
+        k, v = m.group(1), m.group(2)
+        if k == "g":
+            g_line = True
+        elif k == "ops":
+            ops = int(v) if v.isdigit() else None
+        elif k in ("chip", "skill", "ranger", "name"):
+            cnt += 1
+    if not saw:
+        return None
+    if not g_line:
+        return 0
+    return ops if ops is not None else cnt
+
+
+def loadout_cfg_token(text):
+    m = re.search(r"^token=([0-9a-f]+)\s*$", (text or "").replace("\r", ""), re.M)
+    return m.group(1) if m else None
+
+
+def loadout_phone_status():
+    """Phone state for the Loadouts tab: src.lua, phone loadout.cfg and loadout.log."""
+    st = {
+        "connected": False, "serial": None, "src_sha": None, "src_ok": False,
+        "phone_ops": None, "phone_token": None, "recent_log": [], "last_log": None, "message": "",
+    }
+    adb = find_adb()
+    if not adb:
+        st["message"] = "adb not found on this computer"
+        return st
+    serial, msg = device_serial(adb)
+    if not serial:
+        st["message"] = msg
+        return st
+    st["connected"] = True
+    st["serial"] = serial
+    _, psha = payload_info()
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/src.lua 2>/dev/null" % FILES_DIR)
+    parts = out.split()
+    if parts and len(parts[0]) == 64:
+        st["src_sha"] = parts[0]
+        st["src_ok"] = parts[0] == psha
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "cat %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_CFG_NAME))
+    if rc == 0 and out.strip():
+        try:
+            st["phone_ops"] = count_loadout_cfg(out)
+            st["phone_token"] = loadout_cfg_token(out)
+        except Exception:
+            st["phone_ops"] = None
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "tail -n 160 %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_LOG_NAME))
+    lines = [l.strip() for l in out.splitlines() if l.strip()]
+    for line in reversed(lines):
+        if line.startswith(("LD SET | ", "LD STATE | ", "LD READY | ", "LD WAIT | ")):
+            st["last_log"] = line
+            break
+    st["recent_log"] = [l for l in lines if l.startswith("LD SET | ")][-60:]
+    st["message"] = "phone connected"
+    return st
+
+
+def loadout_state_from_phone(adb, serial):
+    """Pull loadout_state.txt from the phone and cache it. Returns the parsed state or None."""
+    global _LOADOUT_STATE
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "cat %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_STATE_NAME), timeout=30)
+    if rc == 0:
+        st = parse_loadout_state(out)
+        if st is not None:
+            _LOADOUT_STATE = st
+            return st
+    return None
+
+
+def loadout_state_current(phone=None):
+    """Cached state; when there is none yet, pull it once from a connected phone."""
+    if _LOADOUT_STATE is None and phone and phone.get("connected"):
+        adb = find_adb()
+        if adb:
+            loadout_state_from_phone(adb, phone["serial"])
+    return _LOADOUT_STATE
+
+
+def loadout_patch_check(adb, serial, action):
+    """Phone src.lua must be the current payload (V6.32)."""
+    _, psha = payload_info()
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/src.lua 2>/dev/null" % FILES_DIR)
+    remote_sha = out.split()[0] if out.split() else ""
+    if remote_sha == psha:
+        return None
+    return ("phone src.lua is not the %s patch (sha %s…, need %s…). Run hot_reload.sh first, then %s again."
+            % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12], action))
+
+
+def build_loadout_state(phone=None, state=None):
+    psize, psha = payload_info()
+    return {
+        "ok": True,
+        "cfg_name": LOADOUT_CFG_NAME, "state_name": LOADOUT_STATE_NAME, "req_name": LOADOUT_REQ_NAME,
+        "max_changes": MAX_LOADOUT_CHANGES, "payload_size": psize, "payload_sha": psha,
+        "phone": phone, "state": state,
+    }
+
+
+def loadout_refresh():
+    """Push loadout.req (token=<hex>) and wait for loadout_state.txt with that token."""
+    global _LOADOUT_STATE
+    adb = find_adb()
+    if not adb:
+        return {"ok": False, "error": "adb not found on this computer"}
+    serial, msg = device_serial(adb)
+    if not serial:
+        return {"ok": False, "error": msg}
+    err = loadout_patch_check(adb, serial, "refresh")
+    if err:
+        return {"ok": False, "error": err}
+    token = secrets.token_hex(4)
+    req = ("# loadout.req - written by card_ui Loadouts tab (refresh request, read by the %s patch)\n"
+           "token=%s\n" % (PATCH_VERSION, token))
+    tmp = MOD / (LOADOUT_REQ_NAME + ".push.tmp")
+    try:
+        tmp.write_bytes(req.encode("utf-8"))
+        rc, out, err2 = adb_run(adb, "-s", serial, "push", str(tmp),
+                                FILES_DIR + "/" + LOADOUT_REQ_NAME, timeout=30)
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+    if rc != 0:
+        return {"ok": False, "error": "adb push failed: " + (err2 or out)}
+    deadline = time.time() + 9.0
+    while True:
+        rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                             "cat %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_STATE_NAME), timeout=30)
+        st = parse_loadout_state(out) if rc == 0 else None
+        if st is not None and st["token"] == token:
+            _LOADOUT_STATE = st
+            res = build_loadout_state(loadout_phone_status(), st)
+            res["token"] = token
+            res["message"] = ("Loaded the live loadouts from the phone (state written %s): current loadout %d, "
+                              "%d unlocked." % (st["t"], st["cur"], st["unlocked"]))
+            return res
+        if time.time() >= deadline:
+            break
+        time.sleep(0.6)
+    return {"ok": False, "error": (
+        "The phone has the refresh request, but the %s patch has not written the state yet. The patch runs "
+        "on the next game event or panel open: open or close a panel in the game, then press Refresh again."
+        % PATCH_VERSION)}
+
+
+def loadout_ops_from_raw(body, state=None):
+    """Validate a Loadouts tab order; returns {g, name, chips, skills, rangers, total}."""
+    if not isinstance(body, dict):
+        raise ValueError("order must be an object")
+
+    def as_int(v, what):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise ValueError("%s must be an integer" % what)
+        return v
+
+    g = as_int(body.get("g"), "loadout number")
+    if g < 1 or g > MAX_LOADOUT:
+        raise ValueError("loadout number must be 1..%d" % MAX_LOADOUT)
+    if state is not None and g > state["unlocked"]:
+        raise ValueError("loadout %d is locked in the game (unlocked: %d); refresh first"
+                         % (g, state["unlocked"]))
+    name = body.get("name")
+    if name is not None:
+        if not isinstance(name, str):
+            raise ValueError("name must be text")
+        name = name.strip()
+        if len(name) > 64:
+            raise ValueError("name is too long")
+        if any(ord(ch) < 32 or ch == "|" for ch in name):
+            raise ValueError("name has a control character or |")
+        if state is not None and len(name) > state["name_len"]:
+            raise ValueError("name is too long for the game (limit %d characters)" % state["name_len"])
+    raw_chips = body.get("chips") or []
+    raw_skills = body.get("skills") or []
+    raw_rangers = body.get("rangers") or []
+    if not all(isinstance(x, list) for x in (raw_chips, raw_skills, raw_rangers)):
+        raise ValueError("chips, skills and rangers must be lists")
+    chips, skills, rangers = [], [], []
+    seen = set()
+    for c in raw_chips:
+        if not isinstance(c, dict):
+            raise ValueError("chip change must be an object")
+        part = as_int(c.get("part"), "chip part")
+        slot = as_int(c.get("slot"), "chip slot")
+        cid = as_int(c.get("id"), "chip id")
+        if not (1 <= part <= 6) or not (1 <= slot <= 6):
+            raise ValueError("chip part must be 1..6 and slot 1..6")
+        if not (0 <= cid <= 99999999):
+            raise ValueError("bad chip id")
+        key = ("chip", part, slot)
+        if key in seen:
+            raise ValueError("chip %d:%d is in the order twice" % (part, slot))
+        seen.add(key)
+        chips.append({"part": part, "slot": slot, "id": cid})
+    for c in raw_skills:
+        if not isinstance(c, dict):
+            raise ValueError("skill change must be an object")
+        t = c.get("type")
+        if t not in LOADOUT_SKILL_TYPES:
+            raise ValueError("skill type must be role, core or dome")
+        slot = as_int(c.get("slot"), "skill slot")
+        sid = as_int(c.get("id"), "skill id")
+        if not (1 <= slot <= 3) or not (0 <= sid <= 99999999):
+            raise ValueError("skill slot must be 1..3")
+        key = ("skill", t, slot)
+        if key in seen:
+            raise ValueError("skill %s:%d is in the order twice" % (t, slot))
+        seen.add(key)
+        skills.append({"type": t, "slot": slot, "id": sid})
+    for c in raw_rangers:
+        if not isinstance(c, dict):
+            raise ValueError("ranger change must be an object")
+        dock = as_int(c.get("dock"), "ranger dock")
+        rid = as_int(c.get("id"), "ranger id")
+        if not (1 <= dock <= 2) or not (0 <= rid <= 99999999):
+            raise ValueError("ranger dock must be 1..2")
+        key = ("ranger", dock)
+        if key in seen:
+            raise ValueError("ranger dock %d is in the order twice" % dock)
+        seen.add(key)
+        rangers.append({"dock": dock, "id": rid})
+    total = len(chips) + len(skills) + len(rangers) + (1 if name is not None else 0)
+    if len(chips) + len(skills) + len(rangers) > MAX_LOADOUT_CHANGES:
+        raise ValueError("too many changes in one order (max %d)" % MAX_LOADOUT_CHANGES)
+    if total == 0:
+        raise ValueError("no changes in the order (pick a chip, skill, ranger or name first)")
+    return {"g": g, "name": name, "chips": chips, "skills": skills, "rangers": rangers, "total": total}
+
+
+def loadout_cfg_text(order, token):
+    """cfg text for the phone: token, loadout number, optional name, ops and one line per change."""
+    lines = [
+        "# loadout.cfg - written by card_ui Loadouts tab (one-shot order: set loadout g and replace the listed entries)",
+        "# the %s patch checks every line against the live game tables, applies it, saves once and clears the cfg" % PATCH_VERSION,
+        "token=%s" % token,
+        "g=%d" % order["g"],
+    ]
+    if order["name"] is not None:
+        lines.append("name=%s" % order["name"])
+    lines.append("ops=%d" % order["total"])
+    for c in order["chips"]:
+        lines.append("chip=%d|%d|%d" % (c["part"], c["slot"], c["id"]))
+    for c in order["skills"]:
+        lines.append("skill=%s|%d|%d" % (c["type"], c["slot"], c["id"]))
+    for c in order["rangers"]:
+        lines.append("ranger=%d|%d" % (c["dock"], c["id"]))
+    return "\n".join(lines) + "\n"
+
+
+def loadout_order_summary(order):
+    bits = []
+    if order["name"] is not None:
+        bits.append("name -> %s" % (order["name"] or "(default)"))
+    if order["chips"]:
+        bits.append("%d chip%s" % (len(order["chips"]), "" if len(order["chips"]) == 1 else "s"))
+    if order["skills"]:
+        bits.append("%d skill%s" % (len(order["skills"]), "" if len(order["skills"]) == 1 else "s"))
+    if order["rangers"]:
+        bits.append("%d ranger%s" % (len(order["rangers"]), "" if len(order["rangers"]) == 1 else "s"))
+    return ", ".join(bits)
+
+
+def deploy_loadout_to_phone(order):
+    """Push a loadout order to the phone; the V6.32 patch checks it, applies it once, saves once."""
+    adb = find_adb()
+    if not adb:
+        return {"ok": False, "error": "adb not found on this computer"}
+    serial, msg = device_serial(adb)
+    if not serial:
+        return {"ok": False, "error": msg}
+    err = loadout_patch_check(adb, serial, "submit")
+    if err:
+        return {"ok": False, "error": err}
+    pend = loadout_phone_status()
+    if pend.get("phone_ops"):
+        return {"ok": False, "error": (
+            "a loadout order is already pending on the phone (%d change%s in loadout.cfg). Let the %s patch "
+            "apply it (open or close a panel in the game) before the next Submit."
+            % (pend["phone_ops"], "" if pend["phone_ops"] == 1 else "s", PATCH_VERSION))}
+    token = secrets.token_hex(4)
+    cfg_bytes = loadout_cfg_text(order, token).encode("utf-8")
+    local_sha = hashlib.sha256(cfg_bytes).hexdigest()
+    tmp = MOD / (LOADOUT_CFG_NAME + ".push.tmp")
+    try:
+        tmp.write_bytes(cfg_bytes)
+        rc, out, err2 = adb_run(adb, "-s", serial, "push", str(tmp),
+                                FILES_DIR + "/" + LOADOUT_CFG_NAME, timeout=30)
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+    if rc != 0:
+        return {"ok": False, "error": "adb push failed: " + (err2 or out)}
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "wc -c %s/%s" % (FILES_DIR, LOADOUT_CFG_NAME))
+    remote_bytes = out.split()[0] if out else ""
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/%s" % (FILES_DIR, LOADOUT_CFG_NAME))
+    remote_sha = out.split()[0] if out else ""
+    if remote_bytes != str(len(cfg_bytes)) or remote_sha != local_sha:
+        return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
+            remote_bytes, len(cfg_bytes), remote_sha[:12], local_sha[:12])}
+    phone = loadout_phone_status()
+    res = {
+        "ok": True, "token": token,
+        "message": ("Sent loadout %d to the phone (%d bytes): %s. The %s patch checks every line against the "
+                    "live game tables, applies it with the game's own calls, saves the game once and clears "
+                    "the phone cfg. Check loadout.log for the LD SET lines."
+                    % (order["g"], len(cfg_bytes), loadout_order_summary(order), PATCH_VERSION)),
+    }
+    res.update(build_loadout_state(phone, loadout_state_current(phone)))
     return res
 
 
@@ -1082,6 +1523,13 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(200, build_res_state(res_catalog, res_phone_status()))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
+        elif path == "/api/loadouts":
+            try:
+                with LOCK:
+                    phone = loadout_phone_status()
+                    self._json(200, build_loadout_state(phone, loadout_state_current(phone)))
+            except Exception as e:
+                self._json(500, {"ok": False, "error": "server error: %s" % e})
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
@@ -1156,6 +1604,15 @@ class Handler(BaseHTTPRequestHandler):
                     res_catalog = get_resource_catalog()
                     ops = res_ops_from_raw(body.get("add"), res_catalog)
                     res = deploy_res_to_phone(ops, res_catalog)
+                    self._json(200 if res.get("ok") else 502, res)
+            elif path == "/api/loadout_refresh":
+                with LOCK:
+                    res = loadout_refresh()
+                    self._json(200 if res.get("ok") else 502, res)
+            elif path == "/api/loadout_deploy":
+                with LOCK:
+                    order = loadout_ops_from_raw(body, loadout_state_current(None))
+                    res = deploy_loadout_to_phone(order)
                     self._json(200 if res.get("ok") else 502, res)
             else:
                 self._json(404, {"ok": False, "error": "not found"})

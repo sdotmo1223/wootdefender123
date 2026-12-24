@@ -1,4 +1,4 @@
-"""Headless test of the V6.31 card filter (no phone, no game files).
+"""Headless test of the V6.32 card filter (no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_cardfilter.py
@@ -18,7 +18,7 @@ Loads the real mod chunk in a mock game environment and checks:
   - cardfilter.log: CF READY (cfg=1, cards=264, ban_cards=118 from the repo 8.2.0 card
     table in kb/upgrades.json; the live count is the same ban_cards= field), one CF ROLL
     per draw, every ROLL has bad=0 and no banned id, first ROLL has pool=264 and cut=118
-  - boot markers V6.31 in reveal.log
+  - boot markers V6.32 in reveal.log
   - live-like layout (8.3.1): card _type is a 1..4 tier, _stage is a 1..3 unlock step and
     _belongWeapon is the weapon tree; the filter bans by _belongWeapon, CF READY shows
     ban_cards=118, by_belong=118, by_type=71, belong_hist with value 99, and 200 hands
@@ -475,11 +475,11 @@ def field(line, key, end=" | "):
 
 
 # ---- log checks ----
-check("boot markers V6.31",
-      any("cf wrapped V6.31" in l for l in rev)
-      and any("openPanel wrapped V6.31" in l for l in rev)
-      and any("ff wrapped V6.31" in l for l in rev)
-      and any(l.startswith("hook ready V6.31 src=") for l in rev),
+check("boot markers V6.32",
+      any("cf wrapped V6.32" in l for l in rev)
+      and any("openPanel wrapped V6.32" in l for l in rev)
+      and any("ff wrapped V6.32" in l for l in rev)
+      and any(l.startswith("hook ready V6.32 src=") for l in rev),
       str(rev[:8]))
 check("READY lines: hook first, then module, then instance fallback",
       len(ready) >= 4 and " | where=hook | " in ready[0]
@@ -611,9 +611,9 @@ rev2 = open(os.path.join(TMP_LIVE, "reveal.log"), encoding="utf-8").read().split
 cff2 = open(os.path.join(TMP_LIVE, "cardfilter.log"), encoding="utf-8").read().splitlines()
 ready2 = [l for l in cff2 if l.startswith("CF READY | ")]
 rolls2 = [l for l in cff2 if l.startswith("CF ROLL | ")]
-check("live-like layout: boot markers V6.31",
-      any("cf wrapped V6.31" in l for l in rev2)
-      and any(l.startswith("hook ready V6.31 src=") for l in rev2), str(rev2[:6]))
+check("live-like layout: boot markers V6.32",
+      any("cf wrapped V6.32" in l for l in rev2)
+      and any(l.startswith("hook ready V6.32 src=") for l in rev2), str(rev2[:6]))
 check("live-like layout: READY has ban_cards=118, by_id=6, by_belong=118 (the rule), by_type=71 (tier 2+4 cards, not the rule)",
       bool(ready2) and " | cfg=1 | rcfg=0 | cards=264 | ban_cards=118 " in ready2[0]
       and " | by_id=6 | by_belong=118 | by_eff=0 | by_type=71 | by_stage=0 | " in ready2[0],
@@ -635,7 +635,7 @@ for l in rolls2:
             break
 check("live-like layout: every ROLL ids field holds no banned-tree id", not roll2_banned, str(roll2_banned[:2]))
 
-# ---- V6.31 cardfilter.cfg: ban set read from app storage, refresh without reload ----
+# ---- V6.32 cardfilter.cfg: ban set read from app storage, refresh without reload ----
 TMP_CFG = os.path.join(TMP, "cfg")
 os.makedirs(TMP_CFG, exist_ok=True)
 for f in ("reveal.log", "elite_monitor.log", "ad_skip.log", "speedup.log", "cardfilter.log", "cardfilter.cfg"):
@@ -677,7 +677,7 @@ cff3 = open(os.path.join(TMP_CFG, "cardfilter.log"), encoding="utf-8").read().sp
 ready3 = [l for l in cff3 if l.startswith("CF READY | ")]
 rolls3 = [l for l in cff3 if l.startswith("CF ROLL | ")]
 check("cfg file: boot READY shows trees 4,9,11,12,13 + card 101, ban_cards=99, by_type=98, cfg_src=file",
-      any("cf wrapped V6.31" in l for l in rev3) and bool(ready3)
+      any("cf wrapped V6.32" in l for l in rev3) and bool(ready3)
       and " | where=hook | cfg=1 | rcfg=0 | cards=264 | ban_cards=99 | by_id=6 | by_belong=0 | by_eff=0 | by_type=98 | by_stage=0 | " in ready3[0]
       and " | ban_types=4,9,11,12,13 | ban_names=Thunder Core;Phantom Dart;Traction Field;Matrix Drone;Power Singularity | " in ready3[0]
       and " | cfg_src=file | ban_ids=101" in ready3[0],

@@ -1,21 +1,23 @@
 #!/bin/bash
-# deploy_v68.sh - hardened V6.31 deploy for Rogue Defender (com.cyberjoy.x3).
+# deploy_v68.sh - hardened V6.32 deploy for Rogue Defender (com.cyberjoy.x3).
 # Canonical copy: wootdefender123/mod/flip-all/deploy_v68.sh
 #
-# V6.31 payload: V6.31 resource grant (resgrant.cfg from the card_ui Resources tab:
+# V6.32 payload: V6.32 loadouts (loadout.cfg from the card_ui Loadouts tab: chips, skills,
+# rangers and name of one loadout through the game's own calls; loadout.log) + V6.31 resource
+# grant (resgrant.cfg from the card_ui Resources tab:
 # add=<id>:<qty> pairs add currencies and items directly into the bag through the game's
-# own calls, kept below the game's _checkVal ceiling; resgrant.log) + V6.31 chip grant /
+# own calls, kept below the game's _checkVal ceiling; resgrant.log) + V6.32 chip grant /
 # chip remove (chipfilter.cfg -> del= chips removed, chip= chip added directly to the bag;
 # chipgrant.log) + in-game hot reload (hot_reload.sh: push src.lua + reload.flag,
-# hotreload.log, markers "hr armed V6.31", "hook ready V6.31 src=N gen=1") + card filter
+# hotreload.log, markers "hr armed V6.32", "hook ready V6.32 src=N gen=1") + card filter
 # with six weapon types: Beam (2), Thunder Core (4), Phantom Dart (9), Traction Field (11),
 # Matrix Drone (12), Power Singularity (13) (cardfilter.log), V6.24 battle fast-forward
 # bypass (speedup.log), V6.23 ad skip (ad_skip.log) and the V6.22 elite monitor
 # (elite_monitor.log). This script never deletes
-# cardfilter.log, hotreload.log, chipgrant.log, resgrant.log, speedup.log, ad_skip.log or elite_monitor.log; it pulls
+# cardfilter.log, hotreload.log, chipgrant.log, resgrant.log, loadout.log, speedup.log, ad_skip.log or elite_monitor.log; it pulls
 # copies at teardown (and on abort). This is the last two-boot deploy for hot reload: after
 # it, a new source goes in with hot_reload.sh (no restart).
-# Boot 2 also waits for the "cf wrapped V6.31" and "hr armed V6.31" markers.
+# Boot 2 also waits for the "cf wrapped V6.32" and "hr armed V6.32" markers.
 # This script also holds the phone awake during the hidden-display boots (a sleeping phone
 # blocks the game load) and restores the stay-on value, battery state and sleep state at the
 # end or on any abort.
@@ -36,8 +38,8 @@ export MSYS2_ARG_CONV_EXCL='*'
 
 MOD='/c/Users/sdotm/.config/freebuff-desktop/local-projects/90d975c3-6b3e-46a2-9218-30b994945873/wootdefender123/mod/flip-all'
 SRC="$MOD/patch_flipall_v5.lua"
-EXPECT_BYTES=167109
-EXPECT_SHA='9e1a7282d9d2fd282c441340a2a85c2792490b8b6b55bd187d1378d7a555d1bc'
+EXPECT_BYTES=207569
+EXPECT_SHA='af71fff7fe80386b1f0ab603465e4ba3096b9e53d4d1e5a7cb604f20e93fa4aa'
 
 F='/storage/emulated/0/Android/data/com.cyberjoy.x3/files'
 OWNER='WdvH9kPI3chicIEScSYNIggWAGi2'
@@ -209,7 +211,7 @@ start_display() {
 }
 
 # ---------------- preflight (reads only) ----------------
-say "=== V6.31 deploy $TS ==="
+say "=== V6.32 deploy $TS ==="
 [ -f "$SRC" ] || preflight_die "host payload missing: $SRC"
 [ -x "$SCRCPY" ] || preflight_die "scrcpy missing: $SCRCPY"
 HSZ=$(wc -c < "$SRC" | tr -d '[:space:]')
@@ -329,14 +331,14 @@ adb -s "$S" pull "$F/reveal.log" "$P1" >/dev/null 2>&1 || true
 say "preserved boot1 log: ${P1}"
 adb -s "$S" shell rm -f "$F/reveal.log"
 
-# ---------------- boot 2: V6.31 proof ----------------
-say "== boot 2: V6.31 proof =="
-launch_boot "boot2" "openPanel wrapped V6.31" || die "boot2 did not install the V6.31 hook"
-wait_log "hook ready V6.31 src=${EXPECT_BYTES} gen=1" || die "boot2 has no V6.31 hook-ready attestation"
-wait_log "adskip wrapped V6.31" || die "boot2 has no ad-skip hook attestation"
-wait_log "ff wrapped V6.31" || die "boot2 has no fast-forward hook attestation"
-wait_log "cf wrapped V6.31" || die "boot2 has no card-filter hook attestation"
-wait_log "hr armed V6.31 gen=1" || die "boot2 has no hot-reload attestation"
+# ---------------- boot 2: V6.32 proof ----------------
+say "== boot 2: V6.32 proof =="
+launch_boot "boot2" "openPanel wrapped V6.32" || die "boot2 did not install the V6.32 hook"
+wait_log "hook ready V6.32 src=${EXPECT_BYTES} gen=1" || die "boot2 has no V6.32 hook-ready attestation"
+wait_log "adskip wrapped V6.32" || die "boot2 has no ad-skip hook attestation"
+wait_log "ff wrapped V6.32" || die "boot2 has no fast-forward hook attestation"
+wait_log "cf wrapped V6.32" || die "boot2 has no card-filter hook attestation"
+wait_log "hr armed V6.32 gen=1" || die "boot2 has no hot-reload attestation"
 sleep 2
 P2="$PRESERVE/reveal_v68_proof_$TS.log"
 adb -s "$S" pull "$F/reveal.log" "$P2" >/dev/null 2>&1 || true

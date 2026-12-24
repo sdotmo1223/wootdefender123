@@ -1,4 +1,4 @@
-"""Headless test of the V6.31 chip grant / chip remove, direct to bag (no phone, no game files).
+"""Headless test of the V6.32 chip grant / chip remove, direct to bag (no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_chipgrant.py
@@ -24,7 +24,7 @@ getGemNum/changeGemNum and PlayerAsset:increaseAssetNum) and checks:
   - one order = one attempt: a failed order does not replay in a later session (fresh chunk)
   - game not ready (D._gemConfig nil): CG WAIT once, order kept, the next hook grants it
   - bad / missing cfg: no grant
-  - boot markers V6.31 in reveal.log
+  - boot markers V6.32 in reveal.log
   - del=<ids> + chip=<id> order: dels first (P._playerAsset:decreaseAssetNum ->
     increaseAssetNum(id, -1, chip_merge) -> changeGemNum(id, -1)), then the grant; one
     save, one CHIP DEL line per chip and one CHIP GRANT line, all with cleared=1; cfg
@@ -258,9 +258,9 @@ def n(call):
 lua.execute("UIManager.openPanel('Home')")
 log0 = read_log("chipgrant.log")
 ready = [l for l in log0 if l.startswith("CG READY | ")]
-check("boot markers V6.31 in reveal.log",
-      has(read_log("reveal.log"), "hook ready V6.31 src=")
-      and has(read_log("reveal.log"), "hr armed V6.31 gen=1"), str(read_log("reveal.log")[:6]))
+check("boot markers V6.32 in reveal.log",
+      has(read_log("reveal.log"), "hook ready V6.32 src=")
+      and has(read_log("reveal.log"), "hr armed V6.32 gen=1"), str(read_log("reveal.log")[:6]))
 check("CG READY (no cfg): gem_cfg=8 src=missing chip=- live_chip=0 del=-",
       len(ready) == 1 and " | gem_cfg=8 | src=missing | chip=- | live_chip=0 | del=-" in ready[0],
       str(ready))
@@ -483,7 +483,7 @@ lua.execute("UIManager.openPanel('Home')")
 check("bad cfg (chip=abc, no chip key, missing file): no grant, no log line",
       len(grant_lines()) == n_before and n("G.incCalls") == inc_before)
 
-# ============ V6.31: del=<ids> + chip=<id> order ============
+# ============ V6.32: del=<ids> + chip=<id> order ============
 E7 = 3440025    # Restore shield HP by 2 for each enemy killed (Q4 Epic, Controller, weight 0)
 U7C = 3740025   # Restore shield HP by 5 for each enemy killed (Q7 Ultimate, Controller)
 U7E = 3710012   # Immune to the first 7 DMG ... (Q7 Ultimate, Emitter)

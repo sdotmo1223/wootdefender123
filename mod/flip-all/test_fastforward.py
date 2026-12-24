@@ -1,4 +1,4 @@
-"""Headless test of the V6.31 battle fast-forward bypass (carried from V6.24; no phone, no game files).
+"""Headless test of the V6.32 battle fast-forward bypass (carried from V6.24; no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_fastforward.py
@@ -223,10 +223,10 @@ def check(label, cond, detail=""):
     ok = ok and cond
 
 
-check("boot markers V6.31",
-      any("ff wrapped V6.31" in l for l in rev)
-      and any("openPanel wrapped V6.31" in l for l in rev)
-      and any(l.startswith("hook ready V6.31 src=") for l in rev),
+check("boot markers V6.32",
+      any("ff wrapped V6.32" in l for l in rev)
+      and any("openPanel wrapped V6.32" in l for l in rev)
+      and any(l.startswith("hook ready V6.32 src=") for l in rev),
       str(rev[:8]))
 check("one FF READY line for the BattlePanel open",
       len(ready) == 1 and "svip=0" in ready[0] and "month=1" in ready[0]
