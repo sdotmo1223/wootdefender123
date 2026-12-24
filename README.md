@@ -509,9 +509,38 @@ kind=chip | at=6:5 | before=3461001 | after=3461101 | save=ok | cleared=1 | ok=1
 the server now accepts a push that the patch already read and cleared during the push
 check (only when the phone cfg is the patch's cleared text and `loadout.log` has a
 `LD SET` line with the order token; the message says whether it ran ok or was refused),
-checked with a fake adb (3 cases) and the 65-check browser test, not again live (phone
-battery 41.8 °C; a new boot needs ≤ 36 °C). Not done on the phone: picker clicks, skill
-/ ranger / name orders, the page in a visible browser. The rules
+checked with a fake adb (3 cases) and the 65-check browser test. **Live page test
+(2026-12-24, hidden display 38, phone 37.5–37.9 °C: the owner said to go on and not
+wait for cool-down)**: cold boot of V6.32 on the hidden display (`hook ready V6.32
+src=207569 gen=1`, `LD READY … 17:05:24 where=emit src=file`), the real page
+`http://127.0.0.1:8765/` driven in headless Chrome by CDP (clicks on the real buttons;
+hidden-display taps only after the new `loadout.req` token was on the phone or the
+deploy response had arrived). **Pass A**: Refresh → `ok=true token=8dd1d64c`, `LD STATE
+| … | t=2026-12-24 17:20:35 | where=emit | token=8dd1d64c … ok=1`; picker row `#3461101`
+enabled, change box `Battery slot 5: #3461001 … → #3461101 … | chip=6|5|3461101`,
+Submit → deploy `{"status":200,"ok":true,"token":"d10dc043", … "phone_ops":0}` (the
+fixed server's already-read path, message "The V6.32 patch already read the loadout 1
+order (261 bytes: 1 chip) …"), page status `Loadout 1 done on the phone (1 chip): LD
+SET | t=2026-12-24 17:21:19 | where=emit | tk=d10dc043 | g=1 | kind=chip | at=6:5 |
+before=3461001 | after=3461101 | save=ok | cleared=1 | ok=1`, page then showed
+`LD STATE … 17:21:47 | token=afd6cb02` and chip 3461101 in slot 6:5 (`GET
+/api/loadouts` chip 3461101, `phone_ops=0`). **Pass B**: Refresh → `ok=true
+token=a86d2f8d` (`17:26:38`), picker row `#3461001` (`owned 1 · also in Loadout 2`),
+change box `chip=6|5|3461001`, Submit → deploy `{"status":200,"ok":true,"token":
+"673bf3ea", … "phone_ops":0}`, page status `Loadout 1 done on the phone (1 chip): LD
+SET | t=2026-12-24 17:27:32 | where=emit | tk=673bf3ea | g=1 | kind=chip | at=6:5 |
+before=3461101 | after=3461001 | save=ok | cleared=1 | ok=1`, phone `loadout.cfg` =
+`# loadout.cfg - cleared by patch V6.32 (done)` / `ops=0`, `loadout.req` = `token=`,
+`LD STATE … 17:28:22 | token=77ebce39`, `GET /api/loadouts`: state 17:28:22 token
+77ebce39, loadout 1 part 6 slot 5 = 3461001, `phone_ops=0`. Two earlier page attempts: the 17:07 one timed out at the Refresh stage (its Refresh
+tap landed before `loadout.req` was pushed; an emit still answered `token=583b88b1 |
+ok=1`), and the 17:12–17:13 one did apply a Submit (`LD SET … tk=010b2e41 …` at
+17:13:20, cfg cleared, state 17:13:44 token=539d006f) but its 25 s deploy wait missed the
+deploy JSON (wireless adb here: deploy answers took 49–63 s, `GET /api/loadouts` 9.3 s);
+the run script waits 40–120 s now. After the run the game and scrcpy were stopped; the
+phone read 42.6 °C after `dumpsys battery reset` (it was charging). Not done on the phone: skill / ranger / name orders
+from the page (headless patch test + 65-check fake-phone browser test only); the page
+ran in headless Chrome, not in a visible window. The rules
 for unlocked loadouts, the diamond slot and skill slot lists come from the 8.2.0 decode
 (`PlayerRole` proto #39/#65, `PlayerSkin` proto #11..#13, `LoadoutPanel` proto #15);
 `deploy_v68.sh` pins are updated to 207,569 B, sha `af71fff7…`, but the script was not
