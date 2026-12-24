@@ -852,6 +852,12 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
+    # pythonw (the desktop shortcut runs the server hidden with pythonw) has no console:
+    # sys.stdout and sys.stderr are None there, so give them a sink to write to.
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w")
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         print("card_ui: --host must be a loopback address (127.0.0.1, localhost or ::1)",
               file=sys.stderr)

@@ -18,6 +18,18 @@ bash wootdefender123/mod/flip-all/card_ui/start.sh
 The browser opens `http://127.0.0.1:8765/`. The server uses Python standard library only
 and binds to 127.0.0.1. `--port N` changes the port, `--no-browser` stops the auto-open.
 
+On Windows, double-click the desktop shortcut **Card Filter & Chip Picker**. It runs
+`open_ui.vbs` with `wscript.exe`: if the server is not running, the script starts
+`server.py --port 8765 --no-browser` hidden with `pythonw`, waits for it, then opens
+`http://127.0.0.1:8765/` in the default browser. The shortcut icon is `card_ui.ico`
+(the Q7 Ultimate Controller chip). To make the shortcut again (another computer or a
+moved folder), run `powershell -NoProfile -ExecutionPolicy Bypass -File make_shortcut.ps1`
+in the `card_ui` folder (or make it by hand: target `wscript.exe "<folder>\card_ui\open_ui.vbs"`,
+icon `<folder>\card_ui\card_ui.ico`). `cscript //nologo open_ui.vbs --check` tests the server
+start only and opens no browser. The script opens the page only when `GET /` on port
+8765 answers 200 with the card_ui title, so another program on that port is not taken
+for the UI.
+
 ## Use
 
 - Each panel is one weapon type (Turret, Beam, Flame Missile, Thunder Core, Distortion
@@ -157,8 +169,11 @@ getChipDescription`, en_us text).
 | `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → weapon medallion SVG; `GameArt.cardArt(card, weaponId, opts)` → card art SVG |
 | `game_fx.js` | `GameFX` canvas backdrop (`#fx`) behind the page content; small burst effect on button taps |
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`) |
+| `open_ui.vbs` | desktop launcher: starts the server hidden when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
+| `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
+| `card_ui.ico` | shortcut icon (256 px icon of the Q7 Ultimate Controller chip) |
 | `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
-| `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by Send to bag; the phone copy of a deploy may also hold one-shot `del=` ids) |
+| `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
 | `../../../kb/chips.json` | the chip catalog (133 types, 1375 chip items, 552 tiers) |
 | `../../../recon/chipkb.py` | builds `kb/chips.json` from the Lua payload (`--emit` writes it) |
 
