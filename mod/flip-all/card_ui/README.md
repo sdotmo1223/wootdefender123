@@ -1,13 +1,16 @@
-# card_ui: card filter deck builder + chip picker (V6.30)
+# card_ui: card filter deck builder + chip picker + resources (V6.31)
 
-A local web page on this computer with two tabs: **Cards** picks which card types (and
+A local web page on this computer with three tabs: **Cards** picks which card types (and
 single cards) stay in the skill roll, then pushes the choice to the phone without a
 restart or a hot reload; **Chips** lists every chip type in the game and builds one
 order with the real game sprites and the game UI colors: press **Remove** on any slot to put
 one chip of that item in the remove list, pick one exact chip item (a quality and a
 slot) to add, then press **Send order** (or **Send to bag** when the remove list is
-empty). The live V6.30 patch removes the listed chips first, then adds the pick, in one
-step (one save, one clear) and logs the result.
+empty). The live V6.31 patch removes the listed chips first, then adds the pick, in one
+step (one save, one clear) and logs the result. **Resources** lists 65 currencies, points,
+keys, materials and shapers with a quantity box on each row: type how many to add, then
+press **Send order** to push `resgrant.cfg`; the live V6.31 patch checks every item,
+adds them through the game's own calls, saves the game once and clears the phone order.
 
 ## Run
 
@@ -169,17 +172,91 @@ comes from `kb/chips.json`, made by `python recon/chipkb.py --emit` from the 8.2
 Lua payload (`chip.lua`, `gem_effect.lua`, `duplicate_define.lua`, `V.lua
 getChipDescription`, en_us text).
 
+## Resources tab
+
+Open the page and click the **Resources** tab. It shows 65 currencies and items from
+`kb/resources.json` in five groups: **Currencies** (3: Gold, Diamond, Stamina), **Points &
+extras** (12: points, wafers, dice, tickets), **Basic bag** (19: keys, materials, tickets),
+**Event bag** (15: event tokens, keys, badges) and **Shapers (Skin bag)** (16: Turret,
+Guardian, Core and Shield Shapers in four qualities). Each row shows the real game icon
+(`game_art/res_<id>.png`), the item name, its quality tag (Q1 Common, Q2 Great, Q3 Rare,
+Q4 Epic, Q5 Legendary, Q6 Mythic, Q7 Ultimate), `#id · key · limit`, the game
+description, a quantity box and the largest add for that item. Shapers share one name
+across qualities, so their row title adds the quality (for example `Turret Shaper · Epic`).
+
+- Type a quantity (1 or more) in a box to put the item in the order. Empty or 0 takes it
+  out. The **Order** box at the top is built from the boxes, in catalog order (group by
+  group, as listed in `kb/resources.json`); each row has a `×` button that clears that box.
+  One order holds up to 32 items. **Clear order** clears every box.
+- The limit is the game's own `_checkVal` ceiling: the new total must stay **below** it
+  (Gold below 500,000; Diamond below 50,000; Stamina below 5,000; Chest Key below 998;
+  shapers below 5; for example). Items without a game limit stop at 9,999,999. A box
+  value above the largest add is clamped to it with a warning. The server and the live
+  patch check the same rule again on the phone (the patch also knows the current
+  balance: if the balance plus the quantity reaches the limit, the whole order is
+  refused).
+- **Send order** posts the order (`POST /api/res_deploy` with
+  `{"add":[{"id":10001,"qty":50000},…]}`). The server checks the order (1 to 32
+  items, catalog ids, no duplicate, quantity 1..largest add), checks that the phone
+  `src.lua` is the V6.31 patch, pushes `resgrant.cfg` to app storage (size and sha256
+  checked) and returns the item summary and the phone state. A bad order gets a 400 with
+  the reason and nothing is pushed. No local copy of the order is saved.
+- After a good Send the page clears the order and all boxes, so a reload or a second
+  click cannot repeat the add. It then polls `GET /api/resources` 24 times, 2 s apart
+  (each poll also waits for the adb calls on the phone). The order is judged when the
+  phone is connected, the phone copy has no pending `add=` pairs, and new `RES ADD`
+  lines for it are in `recent_log` (the last 40 `RES ADD` lines). The page takes the
+  last new line for each item id of the order and shows `Order done in the bag (50,000
+  Gold, 500 Diamond): RES ADD | …` only when every item has `ok=1`. If an item shows
+  `ok=0`, or an item has no line (a refused order logs `ok=0` only for the bad items),
+  the status bar shows a warning `The game did not add the whole order (…): <line with
+  err=…> ; no RES ADD line for #id (name)`. If no new line is in yet, it shows a note
+  that the game has not run the order yet. The phone status line shows the phone state
+  (including a pending `add=` order) and the last `RES ADD` / `RG READY` / `RG WAIT`
+  line.
+- The same order can be sent by the API alone: `POST /api/res_deploy` with
+  `{"add": [{"id": 10001, "qty": 50000}, {"id": 10002, "qty": 500}]}`. `GET
+  /api/resources` returns the catalog and the phone state (`connected`, `serial`,
+  `src_sha`, `src_ok`, `phone_ops`, `recent_log`, `last_log`).
+- The search box filters by item name, key, id, description or group name, and keeps
+  the order.
+- Limits: "all or nothing" covers the checks. The patch adds the items one by one and
+  saves once at the end; if a game call throws in the middle, the items added before it
+  stay in the bag and are saved, and the page shows a warning (not done).
+- The live patch (`RG READY` line: `item_cfg=`, `src=`, `ops=`, `add=`) checks every id
+  against the live `D._itemConfig` (a real `_props` currency/resource item, `_type == 1`
+  or 11001 Turret Amplifier), refuses 10004 exp and 10040 lottery ticket, checks the
+  total limit for every item first (all or nothing), then adds each item with
+  `P._playerAsset:increaseAssetNum(id, qty, D.LogWay.claim_mail)`, reads the count back
+  with `getAssetNum`, saves once with `P:saveGameData(true)`, logs one `RES ADD` line per
+  item and writes the phone copy to `add=`. No chest, key or draw is used.
+
+`resgrant.cfg` format:
+
+```
+# resgrant.cfg - written by card_ui Resources tab (add = item id:count pairs, one order, added once)
+# a balance must stay below the item's game limit (_checkVal); no chest, key or draw is used
+add=10001:50000,10002:500
+```
+
+`add=` holds `id:count` pairs separated by commas (item id, then count), max 32 pairs,
+no duplicate id, count 1..9,999,999. `add=` with no pairs is a cleared file. On the phone
+this file is a one-shot order: the V6.31 patch reads it, runs the checks and the adds,
+then writes `# resgrant.cfg - cleared by patch V6.31 (…)` / `add=` back. The catalog comes
+from `kb/resources.json`, made by `python recon/reskb.py --emit` from the 8.2.0 Lua
+payload (`item.lua`, the `ResType` table, en_us text) plus `card_ui/game_art/res_<id>.png`.
+
 ## Files
 
 | file | role |
 |---|---|
-| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids) |
-| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status) and Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) |
-| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, FX canvas |
+| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`) |
+| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) and Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) |
+| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, FX canvas |
 | `game_card_art.css` | styles for the sprite cells: weapon emblem (`.gc-weapon-art`, `.gc-card-art`) and chip cell (`.gc-chip`, frame, chip art, slot glyph) |
 | `game_chip_art.js` | `GameArt.chipIcon({part, q, id})` → HTML of the game chip cell (`<span class="gc-chip">` with frame, chip art and slot glyph `<img>`); `GameArt.qualityName(q)` (quality colors are the `--q1..--q7` tokens in `game_theme.css`; slot names come from the catalog in the page) |
 | `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → game weapon emblem `<img>` (`weapon_0` = no weapon); `GameArt.cardArt(card, weaponId, opts)` → the same emblem, as the game skill card does; `GameArt.weaponHue(weaponId)` → panel stripe color (weapon names come from the catalog) |
-| `game_art/` | 34 real game PNGs from the Rogue Defender 8.2.0 APK (Unity `weapon.ab`, `item.ab`): `weapon_0..13.png` (weapon emblems), `chip_1..7.png` (chip art), `chip_frame_1..7.png` (quality frames, `item_bg_*`), `slot_1..6.png` (slot glyphs, `item_equip_icon_*`) |
+| `game_art/` | 99 real game PNGs from the Rogue Defender 8.2.0 APK (Unity `weapon.ab`, `item.ab`): `weapon_0..13.png` (weapon emblems), `chip_1..7.png` (chip art), `chip_frame_1..7.png` (quality frames, `item_bg_*`), `slot_1..6.png` (slot glyphs, `item_equip_icon_*`), `res_<id>.png` (65 resource icons, `item_<id>`: Gold, Diamond, shapers, keys, materials…) |
 | `game_fx.js` | `GameFX` canvas backdrop (`#fx`) behind the page content; small burst effect on button taps |
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`) |
 | `open_ui.vbs` | desktop launcher: starts the server hidden when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
@@ -187,8 +264,11 @@ getChipDescription`, en_us text).
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
 | `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
+| `../resgrant.cfg.push.tmp` | temporary local copy of a resource order (`add=<id>:<qty>[,<id>:<qty>…]`), written by the Resources tab **Send order**, pushed to the phone `resgrant.cfg`, then deleted; the patch clears the phone copy |
 | `../../../kb/chips.json` | the chip catalog (133 types, 1375 chip items, 552 tiers) |
 | `../../../recon/chipkb.py` | builds `kb/chips.json` from the Lua payload (`--emit` writes it) |
+| `../../../kb/resources.json` | the resource catalog (65 items in 5 groups: id, key, name, desc, quality, group, bag, cap, type, icon; `max_qty` 9,999,999) |
+| `../../../recon/reskb.py` | builds `kb/resources.json` from the Lua payload (`--emit` writes it; also checks the 65 `res_<id>.png` icons) |
 
 ## Notes
 
@@ -198,9 +278,10 @@ getChipDescription`, en_us text).
 - The catalog comes from `kb/upgrades.json` (264 cards, `type` is the weapon tree; on
   live 8.3.1 this is `_belongWeapon`). The counts match the live `CF READY`
   `belong_hist`.
-- A phone running the V6.30 patch is needed for chip grants, chip removals (`del`) and
-  **Send order** / **Send to bag**, and V6.28+ for card filter deploys. Both deploys check the phone's `src.lua` sha256 against
-  `patch_flipall_v5.lua` and refuse with a message if the phone is on an older patch; run
-  `hot_reload.sh` first. A V6.27 patch still applies its hard-coded six-type ban.
+- A phone running the V6.31 patch is needed for resource orders and chip grants / chip
+  removals (`del`) / **Send order** / **Send to bag**, and V6.28+ for card filter deploys.
+  All deploys check the phone's `src.lua` sha256 against `patch_flipall_v5.lua` and refuse
+  with a message if the phone is on an older patch; run `hot_reload.sh` first. A V6.27
+  patch still applies its hard-coded six-type ban.
 - The server binds to loopback only, accepts JSON POSTs from loopback origins only, and caps
 the request body at 64 KB. Do not expose it on the network.

@@ -5,7 +5,7 @@ Run (Git Bash):
     python mod/flip-all/card_ui/server.py
 Then open http://127.0.0.1:8765/ (the browser opens by itself).
 
-The page has two tabs.
+The page has three tabs.
 
 Cards: toggle weapon types and single cards. Each change writes
 mod/flip-all/cardfilter.cfg on this computer. Deploy pushes that file to the game's app
@@ -16,7 +16,7 @@ Chips: review every chip (gem) type from kb/chips.json (made by recon/chipkb.py)
 pick one exact chip item (quality + slot) to add. Press Remove on any slot to put one
 chip of that item in the order list. Send order pushes one chipfilter.cfg order to the
 game's app storage: "del": [chip ids] to remove (in order) and "chip": id to add. The
-live V6.30 patch reads it on the next game event or panel open, removes one chip of
+live patch (V6.30+) reads it on the next game event or panel open, removes one chip of
 each del id first (PlayerAsset:decreaseAssetNum -> changeGemNum(id, -1), one CHIP DEL
 line per chip), then grants the picked chip (PlayerAsset:increaseAssetNum ->
 PlayerRole:changeGemNum, one CHIP GRANT line), saves the game once, logs to
@@ -28,6 +28,21 @@ game_card_art.css, game_chip_art.js, game_card_art.js, game_fx.js) and the real 
 sprites in game_art/ (/game_art/<name>.png), served by this server from the loopback
 address only.
 
+Resources: review every currency and resource item from kb/resources.json (made by
+recon/reskb.py: 65 items in 5 groups, with the real game icons game_art/res_<id>.png)
+and type a quantity next to each item to add. The page builds the order from the
+quantities (max 32 items, no duplicate item). Send order pushes resgrant.cfg to the
+game's app storage: add=<id>:<qty>[,<id>:<qty>...]. The live V6.31 patch reads it on
+the next game event or panel open, checks every id against the live D._itemConfig
+(currency items, plus 11001 Turret Amplifier) and checks that the new balance stays
+below the item's game limit (_checkVal: Gold 500,000; Diamond 50,000; Stamina 5,000;
+Chest Key 998; shapers 5; items without a limit stop at 9,999,999), then adds each
+item through the game's own call (PlayerAsset:increaseAssetNum(id, qty,
+LogWay.claim_mail)), checks the count with getAssetNum, saves the game once, logs one
+RES ADD line per item to resgrant.log and writes add= back to the phone cfg. If one
+item fails the checks, no item is added. Items with no game limit also use the
+Resources tab. The page clears its quantities after a successful Send.
+
 API:
     GET  /api/state           card catalog, saved card selection, phone status
     POST /api/selection       {"trees":[...],"cards":[...]} -> save locally
@@ -37,6 +52,10 @@ API:
     POST /api/chip_selection  {"chip": 3731001} -> save locally (0 = clear)
     POST /api/chip_deploy     {"chip": 3440025, "del": [3710012, 3740025]} (del optional) ->
                               save + push chipfilter.cfg to phone + verify (remove del chips, add chip)
+    GET  /api/resources       resource catalog (kb/resources.json) + resource phone status
+                              (phone_ops = pending add= pairs, recent_log = last RES ADD lines)
+    POST /api/res_deploy      {"add": [{"id": 10001, "qty": 50000}, ...]} ->
+                              validate + push resgrant.cfg to phone + verify
 
 cfg format (cardfilter.cfg, ASCII text):
     # comment
@@ -49,6 +68,11 @@ chipfilter.cfg (ASCII text):
     del=3710012,3740025     optional: chip item ids to remove once, in order (one chip each,
                             max 16), before chip is added
                             id = 3QSEEEE: 3000000 + quality*100000 + slot*10000 + effect
+
+resgrant.cfg (ASCII text):
+    # comment
+    add=10001:50000,10002:500   item id:count pairs to add once, in order (max 32, no
+                            duplicate id, count 1..9999999); add= with no pairs = cleared
 """
 import argparse
 import hashlib
@@ -71,6 +95,10 @@ KB_FILE = ROOT / "kb" / "upgrades.json"
 CFG_FILE = MOD / "cardfilter.cfg"
 CHIP_CFG_FILE = MOD / "chipfilter.cfg"
 CHIPS_FILE = ROOT / "kb" / "chips.json"
+RESOURCES_FILE = ROOT / "kb" / "resources.json"
+RES_CFG_NAME = "resgrant.cfg"
+MAX_RES_OPS = 32          # matches RG_MAX_OPS in the payload
+PATCH_VERSION = "V6.31"
 INDEX_FILE = HERE / "index.html"
 STATIC_FILES = {
     "/game_theme.css": ("game_theme.css", "text/css; charset=utf-8"),
@@ -92,6 +120,7 @@ MAX_BODY = 65536
 LOCK = threading.Lock()
 _CATALOG = None
 _CHIP_CATALOG = None
+_RES_CATALOG = None
 
 
 # ---------------- catalog ----------------
@@ -358,6 +387,272 @@ def chip_phone_status():
     return st
 
 
+# ---------------- resource catalog (currencies and items) ----------------
+
+def load_resource_catalog():
+    """Load kb/resources.json (made by recon/reskb.py) and check its shape."""
+    data = json.loads(RESOURCES_FILE.read_text(encoding="utf-8"))
+    groups = data.get("groups")
+    items = data.get("items")
+    if not isinstance(groups, list) or not groups:
+        raise ValueError("resource catalog has no groups: %s" % RESOURCES_FILE)
+    if not isinstance(items, list) or not items:
+        raise ValueError("resource catalog has no items: %s" % RESOURCES_FILE)
+    max_qty = data.get("max_qty")
+    if isinstance(max_qty, bool) or not isinstance(max_qty, int) or max_qty < 1:
+        raise ValueError("resource catalog has a bad max_qty: %r" % (max_qty,))
+    gids = set()
+    for g in groups:
+        gid = g.get("id") if isinstance(g, dict) else None
+        if not isinstance(gid, str) or not gid or gid in gids or not g.get("name"):
+            raise ValueError("bad or duplicate resource group: %r" % (gid,))
+        gids.add(gid)
+    seen = set()
+    for it in items:
+        if not isinstance(it, dict):
+            raise ValueError("resource item is not an object: %r" % (it,))
+        rid = it.get("id")
+        if isinstance(rid, bool) or not isinstance(rid, int) or rid in seen:
+            raise ValueError("bad or duplicate resource item id: %r" % (rid,))
+        if not it.get("key") or not it.get("name"):
+            raise ValueError("resource item %r has no key or name" % (rid,))
+        if it.get("group") not in gids:
+            raise ValueError("resource item %r has an unknown group: %r" % (rid, it.get("group")))
+        q = it.get("q")
+        if isinstance(q, bool) or not isinstance(q, int) or not (1 <= q <= 7):
+            raise ValueError("resource item %r has a bad quality: %r" % (rid, q))
+        cap = it.get("cap")
+        if cap is not None and (isinstance(cap, bool) or not isinstance(cap, int) or cap < 2):
+            raise ValueError("resource item %r has a bad cap: %r" % (rid, cap))
+        icon = it.get("icon")
+        if icon is not None and (not isinstance(icon, str) or not ART_NAME.match(icon)):
+            raise ValueError("resource item %r has a bad icon: %r" % (rid, icon))
+        seen.add(rid)
+    return data
+
+
+def get_resource_catalog():
+    global _RES_CATALOG
+    if _RES_CATALOG is None:
+        _RES_CATALOG = load_resource_catalog()
+    return _RES_CATALOG
+
+
+def resource_item_map(res_catalog):
+    return {it["id"]: it for it in res_catalog["items"]}
+
+
+def parse_res_cfg(text, res_catalog):
+    """Return the list of (id, qty) pairs in resgrant.cfg text, [] for a cleared add=,
+    or None when the text is not a valid order (same grammar as rgParseCfg)."""
+    max_qty = res_catalog["max_qty"]
+    valid_ids = resource_item_map(res_catalog)
+    ops, seen, saw = [], set(), False
+    for raw in (text or "").splitlines():
+        line = raw.replace("\r", "")
+        if line.startswith("#"):
+            continue
+        m = re.match(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$", line)
+        if not m or m.group(1) != "add":
+            continue
+        saw = True
+        for tok in m.group(2).split(","):
+            tok = tok.strip()
+            if not tok:
+                continue
+            mm = re.fullmatch(r"(\d+)\s*:\s*(\d+)", tok)
+            if not mm:
+                return None
+            rid, qty = int(mm.group(1)), int(mm.group(2))
+            if (rid not in valid_ids or rid in seen or qty < 1 or qty > max_qty
+                    or len(ops) >= MAX_RES_OPS):
+                return None
+            seen.add(rid)
+            ops.append((rid, qty))
+    if not saw:
+        return None
+    return ops
+
+
+def res_ops_from_raw(raw, res_catalog):
+    """Validate the add list of POST /api/res_deploy: [{"id": <item id>, "qty": <count>}, ...]."""
+    if not isinstance(raw, list):
+        raise ValueError("add must be a list of {id, qty} objects")
+    if not raw:
+        raise ValueError("no items in the order (type a quantity first)")
+    if len(raw) > MAX_RES_OPS:
+        raise ValueError("too many items in one order (max %d)" % MAX_RES_OPS)
+    max_qty = res_catalog["max_qty"]
+    by_id = resource_item_map(res_catalog)
+    ops, seen = [], set()
+    for x in raw:
+        if not isinstance(x, dict):
+            raise ValueError("add must be a list of {id, qty} objects")
+        rid, qty = x.get("id"), x.get("qty")
+        if isinstance(rid, bool) or not isinstance(rid, int):
+            raise ValueError("item id must be an integer")
+        if isinstance(qty, bool) or not isinstance(qty, int):
+            raise ValueError("quantity for item %s must be an integer" % rid)
+        it = by_id.get(rid)
+        if it is None:
+            raise ValueError("unknown resource item id: %s" % rid)
+        if rid in seen:
+            raise ValueError("item %s (%s) is in the order twice" % (rid, it["name"]))
+        top = it["cap"] - 1 if it.get("cap") else max_qty
+        if qty < 1 or qty > top:
+            if it.get("cap"):
+                raise ValueError("%s: quantity must be 1..%s (the game limit is to stay below %s)"
+                                 % (it["name"], format(top, ","), format(it["cap"], ",")))
+            raise ValueError("%s: quantity must be 1..%s" % (it["name"], format(top, ",")))
+        seen.add(rid)
+        ops.append({"id": rid, "qty": qty})
+    return ops
+
+
+def res_cfg_text(ops):
+    """cfg text for the phone: one one-shot add= line with id:count pairs."""
+    pairs = ",".join("%d:%d" % (op["id"], op["qty"]) for op in ops)
+    return ("# resgrant.cfg - written by card_ui Resources tab (add = item id:count pairs, "
+            "one order, added once)\n"
+            "# a balance must stay below the item's game limit (_checkVal); no chest, key or draw is used\n"
+            "add=%s\n" % pairs)
+
+
+def res_phone_status():
+    """Phone state for the Resources tab: src.lua, phone resgrant.cfg and resgrant.log."""
+    st = {
+        "connected": False, "serial": None, "src_sha": None, "src_ok": False,
+        "phone_ops": None, "recent_log": [], "last_log": None, "message": "",
+    }
+    adb = find_adb()
+    if not adb:
+        st["message"] = "adb not found on this computer"
+        return st
+    serial, msg = device_serial(adb)
+    if not serial:
+        st["message"] = msg
+        return st
+    st["connected"] = True
+    st["serial"] = serial
+    _, psha = payload_info()
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/src.lua 2>/dev/null" % FILES_DIR)
+    parts = out.split()
+    if parts and len(parts[0]) == 64:
+        st["src_sha"] = parts[0]
+        st["src_ok"] = parts[0] == psha
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "cat %s/%s 2>/dev/null" % (FILES_DIR, RES_CFG_NAME))
+    if rc == 0 and out.strip():
+        try:
+            ops = parse_res_cfg(out, get_resource_catalog())
+            st["phone_ops"] = None if ops is None else [{"id": i, "qty": q} for i, q in ops]
+        except Exception:
+            st["phone_ops"] = None
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "tail -n 120 %s/resgrant.log 2>/dev/null" % FILES_DIR)
+    lines = [l.strip() for l in out.splitlines() if l.strip()]
+    for line in reversed(lines):
+        if (line.startswith("RES ADD | ") or line.startswith("RG READY | ")
+                or line.startswith("RG WAIT | ")):
+            st["last_log"] = line
+            break
+    # The last RES ADD lines (oldest first): the page checks the result of every item
+    # of an order against them, not only the last line.
+    st["recent_log"] = [l for l in lines if l.startswith("RES ADD | ")][-40:]
+    st["message"] = "phone connected"
+    return st
+
+
+def build_res_state(res_catalog, phone=None):
+    psize, psha = payload_info()
+    out = {
+        "ok": True,
+        "groups": res_catalog["groups"],
+        "items": res_catalog["items"],
+        "max_qty": res_catalog["max_qty"],
+        "max_ops": MAX_RES_OPS,
+        "cfg_name": RES_CFG_NAME,
+        "payload_size": psize,
+        "payload_sha": psha,
+    }
+    if phone is not None:
+        out["phone"] = phone
+    return out
+
+
+def res_order_summary(ops, res_catalog):
+    by_id = resource_item_map(res_catalog)
+    counts = {}
+    for it in res_catalog["items"]:
+        counts[it["name"]] = counts.get(it["name"], 0) + 1
+    parts = []
+    for op in ops:
+        it = by_id[op["id"]]
+        # Shapers share one name across qualities: add Q<quality> to tell them apart.
+        name = it["name"] + (" Q%d" % it["q"] if counts[it["name"]] > 1 else "")
+        parts.append("%s %s" % (format(op["qty"], ","), name))
+    return ", ".join(parts)
+
+
+def deploy_res_to_phone(ops, res_catalog):
+    """Push a resource order to the phone; the V6.31 patch checks every item and adds it
+    once through the game's own calls (one save, one cfg clear)."""
+    if not ops:
+        return {"ok": False, "error": "no items in the order (type a quantity first)"}
+    adb = find_adb()
+    if not adb:
+        return {"ok": False, "error": "adb not found on this computer"}
+    serial, msg = device_serial(adb)
+    if not serial:
+        return {"ok": False, "error": msg}
+    _, psha = payload_info()
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/src.lua 2>/dev/null" % FILES_DIR)
+    remote_sha = out.split()[0] if out.split() else ""
+    if remote_sha != psha:
+        return {"ok": False, "error":
+                ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
+                 "hot_reload.sh first, then send again.")
+                % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
+    order = res_cfg_text(ops)
+    order_bytes = order.encode("utf-8")
+    local_bytes = len(order_bytes)
+    local_sha = hashlib.sha256(order_bytes).hexdigest()
+    tmp = MOD / (RES_CFG_NAME + ".push.tmp")
+    try:
+        tmp.write_bytes(order_bytes)
+        rc, out, err = adb_run(adb, "-s", serial, "push", str(tmp),
+                               FILES_DIR + "/" + RES_CFG_NAME, timeout=30)
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+    if rc != 0:
+        return {"ok": False, "error": "adb push failed: " + (err or out)}
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "wc -c %s/%s" % (FILES_DIR, RES_CFG_NAME))
+    remote_bytes = out.split()[0] if out else ""
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "sha256sum %s/%s" % (FILES_DIR, RES_CFG_NAME))
+    remote_sha = out.split()[0] if out else ""
+    if remote_bytes != str(local_bytes) or remote_sha != local_sha:
+        return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
+            remote_bytes, local_bytes, remote_sha[:12], local_sha[:12])}
+    st = build_res_state(res_catalog, res_phone_status())
+    res = {
+        "ok": True,
+        "message": ("Sent resource order to the phone (%d bytes): %s. The %s patch adds it "
+                    "through the game's own calls on the next game event or panel open, "
+                    "saves the game once, and clears the phone cfg to add=. Check "
+                    "resgrant.log for the RES ADD lines."
+                    % (local_bytes, res_order_summary(ops, res_catalog), PATCH_VERSION)),
+    }
+    res.update(st)
+    return res
+
+
 # ---------------- config file ----------------
 
 def lua_number(tok):
@@ -603,9 +898,9 @@ def deploy_to_phone(sel, catalog):
     remote_sha = out.split()[0] if out.split() else ""
     if remote_sha != psha:
         return {"ok": False, "error":
-                ("phone src.lua is not the V6.28 patch (sha %s…, need %s…). Run "
+                ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
                  "hot_reload.sh or deploy_v68.sh first, then deploy again.")
-                % ((remote_sha or "missing")[:12], psha[:12])}
+                % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
     write_cfg(sel)
     local_bytes = CFG_FILE.stat().st_size
     local_sha = hashlib.sha256(CFG_FILE.read_bytes()).hexdigest()
@@ -652,9 +947,9 @@ def deploy_chip_to_phone(sel, chip_catalog, dels=()):
     remote_sha = out.split()[0] if out.split() else ""
     if remote_sha != psha:
         return {"ok": False, "error":
-                ("phone src.lua is not the V6.30 patch (sha %s…, need %s…). Run "
+                ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
                  "hot_reload.sh first, then send again.")
-                % ((remote_sha or "missing")[:12], psha[:12])}
+                % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
     if chip:
         write_chip_cfg(sel)  # the saved pick is the chip that goes to the bag
     order = chip_cfg_text(chip, dels)
@@ -695,11 +990,11 @@ def deploy_chip_to_phone(sel, chip_catalog, dels=()):
         parts.append("add chip #%d" % chip)
     res = {
         "ok": True,
-        "message": ("Sent chip order to the phone (%d bytes): %s. The V6.30 patch does it "
+        "message": ("Sent chip order to the phone (%d bytes): %s. The %s patch does it "
                     "through the game's own bag calls on the next game event or panel open, "
                     "saves the game once, and clears the phone cfg to chip=0. Check "
                     "chipgrant.log for the CHIP DEL / CHIP GRANT lines."
-                    % (local_bytes, " then ".join(parts))),
+                    % (local_bytes, " then ".join(parts), PATCH_VERSION)),
     }
     res.update(st)
     return res
@@ -780,6 +1075,13 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(200, build_chip_state(chip_catalog, sel, chip_phone_status()))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
+        elif path == "/api/resources":
+            try:
+                with LOCK:
+                    res_catalog = get_resource_catalog()
+                    self._json(200, build_res_state(res_catalog, res_phone_status()))
+            except Exception as e:
+                self._json(500, {"ok": False, "error": "server error: %s" % e})
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
@@ -849,6 +1151,12 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError("no chip picked (pick one chip item first)")
                     res = deploy_chip_to_phone(sel, chip_catalog, dels)
                     self._json(200 if res.get("ok") else 502, res)
+            elif path == "/api/res_deploy":
+                with LOCK:
+                    res_catalog = get_resource_catalog()
+                    ops = res_ops_from_raw(body.get("add"), res_catalog)
+                    res = deploy_res_to_phone(ops, res_catalog)
+                    self._json(200 if res.get("ok") else 502, res)
             else:
                 self._json(404, {"ok": False, "error": "not found"})
         except ValueError as e:
@@ -880,8 +1188,13 @@ def main():
         print("card_ui: missing chip catalog: %s (run: python recon/chipkb.py --emit)" % CHIPS_FILE,
               file=sys.stderr)
         return 1
+    if not RESOURCES_FILE.exists():
+        print("card_ui: missing resource catalog: %s (run: python recon/reskb.py --emit)" % RESOURCES_FILE,
+              file=sys.stderr)
+        return 1
     get_catalog()
     get_chip_catalog()
+    get_resource_catalog()
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     url = "http://%s:%d/" % (args.host, args.port)
     print("card_ui: serving %s (Ctrl+C to stop)" % url)

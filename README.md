@@ -17,10 +17,11 @@
 | `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
-| `mod/flip-all/` | 1561 KB | the flip-all mod — V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme with the real 8.2.0 game sprites (chip cells, weapon emblems, shortcut icon), browser test 23 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
+| `mod/flip-all/` | 2623 KB | the flip-all mod — V6.31 resource grant (`resgrant.cfg` `add=<id>:<qty>` pairs add currencies and items directly into the bag through the game's own calls, kept below the game's `_checkVal` ceiling (the game flags a balance at or above it); `card_ui` `/api/resources` + `/api/res_deploy`, Resources tab with a quantity box on each of 65 currencies, points, keys, materials and shapers with real 8.2.0 icons, derived order box, one Send = one push, one save, one clear; `resgrant.log` `RES ADD` / `RG READY` / `RG WAIT`; headless test `test_resgrant.py` 62 checks; headless only so far, not yet on the phone), V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme with the real 8.2.0 game sprites (chip cells, weapon emblems, shortcut icon), browser test 38 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
+| `kb/chips.json`, `kb/resources.json` | 153 KB | `card_ui` catalogs: chip types / chip items / tiers (133 / 1375 / 552) and 65 currencies and items in 5 groups (from `recon/chipkb.py --emit`, `recon/reskb.py --emit`) |
 | `kb/session/`, `kb/cardart/` | 4.4 MB | session ledger `session.jsonl` (every step hashed), panel label index, `report.html`, card-art templates |
 | `local-only/` | **294 MB — gitignored** | the raw screen-capture corpus: 497 decision-panel/scene PNGs + fingerprints + contact sheets, plus the 4-era capture metadata |
 | `extract/` | 44 MB | the unpacked payload: `global-metadata.dat`, `script.ab` + decrypted `script.payload.bin`, per-module disassembly dumps, `en_us` TextAsset, 40 LuaJIT modules |
@@ -451,6 +452,37 @@ boot `ban_cards=118 | cfg_src=default`; override `trees=4,9,11,12,13 cards=101` 
 `ban_cards=99 | ban_ids=101 | cfg_src=file`; final file-backed default `ban_cards=118 |
 by_belong=118 | cfg_src=file`. Details in `mod/flip-all/README.md` ("V6.28 live test").
 Headless test: `test_cardfilter.py` (33 checks).
+V6.31 (2026-12-24) adds the resource grant. A third `card_ui` tab (**Resources**) lists 65
+currencies and items from `kb/resources.json` (made by `recon/reskb.py --emit`; 5 groups:
+Currencies, Points & extras, Basic bag, Event bag, Shapers; 65 real 8.2.0 icons
+`game_art/res_<id>.png`). Each row has a quantity box; the page builds the order from
+the typed quantities and **Send order** posts `{"add":[{"id":10001,"qty":50000},…]}` to
+`POST /api/res_deploy`, which checks the order (max 32 items, catalog ids, no duplicate,
+quantity 1..largest add), pushes `resgrant.cfg` (`add=<id>:<qty>[,<id>:<qty>…]`) to app
+storage with size + sha256 checks and returns the item summary. After a good Send the
+page clears the order and polls `GET /api/resources` (24 polls, 2 s apart) until the
+phone cfg is `add=` and a new `RES ADD` line for the order is in `resgrant.log`. The
+live V6.31 patch (`RG READY` once per chunk: `item_cfg=`, `src=`, `ops=`, `add=`; hot
+reload, or `deploy_v68.sh` pinned to 167,109 B, sha `9e1a7282…`, CRLF) checks every id
+against the live `D._itemConfig` (real `_props` currency/resource item, `_type == 1` or
+11001 Turret Amplifier; 10004 exp and 10040 lottery ticket refused) and refuses a total
+at or above `_checkVal` (Gold 500,000; Diamond 50,000; Stamina 5,000; Chest Key 998;
+shapers 5; the game flags a balance at or above that limit when it uploads), because
+`Player:checkCouldUploadData` flags `val >= _checkVal`. All items are checked before any
+add (all or nothing on the checks; an error in a game call mid-order keeps the items
+added before it and the page shows a warning, not done). It then adds each item with
+`P._playerAsset:increaseAssetNum(id, qty, D.LogWay.claim_mail)`, reads the count back
+with `getAssetNum` (delta must equal qty), saves once with `P:saveGameData(true)`, logs
+one `RES ADD` line per item (`where=`, `id=`, `key=`, `qty=`, `before=`, `after=`,
+`delta=`, `save=`, `cleared=`, `ok=`, `err=` on a fail) and writes the phone cfg to
+`# resgrant.cfg - cleared by patch V6.31 (…)` / `add=`. A game that is not ready keeps
+the order (`RG WAIT`, next hook retries). No chest, key or draw is used. Headless test:
+`test_resgrant.py` (62 checks). Browser test against a fake phone: 38 checks (adds
+Resources tab rows, icons, limits, clamp, order box, search, one push with
+`add=10001:50000,10002:500`, cleared page, poll done, poll warnings for a partial
+failure and for a refused order, 390 px width on the Resources tab, no console errors). **Not yet run on the phone**: the phone still runs the V6.30 craft
+and the server refuses a resource Send until `hot_reload.sh` pushes V6.31; no live
+order, no save change on the phone.
 V6.30 (2026-12-23) adds chip removal to the direct-to-bag order. `chipfilter.cfg` takes an
 optional one-shot `del=<id>[,<id>…]` key next to `chip=<id>`: the patch checks every id is a
 live gem (any bad id refuses the whole order, no chip touched), removes one chip of each id
@@ -482,13 +514,14 @@ matches the order. A remove-only order is allowed. The page now
 uses the game look: `card_ui/game_theme.css`, `game_card_art.css`, `game_chip_art.js`,
 `game_card_art.js` and `game_fx.js`, served by `server.py` from loopback only.
 Game art (2026-12-24): the icons and colors are now the real game sprites from the
-Rogue Defender 8.2.0 APK (`card_ui/game_art/`, 34 PNGs: `weapon_0..13` = `weapon_icon_*_s`
+Rogue Defender 8.2.0 APK (`card_ui/game_art/`, 99 PNGs: `weapon_0..13` = `weapon_icon_*_s`
 from `weapon.ab`, `chip_1..7` = `item_chip_*`, `chip_frame_1..7` = `item_bg_*`, `slot_1..6`
-= `item_equip_icon_*` from `item.ab`; served at `/game_art/<name>.png`), a chip cell is
+= `item_equip_icon_*`, and 65 `res_<id>` = `item_<id>` resource icons (Gold, Diamond,
+shapers, keys, materials) from `item.ab`; served at `/game_art/<name>.png`), a chip cell is
 the game `ItemWidget` build (quality frame + chip art + slot badge), a card is its
 weapon emblem, and the page palette is from `ColorDefine.lua` (cyan `#5af0ff`, navy
 `#0d1e2e`, green outline button `#96ffc8`, game quality colors). The shortcut icon
-`card_ui.ico` is the real Q7 chip cell. Headless browser test: 23 checks (adds sprite
+`card_ui.ico` is the real Q7 chip cell. Headless browser test: 38 checks (adds sprite
 load, art API and `/game_art/` route checks:
 order list, Remove button, one push with `del=` then `chip=`, clear after Send, poll done
 for add and remove-only orders, 390 px width, no console errors); no live-phone run of the

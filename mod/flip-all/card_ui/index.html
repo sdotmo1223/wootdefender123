@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Card filter &amp; chip picker</title>
+<title>Card filter, chip picker &amp; resources</title>
 <link rel="icon" type="image/x-icon" href="card_ui.ico">
 <link rel="stylesheet" href="game_theme.css">
 <link rel="stylesheet" href="game_card_art.css">
@@ -12,10 +12,11 @@
 <header>
   <div class="top">
     <div>
-      <h1>Card filter &amp; chip picker</h1>
+      <h1>Card filter, chip picker &amp; resources</h1>
       <nav class="tabs" role="tablist" aria-label="Sections">
         <button type="button" class="tab active" id="tabCards" role="tab" aria-selected="true">Cards</button>
         <button type="button" class="tab" id="tabChips" role="tab" aria-selected="false">Chips</button>
+        <button type="button" class="tab" id="tabRes" role="tab" aria-selected="false">Resources</button>
       </nav>
     </div>
     <div class="actions" id="cardActions">
@@ -28,6 +29,10 @@
     <div class="actions" id="chipActions" hidden>
       <button id="btnChipClear">Clear pick</button>
       <button id="btnChipSend" class="primary">Send to bag</button>
+    </div>
+    <div class="actions" id="resActions" hidden>
+      <button id="btnResClear">Clear order</button>
+      <button id="btnResSend" class="primary">Send order</button>
     </div>
   </div>
   <div id="view-cards">
@@ -54,9 +59,23 @@
     <div id="orderBox" class="order-box"></div>
     <div id="pickedBox" class="picked-box"></div>
   </div>
+  <div id="view-res" hidden>
+    <p class="sub">Currencies, points, keys, materials and shapers: type a quantity next to any item to put it in the order.
+      <b>Send order</b> pushes <code>resgrant.cfg</code> to the phone; the live patch checks every item, adds them through the game's own calls, saves the game once and clears the phone cfg.
+      A balance must stay below the item's game limit (for example Gold below 500,000, Diamond below 50,000); items without a limit stop at 9,999,999. If one item fails the check, nothing is added.</p>
+    <div class="bar">
+      <input id="resQ" type="search" placeholder="Search resource, use or id…" autocomplete="off">
+      <span id="resCounts" class="counts"></span>
+      <span id="resState" class="state"></span>
+    </div>
+    <div id="resStatus" class="status"></div>
+    <div id="resPhone" class="phone"></div>
+    <div id="resOrderBox" class="order-box"></div>
+  </div>
 </header>
 <main id="grid"></main>
 <main id="chipGrid" hidden></main>
+<main id="resGrid" hidden></main>
 <script src="game_fx.js"></script>
 <script src="game_chip_art.js"></script>
 <script src="game_card_art.js"></script>
@@ -94,8 +113,8 @@ function updatePhone(p) {
   else if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
   else {
     bits.push("Phone: connected (" + p.serial + ")");
-    if (p.src_ok) bits.push("src.lua " + p.src + " B (V6.30 patch)");
-    else if (p.src) bits.push("src.lua " + p.src + " B — WARNING: not the V6.30 patch; hot reload or deploy the patch first");
+    if (p.src_ok) bits.push("src.lua " + p.src + " B (V6.31 patch)");
+    else if (p.src) bits.push("src.lua " + p.src + " B — WARNING: not the V6.31 patch; hot reload or deploy the patch first");
     if (p.cfg_sel) bits.push(p.cfg_matches ? "config on phone = saved selection" : "config on phone differs from saved selection");
     else bits.push("no cardfilter.cfg on phone (patch default set)");
   }
@@ -885,8 +904,8 @@ function renderChipPhone() {
   if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
   else {
     bits.push("Phone: connected (" + p.serial + ")");
-    if (p.src_ok) bits.push("src.lua = V6.30 patch");
-    else bits.push("src.lua is NOT the V6.30 patch — run hot_reload.sh first");
+    if (p.src_ok) bits.push("src.lua = V6.31 patch");
+    else bits.push("src.lua is NOT the V6.31 patch — run hot_reload.sh first");
     const delTxt = (p.phone_del && p.phone_del.length) ? "remove " + p.phone_del.map((x) => "#" + x).join(", ") : "";
     if (p.phone_chip === 0 && !delTxt) bits.push("phone cfg: chip=0 (no pending chip)");
     else if (p.phone_chip || delTxt) bits.push("phone cfg: " + (delTxt ? delTxt + (p.phone_chip ? " then " : "") : "") + (p.phone_chip ? "chip=" + p.phone_chip : "") + " (order pending)");
@@ -1052,22 +1071,501 @@ async function loadChips() {
   }
 }
 
+// ---------------- Resources tab ----------------
+let resGroups = [];
+let resItems = [];
+let resMaxQty = 9999999;
+let resMaxOps = 32;
+let resById = {};
+let resDupNames = {};
+let resOrderQty = {};       // item id -> quantity in the order
+let resPhoneInfo = null;
+let resPollGen = 0;
+let resSending = false;
+let resWarnFor = null;      // item whose box was clamped (its warning clears on the next good edit)
+
+function buildResIndex() {
+  resById = {};
+  resDupNames = {};
+  const counts = {};
+  for (const it of resItems) {
+    resById[it.id] = it;
+    counts[it.name] = (counts[it.name] || 0) + 1;
+  }
+  // Shapers share one name across qualities (Turret Shaper Q4..Q7): show the quality.
+  for (const it of resItems) if (counts[it.name] > 1) resDupNames[it.id] = true;
+}
+
+function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+
+function resMaxAdd(it) {
+  // The game flags a balance at or above the item's _checkVal: a total must stay below it.
+  return Math.min(it.cap ? it.cap - 1 : resMaxQty, resMaxQty);
+}
+
+function resName(it) {
+  return resDupNames[it.id] ? it.name + " · " + qualityName(it.q) : it.name;
+}
+
+function resLimitText(it) {
+  return it.cap ? "stay below " + fmtNum(it.cap) : "max " + fmtNum(resMaxQty);
+}
+
+function resIconHtml(it, cls) {
+  if (it.icon) {
+    return '<span class="' + cls + '"><img src="game_art/' + it.icon + '" alt="" draggable="false"></span>';
+  }
+  return '<span class="' + cls + ' res-noart" aria-hidden="true">' + it.name.slice(0, 1).toUpperCase() + '</span>';
+}
+
+function renderResRow(it) {
+  const row = document.createElement("div");
+  row.className = "chip-row res-row" + (resOrderQty[it.id] ? " picked" : "");
+  row.dataset.id = it.id;
+  row.dataset.search = (it.name + " " + it.key + " " + it.id + " " + it.desc + " " + it.group).toLowerCase();
+  const art = document.createElement("span");
+  art.className = "chip-art res-art";
+  art.innerHTML = resIconHtml(it, "res-icon");
+  const main = document.createElement("div");
+  main.className = "chip-main res-main";
+  const title = document.createElement("div");
+  title.className = "chip-title res-title";
+  title.append(document.createTextNode(resName(it) + " "));
+  const q = document.createElement("span");
+  q.className = "res-q";
+  q.dataset.q = it.q;
+  q.textContent = "Q" + it.q + " " + qualityName(it.q);
+  q.title = "Item quality " + it.q + " · " + qualityName(it.q);
+  title.append(q);
+  const meta = document.createElement("div");
+  meta.className = "chip-meta";
+  meta.textContent = "#" + it.id + " · " + it.key + " · " + resLimitText(it) + " (total)";
+  const desc = document.createElement("div");
+  desc.className = "res-desc";
+  desc.textContent = it.desc;
+  desc.title = it.desc;
+  main.append(title, meta, desc);
+  const side = document.createElement("div");
+  side.className = "res-side";
+  const qty = document.createElement("input");
+  qty.type = "number";
+  qty.className = "res-qty";
+  qty.min = "0";
+  qty.max = String(resMaxAdd(it));
+  qty.step = "1";
+  qty.inputMode = "numeric";
+  qty.placeholder = "0";
+  qty.value = resOrderQty[it.id] ? String(resOrderQty[it.id]) : "";
+  qty.setAttribute("aria-label", "Quantity of " + resName(it) + " to add");
+  qty.title = "Type how many to add (1.." + fmtNum(resMaxAdd(it)) + "). Empty or 0 = not in the order.";
+  qty.addEventListener("input", () => onResQtyInput(it, qty));
+  const unit = document.createElement("span");
+  unit.className = "res-unit";
+  unit.textContent = "max add " + fmtNum(resMaxAdd(it));
+  side.append(qty, unit);
+  row.append(art, main, side);
+  return row;
+}
+
+function renderResGrid() {
+  const grid = $("resGrid");
+  grid.innerHTML = "";
+  if (!resItems.length) {
+    grid.innerHTML = '<div class="empty">No resource catalog loaded. Run <code>python recon/reskb.py --emit</code> and restart the UI server.</div>';
+    return;
+  }
+  for (const g of resGroups) {
+    const rows = resItems.filter((it) => it.group === g.id);
+    if (!rows.length) continue;
+    const panel = document.createElement("section");
+    panel.className = "panel res-panel";
+    panel.dataset.group = g.id;
+    panel.dataset.typeName = (g.name + " " + g.id + " " + (g.note || "")).toLowerCase();
+    const head = document.createElement("div");
+    head.className = "phead";
+    const left = document.createElement("div");
+    left.className = "tswitch";
+    const name = document.createElement("span");
+    name.className = "tname";
+    name.textContent = g.name;
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = rows.length + (rows.length === 1 ? " item" : " items");
+    left.append(name, badge);
+    head.append(left);
+    panel.append(head);
+    if (g.note) {
+      const note = document.createElement("div");
+      note.className = "res-note";
+      note.textContent = g.note;
+      panel.append(note);
+    }
+    const list = document.createElement("div");
+    list.className = "chips res-list";
+    for (const it of rows) list.append(renderResRow(it));
+    panel.append(list);
+    grid.append(panel);
+  }
+}
+
+function resOrderLines() {
+  return resItems.filter((it) => resOrderQty[it.id] > 0);
+}
+
+function onResQtyInput(it, input) {
+  const max = resMaxAdd(it);
+  let v = Math.floor(Number(input.value));
+  if (!isFinite(v) || v <= 0) {
+    delete resOrderQty[it.id];
+  } else {
+    if (!resOrderQty[it.id] && Object.keys(resOrderQty).length >= resMaxOps) {
+      input.value = "";
+      showResStatus("warn", "One order holds at most " + resMaxOps + " items. Send this order first.");
+      return;
+    }
+    if (v > max) {
+      v = max;
+      input.value = String(v);
+      resWarnFor = it.id;
+      showResStatus("warn", resName(it) + ": the largest add is " + fmtNum(max)
+        + (it.cap ? " (the total must stay below " + fmtNum(it.cap) + ")" : "") + ".");
+    } else if (resWarnFor === it.id) {
+      resWarnFor = null;
+      clearResStatus();
+    }
+    resOrderQty[it.id] = v;
+  }
+  const row = input.closest(".res-row");
+  if (row) row.classList.toggle("picked", !!resOrderQty[it.id]);
+  refreshResUI();
+}
+
+function clearResQty(id) {
+  delete resOrderQty[id];
+  const row = document.querySelector('#resGrid .res-row[data-id="' + id + '"]');
+  if (row) {
+    const inp = row.querySelector(".res-qty");
+    if (inp) inp.value = "";
+    row.classList.remove("picked");
+  }
+  refreshResUI();
+}
+
+function clearResOrder() {
+  resOrderQty = {};
+  for (const inp of document.querySelectorAll("#resGrid .res-qty")) inp.value = "";
+  for (const row of document.querySelectorAll("#resGrid .res-row")) row.classList.remove("picked");
+  refreshResUI();
+}
+
+function drawResOrderBox() {
+  const box = $("resOrderBox");
+  if (!box) return;
+  box.innerHTML = "";
+  const lines = resOrderLines();
+  const head = document.createElement("div");
+  head.className = "order-head";
+  const title = document.createElement("div");
+  title.className = "order-title";
+  title.textContent = "Order";
+  const count = document.createElement("div");
+  count.className = "order-count";
+  count.textContent = lines.length
+    ? lines.length + (lines.length === 1 ? " item" : " items") + " · one save, one clear"
+    : "empty";
+  head.append(title, count);
+  box.append(head);
+  if (!lines.length) {
+    const empty = document.createElement("div");
+    empty.className = "order-empty";
+    empty.textContent = "No items in the order yet. Type a quantity next to Gold, Diamond, any item or shaper below.";
+    box.append(empty);
+    return;
+  }
+  const ol = document.createElement("ol");
+  ol.className = "order-items";
+  let step = 0;
+  for (const it of lines) {
+    step++;
+    const li = document.createElement("li");
+    li.className = "order-item add";
+    li.dataset.id = it.id;
+    const num = document.createElement("span");
+    num.className = "order-num";
+    num.textContent = String(step);
+    const art = document.createElement("span");
+    art.className = "order-art res-order-art";
+    art.innerHTML = resIconHtml(it, "res-icon");
+    const text = document.createElement("span");
+    text.className = "order-text";
+    const nm = document.createElement("span");
+    nm.className = "order-name";
+    nm.textContent = resName(it);
+    const sub = document.createElement("span");
+    sub.className = "order-sub";
+    sub.textContent = "+" + fmtNum(resOrderQty[it.id]) + " · #" + it.id + " " + it.key;
+    text.append(nm, sub);
+    const op = document.createElement("span");
+    op.className = "order-op";
+    op.textContent = "Add";
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "order-x";
+    x.textContent = "×";
+    x.title = "Take " + it.name + " out of the order";
+    x.setAttribute("aria-label", x.title);
+    x.addEventListener("click", () => clearResQty(it.id));
+    li.append(num, art, text, op, x);
+    ol.append(li);
+  }
+  box.append(ol);
+  const foot = document.createElement("div");
+  foot.className = "order-foot";
+  foot.textContent = "One Send sends this whole order. The game checks every item first (if one item fails, no item is added) and keeps each total below its game limit; it adds the items through the game's own calls, saves the game once and clears the phone order in the same step. An error in a game call mid-order keeps the items added before it and is shown as a warning.";
+  box.append(foot);
+}
+
+function refreshResUI() {
+  const lines = resOrderLines();
+  const total = lines.reduce((n, it) => n + resOrderQty[it.id], 0);
+  $("resCounts").textContent = resItems.length + " items · " + resGroups.length + " groups"
+    + (lines.length ? " · " + lines.length + " in order (" + fmtNum(total) + " total)" : " · no order");
+  const el = $("resState");
+  if (resSending) { el.textContent = "Sending…"; el.className = "state"; }
+  else if (lines.length) { el.textContent = "Order ready · not sent"; el.className = "state warn"; }
+  else { el.textContent = "No order"; el.className = "state"; }
+  const clr = $("btnResClear");
+  if (clr) clr.disabled = !lines.length;
+  drawResOrderBox();
+}
+
+function clearResStatus() {
+  const st = $("resStatus");
+  st.className = "status";
+  st.textContent = "";
+}
+
+function showResStatus(kind, text) {
+  const st = $("resStatus");
+  st.className = "status show " + kind;
+  st.textContent = text || "";
+}
+
+function renderResPhone() {
+  const el = $("resPhone");
+  if (!el) return;
+  const p = resPhoneInfo;
+  if (!p) { el.textContent = ""; el.title = ""; return; }
+  const bits = [];
+  if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
+  else {
+    bits.push("Phone: connected (" + p.serial + ")");
+    if (p.src_ok) bits.push("src.lua = V6.31 patch");
+    else bits.push("src.lua is NOT the V6.31 patch — run hot_reload.sh first");
+    if (p.phone_ops === null || p.phone_ops === undefined) bits.push("no readable resgrant.cfg on phone");
+    else if (p.phone_ops.length) bits.push("phone cfg: " + p.phone_ops.map((o) => "#" + o.id + " ×" + o.qty).join(", ") + " (order pending)");
+    else bits.push("phone cfg: add= (no pending order)");
+  }
+  let line = bits.join(" · ");
+  if (p.last_log) line += "\nLast resgrant.log: " + p.last_log;
+  el.textContent = line;
+  el.title = line;
+}
+
+function resOrderSummary(sent) {
+  return sent.add.map((x) => fmtNum(x.qty) + " " + (resById[x.id] ? resName(resById[x.id]) : "#" + x.id)).join(", ");
+}
+
+function resNewAddLines(recent, baseLog) {
+  // RES ADD lines newer than the last line seen before the Send (recent is oldest first).
+  const lines = recent || [];
+  if (!baseLog) return lines.slice();
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i] === baseLog) return lines.slice(i + 1);
+  }
+  return lines.slice();
+}
+
+function resOrderResult(p, sent) {
+  // null while the order has not run yet. When the phone cfg is cleared (add=, no pairs)
+  // judge EVERY item of the order from the new RES ADD lines (last line per item id):
+  // {ok: true, line} only when all items have ok=1; else {ok: false, failed, missing}.
+  if (!p.connected || !Array.isArray(p.phone_ops) || p.phone_ops.length) return null;
+  const lines = resNewAddLines(p.recent_log, sent.baseLog);
+  if (!lines.length) return null;
+  const lastFor = {};
+  for (const ln of lines) {
+    const idm = ln.match(/ \| id=(\d+) \|/);
+    if (!idm) continue;
+    const okm = ln.match(/ \| ok=([01])( |$)/);
+    lastFor[idm[1]] = { ok: !!(okm && okm[1] === "1"), line: ln };
+  }
+  const missing = [], failed = [];
+  for (const x of sent.add) {
+    const f = lastFor[String(x.id)];
+    if (!f) missing.push(x.id);
+    else if (!f.ok) failed.push(f.line);
+  }
+  if (!missing.length && !failed.length) {
+    return { ok: true, line: lastFor[String(sent.add[sent.add.length - 1].id)].line };
+  }
+  return { ok: false, failed: failed, missing: missing };
+}
+
+function showResOrderResult(res, sent) {
+  // true when the order reached a final state (done or failed); false = not run yet.
+  if (!res) return false;
+  if (res.ok) {
+    showResStatus("ok", "Order done in the bag (" + resOrderSummary(sent) + "): " + res.line);
+    return true;
+  }
+  const parts = [];
+  if (res.failed.length) parts.push(res.failed.slice(0, 2).join(" ; "));
+  if (res.missing.length) {
+    parts.push("no RES ADD line for " + res.missing.map((id) => "#" + id + " (" + (resById[id] ? resName(resById[id]) : "?") + ")").join(", "));
+  }
+  showResStatus("warn", "The game did not add the whole order (" + resOrderSummary(sent) + "): " + parts.join(" ; "));
+  return true;
+}
+
+async function pollResOrder(sent) {
+  // 24 polls, 2 s apart (each poll also waits for the adb calls on the phone). The order
+  // is judged when the phone cfg has no pending add pairs (add= with none) and new
+  // RES ADD lines for it are in resgrant.log.
+  const gen = ++resPollGen;
+  for (let i = 0; i < 24; i++) {
+    await new Promise((res) => setTimeout(res, 2000));
+    if (gen !== resPollGen) return;
+    let p = null;
+    try {
+      const r = await fetch("/api/resources");
+      const d = await r.json();
+      p = d.ok ? (d.phone || null) : null;
+    } catch (e) { return; }
+    if (!p) return;
+    resPhoneInfo = p;
+    renderResPhone();
+    if (!p.connected) continue;
+    // phone_ops is null when the phone cfg could not be read: treat that as pending.
+    if (!p.phone_ops || p.phone_ops.length > 0) continue;
+    if (showResOrderResult(resOrderResult(p, sent), sent)) return;
+  }
+  if (gen !== resPollGen) return;
+  showResStatus("info", "The order is on the phone, but no new RES ADD line for it is in resgrant.log yet. It runs on the next game event or panel open; check resgrant.log.");
+}
+
+async function sendResOrder() {
+  const add = resItems.filter((it) => resOrderQty[it.id] > 0)
+    .map((it) => ({ id: it.id, qty: resOrderQty[it.id] }));
+  if (!add.length) {
+    showResStatus("warn", "Type a quantity next to at least one currency or item first.");
+    return;
+  }
+  if (resSending) return;
+  resSending = true;
+  const btn = $("btnResSend");
+  btn.disabled = true;
+  const sent = { add: add, baseLog: "" };
+  refreshResUI();
+  showResStatus("info", "Sending the order to the phone: " + resOrderSummary(sent) + "…");
+  try {
+    const r = await fetch("/api/res_deploy", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ add: add }),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "send failed");
+    // One-shot order: the phone has it. Clear the page quantities so a second click
+    // cannot repeat the add.
+    resOrderQty = {};
+    for (const inp of document.querySelectorAll("#resGrid .res-qty")) inp.value = "";
+    for (const row of document.querySelectorAll("#resGrid .res-row")) row.classList.remove("picked");
+    resSending = false;
+    if (d.phone) resPhoneInfo = d.phone;
+    renderResPhone();
+    showResStatus("ok", d.message || "Order sent to the phone.");
+    refreshResUI();
+    const p0 = resPhoneInfo || null;
+    sent.baseLog = (p0 && p0.last_log) || "";
+    // The game may have run the order before the phone status came back.
+    if (p0 && showResOrderResult(resOrderResult(p0, sent), sent)) return;
+    pollResOrder(sent);
+  } catch (e) {
+    showResStatus("err", "Send failed: " + e.message);
+  } finally {
+    resSending = false;
+    btn.disabled = false;
+    refreshResUI();
+  }
+}
+
+function applyResSearch() {
+  const q = $("resQ").value.trim().toLowerCase();
+  document.querySelectorAll("#resGrid .panel").forEach((p) => {
+    const typeHit = !q || p.dataset.typeName.includes(q);
+    let any = false;
+    p.querySelectorAll(".res-row").forEach((row) => {
+      const show = !q || typeHit || row.dataset.search.includes(q);
+      row.style.display = show ? "" : "none";
+      if (show) any = true;
+    });
+    p.style.display = (!q || any) ? "" : "none";
+  });
+}
+
+function applyResState(d) {
+  resGroups = d.groups || [];
+  resItems = d.items || [];
+  resMaxQty = d.max_qty || 9999999;
+  resMaxOps = d.max_ops || 32;
+  if (d.phone) resPhoneInfo = d.phone;
+  buildResIndex();
+  for (const id of Object.keys(resOrderQty)) {
+    const it = resById[id];
+    if (!it) delete resOrderQty[id];
+    else if (resOrderQty[id] > resMaxAdd(it)) resOrderQty[id] = resMaxAdd(it);
+  }
+  renderResGrid();
+  refreshResUI();
+  renderResPhone();
+  applyResSearch();
+}
+
+async function loadResources() {
+  try {
+    const r = await fetch("/api/resources");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "resources failed");
+    applyResState(d);
+  } catch (e) {
+    renderResGrid();
+    refreshResUI();
+    showResStatus("err", "Could not load resources: " + e.message);
+  }
+}
+
 function setTab(name) {
-  const chips = name === "chips";
-  $("view-cards").hidden = chips;
+  const cards = name === "cards", chips = name === "chips", res = name === "res";
+  $("view-cards").hidden = !cards;
   $("view-chips").hidden = !chips;
-  $("cardActions").hidden = chips;
+  $("view-res").hidden = !res;
+  $("cardActions").hidden = !cards;
   $("chipActions").hidden = !chips;
-  $("grid").hidden = chips;
+  $("resActions").hidden = !res;
+  $("grid").hidden = !cards;
   $("chipGrid").hidden = !chips;
-  $("tabCards").classList.toggle("active", !chips);
+  $("resGrid").hidden = !res;
+  $("tabCards").classList.toggle("active", cards);
   $("tabChips").classList.toggle("active", chips);
-  $("tabCards").setAttribute("aria-selected", String(!chips));
+  $("tabRes").classList.toggle("active", res);
+  $("tabCards").setAttribute("aria-selected", String(cards));
   $("tabChips").setAttribute("aria-selected", String(chips));
+  $("tabRes").setAttribute("aria-selected", String(res));
   try { sessionStorage.setItem("cardTab", name); } catch (e) { /* private mode */ }
 }
 $("tabCards").addEventListener("click", () => setTab("cards"));
 $("tabChips").addEventListener("click", () => setTab("chips"));
+$("tabRes").addEventListener("click", () => setTab("res"));
 $("btnChipClear").addEventListener("click", () => {
   chipDelIds = [];
   if (chipSelId) pickChipItem(0);
@@ -1078,12 +1576,20 @@ $("btnChipClear").addEventListener("click", () => {
 });
 $("btnChipSend").addEventListener("click", sendChipToBag);
 $("chipQ").addEventListener("input", applyChipSearch);
+$("btnResClear").addEventListener("click", () => {
+  clearResOrder();
+  clearResStatus();
+});
+$("btnResSend").addEventListener("click", sendResOrder);
+$("resQ").addEventListener("input", applyResSearch);
 
 (async function init() {
   try {
-    if (sessionStorage.getItem("cardTab") === "chips") setTab("chips");
+    const t = sessionStorage.getItem("cardTab");
+    if (t === "chips" || t === "res" || t === "cards") setTab(t);
   } catch (e) { /* private mode */ }
   loadChips();
+  loadResources();
   try {
     const r = await fetch("/api/state");
     const d = await r.json();

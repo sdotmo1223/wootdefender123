@@ -1,4 +1,4 @@
--- Flip-all v6.30 - hot reload (hot_reload.sh: push src.lua + reload.flag, hotreload.log) + chip grant (chipfilter.cfg: one chip directly to the bag, chipgrant.log) + card filter (cardfilter.cfg from card_ui, default 6 weapon types; cardfilter.log) + battle fast-forward bypass (no SVIP, speedup.log) + ad skip (normal reward, no video, ad_skip.log)
+-- Flip-all v6.31 - hot reload (hot_reload.sh: push src.lua + reload.flag, hotreload.log) + resource grant (resgrant.cfg: currencies and items directly into the bag, resgrant.log) + chip grant / chip remove (chipfilter.cfg: one chip directly to the bag, chipgrant.log) + card filter (cardfilter.cfg from card_ui, default 6 weapon types; cardfilter.log) + battle fast-forward bypass (no SVIP, speedup.log) + ad skip (normal reward, no video, ad_skip.log)
 -- + elite reveal + name strip + true pick line + elite_monitor.log sample (all deals/picks)
 -- + All Assemble board read + self-healing lever + future-version encoder. Every global read is pcall-guarded
 -- (the game's module env may throw on undefined globals). Chunk returns nil: no save propagation.
@@ -40,7 +40,7 @@ local function writefile(name, data)
   end)
 end
 
--- ============ V6.30 HOT RELOAD ============
+-- ============ V6.31 HOT RELOAD ============
 -- Swap the running patch for a new src.lua without a restart (hot_reload.sh). Each loaded
 -- chunk takes a fresh generation number MY_GEN and sets _G.__RV_GEN (load counter, never
 -- rolled back) and _G.__RV_ACTIVE (the generation that acts). Every wrapper starts with
@@ -176,7 +176,7 @@ function HR.check()
 end
 
 local function hrCheck() HR.check() end
-local cgCheck -- V6.30 chip grant poll; assigned in the CHIP GRANT section, called from hooks
+local cgCheck -- V6.31 chip + resource grant poll; assigned in the CHIP GRANT / RESOURCE GRANT sections
 
 local function serItem(it)
   if type(it) ~= "table" then return tostring(it) end
@@ -2509,7 +2509,7 @@ local function wrapSaveWriter()
     SAVE_WRAP_DONE = true
     if not SAVE_WRAP_LOGGED then
       SAVE_WRAP_LOGGED = true
-      log("save-writer wrapped V6.30")
+      log("save-writer wrapped V6.31")
     end
   end
 end
@@ -3032,7 +3032,7 @@ local function hookAdSkip()
     Cc.tryStartAd = adWrap
     if not AD_WRAP_LOGGED then
       AD_WRAP_LOGGED = true
-      log("adskip wrapped V6.30")
+      log("adskip wrapped V6.31")
     end
   end
   pcall(function()
@@ -3206,7 +3206,7 @@ end
 local function hookFastForward()
   if FF_WRAP_LOGGED then return end
   FF_WRAP_LOGGED = true
-  log("ff wrapped V6.30")
+  log("ff wrapped V6.31")
 end
 
 -- ============ V6.25 CARD FILTER (V6.30: cardfilter.cfg from card_ui; default 6 weapon types) ============
@@ -3579,7 +3579,7 @@ end
 local function hookCardFilter()
   if not CF_WRAP_LOGGED then
     CF_WRAP_LOGGED = true
-    log("cf wrapped V6.30")
+    log("cf wrapped V6.31")
   end
   if not CF_READY_LOGGED then
     CF_READY_LOGGED = true
@@ -3618,6 +3618,8 @@ end
 -- logs CG WAIT once (no CHIP line) and the next hook call tries again.
 -- One closure keeps every helper local to it (the chunk is at its 200-local limit).
 cgCheck = (function()
+-- ===== V6.30 CHIP GRANT / CHIP REMOVE (cgRun) =====
+local cgRun = (function()
 local CG = { busy = false, last = nil, ready = nil, waited = nil }
 local CG_CFG_FILE = "chipfilter.cfg"
 local CG_LOG_FILE = "chipgrant.log"
@@ -3691,7 +3693,7 @@ end
 
 local function cgClear(tag)
   local t = string.gsub(tostring(tag or "cleared"), "[\r\n]", " ")
-  writefile(CG_CFG_FILE, "# chipfilter.cfg - cleared by patch V6.30 (" .. t .. ")\nchip=0\n")
+  writefile(CG_CFG_FILE, "# chipfilter.cfg - cleared by patch V6.31 (" .. t .. ")\nchip=0\n")
   local back = readfile(CG_CFG_FILE)
   if type(back) ~= "string" then return 0 end
   local c, d, s = cgParseCfg(back)
@@ -3917,6 +3919,325 @@ return function(where)
 end
 end)()
 
+-- ===== V6.31 RESOURCE GRANT (currencies and items) =====
+-- card_ui Resources tab writes resgrant.cfg: add=<id>:<qty>[,<id>:<qty>...] = the
+-- items to add, in order (max 32 pairs, qty 1..9999999, no duplicate id). The same
+-- file, pushed to app storage, is a one-shot order. rgRun (run from cgCheck on
+-- SimpleEvent.emit and openPanel) reads the file, checks every id against the live
+-- D._itemConfig (type 1 Currency, or 11001 Turret Amplifier type 12; exp 10004 is
+-- refused: it goes to PlayerProfile:increaseExp, not a bag count) and checks that
+-- before + qty stays below the item's _checkVal ceiling (the value the game's
+-- checkCouldUploadData flags: a count at or above _checkVal is reported as e_cheat on
+-- young accounts), then adds each item through the game's own call
+-- (P._playerAsset:increaseAssetNum(id, qty, D.LogWay.claim_mail) -> plain _props
+-- count, prop.dirty event, increaseAssetNumAfter side effects), checks the count with
+-- getAssetNum, saves the game data once (P:saveGameData(true) = remote + local),
+-- writes one RES ADD line per item to resgrant.log and writes add= back to the cfg
+-- so the order runs once. One order = one attempt: a terminal failure (bad id, wrong
+-- type, over the game limit, count did not change, save error) logs ok=0 and also
+-- clears the cfg, so a failed order cannot replay. If any item fails the checks, no
+-- item is added. Only a game that is not ready yet (D, D._itemConfig or P missing)
+-- keeps the order: RG WAIT once (no RES ADD line) and the next hook call tries again.
+local rgRun = (function()
+local RG = { busy = false, last = nil, ready = nil, waited = nil }
+local RG_CFG_FILE = "resgrant.cfg"
+local RG_LOG_FILE = "resgrant.log"
+local RG_MAX_OPS = 32
+local RG_MAX_QTY = 9999999
+
+local function rgLogLine(line)
+  pcall(function()
+    local f = io.open(BASE .. "/" .. RG_LOG_FILE, "a")
+    if f then f:write(tostring(line) .. "\n") f:close() end
+  end)
+end
+
+-- Parse the cfg text: return ops (array of {id, qty}), src ("file"|"bad").
+local function rgParseCfg(text)
+  local ops, seen, bad, saw = {}, {}, false, false
+  for line in string.gmatch(tostring(text or "") .. "\n", "([^\n]*)\n") do
+    local s = string.gsub(line, "\r", "")
+    if string.sub(s, 1, 1) ~= "#" then
+      local k, v = string.match(s, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+      if k == "add" then
+        saw = true
+        for tok in string.gmatch(v .. ",", "([^,]*),") do
+          local t = string.match(tok, "^%s*(.-)%s*$")
+          if t ~= "" then
+            local id, qty = string.match(t, "^(%d+)%s*:%s*(%d+)$")
+            id = tonumber(id)
+            qty = tonumber(qty)
+            if not id or not qty or id < 1 or id > 99999999 or id ~= math.floor(id)
+              or qty < 1 or qty ~= math.floor(qty) or qty > RG_MAX_QTY
+              or seen[id] or #ops >= RG_MAX_OPS then
+              bad = true
+            else
+              seen[id] = true
+              ops[#ops + 1] = { id = id, qty = qty }
+            end
+          end
+        end
+      end
+    end
+  end
+  if bad or not saw then return nil, "bad" end
+  return ops, "file"
+end
+
+local function rgReadCfg()
+  local ops, src = nil, "missing"
+  local ok = pcall(function()
+    local f = io.open(BASE .. "/" .. RG_CFG_FILE, "r")
+    if not f then return end
+    local data = f:read("*a")
+    f:close()
+    local o, s = rgParseCfg(data)
+    if s ~= "file" then src = s return end
+    ops, src = o, "file"
+  end)
+  if not ok then return nil, "bad" end
+  return ops or {}, src
+end
+
+local function rgClear(tag)
+  local t = string.gsub(tostring(tag or "cleared"), "[\r\n]", " ")
+  writefile(RG_CFG_FILE, "# resgrant.cfg - cleared by patch V6.31 (" .. t .. ")\nadd=\n")
+  local back = readfile(RG_CFG_FILE)
+  if type(back) ~= "string" then return 0 end
+  local ops, s = rgParseCfg(back)
+  return (s == "file" and type(ops) == "table" and #ops == 0) and 1 or 0
+end
+
+local function rgLiveItems()
+  local n = nil
+  pcall(function()
+    local D = g("D")
+    local t = type(D) == "table" and D._itemConfig or nil
+    if type(t) == "table" then
+      n = 0
+      for _ in pairs(t) do n = n + 1 end
+    end
+  end)
+  return n
+end
+
+local function rgOrderKey(ops)
+  local parts = {}
+  for i = 1, #ops do parts[i] = tostring(ops[i].id) .. ":" .. tostring(ops[i].qty) end
+  return table.concat(parts, ",")
+end
+
+local function rgOpLine(where, id, key, qty, before, after, save, cleared, okv, err)
+  rgLogLine("RES ADD | t=" .. logClock() .. " | where=" .. tostring(where)
+    .. " | id=" .. tostring(id) .. " | key=" .. tostring(key or "-")
+    .. " | qty=" .. tostring(qty or "-")
+    .. " | before=" .. tostring(before or "-") .. " | after=" .. tostring(after or "-")
+    .. " | delta=" .. tostring((type(before) == "number" and type(after) == "number") and (after - before) or "-")
+    .. " | save=" .. tostring(save or "-") .. " | cleared=" .. tostring(cleared or 0)
+    .. " | ok=" .. tostring(okv) .. (err and (" | err=" .. tostring(err)) or ""))
+end
+
+-- One order: check every item first (live config, currency type, count below the
+-- game's _checkVal ceiling), then add each item through the game's own call, check
+-- the count, save once. Returns ok, err, "ok"|"fail", cleared; or false, reason,
+-- "defer" when the game is not ready yet.
+local function rgOrder(ops, where)
+  local D = g("D")
+  if type(D) ~= "table" then return false, "D not ready", "defer" end
+  local P = g("P")
+  local pa = type(P) == "table" and P._playerAsset or nil
+  if type(pa) ~= "table" or type(pa.increaseAssetNum) ~= "function"
+    or type(pa.getAssetNum) ~= "function" then
+    return false, "P not ready", "defer"
+  end
+  local tbl = D._itemConfig
+  if type(tbl) ~= "table" then return false, "D._itemConfig not ready", "defer" end
+
+  local keyOf = {}
+  pcall(function()
+    local rt = D.ResType
+    if type(rt) == "table" then
+      for k, v in pairs(rt) do
+        if type(v) == "number" and keyOf[v] == nil then keyOf[v] = tostring(k) end
+      end
+    end
+  end)
+
+  -- Check every item first: if one is unknown, not a currency item or would push the
+  -- balance to the game's _checkVal ceiling, the whole order is refused and no item
+  -- is added.
+  for i = 1, #ops do
+    local op = ops[i]
+    local id, qty, it, err = op.id, op.qty, nil, nil
+    if type(tbl[id]) == "table" then it = tbl[id] end
+    if not it then
+      err = "item id not in live D._itemConfig (items=" .. tostring(rgLiveItems()) .. ")"
+    elseif type(it._type) ~= "number" then
+      err = "item config has no _type (not a grantable item)"
+    elseif id == 10004 then
+      err = "exp is not a bag resource (PlayerProfile:increaseExp)"
+    elseif not (it._type == 1 or (it._type == 12 and id == 11001)) then
+      err = "not a currency item (type=" .. tostring(it._type) .. ")"
+    elseif qty > RG_MAX_QTY then
+      err = "count over max " .. tostring(RG_MAX_QTY)
+    else
+      local before = nil
+      pcall(function() before = pa:getAssetNum(id) end)
+      if type(before) ~= "number" then before = nil end
+      if before == nil then
+        err = "getAssetNum failed"
+      else
+        local cap = it._checkVal
+        if type(cap) == "number" and cap > 0 and before + qty >= cap then
+          err = "over game limit: has " .. tostring(before) .. ", add " .. tostring(qty)
+            .. ", keep the total below " .. tostring(cap)
+        end
+      end
+    end
+    if err then op.bad = err end
+  end
+  local bad = nil
+  for i = 1, #ops do if ops[i].bad and not bad then bad = ops[i].bad end end
+  if bad then
+    local cleared = rgClear("order refused: " .. string.sub(tostring(bad), 1, 60))
+    for i = 1, #ops do
+      local op = ops[i]
+      if op.bad then rgOpLine(where, op.id, keyOf[op.id], op.qty, nil, nil, nil, cleared, 0, op.bad) end
+    end
+    return false, bad, "fail", cleared
+  end
+
+  local logWay = nil
+  pcall(function()
+    if type(D.LogWay) == "table" then logWay = D.LogWay.claim_mail or D.LogWay.chip_merge end
+  end)
+  -- The game's own path: PlayerAsset:increaseAssetNum(id, qty, logWay) ->
+  -- increaseAssetNumInner (plain _props count + prop.dirty) -> increaseAssetNumAfter.
+  for i = 1, #ops do
+    local op = ops[i]
+    local before, after = nil, nil
+    local okv, err = true, nil
+    pcall(function() before = pa:getAssetNum(op.id) end)
+    if type(before) ~= "number" then before = nil end
+    if before == nil then
+      okv, err = false, "getAssetNum failed"
+    else
+      local cok, cerr = pcall(function() pa:increaseAssetNum(op.id, op.qty, logWay) end)
+      if not cok then
+        local e = string.gsub(tostring(cerr), "[\r\n]", " ")
+        okv, err = false, "increaseAssetNum: " .. string.sub(e, 1, 130)
+      end
+    end
+    if okv then
+      pcall(function() after = pa:getAssetNum(op.id) end)
+      if type(after) ~= "number" then after = nil end
+      if before == nil or after == nil or after - before ~= op.qty then
+        okv = false
+        err = "count did not go up by " .. tostring(op.qty)
+      else
+        op.changed = true
+      end
+    end
+    op.before, op.after, op.ok, op.err = before, after, okv, err
+  end
+
+  -- Save once for the whole order: true = remote save, then local save.
+  local save, saveErr = "-", nil
+  local anyChanged = false
+  for i = 1, #ops do if ops[i].changed then anyChanged = true end end
+  if anyChanged then
+    local sok, serr = pcall(function() P:saveGameData(true) end)
+    if sok then
+      save = "ok"
+    else
+      save = "err"
+      local e = string.gsub(tostring(serr), "[\r\n]", " ")
+      saveErr = "saveGameData: " .. string.sub(e, 1, 130)
+      -- The bag counts already changed: the order is used up, never replayed.
+      for i = 1, #ops do
+        local op = ops[i]
+        if op.changed then op.ok, op.err = false, saveErr end
+      end
+    end
+  end
+
+  local firstErr = saveErr
+  for i = 1, #ops do
+    local op = ops[i]
+    if not op.ok and not firstErr then firstErr = op.err end
+  end
+  local tag = "order done"
+  if firstErr then tag = "order failed: " .. string.sub(tostring(firstErr), 1, 60) end
+  local cleared = rgClear(tag)
+  for i = 1, #ops do
+    local op = ops[i]
+    rgOpLine(where, op.id, keyOf[op.id], op.qty, op.before, op.after,
+      (op.changed and save) or "-", cleared, op.ok and 1 or 0, op.err)
+  end
+  if firstErr then return false, firstErr, "fail", cleared end
+  return true, nil, "ok", cleared
+end
+
+return function(where)
+  if rvActive() ~= MY_GEN then return end
+  if RG.busy then return end
+  local ops, src = rgReadCfg()
+  if not RG.ready then
+    RG.ready = true
+    local otext = "-"
+    if type(ops) == "table" and #ops > 0 then otext = rgOrderKey(ops) end
+    if #otext > 160 then otext = string.sub(otext, 1, 160) .. "..." end
+    rgLogLine("RG READY | t=" .. logClock() .. " | where=" .. tostring(where)
+      .. " | item_cfg=" .. tostring(rgLiveItems() or "none") .. " | src=" .. tostring(src)
+      .. " | ops=" .. tostring(type(ops) == "table" and #ops or "-")
+      .. " | add=" .. otext)
+  end
+  if src ~= "file" or type(ops) ~= "table" then return end
+  if #ops == 0 then RG.last = nil RG.waited = nil return end
+  local key = rgOrderKey(ops)
+  if RG.last == key then return end
+  RG.busy = true
+  local pok, ok, err, st, cleared = pcall(rgOrder, ops, where)
+  RG.busy = false
+  if not pok then
+    -- Unexpected throw: use the order up so it cannot replay in a later session.
+    err = string.gsub(tostring(ok), "[\r\n]", " ")
+    st = "fail"
+    ok = false
+    cleared = 0
+    pcall(function()
+      cleared = rgClear("order error")
+      local e = "order error: " .. string.sub(tostring(err), 1, 110)
+      for i = 1, #ops do
+        rgOpLine(where, ops[i].id, nil, ops[i].qty, nil, nil, nil, cleared, 0, e)
+      end
+    end)
+  end
+  if st == "defer" then
+    -- Not ready: keep the order; the next hook call tries again (RG WAIT once per chunk).
+    if RG.waited ~= key then
+      RG.waited = key
+      rgLogLine("RG WAIT | t=" .. logClock() .. " | where=" .. tostring(where)
+        .. " | add=" .. key .. " | reason=" .. tostring(err))
+    end
+    return
+  end
+  RG.waited = nil
+  -- rgClear verified add= with no pairs on disk (cleared=1): forget the key, so a
+  -- later identical order runs again even when no hook read the cleared cfg in between.
+  if cleared == 1 then RG.last = nil else RG.last = key end
+  if not ok then log("rg err " .. tostring(err)) end
+end
+end)()
+
+-- Both orders run from the same hook call: chips first, then resources.
+return function(where)
+  if rvActive() ~= MY_GEN then return end
+  cgRun(where)
+  rgRun(where)
+end
+end)()
+
 -- ============ INIT ============
 local function hookUI()
   if rvActive() ~= MY_GEN then return end
@@ -3992,7 +4313,7 @@ local function hookUI()
     return p
   end
   U.openPanel = opWrap
-  log("openPanel wrapped V6.30")
+  log("openPanel wrapped V6.31")
 end
 
 hookUI()
@@ -4035,5 +4356,5 @@ pcall(function()
     mon("EV=BOOT | v=6.28 | src=" .. tostring(#(readfile("src.lua") or "")) .. " | t=" .. monClock())
   end
 end)
-log("hook ready V6.30 src=" .. #(readfile("src.lua") or "?") .. " gen=" .. tostring(MY_GEN))
-log("hr armed V6.30 gen=" .. tostring(MY_GEN))
+log("hook ready V6.31 src=" .. #(readfile("src.lua") or "?") .. " gen=" .. tostring(MY_GEN))
+log("hr armed V6.31 gen=" .. tostring(MY_GEN))

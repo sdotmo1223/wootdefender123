@@ -1,16 +1,16 @@
-"""Headless test of the V6.30 hot reload (V6.26 core; no phone, no game files).
+"""Headless test of the V6.31 hot reload (V6.26 core; no phone, no game files).
 
 Run from the repo root with lupa:
     uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_hotreload.py
 
 Loads the real mod chunk in a mock game environment and checks:
-  - cold boot: generation 1, markers V6.30, "hook ready V6.30 src=N gen=1",
-    "hr armed V6.30 gen=1"; the boot lever encodes src.lua and plants <owner>.bin
+  - cold boot: generation 1, markers V6.31, "hook ready V6.31 src=N gen=1",
+    "hr armed V6.31 gen=1"; the boot lever encodes src.lua and plants <owner>.bin
   - without reload.flag every openPanel / requireLua / save call passes once to the game
-  - reload via openPanel: push a new src.lua (V6.31, same byte size) + reload.flag; the
+  - reload via openPanel: push a new src.lua (V6.32, same byte size) + reload.flag; the
     flag is removed, HR START + HR OK gen=1->2 are logged, the new chunk is active, the
     triggering openPanel call still opens the panel exactly once and gets the NEW wrapper
-    (V6.31 markers), the old wrapper chain is a pass-through (no double open or require),
+    (V6.32 markers), the old wrapper chain is a pass-through (no double open or require),
     and the same-size new craft is planted into <owner>.bin
   - reload via requireLua: HR OK gen=2->3, one stock require per call
   - syntax error: HR ERR where=parse, flag removed, old generation stays active
@@ -26,7 +26,7 @@ Loads the real mod chunk in a mock game environment and checks:
     wrapped again by the new chunk): HR OK gen=6->7, the triggering draw is delegated to the
     new wrapper and comes back filtered (no banned id 4, one CF ROLL with pool=4 cut=1 bad=0)
   - reload triggered by openPanel: the triggering call runs the NEW wrapper body (the probe
-    source logs "openBody V6.33 | n=Probe1"), HR OK gen=7->8
+    source logs "openBody V6.34 | n=Probe1"), HR OK gen=7->8
   - final: the newest chunk's hooks run once per call; 7 HR START, 6 HR OK, 1 HR ROLLBACK, 4 HR ERR
 """
 import os
@@ -50,12 +50,12 @@ for f in ("reveal.log", "elite_monitor.log", "ad_skip.log", "speedup.log",
 
 base = SRC.read_text(encoding="utf-8")
 base_len = len(base.encode("utf-8"))
-variant = base.replace("V6.30", "V6.31")
+variant = base.replace("V6.31", "V6.32")
 assert variant != base and len(variant.encode("utf-8")) == base_len, "variant must keep the byte size"
 # runtime error variant: takes a generation, installs its hooks, plants its craft, then throws
 # just before the final "hook ready" line (longer than base, so its craft differs in size)
-err_marker = 'error("boom-hot") -- rollback test pad 0123456789\nlog("hook ready V6.32 src="'
-runtime_err = variant.replace("V6.31", "V6.32").replace('log("hook ready V6.32 src="', err_marker)
+err_marker = 'error("boom-hot") -- rollback test pad 0123456789\nlog("hook ready V6.33 src="'
+runtime_err = variant.replace("V6.32", "V6.33").replace('log("hook ready V6.33 src="', err_marker)
 assert 'error("boom-hot")' in runtime_err and len(runtime_err) > base_len
 syntax_err = "local oops = ((((\n"
 
@@ -164,10 +164,10 @@ rev = read_log("reveal.log")
 hrl = read_log("hotreload.log")
 
 # ---------------- cold boot (generation 1) ----------------
-check("boot markers V6.30: openPanel/hook ready/hr armed/save-writer",
-      has(rev, "openPanel wrapped V6.30") and has(rev, "save-writer wrapped V6.30")
-      and ("hook ready V6.30 src=%d gen=1" % base_len) in rev
-      and ("hr armed V6.30 gen=1") in rev, str(rev[:12]))
+check("boot markers V6.31: openPanel/hook ready/hr armed/save-writer",
+      has(rev, "openPanel wrapped V6.31") and has(rev, "save-writer wrapped V6.31")
+      and ("hook ready V6.31 src=%d gen=1" % base_len) in rev
+      and ("hr armed V6.31 gen=1") in rev, str(rev[:12]))
 check("boot generation state: __RV_GEN=1 __RV_ACTIVE=1",
       n("_G.__RV_GEN") == 1 and n("_G.__RV_ACTIVE") == 1,
       "%r/%r" % (n("_G.__RV_GEN"), n("_G.__RV_ACTIVE")))
@@ -184,7 +184,7 @@ check("no flag: openPanel x1, requireLua x1, save x1 (no double)",
 check("no flag: still generation 1 and no HR lines", n("_G.__RV_ACTIVE") == 1
       and len(read_log("hotreload.log")) == 0)
 
-# ---------------- T1: valid reload (V6.31) triggered by openPanel ----------------
+# ---------------- T1: valid reload (V6.32) triggered by openPanel ----------------
 write("src.lua", variant)
 write("reload.flag", "go")
 lua.execute("G.opens0 = G.opens; UIManager.openPanel('Shop2')")
@@ -202,9 +202,9 @@ check("T1 generation state: __RV_GEN=2 __RV_ACTIVE=2",
 check("T1 triggering openPanel still opened the panel exactly once (Shop2)",
       int(G.opens) - int(lua.eval("G.opens0")) == 1 and G.lastOpen == "Shop2",
       "delta=%r last=%r" % (int(G.opens) - int(lua.eval("G.opens0")), G.lastOpen))
-check("T1 new chunk markers: hook ready V6.31 gen=2, hr armed gen=2, openPanel wrapped V6.31",
-      ("hook ready V6.31 src=%d gen=2" % base_len) in rev
-      and "hr armed V6.31 gen=2" in rev and has(rev, "openPanel wrapped V6.31"),
+check("T1 new chunk markers: hook ready V6.32 gen=2, hr armed gen=2, openPanel wrapped V6.32",
+      ("hook ready V6.32 src=%d gen=2" % base_len) in rev
+      and "hr armed V6.32 gen=2" in rev and has(rev, "openPanel wrapped V6.32"),
       str(rev[-12:]))
 check("T1 same-size new craft planted once: hot craft planted len=%d" % len(ENC_VAR),
       has(rev, "hot craft planted len=%d" % len(ENC_VAR))
@@ -236,8 +236,8 @@ check("T2 requireLua trigger: HR OK gen=2->3, flag removed, one stock require",
       and n("_G.__RV_ACTIVE") == 3,
       "%r reqDelta=%r" % (hrl[before:], int(G.req) - int(lua.eval("G.req0"))))
 rev = read_log("reveal.log")
-check("T2 new chunk active: hook ready V6.31 gen=3",
-      ("hook ready V6.31 src=%d gen=3" % base_len) in rev, str(rev[-8:]))
+check("T2 new chunk active: hook ready V6.32 gen=3",
+      ("hook ready V6.32 src=%d gen=3" % base_len) in rev, str(rev[-8:]))
 
 # ---------------- T3: syntax error -> old generation stays ----------------
 before = len(read_log("hotreload.log"))
@@ -357,11 +357,11 @@ check("T9 triggering draw ran the new wrapper and was filtered: ids in {1,3,5}, 
       "draw=%r rolls=%r" % (draw, rolls))
 
 # ---------------- T10: the triggering openPanel call runs the NEW wrapper body ----------------
-probe = variant.replace("V6.31", "V6.33").replace(
+probe = variant.replace("V6.32", "V6.34").replace(
     "    pcall(hookAdSkip)\n    pcall(forceAdReady)\n    pcall(hookCardFilter)\n    -- V6.24:",
-    "    log(\"openBody V6.33 | n=\" .. tostring(name))\n    pcall(hookAdSkip)\n"
+    "    log(\"openBody V6.34 | n=\" .. tostring(name))\n    pcall(hookAdSkip)\n"
     "    pcall(forceAdReady)\n    pcall(hookCardFilter)\n    -- V6.24:")
-assert "openBody V6.33" in probe and "__RV_ACTIVE" in probe
+assert "openBody V6.34" in probe and "__RV_ACTIVE" in probe
 before = len(read_log("hotreload.log"))
 write("src.lua", probe)
 write("reload.flag", "go")
@@ -373,9 +373,9 @@ check("T10 probe trigger: HR OK gen=7->8, active=8, panel opened once",
       len(ok10) == 1 and n("_G.__RV_ACTIVE") == 8 and not os.path.exists(flag_path())
       and int(G.opens) - int(lua.eval("G.opens0")) == 1 and G.lastOpen == "Probe1",
       str(hrl[before:]))
-check("T10 the triggering openPanel call ran the NEW wrapper body (openBody V6.33 | n=Probe1)",
-      "openBody V6.33 | n=Probe1" in rev and not has(rev, "openBody V6.33 | n=Shop2")
-      and len([l for l in rev if l.startswith("openBody V6.33 | ")]) == 1,
+check("T10 the triggering openPanel call ran the NEW wrapper body (openBody V6.34 | n=Probe1)",
+      "openBody V6.34 | n=Probe1" in rev and not has(rev, "openBody V6.34 | n=Shop2")
+      and len([l for l in rev if l.startswith("openBody V6.34 | ")]) == 1,
       str([l for l in rev if "openBody" in l]))
 
 # ---------------- final sanity ----------------
@@ -394,10 +394,10 @@ check("hotreload.log: 7 HR START (6 OK + 1 rollback), 6 HR OK, 1 HR ROLLBACK, 4 
       n_start == 7 and n_ok == 6 and n_rb == 1 and n_err == 4,
       "start=%d ok=%d rollback=%d err=%d" % (n_start, n_ok, n_rb, n_err))
 rev = read_log("reveal.log")
-check("reveal.log: newest markers (V6.33 gen=8), no V6.30 hook ready after the first",
-      ("hook ready V6.33 src=%d gen=8" % len(probe.encode("utf-8"))) in rev
-      and sum(1 for l in rev if l.startswith("hook ready V6.30 ")) == 1
-      and has(rev, "hr armed V6.33 gen=8"), str(rev[-10:]))
+check("reveal.log: newest markers (V6.34 gen=8), no V6.31 hook ready after the first",
+      ("hook ready V6.34 src=%d gen=8" % len(probe.encode("utf-8"))) in rev
+      and sum(1 for l in rev if l.startswith("hook ready V6.31 ")) == 1
+      and has(rev, "hr armed V6.34 gen=8"), str(rev[-10:]))
 
 print("--- hotreload.log ---")
 for l in hrl:
