@@ -17,7 +17,7 @@
 | `docs/chests-keys-income-8.2.0-2026-12-19.md` | 10 KB | chip chest drop tables, first/10th-draw guarantees, chest costs, key sources, free daily income; desk decode |
 | `recon/` | 269 KB | extraction toolchain — LuaJIT bytecode parser/disassembler, config decoder, enum + localization extractors, UnityFS/LZ4 reader, KB emitter |
 | `engine/` | 108 KB | advisor — scoring model, KB loader, card catalog, draw-model prior, weapon-tree ranking, live loop, panel clustering, art matcher, prediction ledger |
-| `mod/flip-all/` | 2800 KB | the flip-all mod — V6.32 loadouts (`loadout.cfg` + `card_ui` Loadouts tab: snapshot of every loadout, owned-chip/skill/ranger pickers, change list per loadout, one Submit = one push, the patch switches to that loadout and applies the changes through the game's own calls, one save, one clear; `loadout.req` / `loadout_state.txt` refresh; `loadout.log` `LD SET`; headless test `test_loadout.py` 78 checks, browser test 65 checks against a fake phone; NOT live-tested on the phone), V6.31 resource grant (`resgrant.cfg` `add=<id>:<qty>` pairs add currencies and items directly into the bag through the game's own calls, kept below the game's `_checkVal` ceiling (the game flags a balance at or above it); `card_ui` `/api/resources` + `/api/res_deploy`, Resources tab with a quantity box on each of 65 currencies, points, keys, materials and shapers with real 8.2.0 icons, derived order box, one Send = one push, one save, one clear; `resgrant.log` `RES ADD` / `RG READY` / `RG WAIT`; headless test `test_resgrant.py` 62 checks; live on 2026-12-24 on a hidden display: hot reload V6.30→V6.31 `HR OK | gen=1->2 | src=167109B`, `RES ADD | where=emit | id=10001 | key=coin | qty=1000 | before=16767 | after=17767 | delta=1000 | save=ok | cleared=1 | ok=1`, phone cfg cleared), V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme with the real 8.2.0 game sprites (chip cells, weapon emblems, shortcut icon), browser test 38 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
+| `mod/flip-all/` | 2800 KB | the flip-all mod — V6.32 loadouts (`loadout.cfg` + `card_ui` Loadouts tab: snapshot of every loadout, owned-chip/skill/ranger pickers, change list per loadout, one Submit = one push, the patch switches to that loadout and applies the changes through the game's own calls, one save, one clear; `loadout.req` / `loadout_state.txt` refresh; `loadout.log` `LD SET`; headless test `test_loadout.py` 78 checks, browser test 65 checks against a fake phone; live-tested on a hidden display 2026-12-24: Refresh + one chip order), V6.31 resource grant (`resgrant.cfg` `add=<id>:<qty>` pairs add currencies and items directly into the bag through the game's own calls, kept below the game's `_checkVal` ceiling (the game flags a balance at or above it); `card_ui` `/api/resources` + `/api/res_deploy`, Resources tab with a quantity box on each of 65 currencies, points, keys, materials and shapers with real 8.2.0 icons, derived order box, one Send = one push, one save, one clear; `resgrant.log` `RES ADD` / `RG READY` / `RG WAIT`; headless test `test_resgrant.py` 62 checks; live on 2026-12-24 on a hidden display: hot reload V6.30→V6.31 `HR OK | gen=1->2 | src=167109B`, `RES ADD | where=emit | id=10001 | key=coin | qty=1000 | before=16767 | after=17767 | delta=1000 | save=ok | cleared=1 | ok=1`, phone cfg cleared), V6.30 chip grant / chip remove (`chipfilter.cfg` `del=` removes chips, `chip=` adds one, both directly in the bag through the game's own calls; `card_ui` `/api/chip_deploy` with `del`, Chips tab **Remove** button + **Order** list (one Send pushes `del=` + `chip=`, then clears), game-look theme with the real 8.2.0 game sprites (chip cells, weapon emblems, shortcut icon), browser test 38 checks against a fake phone; `chipgrant.log` `CHIP DEL` / `CHIP GRANT`; live test removed Ultimate chips 3710012 and 3740025 and added Epic 3440025 "Restore shield HP by 2 for each enemy killed"), V6.29 chip grant (`card_ui` Chips tab `Send to bag` pushes `chipfilter.cfg`; one chip goes directly into the bag; live test Q2 Great chip 3231001 count 1 → 2, save ok), V6.28 card filter (ban set in `cardfilter.cfg`, written by the local `card_ui` HTML deck builder; `Deploy to phone` pushes it live, no restart; default is six weapon types including Beam; live tree field `_belongWeapon`), V6.26 hot reload (push a source, swap it in without a restart), V6.24 battle fast-forward bypass (no SVIP), V6.23 ad skip (no video, normal reward), Elite reveal and monitor, deploy scripts, headless tests and the play loop. Start at its `README.md`; the run book is `docs/return-plan-2026-12-11.md` |
 | `kb/upgrades.json` | 1.3 MB | **the decoded knowledge base**: 264 cards, every field evidence-tagged |
 | `kb/enums.json`, `kb/statmap.json`, `kb/schema.md` | 36 KB | property/buff enums, the property→model-stat decision file, the KB contract |
 | `kb/cards.html` | 148 KB | generated, filterable browser of all 264 cards |
@@ -491,15 +491,31 @@ line with the order token; a failed line or a missing line gives a warning, not 
 Headless test: `test_loadout.py` (78 checks). Browser test against a fake phone: 65
 checks (adds Loadouts tab snapshot, pickers with disabled rows, edits, change box,
 Submit push + `loadout.cfg` content, poll done + refresh of the applied loadout, refusal
-warning, 390 px width on the Loadouts tab, no console errors). **No live or tap test was
-done on the phone for V6.32** (the phone was not touched; `deploy_v68.sh` is pinned to
-207,569 B, sha `af71fff7…`, but was not run for V6.32): the live 8.3.1 shapes of the
-loadout name, gem slot, ranger dock and skill tables are guarded with `pcall` and `LD
-WAIT`. The rules for unlocked loadouts, the diamond slot and skill slot lists come from
-     the 8.2.0 decode (`PlayerRole` proto #39/#65, `PlayerSkin` proto #11..#13,
-`LoadoutPanel` proto #15). The rules for unlocked loadouts, the diamond slot and skill slot lists come from
-the 8.2.0 decode (`PlayerRole` proto #39/#65, `PlayerSkin` proto #11..#13,
-`LoadoutPanel` proto #15). Details in `mod/flip-all/README.md` ("V6.32 loadouts").
+warning, 390 px width on the Loadouts tab, no console errors). **Live test on 2026-12-24
+(hidden display 36, display 0 not touched, hot reload V6.31 → V6.32)**: pushed `src.lua`
++ `reload.flag`, tap Tap to Start on the hidden display → `HR OK | gen=1->2 |
+src=207569B`, `hook ready V6.32 src=207569 gen=2`, `hr armed V6.32 gen=2`, `LD READY |
+… | where=panel | groups=3 | cur=1 | bag=214 | askill=2 | aranger=0 | name_len=22`;
+cold boot of V6.32 on the hidden display; **Refresh** (`POST /api/loadout_refresh
+{}`) gave `ok=True token=c3325fae`, `LD STATE | v=1 | t=2026-12-24 16:03:04 |
+where=emit | token=c3325fae | cur=1 | unlocked=3 | max=10 | parts=6 | slots=6 |
+skillmax=3 | docks=2 | name_len=22 | bag=214 | askill=2 | aranger=0 | ok=1`, `loadout.req`
+cleared to `token=`; **one Submit** (`{"g":1,"chips":[{"part":6,"slot":5,"id":3461101}]}`)
+ran on the next emit: `LD SET | t=2026-12-24 16:06:20 | where=emit | tk=3325e072 | g=1 |
+kind=chip | at=6:5 | before=3461001 | after=3461101 | save=ok | cleared=1 | ok=1`,
+`loadout.cfg` cleared to `ops=0`, and a second Refresh showed the new chip in loadout 1
+(part 6 slot 5 = 3461101 valid). That first Submit ran on the pre-fix server and got
+`ok=False push check failed (size 52/261, …)` although the order had already applied;
+the server now accepts a push that the patch already read and cleared during the push
+check (only when the phone cfg is the patch's cleared text and `loadout.log` has a
+`LD SET` line with the order token; the message says whether it ran ok or was refused),
+checked with a fake adb (3 cases) and the 65-check browser test, not again live (phone
+battery 41.8 °C; a new boot needs ≤ 36 °C). Not done on the phone: picker clicks, skill
+/ ranger / name orders, the page in a visible browser. The rules
+for unlocked loadouts, the diamond slot and skill slot lists come from the 8.2.0 decode
+(`PlayerRole` proto #39/#65, `PlayerSkin` proto #11..#13, `LoadoutPanel` proto #15);
+`deploy_v68.sh` pins are updated to 207,569 B, sha `af71fff7…`, but the script was not
+run for V6.32. Details in `mod/flip-all/README.md` ("V6.32 loadouts").
 V6.31 (2026-12-24) adds the resource grant. A third `card_ui` tab (**Resources**) lists 65
 currencies and items from `kb/resources.json` (made by `recon/reskb.py --emit`; 5 groups:
 Currencies, Points & extras, Basic bag, Event bag, Shapers; 65 real 8.2.0 icons

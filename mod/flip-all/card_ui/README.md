@@ -293,7 +293,10 @@ Open the page and click the **Loadouts** tab. It mirrors the game's loadout page
   `{"g":2,"name":"Farm","chips":[{"part":1,"slot":2,"id":3231001}],"skills":[{"type":"core","slot":1,"id":120101}],"rangers":[{"dock":2,"id":19}]}`
   (only the changed entries). A bad order gets a 400 and nothing is pushed. If a loadout order is still pending on
   the phone (`phone_ops > 0`), Submit fails with a message and nothing is pushed. A good
-  order pushes `loadout.cfg` (size + sha256 checked), clears the edits of that loadout and
+  order pushes `loadout.cfg` (size + sha256 checked; if the V6.32 patch already read and
+  cleared the cfg before the check, the server accepts the push only when the phone cfg
+  is the patch's cleared text and `loadout.log` has a `LD SET` line with the order token,
+  and the response says the patch already read the order), clears the edits of that loadout and
   polls `GET /api/loadouts` 24 times, 2 s apart until the phone cfg is cleared (`ops=0`,
   no `g=`) and every expected change has a `LD SET` line with the order token: all
   `ok=1` gives `Loadout N done on the phone (…): LD SET | …`, any `ok=0` or missing line
@@ -320,10 +323,22 @@ Open the page and click the **Loadouts** tab. It mirrors the game's loadout page
   `serial`, `src_sha`, `src_ok`, `phone_ops`, `phone_token`, `recent_log`, `last_log`).
 - Unlocked loadouts: `unlocked` is `pr:getGroupNum()` = `#pr._gemSlots`; the next tab in
   the game is its unlock tab and is not shown as a loadout here.
-- Limits: the live 8.3.1 loadout tables were not probed for V6.32 (no tap/live test on
-  the phone); the patch guards every read with `pcall` and keeps the order with `LD WAIT`
-  if a table or method is missing. The browser test covers the page against a fake phone
-  only.
+- Live test (2026-12-24, hidden display 36, real server on 8765, phone on V6.32 after
+  a hot reload): Refresh gave `cur=1 | unlocked=3 | max=10 | parts=6 | slots=6 |
+  skillmax=3 | docks=2 | name_len=22 | bag=214 | askill=2 | aranger=0` (a live-created
+  snapshot of 3 loadouts: names `1=''`, `2=''`, `3='fire'`); one Submit (loadout 1, part 6
+  slot 5: 3461001 → 3461101) applied on the next emit and logged `LD SET | … |
+  tk=3325e072 | g=1 | kind=chip | at=6:5 | before=3461001 | after=3461101 | save=ok |
+  cleared=1 | ok=1`, cleared `loadout.cfg` to `ops=0`, and a second Refresh showed the
+  new chip (valid=1). That Submit ran on the pre-fix server and got `push check failed`
+  although the order had applied; the race fix was then checked with a fake adb (3
+  cases) and the 65-check browser test, not again live (phone battery 41.8 °C; a new
+  boot needs ≤ 36 °C).
+- Limits: the live run drove the API only (no click on the page in a visible browser on
+  the phone run); picker clicks, skill / ranger / name orders were not tested on the
+  phone (headless patch test + 65-check fake-phone browser test only). The patch guards
+  every read with `pcall` and keeps the order with `LD WAIT` if a table or method is
+  missing.
 
 `loadout.cfg` format:
 

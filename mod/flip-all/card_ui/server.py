@@ -789,6 +789,19 @@ def loadout_cfg_token(text):
     return m.group(1) if m else None
 
 
+def loadout_log_tail(adb, serial):
+    """Last 160 lines of loadout.log on the phone."""
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "tail -n 160 %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_LOG_NAME))
+    return [l.strip() for l in (out or "").splitlines() if l.strip()]
+
+
+def loadout_log_token_lines(lines, token):
+    """LD SET lines for one order token."""
+    needle = " | tk=" + token + " |"
+    return [l for l in lines if l.startswith("LD SET | ") and needle in l]
+
+
 def loadout_phone_status():
     """Phone state for the Loadouts tab: src.lua, phone loadout.cfg and loadout.log."""
     st = {
@@ -820,9 +833,7 @@ def loadout_phone_status():
             st["phone_token"] = loadout_cfg_token(out)
         except Exception:
             st["phone_ops"] = None
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "tail -n 160 %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_LOG_NAME))
-    lines = [l.strip() for l in out.splitlines() if l.strip()]
+    lines = loadout_log_tail(adb, serial)
     for line in reversed(lines):
         if line.startswith(("LD SET | ", "LD STATE | ", "LD READY | ", "LD WAIT | ")):
             st["last_log"] = line
@@ -1079,17 +1090,45 @@ def deploy_loadout_to_phone(order):
     rc, out, _ = adb_run(adb, "-s", serial, "shell",
                          "sha256sum %s/%s" % (FILES_DIR, LOADOUT_CFG_NAME))
     remote_sha = out.split()[0] if out else ""
+    consumed = False
+    consumed_ok = False
     if remote_bytes != str(len(cfg_bytes)) or remote_sha != local_sha:
-        return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
-            remote_bytes, len(cfg_bytes), remote_sha[:12], local_sha[:12])}
+        # The V6.32 patch runs on every game event, so it can read and clear loadout.cfg
+        # between the push and this check (seen in the live test 2026-12-24: an emit ran
+        # in the gap). Accept that only when the phone cfg is the patch's cleared text
+        # (no pending order) and loadout.log has a LD SET line with this order's token;
+        # the line can land just after the clear, so wait up to 3 s for it. Anything else
+        # is a failed push.
+        rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                             "cat %s/%s 2>/dev/null" % (FILES_DIR, LOADOUT_CFG_NAME))
+        cleared_text = (out or "").replace("\r", "")
+        if (rc == 0 and ("cleared by patch " + PATCH_VERSION) in cleared_text
+                and count_loadout_cfg(cleared_text) == 0):
+            for _ in range(10):
+                tok_lines = loadout_log_token_lines(loadout_log_tail(adb, serial), token)
+                if tok_lines:
+                    consumed = True
+                    consumed_ok = all(re.search(r" \| ok=1(?: \||$)", l) for l in tok_lines)
+                    break
+                time.sleep(0.3)
+        if not consumed:
+            return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
+                remote_bytes, len(cfg_bytes), remote_sha[:12], local_sha[:12])}
     phone = loadout_phone_status()
-    res = {
-        "ok": True, "token": token,
-        "message": ("Sent loadout %d to the phone (%d bytes): %s. The %s patch checks every line against the "
-                    "live game tables, applies it with the game's own calls, saves the game once and clears "
-                    "the phone cfg. Check loadout.log for the LD SET lines."
-                    % (order["g"], len(cfg_bytes), loadout_order_summary(order), PATCH_VERSION)),
-    }
+    if consumed and consumed_ok:
+        msg = ("The %s patch already read the loadout %d order (%d bytes: %s) and cleared the phone cfg "
+               "before the push check ran. The order ran on a game event; check loadout.log for the LD SET lines."
+               % (PATCH_VERSION, order["g"], len(cfg_bytes), loadout_order_summary(order)))
+    elif consumed:
+        msg = ("The %s patch already read the loadout %d order (%d bytes: %s) and cleared the phone cfg "
+               "before the push check ran; the order was refused or failed (see the ok=0 LD SET lines in loadout.log)."
+               % (PATCH_VERSION, order["g"], len(cfg_bytes), loadout_order_summary(order)))
+    else:
+        msg = ("Sent loadout %d to the phone (%d bytes): %s. The %s patch checks every line against the "
+               "live game tables, applies it with the game's own calls, saves the game once and clears "
+               "the phone cfg. Check loadout.log for the LD SET lines."
+               % (order["g"], len(cfg_bytes), loadout_order_summary(order), PATCH_VERSION))
+    res = {"ok": True, "token": token, "message": msg}
     res.update(build_loadout_state(phone, loadout_state_current(phone)))
     return res
 
