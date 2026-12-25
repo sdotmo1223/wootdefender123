@@ -5,7 +5,14 @@ Run (Git Bash):
     python mod/flip-all/card_ui/server.py
 Then open http://127.0.0.1:8765/ (the browser opens by itself).
 
-The page has three tabs.
+Phone on the same Wi-Fi (LAN mode):
+    python mod/flip-all/card_ui/server.py --lan
+The server binds 0.0.0.0 and prints http://<lan-ip>:8765/?key=<key>. Other devices
+need that 128-bit pairing key (cookie set by the link, or the X-Card-Key header) and
+a private-network client address; the key is kept in card_ui/lan_key.txt (not in git).
+Requests from this computer (loopback) need no key.
+
+The page has four tabs.
 
 Cards: toggle weapon types and single cards. Each change writes
 mod/flip-all/cardfilter.cfg on this computer. Deploy pushes that file to the game's app
@@ -25,8 +32,8 @@ whole order). No chest, key or diamond is used, and the chest panel does not ope
 page clears its pick and remove list after a successful Send (a one-shot order). The
 game look comes from the static files in this folder (game_theme.css,
 game_card_art.css, game_chip_art.js, game_card_art.js, game_fx.js) and the real game
-sprites in game_art/ (/game_art/<name>.png), served by this server from the loopback
-address only.
+sprites in game_art/ (/game_art/<name>.png), served by this server (loopback only unless
+--lan is used).
 
 Resources: review every currency and resource item from kb/resources.json (made by
 recon/reskb.py: 65 items in 5 groups, with the real game icons game_art/res_<id>.png)
@@ -98,19 +105,22 @@ loadout_state.txt (written by the patch): LD STATE header, name/gear/chip/skill/
 """
 import argparse
 import hashlib
+import ipaddress
 import json
 import os
 import re
 import secrets
 import shutil
+import socket
 import subprocess
 import sys
 import threading
 import time
 import webbrowser
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 HERE = Path(__file__).resolve().parent
 MOD = HERE.parent
@@ -141,6 +151,9 @@ STATIC_FILES = {
 }
 ART_DIR = HERE / "game_art"
 ART_NAME = re.compile(r"^[A-Za-z0-9_]+\.png$")
+
+LAN_KEY_FILE = HERE / "lan_key.txt"
+LAN_COOKIE = "card_ui_key"
 
 FILES_DIR = "/storage/emulated/0/Android/data/com.cyberjoy.x3/files"
 DEFAULT_TREES = [2, 4, 9, 11, 12, 13]
@@ -1501,20 +1514,86 @@ def load_from_phone(catalog):
     return st
 
 
+# ---------------- LAN access ----------------
+
+def load_or_create_lan_key():
+    """Read the LAN pairing key (32 hex chars) or make a new one in lan_key.txt."""
+    try:
+        key = LAN_KEY_FILE.read_text(encoding="utf-8").strip().lower()
+    except OSError:
+        key = ""
+    if re.fullmatch(r"[0-9a-f]{32}", key):
+        return key
+    key = secrets.token_hex(16)
+    LAN_KEY_FILE.write_text(key + "\n", encoding="utf-8")
+    return key
+
+
+def local_ipv4_addresses():
+    """Private IPv4 addresses of this computer (for the LAN links)."""
+    addrs = set()
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("192.0.2.1", 9))  # UDP connect: no packet leaves the computer
+            addrs.add(s.getsockname()[0])
+        finally:
+            s.close()
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            addrs.add(info[4][0])
+    except OSError:
+        pass
+    out = []
+    for a in addrs:
+        try:
+            ip = ipaddress.IPv4Address(a)
+        except ValueError:
+            continue
+        if ip.is_private and not ip.is_loopback and not ip.is_link_local:
+            out.append(str(ip))
+    return sorted(set(out), key=lambda a: tuple(int(x) for x in a.split(".")))
+
+
+def lan_allowed_names(bind_host):
+    """Host header names a LAN request may use: this computer's IPs and names."""
+    names = {"127.0.0.1", "localhost", "::1"}
+    try:
+        names.add(socket.gethostname().lower())
+        names.add(socket.getfqdn().lower())
+    except OSError:
+        pass
+    for ip in local_ipv4_addresses():
+        names.add(ip)
+    if bind_host not in ("0.0.0.0", "::"):
+        names.add(bind_host.lower())
+    return names
+
+
 # ---------------- HTTP ----------------
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "CardUI/1.0"
 
     def log_message(self, fmt, *args):
-        sys.stderr.write("[card_ui] " + (fmt % args) + "\n")
+        # Never write the pairing key to the log (GET /?key=<key> would leak it).
+        msg = re.sub(r"([?&]key=)[^&\s\"]*", r"\1<redacted>", fmt % args)
+        sys.stderr.write("[card_ui] %s %s\n" % (self.client_address[0], msg))
 
-    def _send(self, code, body, ctype="application/json; charset=utf-8"):
+    def _send(self, code, body, ctype="application/json; charset=utf-8", headers=None):
         data = body.encode("utf-8") if isinstance(body, str) else body
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Card-UI-Mode",
+                         "lan" if getattr(self.server, "lan_enabled", False) else "local")
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -1524,7 +1603,95 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, code, obj):
         self._send(code, json.dumps(obj))
 
+    # ---- LAN access: non-loopback clients need the pairing key ----
+
+    def _client_ip(self):
+        host = self.client_address[0]
+        if host.startswith("::ffff:"):
+            host = host[7:]
+        return host
+
+    def _is_loopback_client(self):
+        try:
+            return ipaddress.ip_address(self._client_ip()).is_loopback
+        except ValueError:
+            return False
+
+    def _key_matches(self, value):
+        key = getattr(self.server, "lan_key", None)
+        if not key or not isinstance(value, str):
+            return False
+        return secrets.compare_digest(value.encode("utf-8", "ignore"), key.encode("utf-8"))
+
+    def _lan_key_ok(self):
+        cookie = SimpleCookie()
+        try:
+            cookie.load(self.headers.get("Cookie") or "")
+        except Exception:
+            cookie = None
+        if cookie is not None and LAN_COOKIE in cookie:
+            if self._key_matches(cookie[LAN_COOKIE].value):
+                return True
+        return self._key_matches((self.headers.get("X-Card-Key") or "").strip())
+
+    def _host_name(self):
+        host = (self.headers.get("Host") or "").strip().lower()
+        return host[1:].split("]", 1)[0] if host.startswith("[") else host.split(":", 1)[0]
+
+    def _host_ok(self):
+        # The Host header must be a name or address of this computer. This also
+        # applies to loopback clients (stops DNS rebinding reads).
+        names = getattr(self.server, "lan_names", None) or {"127.0.0.1", "localhost", "::1"}
+        return self._host_name() in names
+
+    def _lan_gate(self):
+        """Check the Host header, and for a request from outside this computer the
+        pairing key. True = it may run; else this sends the error (or the pairing
+        redirect) and returns False."""
+        if not self._host_ok():
+            self._send(421, "card_ui: unknown host name\n", "text/plain; charset=utf-8")
+            return False
+        if self._is_loopback_client():
+            return True
+        if not getattr(self.server, "lan_enabled", False):
+            self._send(403, "card_ui: LAN access is off\n", "text/plain; charset=utf-8")
+            return False
+        try:
+            ip = ipaddress.ip_address(self._client_ip())
+        except ValueError:
+            ip = None
+        if ip is None or not ip.is_private or ip.is_loopback:
+            self._send(403, "card_ui: only the local network may connect\n",
+                       "text/plain; charset=utf-8")
+            return False
+        url = urlparse(self.path)
+        if self.command == "GET" and url.path in ("/", "/index.html"):
+            for k in parse_qs(url.query).get("key") or []:
+                if self._key_matches(k):
+                    self._send(302, b"", "text/plain; charset=utf-8", {
+                        # Lax: Chrome on Android does not send a Strict cookie on the
+                        # top-level redirect back to /; Lax is still not sent on
+                        # cross-site POSTs, and do_POST also checks Origin.
+                        "Set-Cookie": "%s=%s; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000"
+                                      % (LAN_COOKIE, self.server.lan_key),
+                        "Location": "/",
+                    })
+                    return False
+        if not self._lan_key_ok():
+            if url.path.startswith("/api/"):
+                self._json(401, {"ok": False, "error":
+                                 "pairing key needed: open the LAN link with ?key= from the computer first"})
+            else:
+                self._send(401, "<!doctype html><meta charset='utf-8'><title>card_ui</title>"
+                                "<p>card_ui needs the pairing link. Open the address with the key "
+                                "shown on the computer that runs card_ui.</p>",
+                           "text/html; charset=utf-8")
+            return False
+        return True
+
     def do_GET(self):
+        if not self._lan_gate():
+            return
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
             self._send(200, INDEX_FILE.read_bytes(), "text/html; charset=utf-8")
@@ -1573,6 +1740,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"ok": False, "error": "not found"})
 
     def do_POST(self):
+        if not self._lan_gate():
+            return
         path = urlparse(self.path).path
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json":
@@ -1580,10 +1749,17 @@ class Handler(BaseHTTPRequestHandler):
             return
         origin = self.headers.get("Origin")
         if origin is not None:
-            oh = urlparse(origin).hostname
-            if oh not in ("127.0.0.1", "localhost", "::1"):
-                self._json(403, {"ok": False, "error": "cross-origin request refused"})
-                return
+            if self._is_loopback_client():
+                oh = urlparse(origin).hostname
+                if oh not in ("127.0.0.1", "localhost", "::1"):
+                    self._json(403, {"ok": False, "error": "cross-origin request refused"})
+                    return
+            else:
+                # LAN page: the Origin must be this same page (same host and port).
+                host = (self.headers.get("Host") or "").strip().lower()
+                if urlparse(origin).netloc.lower() != host:
+                    self._json(403, {"ok": False, "error": "cross-origin request refused"})
+                    return
         try:
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:
@@ -1666,14 +1842,28 @@ def main():
     ap.add_argument("--port", type=int, default=int(os.environ.get("CARD_UI_PORT", "8765")))
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--lan", action="store_true",
+                    help="allow other devices on this Wi-Fi network (pairing key required)")
     args = ap.parse_args()
-    # pythonw (the desktop shortcut runs the server hidden with pythonw) has no console:
-    # sys.stdout and sys.stderr are None there, so give them a sink to write to.
+    # Under pythonw (no console) sys.stdout and sys.stderr are None: give them a sink.
+    # (The desktop shortcut runs python.exe hidden with --lan, not pythonw.)
     if sys.stdout is None:
         sys.stdout = open(os.devnull, "w")
     if sys.stderr is None:
         sys.stderr = open(os.devnull, "w")
-    if args.host not in ("127.0.0.1", "localhost", "::1"):
+    if args.lan:
+        if args.host in ("127.0.0.1", "localhost", "::1"):
+            args.host = "0.0.0.0"
+        elif args.host != "0.0.0.0":
+            try:
+                hip = ipaddress.ip_address(args.host)
+            except ValueError:
+                hip = None
+            if hip is None or hip.version != 4 or not hip.is_private or hip.is_loopback:
+                print("card_ui: --lan needs --host 0.0.0.0 or a private IPv4 address",
+                      file=sys.stderr)
+                return 2
+    elif args.host not in ("127.0.0.1", "localhost", "::1"):
         print("card_ui: --host must be a loopback address (127.0.0.1, localhost or ::1)",
               file=sys.stderr)
         return 2
@@ -1691,12 +1881,23 @@ def main():
     get_catalog()
     get_chip_catalog()
     get_resource_catalog()
+    lan_key = load_or_create_lan_key() if args.lan else None
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    url = "http://%s:%d/" % (args.host, args.port)
-    print("card_ui: serving %s (Ctrl+C to stop)" % url)
+    srv.lan_enabled = bool(args.lan)
+    srv.lan_key = lan_key
+    srv.lan_names = lan_allowed_names(args.host)
+    local_url = "http://127.0.0.1:%d/" % args.port
+    print("card_ui: serving %s (this computer, Ctrl+C to stop)" % local_url)
+    if args.lan:
+        ips = local_ipv4_addresses() if args.host == "0.0.0.0" else [args.host]
+        if not ips:
+            print("card_ui: LAN is on but no private IPv4 address was found", file=sys.stderr)
+        for ip in ips:
+            print("card_ui: phone/lan link: http://%s:%d/?key=%s" % (ip, args.port, lan_key))
+        print("card_ui: pairing key file: %s" % LAN_KEY_FILE)
     if not args.no_browser:
         try:
-            webbrowser.open(url)
+            webbrowser.open(local_url)
         except Exception:
             pass
     try:

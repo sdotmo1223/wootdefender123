@@ -1,6 +1,7 @@
 # card_ui: card filter deck builder + chip picker + resources + loadouts (V6.32)
 
-A local web page on this computer with four tabs: **Cards** picks which card types (and
+A web page served on this computer (and, in `--lan` mode, on the same Wi-Fi for the phone
+browser) with four tabs: **Cards** picks which card types (and
 single cards) stay in the skill roll, then pushes the choice to the phone without a
 restart or a hot reload; **Chips** lists every chip type in the game and builds one
 order with the real game sprites and the game UI colors: press **Remove** on any slot to put
@@ -23,12 +24,15 @@ bash wootdefender123/mod/flip-all/card_ui/start.sh
 ```
 
 The browser opens `http://127.0.0.1:8765/`. The server uses Python standard library only
-and binds to 127.0.0.1. `--port N` changes the port, `--no-browser` stops the auto-open.
+and binds to 127.0.0.1 by default. `--port N` changes the port, `--no-browser` stops the
+auto-open. `--lan` opens it to the same Wi-Fi for the phone browser with a pairing key
+(see "Phone browser on Wi-Fi (LAN mode)" below).
 
 On Windows, double-click the desktop shortcut **Card Filter & Chip Picker**. It runs
 `open_ui.vbs` with `wscript.exe`: if the server is not running, the script starts
-`server.py --port 8765 --no-browser` hidden with `pythonw`, waits for it, then opens
-`http://127.0.0.1:8765/` in the default browser. The shortcut icon is `card_ui.ico`
+`server.py --port 8765 --no-browser --lan` hidden with `python.exe` (not `pythonw.exe`:
+Windows Firewall blocks `pythonw.exe` on Public networks and allows `python.exe`), waits
+for it, then opens `http://127.0.0.1:8765/` in the default browser. The shortcut icon is `card_ui.ico`
 (the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge). To make the shortcut again (another computer or a
 moved folder), run `powershell -NoProfile -ExecutionPolicy Bypass -File make_shortcut.ps1`
 in the `card_ui` folder (or make it by hand: target `wscript.exe "<folder>\card_ui\open_ui.vbs"`,
@@ -386,11 +390,89 @@ one-shot order: the V6.32 patch reads it, runs the checks and the changes, then 
 change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh and
 `loadout.req` carries its token.
 
+## Phone browser on Wi-Fi (LAN mode, 2026-12-24)
+
+- Server: `python server.py --lan` (or `start.sh --lan`) binds `0.0.0.0:8765` and prints
+  `card_ui: phone/lan link: http://<lan-ip>:8765/?key=<32 hex>` (here
+  `http://192.168.1.83:8765/?key=…`). The key is in `lan_key.txt` (32 hex chars, made on the
+  first `--lan` start, gitignored; delete it with the server stopped to make a new one).
+  Without `--lan` the server stays loopback-only.
+- Gate for requests from other devices (`Handler._lan_gate`): the client IP must be a
+  private network address; the Host header must be this computer's name or one of its IPv4
+  addresses (stops DNS rebinding); the pairing key must be present in the HttpOnly cookie
+  `card_ui_key` (set by `GET /?key=<key>`, which answers 302 to `/`) or in the `X-Card-Key`
+  header (constant-time compare). Missing or wrong key = 401 (API JSON or a small page with
+  no app data); unknown Host = 421. POST also needs `Content-Type: application/json`, a
+  body of at most 64 KB, and Origin equal to the page's own host and port (loopback
+  origin or no Origin for the API with the key). Loopback (this computer) still needs no
+  key. The Host allowlist is checked for loopback requests too (a spoofed Host gets 421,
+  so a DNS-rebinding page cannot read the API). Responses add `X-Content-Type-Options:
+  nosniff`, `Referrer-Policy: no-referrer` and `X-Card-UI-Mode: lan|local`; the request
+  log includes the client IP and redacts `key=` in request lines.
+- Cookie: Chrome on Android did not send a `SameSite=Strict` cookie on the top-level
+  redirect back to `/` (the `?key=` link set the cookie, then `/` got 401 while
+  `fetch('/api/state')` got 200). The cookie is `SameSite=Lax` now: `?key=` → 302 → `/`
+  200. Lax is not sent on cross-site POSTs, and `do_POST` also checks Origin.
+- Access checks (local script `local-only/lan_gate_test.sh`, real server,
+  `http://192.168.1.83:8765` from the laptop so the client is non-loopback): 33/33 PASS.
+  Loopback 200 with no key; loopback with `Host: evil.example` 421; `X-Card-UI-Mode: lan`
+  header; LAN no key 401 (page, API, static files, POST); wrong key 401; unknown Host 421;
+  pairing 302 + `Set-Cookie: card_ui_key=…; HttpOnly; SameSite=Lax` + `Location: /`; page,
+  static file, sprite, `/api/state` 200 with the cookie or `X-Card-Key`; wrong cookie 401;
+  POST with cookie and same-origin Origin passes auth (empty order `{"add":[]}` → 400,
+  nothing pushed); evil Origin, wrong port, `Origin: null` or `text/plain` → 403; `--host
+  192.168.1.83` without `--lan` → exit 2; `--lan --host 8.8.8.8` → exit 2. Request log:
+  the pairing line reads `GET /?key=<redacted>`, never the raw key.
+- Launcher: `open_ui.vbs` counts the server as up only when `GET /` on 8765 has the
+  card_ui title and `X-Card-UI-Mode: lan`; if a card_ui server already runs on 8765
+  without `--lan`, it tells the user and stops (the phone link would be off). Checked
+  with `cscript //nologo open_ui.vbs --check` (exit 0, `0.0.0.0:8765` listener as
+  `python.exe … --port 8765 --no-browser --lan`).
+- Phone (Wi-Fi IP 192.168.1.33, laptop 192.168.1.83, same /24): `pythonw.exe` was
+  blocked by Windows Firewall (phone `curl` timed out, rc=28; Public **Block** rule for
+  `pythonw.exe`, Public **Allow** rule for `python.exe`). The server now runs as
+  `python.exe` (hidden via `open_ui.vbs`); the phone reached it at once. Phone `curl` via
+  adb: no key 401; pairing link 302; page 200 (103,373 B, 0.07 s); `/api/state` 200. No new
+  firewall rule was added (the elevation prompt timed out twice); the existing
+  `python.exe` rule is used and the pairing-key gate is the protection.
+- Phone browser (private scrcpy display 40; display 0 stayed on the owner's app the whole
+  time): the default Samsung Internet on display 40 showed a black window; Chrome
+  `com.android.chrome/com.google.android.apps.chrome.Main` opened there and worked. Chrome
+  first showed `ERR_LOCAL_NETWORK_PERMISSION_MISSING`; Android 17 needs the nearby-devices
+  / local network permission, so `adb shell pm grant com.android.chrome
+  android.permission.ACCESS_LOCAL_NETWORK` was run (the prompt was "Allow Chrome to find,
+  connect to, and determine the relative position of nearby devices?"). The page was
+  driven in that real phone Chrome tab through its DevTools socket (`adb forward tcp:9336
+  localabstract:chrome_devtools_remote`); only the card_ui tab was used.
+- **1,000 Gold from the phone browser**: Resources tab → Gold box `1000` → order box `Gold
+  +1,000 · #10001 coin`, count `1 in order (1,000 total)`, Send order enabled → Send order
+  → `POST /api/res_deploy` from 192.168.1.33 → 200; page status `Sent resource order to
+  the phone (209 bytes): 1,000 Gold. The V6.32 patch adds it …`; phone `resgrant.cfg` =
+  `add=10001:1000`; page phone line showed `#10001 ×1000 (order pending)`. The V6.32 game
+  was already running in the background; it was brought to display 40 with `am start
+  --display 40 -n com.cyberjoy.x3/com.unity3d.player.UnityPlayerActivity` (delivered to
+  the running instance) and the patch ran the order on the next emit: `RES ADD |
+  t=2026-12-24 21:24:54 | where=emit | id=10001 | key=coin | qty=1000 | before=40711 |
+  after=41711 | delta=1000 | save=ok | cleared=1 | ok=1`; phone `resgrant.cfg` =
+  `# resgrant.cfg - cleared by patch V6.32 (order done)` / `add=`. The page showed the
+  green sent status; its final poll did not refresh after the game took the display.
+  Cleanup (`v632_cleanup.sh 40`): game and scrcpy stopped, virtual display gone, Samsung
+  Internet stopped, `stay_on` 15, battery reset, display 0 not touched; phone 32.4 °C
+  before, 39.3 °C after. The server left running is the `open_ui.vbs --check` one
+  (`python.exe … --port 8765 --no-browser --lan`), `http://127.0.0.1:8765/` 200.
+- Limits: only the single-item Gold order was sent from the phone browser; the other tabs
+  were not exercised in phone Chrome. Chrome keeps the `ACCESS_LOCAL_NETWORK` grant.
+  The two card_ui tabs opened in the phone's Chrome could not be closed at cleanup (the
+  DevTools socket stopped answering after the game took display 40); close them on the
+  phone if they are still in Chrome's tab list. The LAN link is plain HTTP (no TLS): the
+  key and cookie travel in clear text on the local network. The moved game session was stopped in cleanup (its saved game data
+  stays; the order saved with `save=ok`).
+
 ## Files
 
 | file | role |
 |---|---|
-| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`, `/api/loadouts`, `/api/loadout_refresh`, `/api/loadout_deploy`) |
+| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`, `/api/loadouts`, `/api/loadout_refresh`, `/api/loadout_deploy`); `--lan` = Wi-Fi mode (binds `0.0.0.0`, pairing-key gate, `lan_key.txt`) |
 | `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) and Loadouts tab (loadout tabs, header with name box, gear and chip slots with real chip art, Role / Core / Dome skill slots, ranger docks, change list box, chip / skill / ranger picker modal, Refresh / Submit buttons, phone status) |
 | `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, Loadouts view, change list and picker modal, FX canvas |
 | `game_card_art.css` | styles for the sprite cells: weapon emblem (`.gc-weapon-art`, `.gc-card-art`) and chip cell (`.gc-chip`, frame, chip art, slot glyph) |
@@ -398,8 +480,9 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 | `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → game weapon emblem `<img>` (`weapon_0` = no weapon); `GameArt.cardArt(card, weaponId, opts)` → the same emblem, as the game skill card does; `GameArt.weaponHue(weaponId)` → panel stripe color (weapon names come from the catalog) |
 | `game_art/` | 99 real game PNGs from the Rogue Defender 8.2.0 APK (Unity `weapon.ab`, `item.ab`): `weapon_0..13.png` (weapon emblems), `chip_1..7.png` (chip art), `chip_frame_1..7.png` (quality frames, `item_bg_*`), `slot_1..6.png` (slot glyphs, `item_equip_icon_*`), `res_<id>.png` (65 resource icons, `item_<id>`: Gold, Diamond, shapers, keys, materials…) |
 | `game_fx.js` | `GameFX` canvas backdrop (`#fx`) behind the page content; small burst effect on button taps |
-| `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`) |
-| `open_ui.vbs` | desktop launcher: starts the server hidden when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
+| `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`; passes `--lan`, `--port`, `--no-browser`) |
+| `open_ui.vbs` | desktop launcher: starts the server hidden (`python.exe`, `--port 8765 --no-browser --lan`) when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
+| `lan_key.txt` | local LAN pairing key (32 hex chars, made on the first `--lan` start; gitignored; delete it with the server stopped to make a new key) |
 | `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
@@ -413,9 +496,9 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 
 ## Notes
 
-- Open the page through the server (`http://127.0.0.1:8765/`), not from the file
-  system: the five game-look CSS/JS files and the `game_art/` sprites are served by
-  `server.py` from the `card_ui` folder on the loopback address only.
+- Open the page through the server (`http://127.0.0.1:8765/`, or the `--lan` link on the
+  phone), not from the file system: the five game-look CSS/JS files and the `game_art/`
+  sprites are served by `server.py` from the `card_ui` folder.
 - The catalog comes from `kb/upgrades.json` (264 cards, `type` is the weapon tree; on
   live 8.3.1 this is `_belongWeapon`). The counts match the live `CF READY`
   `belong_hist`.
@@ -425,5 +508,7 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
   All deploys check the phone's `src.lua` sha256 against `patch_flipall_v5.lua` and refuse
   with a message if the phone is on an older patch; run `hot_reload.sh` first. A V6.27
   patch still applies its hard-coded six-type ban.
-- The server binds to loopback only, accepts JSON POSTs from loopback origins only, and caps
-the request body at 64 KB. Do not expose it on the network.
+- Default (no `--lan`): the server binds to loopback only, accepts JSON POSTs from loopback
+  origins only, and caps the request body at 64 KB. With `--lan` it listens on the Wi-Fi
+  (`0.0.0.0`) but other devices need the `lan_key.txt` pairing key, a private client IP, a
+  known Host header and (POST) a same-host Origin; see "Phone browser on Wi-Fi (LAN mode)".

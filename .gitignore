@@ -32,3 +32,6 @@ local-only/
 .env
 .DS_Store
 Thumbs.db
+
+# card_ui LAN pairing key (local only)
+mod/flip-all/card_ui/lan_key.txt
