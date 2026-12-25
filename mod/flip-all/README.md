@@ -166,9 +166,30 @@ call runs the new code. A successful hot load writes the new craft to `<owner>.b
 - Checks: `python mod/flip-all/card_ui/test_server.py` 55/55 PASS, inline script
   `node --check` exit 0, `apiFetch` Node test 3/3 PASS, LAN gate 33/33 PASS, idle socket
   closed after 30.0 s. Live read-only GETs on 8765 with the real phone: 4 parallel cold
-  GETs 2.17 s wall (was 8.5–10.5 s); repeat inside the TTL 0.59 s wall. Not checked live:
-  no real order was sent (no push, phone cfg unchanged), no phone-browser run. Details and
+  GETs 2.17 s wall (was 8.5–10.5 s); repeat inside the TTL 0.59 s wall. Details and
   numbers: `card_ui/README.md` ("Server reliability fixes (2026-12-25)").
+- Live phone-browser check (2026-12-25, hidden display 42, display 0 not touched, phone
+  35.6–37.7 °C; real server on 8765 `--lan`, phone Chrome tab driven through the DevTools
+  socket, real touches by CDP): the phone status refreshes when Chrome returns — Home on
+  display 42 then Chrome back gave `GET /api/resources` at +446 ms with no reload, and
+  with a real change while hidden (1 Gold pending order pushed from the API, then the
+  cleared cfg restored) the phone line changed on return (`#10001 ×1 (order pending)`,
+  then `add= (no pending order)`) with the GET at +428 / +370 ms. **1,000 Gold from the
+  phone page**: real touch Send → `POST /api/res_deploy` 200, 209 B cfg sha `aee7943c…`,
+  page `#10001 ×1000 (order pending)`; a double tap during the POST gave one request;
+  the game (moved from display 0 to display 42) ran the order: `RES ADD | t=2026-12-25
+  14:16:36 | where=emit | id=10001 | key=coin | qty=1000 | before=43517 | after=44517 |
+  delta=1000 | save=ok | cleared=1 | ok=1`, cfg cleared. **Second Send at once** (typed
+  1,000 again while the first was pending) → 502 `a resource order is already pending on
+  the phone (1 item in resgrant.cfg)…`, page `Send failed: …`, typed value kept, cfg
+  unchanged, nothing pushed. Cleanup: Chrome/game stopped, scrcpy stopped (0 virtual
+  displays), `stay_on` 15, battery reset; phone `resgrant.cfg` 58 B sha `32472c16…`
+  (same as before), `resgrant.log` +1 line, `reveal.log` 3731 → 3733 (2 autosave
+  markers while the game stayed on display 42), other phone cfgs and local cfgs
+  unchanged; the moved game session was stopped (saved with `save=ok`). Details:
+  `card_ui/README.md` ("Server reliability fixes (2026-12-25)"). Not run in phone
+  Chrome: the Cards, Chips and Loadouts tabs; the chip / loadout refusals stay covered
+  by `test_server.py`.
 
 ## V6.32 loadouts (2026-12-24, headless test + fake-phone browser test + live test on a hidden display)
 

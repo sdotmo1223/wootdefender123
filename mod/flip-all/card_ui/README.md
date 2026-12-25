@@ -526,9 +526,67 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
   (card deploy / Load from phone now `fresh=True`, with the cache generation guard) and
   the fail-open guard on adb errors (marker read, refuses on rc != 0); added the
   committed test `test_server.py`.
-- Not checked live: no real order was sent to the phone (no push, phone cfg unchanged),
-  so the pending guard against a live pending cfg was not exercised; the page changes
-  were checked by syntax and an API-level Node test only, not in a phone browser.
+- Not checked live before the phone run: the page changes were checked by syntax and
+  an API-level Node test only; the chip and loadout second-Send refusals are covered by
+  `test_server.py`, not by a live phone order.
+- Live phone-browser check (2026-12-25, private scrcpy hidden display 42, display 0 not
+  touched, phone 35.6–37.7 °C): real server on 8765 (`--lan`), phone Chrome on
+  `http://192.168.1.83:8765/` (pairing link), driven through its DevTools socket (`adb
+  forward tcp:9336 localabstract:chrome_devtools_remote`); real touches by CDP
+  `Input.dispatchTouchEvent`; Home and app switches only with `input -d 42 keyevent
+  KEYCODE_HOME` / `am start --display 42`. Wireless adb dropped twice before the run: it
+  was connected again by hand with `adb connect 192.168.1.33:39445` the first time, and
+  came back by mDNS (`adb-R5CW1040A1A-Utkq1e._adb-tls-connect._tcp`) the second time.
+  - Phone status refresh on return, 3 cycles (times count from the `am start` command):
+    (1) Resources tab visible → Home (`visibilityState` hidden) → Chrome back: visible at
+    +0.30 s, one `GET /api/resources` at +446 ms, no other request and no reload; (2)
+    hide, laptop API pushed a 1 Gold pending order (`add=10001:1`, 206 B), hidden page
+    still showed `add= (no pending order)` → Chrome back: `GET /api/resources` at
+    +428 ms, `renderResPhone()` at +311 ms, phone line became `phone cfg: #10001 ×1
+    (order pending)`; (3) hide, restored the pre-test cleared `resgrant.cfg` (58 B, sha
+    `32472c16…`), hidden page still showed `order pending` → Chrome back: GET at
+    +370 ms, line `add= (no pending order)`. (The 1 Gold probe was never run; the
+    cleared cfg was put back.) The first hide of cycle (2) went long (~9.3 min): the
+    main test script's done check missed the trailing `| ok=1` in the `RES ADD` line, so
+    its loop ran its full 110 s and the tool call hit its 300 s timeout before Chrome
+    was brought back; follow-up scripts finished the return. During that long hide
+    Chrome reloaded the tab once (fresh init GETs of `/api/chips`, `/api/resources`,
+    `/api/loadouts`, `/api/state`; the render counter was gone; likely tab discard).
+    Cycles (2) and (3) are the repeat run with short hides on that fresh page; it did
+    not reload there.
+  - **1,000 Gold from the phone browser**: typed `1000` in the Gold box with a real
+    touch (order box `Gold +1,000 · #10001 coin`), real touch on **Send order** →
+    `POST /api/res_deploy` 200 (response 1.25 s after the touch, page status at 1.3 s),
+    page status `Sent resource order to the phone (209 bytes): 1,000 Gold. …`, phone
+    line `phone cfg: #10001 ×1000 (order pending)`;
+    phone `resgrant.cfg` 209 B sha `aee7943c…` (`add=10001:1000`). A second touch 150 ms
+    later (POST in flight, button disabled) gave no second POST. The game (running in
+    the background on display 0) was moved to display 42 and ran the order on the next
+    emit: `RES ADD | t=2026-12-25 14:16:36 | where=emit | id=10001 | key=coin |
+    qty=1000 | before=43517 | after=44517 | delta=1000 | save=ok | cleared=1 | ok=1`;
+    phone cfg cleared (`add=`).
+  - **Second Send at once refused**: typed `1000` again and touched **Send order** right
+    away while the first order was pending (game paused in the background) → `POST
+    /api/res_deploy` 502 (response 0.44 s after the touch, page status at 0.7 s), page
+    status `Send failed: a resource order is already pending on the phone (1 item in
+    resgrant.cfg). Let the V6.32 patch apply it (open or
+    close a panel in the game) before the next Send.`; the typed `1000` stayed in the
+    box, phone line still `order pending`, phone `resgrant.cfg` unchanged (209 B, same
+    sha `aee7943c…`), nothing pushed.
+  - Cleanup: CDP tab close was sent to the two card_ui tabs (the second answered
+    `Target is closing`); Chrome, the game and scrcpy were force-stopped (0 virtual
+    displays, no Chrome or game process after), the adb forward was removed,
+    `stay_on_while_plugged_in` is 15 again and the battery is reset; phone `resgrant.cfg`
+    58 B sha `32472c16…` (same as before), `resgrant.log` 29 → 30 lines (only the new
+    `RES ADD` line), phone `cardfilter.cfg` / `chipfilter.cfg` / `loadout.cfg` /
+    `loadout.req` and local `cardfilter.cfg` / `chipfilter.cfg` unchanged, no extra
+    files. No command targeted display 0 (the owner switched apps there during the run:
+    Twitter, WhatsApp, then Instagram). The background game session moved to display 42
+    ran the order and stayed in front there for ~9 min until cleanup: it wrote 2 extra
+    autosave markers in `reveal.log` (`lever re-planted (was 33068)` / `(was 33048)`;
+    3731 → 3733 lines) and was stopped in cleanup (the order saved with `save=ok`).
+    33 MB hidden-display recording in temp (`D:/cache/tmp/opencode/scrcpy_ui_20261225.mkv`).
+    Limits: only the Resources tab was exercised in phone Chrome.
 
 ## Files
 

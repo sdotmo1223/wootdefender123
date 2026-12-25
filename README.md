@@ -570,8 +570,17 @@ fresh phone read after every deploy; the page adds fetch timeouts (20 s / 60 s) 
 refreshes the current tab's phone status (and wakes order polls) on `visibilitychange` /
 `pageshow`. Checks: `test_server.py` 55/55 PASS (fake phone, committed), inline script
 `node --check` ok, LAN gate 33/33 PASS; live read-only GETs on 8765: 4 parallel cold
-GETs 2.17 s wall (was 8.5–10.5 s), repeat inside the TTL 0.59 s wall. No real order was
-sent and the page was not run in a phone browser. Details in `card_ui/README.md`
+GETs 2.17 s wall (was 8.5–10.5 s), repeat inside the TTL 0.59 s wall. **Live
+phone-browser check (2026-12-25, hidden display 42, display 0 not touched)**: on the real
+phone Chrome tab (DevTools socket, real touch events), the phone line refreshed by itself
+when Chrome came back to the screen (`GET /api/resources` at +446 ms, no reload; with a
+real change while hidden the line went `#10001 ×1 (order pending)` then `add= (no
+pending order)`), **1,000 Gold** sent from the page (`POST /api/res_deploy` 200, 209 B
+cfg) ran on the phone (`RES ADD | t=2026-12-25 14:16:36 | … qty=1000 | before=43517 |
+after=44517 | save=ok | cleared=1 | ok=1`), and a **second Send at once** was refused
+with 502 (`a resource order is already pending on the phone (1 item in
+resgrant.cfg)…`) while the first was pending; cleanup put the phone back (cfg cleared,
+Chrome/game/scrcpy stopped, display 0 not touched). Details in `card_ui/README.md`
 ("Server reliability fixes (2026-12-25)").
 V6.31 (2026-12-24) adds the resource grant. A third `card_ui` tab (**Resources**) lists 65
 currencies and items from `kb/resources.json` (made by `recon/reskb.py --emit`; 5 groups:
