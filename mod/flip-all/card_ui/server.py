@@ -71,7 +71,13 @@ API:
                               "rangers": [{"dock": 2, "id": 19}]} ->
                               validate + push loadout.cfg to phone + verify
 
-cfg format (cardfilter.cfg, ASCII text):
+Phone status (adb) is cached for PHONE_TTL seconds (1.5 s) and runs outside LOCK, so
+the four GET endpoints can run at the same time. PHONE_LOCK runs one phone order (or
+refresh) at a time. A resource, chip or loadout order is refused (502) while the phone
+cfg still holds a pending order, so a second order cannot overwrite the first.
+The Handler socket timeout is 30 s. Local cfg writes use a temp file + os.replace.
+
+cfg format (cardfilter.cfg, ASCII text; local file, not in git):
     # comment
     trees=2,4,9,11,12,13    banned weapon tree ids (1..13, 99)
     cards=104,201           banned single card ids
@@ -104,6 +110,7 @@ loadout_state.txt (written by the patch): LD STATE header, name/gear/chip/skill/
     bag/askill/aranger lines and end=1; read only snapshot, the server caches it.
 """
 import argparse
+import copy
 import hashlib
 import ipaddress
 import json
@@ -161,11 +168,20 @@ TREE_ORDER = list(range(1, 14)) + [99]
 TREE_NAMES = {99: "Special"}
 PAYLOAD_FILE = MOD / "patch_flipall_v5.lua"
 MAX_BODY = 65536
-LOCK = threading.Lock()
+HTTP_TIMEOUT = 30         # seconds a client socket may sit idle (Handler.timeout)
+PHONE_TTL = 1.5           # seconds a cached phone status may be reused
+LOCK = threading.Lock()   # catalogs + local cfg files (never held across adb)
+CFG_LOCK = threading.Lock()    # local cfg writes (one fixed .tmp name each)
+PHONE_LOCK = threading.Lock()  # one phone order / refresh at a time (adb)
 _CATALOG = None
 _CHIP_CATALOG = None
 _RES_CATALOG = None
 _LOADOUT_STATE = None
+_PHONE_CACHE = {}          # kind -> (monotonic time, value, generation)
+_PHONE_CACHE_GEN = {}      # kind -> int, bumped by a fresh read or clear
+_PHONE_CACHE_LOCKS = {}
+_PHONE_CACHE_GUARD = threading.Lock()
+NOFILE_MARK = "__CARD_UI_NOFILE__"
 
 
 # ---------------- catalog ----------------
@@ -356,8 +372,9 @@ def parse_chip_dels(raw, chip_catalog):
 def write_chip_cfg(sel):
     text = chip_cfg_text(sel["chip"])
     tmp = CHIP_CFG_FILE.with_name(CHIP_CFG_FILE.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8", newline="\n")
-    os.replace(tmp, CHIP_CFG_FILE)
+    with CFG_LOCK:
+        tmp.write_text(text, encoding="utf-8", newline="\n")
+        os.replace(tmp, CHIP_CFG_FILE)
     return text
 
 
@@ -640,6 +657,16 @@ def res_order_summary(ops, res_catalog):
     return ", ".join(parts)
 
 
+def _cfg_count(parsed):
+    return None if parsed is None else len(parsed)
+
+
+def phone_pending_res(adb, serial, res_catalog):
+    """Pending pairs in the phone's resgrant.cfg: (count, unreadable)."""
+    return phone_cfg_pending(adb, serial, RES_CFG_NAME,
+                             lambda text: _cfg_count(parse_res_cfg(text, res_catalog)))
+
+
 def deploy_res_to_phone(ops, res_catalog):
     """Push a resource order to the phone; the V6.32 patch checks every item and adds it
     once through the game's own calls (one save, one cfg clear)."""
@@ -660,6 +687,11 @@ def deploy_res_to_phone(ops, res_catalog):
                 ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
                  "hot_reload.sh first, then send again.")
                 % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
+    pending, bad = phone_pending_res(adb, serial, res_catalog)
+    err = pending_order_error(bad, pending, "resource", "item", RES_CFG_NAME,
+                              "resgrant.log", "Send")
+    if err:
+        return {"ok": False, "error": err}
     order = res_cfg_text(ops)
     order_bytes = order.encode("utf-8")
     local_bytes = len(order_bytes)
@@ -676,16 +708,11 @@ def deploy_res_to_phone(ops, res_catalog):
             pass
     if rc != 0:
         return {"ok": False, "error": "adb push failed: " + (err or out)}
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "wc -c %s/%s" % (FILES_DIR, RES_CFG_NAME))
-    remote_bytes = out.split()[0] if out else ""
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "sha256sum %s/%s" % (FILES_DIR, RES_CFG_NAME))
-    remote_sha = out.split()[0] if out else ""
+    remote_bytes, remote_sha = remote_size_sha(adb, serial, RES_CFG_NAME)
     if remote_bytes != str(local_bytes) or remote_sha != local_sha:
         return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
             remote_bytes, local_bytes, remote_sha[:12], local_sha[:12])}
-    st = build_res_state(res_catalog, res_phone_status())
+    st = build_res_state(res_catalog, cached_phone("res", res_phone_status, fresh=True))
     res = {
         "ok": True,
         "message": ("Sent resource order to the phone (%d bytes): %s. The %s patch adds it "
@@ -934,7 +961,8 @@ def loadout_refresh():
         st = parse_loadout_state(out) if rc == 0 else None
         if st is not None and st["token"] == token:
             _LOADOUT_STATE = st
-            res = build_loadout_state(loadout_phone_status(), st)
+            res = build_loadout_state(
+                cached_phone("loadouts", loadout_phone_status, fresh=True), st)
             res["token"] = token
             res["message"] = ("Loaded the live loadouts from the phone (state written %s): current loadout %d, "
                               "%d unlocked." % (st["t"], st["cur"], st["unlocked"]))
@@ -1065,6 +1093,11 @@ def loadout_order_summary(order):
     return ", ".join(bits)
 
 
+def phone_pending_loadout(adb, serial):
+    """Pending changes in the phone's loadout.cfg: (count, unreadable)."""
+    return phone_cfg_pending(adb, serial, LOADOUT_CFG_NAME, count_loadout_cfg)
+
+
 def deploy_loadout_to_phone(order):
     """Push a loadout order to the phone; the V6.32 patch checks it, applies it once, saves once."""
     adb = find_adb()
@@ -1076,12 +1109,11 @@ def deploy_loadout_to_phone(order):
     err = loadout_patch_check(adb, serial, "submit")
     if err:
         return {"ok": False, "error": err}
-    pend = loadout_phone_status()
-    if pend.get("phone_ops"):
-        return {"ok": False, "error": (
-            "a loadout order is already pending on the phone (%d change%s in loadout.cfg). Let the %s patch "
-            "apply it (open or close a panel in the game) before the next Submit."
-            % (pend["phone_ops"], "" if pend["phone_ops"] == 1 else "s", PATCH_VERSION))}
+    pending, bad = phone_pending_loadout(adb, serial)
+    err = pending_order_error(bad, pending, "loadout", "change", LOADOUT_CFG_NAME,
+                              LOADOUT_LOG_NAME, "Submit")
+    if err:
+        return {"ok": False, "error": err}
     token = secrets.token_hex(4)
     cfg_bytes = loadout_cfg_text(order, token).encode("utf-8")
     local_sha = hashlib.sha256(cfg_bytes).hexdigest()
@@ -1097,12 +1129,7 @@ def deploy_loadout_to_phone(order):
             pass
     if rc != 0:
         return {"ok": False, "error": "adb push failed: " + (err2 or out)}
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "wc -c %s/%s" % (FILES_DIR, LOADOUT_CFG_NAME))
-    remote_bytes = out.split()[0] if out else ""
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "sha256sum %s/%s" % (FILES_DIR, LOADOUT_CFG_NAME))
-    remote_sha = out.split()[0] if out else ""
+    remote_bytes, remote_sha = remote_size_sha(adb, serial, LOADOUT_CFG_NAME)
     consumed = False
     consumed_ok = False
     if remote_bytes != str(len(cfg_bytes)) or remote_sha != local_sha:
@@ -1127,7 +1154,7 @@ def deploy_loadout_to_phone(order):
         if not consumed:
             return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
                 remote_bytes, len(cfg_bytes), remote_sha[:12], local_sha[:12])}
-    phone = loadout_phone_status()
+    phone = cached_phone("loadouts", loadout_phone_status, fresh=True)
     if consumed and consumed_ok:
         msg = ("The %s patch already read the loadout %d order (%d bytes: %s) and cleared the phone cfg "
                "before the push check ran. The order ran on a game event; check loadout.log for the LD SET lines."
@@ -1236,7 +1263,10 @@ def write_cfg(sel):
             "cards = banned card ids)\n")
     text += "trees=" + ",".join(str(x) for x in sel["trees"]) + "\n"
     text += "cards=" + ",".join(str(x) for x in sel["cards"]) + "\n"
-    CFG_FILE.write_text(text, encoding="utf-8", newline="\n")
+    tmp = CFG_FILE.with_name(CFG_FILE.name + ".tmp")
+    with CFG_LOCK:
+        tmp.write_text(text, encoding="utf-8", newline="\n")
+        os.replace(tmp, CFG_FILE)
     return text
 
 
@@ -1306,6 +1336,116 @@ def device_serial(adb):
     return None, "no adb device (connect the phone / start adb)"
 
 
+def remote_size_sha(adb, serial, name):
+    """Size and sha256 of a file in the phone's app storage (one adb call)."""
+    rc, out, _ = adb_run(adb, "-s", serial, "shell",
+                         "wc -c %s/%s 2>/dev/null; sha256sum %s/%s 2>/dev/null"
+                         % (FILES_DIR, name, FILES_DIR, name))
+    size, sha = "", ""
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[1].endswith("/" + name):
+            if len(parts[0]) == 64:
+                sha = parts[0]
+            elif parts[0].isdigit():
+                size = parts[0]
+    return size, sha
+
+
+def _phone_kind_lock(kind):
+    with _PHONE_CACHE_GUARD:
+        return _PHONE_CACHE_LOCKS.setdefault(kind, threading.Lock())
+
+
+def cached_phone(kind, fetch, fresh=False):
+    """Phone status from the short cache (PHONE_TTL seconds), or fetch() when it is
+    old or fresh=True. One fetch per kind runs at a time; adb runs outside LOCK, so
+    the four tabs do not wait for each other. A fresh read waits for a fetch that is
+    already running and then refetches, so a deploy response never gets the old state.
+    The caller gets a copy it may change."""
+    if not fresh:
+        with _PHONE_CACHE_GUARD:
+            hit = _PHONE_CACHE.get(kind)
+        if hit and time.monotonic() - hit[0] < PHONE_TTL:
+            return copy.deepcopy(hit[1])
+    with _phone_kind_lock(kind):
+        with _PHONE_CACHE_GUARD:
+            if fresh:
+                _PHONE_CACHE_GEN[kind] = _PHONE_CACHE_GEN.get(kind, 0) + 1
+                _PHONE_CACHE.pop(kind, None)
+                gen = _PHONE_CACHE_GEN[kind]
+            else:
+                hit = _PHONE_CACHE.get(kind)
+                if hit and time.monotonic() - hit[0] < PHONE_TTL:
+                    return copy.deepcopy(hit[1])
+                gen = _PHONE_CACHE_GEN.get(kind, 0)
+        value = fetch()
+        stored = copy.deepcopy(value)
+        with _PHONE_CACHE_GUARD:
+            if _PHONE_CACHE_GEN.get(kind, 0) == gen:
+                _PHONE_CACHE[kind] = (time.monotonic(), stored, gen)
+                return copy.deepcopy(stored)
+        return stored
+
+
+def phone_cache_clear(kind=None):
+    """Drop cached phone status and bump the generation, so a fetch that is already
+    running cannot put its older result back into the cache."""
+    with _PHONE_CACHE_GUARD:
+        kinds = set(_PHONE_CACHE) | set(_PHONE_CACHE_GEN)
+        if kind is not None:
+            kinds.add(kind)
+            _PHONE_CACHE.pop(kind, None)
+        else:
+            _PHONE_CACHE.clear()
+        for k in kinds:
+            _PHONE_CACHE_GEN[k] = _PHONE_CACHE_GEN.get(k, 0) + 1
+
+
+def read_phone_cfg(adb, serial, name):
+    """Text of a cfg file in the phone's app storage. "" when the file is missing,
+    None when adb could not read it. The marker in the shell command keeps a missing
+    file apart from an adb error, so an order guard never passes on an adb failure."""
+    rc, out, _ = adb_run(
+        adb, "-s", serial, "shell",
+        "if [ -f %s/%s ]; then cat %s/%s; else echo %s; fi"
+        % (FILES_DIR, name, FILES_DIR, name, NOFILE_MARK))
+    if rc != 0:
+        return None
+    text = (out or "").strip()
+    return "" if text == NOFILE_MARK else text
+
+
+def phone_cfg_pending(adb, serial, name, count):
+    """(pending, unreadable) for a one-shot order cfg on the phone. count(text) gives
+    the number of pending steps, or None when text is not a valid cfg."""
+    text = read_phone_cfg(adb, serial, name)
+    if text is None:
+        return 0, True
+    if not text:
+        return 0, False
+    try:
+        n = count(text)
+    except Exception:
+        n = None
+    if n is None:
+        return 0, True
+    return n, False
+
+
+def pending_order_error(bad, pending, what, unit, cfg_name, log_name, action):
+    """Error text for a refused order; None when the order may go ahead."""
+    if bad:
+        return ("the phone's %s could not be read as a valid %s order, so an older order may still be "
+                "pending. Open or close a panel in the game, check %s, then %s again."
+                % (cfg_name, what, log_name, action.lower()))
+    if pending:
+        return ("a %s order is already pending on the phone (%d %s%s in %s). Let the %s patch apply it "
+                "(open or close a panel in the game) before the next %s."
+                % (what, pending, unit, "" if pending == 1 else "s", cfg_name, PATCH_VERSION, action))
+    return None
+
+
 def phone_status():
     st = {
         "adb": False, "connected": False, "serial": None, "src": None,
@@ -1352,8 +1492,8 @@ def phone_status():
     return st
 
 
-def build_state(catalog, sel):
-    phone = phone_status()
+def build_state(catalog, sel, fresh=False):
+    phone = cached_phone("cards", phone_status, fresh=fresh)
     valid_trees = {t["id"] for t in catalog}
     if phone.get("cfg"):
         parsed = parse_cfg_text(phone["cfg"], valid_trees)
@@ -1394,23 +1534,27 @@ def deploy_to_phone(sel, catalog):
                 ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
                  "hot_reload.sh or deploy_v68.sh first, then deploy again.")
                 % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
-    write_cfg(sel)
-    local_bytes = CFG_FILE.stat().st_size
-    local_sha = hashlib.sha256(CFG_FILE.read_bytes()).hexdigest()
-    rc, out, err = adb_run(adb, "-s", serial, "push", str(CFG_FILE),
-                           FILES_DIR + "/cardfilter.cfg", timeout=30)
+    text = write_cfg(sel)
+    cfg_bytes = text.encode("utf-8")
+    local_bytes = len(cfg_bytes)
+    local_sha = hashlib.sha256(cfg_bytes).hexdigest()
+    tmp = CFG_FILE.with_name(CFG_FILE.name + ".push.tmp")
+    try:
+        tmp.write_bytes(cfg_bytes)
+        rc, out, err = adb_run(adb, "-s", serial, "push", str(tmp),
+                               FILES_DIR + "/cardfilter.cfg", timeout=30)
+    finally:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
     if rc != 0:
         return {"ok": False, "error": "adb push failed: " + (err or out)}
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "wc -c %s/cardfilter.cfg" % FILES_DIR)
-    remote_bytes = out.split()[0] if out else ""
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "sha256sum %s/cardfilter.cfg" % FILES_DIR)
-    remote_sha = out.split()[0] if out else ""
+    remote_bytes, remote_sha = remote_size_sha(adb, serial, "cardfilter.cfg")
     if remote_bytes != str(local_bytes) or remote_sha != local_sha:
         return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
             remote_bytes, local_bytes, remote_sha[:12], local_sha[:12])}
-    st = build_state(catalog, sel)
+    st = build_state(catalog, sel, fresh=True)
     res = {
         "ok": True,
         "message": ("Deployed cardfilter.cfg to the phone (%d bytes): %d of %d cards "
@@ -1419,6 +1563,19 @@ def deploy_to_phone(sel, catalog):
     }
     res.update(st)
     return res
+
+
+def _chip_pending_count(text):
+    parsed = parse_chip_cfg(text)
+    if parsed is None:
+        return None
+    chip, dels = parsed
+    return (1 if chip else 0) + len(dels)
+
+
+def phone_pending_chip(adb, serial):
+    """Pending steps in the phone's chipfilter.cfg: (count, unreadable)."""
+    return phone_cfg_pending(adb, serial, "chipfilter.cfg", _chip_pending_count)
 
 
 def deploy_chip_to_phone(sel, chip_catalog, dels=()):
@@ -1443,6 +1600,11 @@ def deploy_chip_to_phone(sel, chip_catalog, dels=()):
                 ("phone src.lua is not the %s patch (sha %s…, need %s…). Run "
                  "hot_reload.sh first, then send again.")
                 % (PATCH_VERSION, (remote_sha or "missing")[:12], psha[:12])}
+    pending, bad = phone_pending_chip(adb, serial)
+    err = pending_order_error(bad, pending, "chip", "step", "chipfilter.cfg",
+                              "chipgrant.log", "Send")
+    if err:
+        return {"ok": False, "error": err}
     if chip:
         write_chip_cfg(sel)  # the saved pick is the chip that goes to the bag
     order = chip_cfg_text(chip, dels)
@@ -1461,12 +1623,7 @@ def deploy_chip_to_phone(sel, chip_catalog, dels=()):
             pass
     if rc != 0:
         return {"ok": False, "error": "adb push failed: " + (err or out)}
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "wc -c %s/chipfilter.cfg" % FILES_DIR)
-    remote_bytes = out.split()[0] if out else ""
-    rc, out, _ = adb_run(adb, "-s", serial, "shell",
-                         "sha256sum %s/chipfilter.cfg" % FILES_DIR)
-    remote_sha = out.split()[0] if out else ""
+    remote_bytes, remote_sha = remote_size_sha(adb, serial, "chipfilter.cfg")
     if remote_bytes != str(local_bytes) or remote_sha != local_sha:
         return {"ok": False, "error": "push check failed (size %s/%d, sha %s/%s)" % (
             remote_bytes, local_bytes, remote_sha[:12], local_sha[:12])}
@@ -1475,7 +1632,8 @@ def deploy_chip_to_phone(sel, chip_catalog, dels=()):
     if chip:
         sel = {"chip": 0}
         write_chip_cfg(sel)
-    st = build_chip_state(chip_catalog, sel, chip_phone_status())
+    st = build_chip_state(chip_catalog, sel,
+                          cached_phone("chips", chip_phone_status, fresh=True))
     parts = []
     if dels:
         parts.append("remove " + ", ".join("#%d" % d for d in dels))
@@ -1509,7 +1667,7 @@ def load_from_phone(catalog):
     sel = normalize_selection(
         {"trees": sorted(parsed[0]), "cards": sorted(parsed[1])}, catalog)
     write_cfg(sel)
-    st = build_state(catalog, sel)
+    st = build_state(catalog, sel, fresh=True)
     st["message"] = "Loaded cardfilter.cfg from the phone."
     return st
 
@@ -1576,6 +1734,7 @@ def lan_allowed_names(bind_host):
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "CardUI/1.0"
+    timeout = HTTP_TIMEOUT  # close a socket that sits idle (slow or dropped clients)
 
     def log_message(self, fmt, *args):
         # Never write the pairing key to the log (GET /?key=<key> would leak it).
@@ -1710,30 +1869,34 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._send(200, f.read_bytes(), "image/png")
         elif path == "/api/state":
-            with LOCK:
-                catalog = get_catalog()
-                sel = load_saved_selection(catalog)
+            try:
+                with LOCK:
+                    catalog = get_catalog()
+                    sel = load_saved_selection(catalog)
                 self._json(200, build_state(catalog, sel))
+            except Exception as e:
+                self._json(500, {"ok": False, "error": "server error: %s" % e})
         elif path == "/api/chips":
             try:
                 with LOCK:
                     chip_catalog = get_chip_catalog()
                     sel = load_chip_selection(chip_catalog)
-                    self._json(200, build_chip_state(chip_catalog, sel, chip_phone_status()))
+                phone = cached_phone("chips", chip_phone_status)
+                self._json(200, build_chip_state(chip_catalog, sel, phone))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
         elif path == "/api/resources":
             try:
                 with LOCK:
                     res_catalog = get_resource_catalog()
-                    self._json(200, build_res_state(res_catalog, res_phone_status()))
+                phone = cached_phone("res", res_phone_status)
+                self._json(200, build_res_state(res_catalog, phone))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
         elif path == "/api/loadouts":
             try:
-                with LOCK:
-                    phone = loadout_phone_status()
-                    self._json(200, build_loadout_state(phone, loadout_state_current(phone)))
+                phone = cached_phone("loadouts", loadout_phone_status)
+                self._json(200, build_loadout_state(phone, loadout_state_current(phone)))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
         else:
@@ -1779,56 +1942,63 @@ class Handler(BaseHTTPRequestHandler):
                 with LOCK:
                     catalog = get_catalog()
                     sel = normalize_selection(body, catalog)
-                    if path == "/api/selection":
+                if path == "/api/selection":
+                    with LOCK:
                         write_cfg(sel)
-                        self._json(200, {
-                            "ok": True,
-                            "selection": sel,
-                            "saved": cfg_sig(sel),
-                            "banned_cards": count_banned(catalog, sel),
-                            "total_cards": sum(len(t["cards"]) for t in catalog),
-                        })
-                    else:
+                    self._json(200, {
+                        "ok": True,
+                        "selection": sel,
+                        "saved": cfg_sig(sel),
+                        "banned_cards": count_banned(catalog, sel),
+                        "total_cards": sum(len(t["cards"]) for t in catalog),
+                    })
+                else:
+                    with PHONE_LOCK:
                         res = deploy_to_phone(sel, catalog)
-                        self._json(200 if res.get("ok") else 502, res)
+                    self._json(200 if res.get("ok") else 502, res)
             elif path == "/api/load_phone":
                 with LOCK:
-                    self._json(200, load_from_phone(get_catalog()))
+                    catalog = get_catalog()
+                with PHONE_LOCK:
+                    res = load_from_phone(catalog)
+                self._json(200, res)
             elif path == "/api/chip_selection":
                 with LOCK:
                     chip_catalog = get_chip_catalog()
                     sel = normalize_chip_selection(body, chip_catalog)
                     write_chip_cfg(sel)
-                    self._json(200, {
-                        "ok": True,
-                        "selection": sel,
-                        "saved": "chip=%d" % sel["chip"],
-                        "cfg_path": str(CHIP_CFG_FILE),
-                    })
+                self._json(200, {
+                    "ok": True,
+                    "selection": sel,
+                    "saved": "chip=%d" % sel["chip"],
+                    "cfg_path": str(CHIP_CFG_FILE),
+                })
             elif path == "/api/chip_deploy":
                 with LOCK:
                     chip_catalog = get_chip_catalog()
                     sel = normalize_chip_selection(body, chip_catalog)
                     dels = parse_chip_dels(body.get("del"), chip_catalog)
-                    if sel["chip"] == 0 and not dels:
-                        raise ValueError("no chip picked (pick one chip item first)")
+                if sel["chip"] == 0 and not dels:
+                    raise ValueError("no chip picked (pick one chip item first)")
+                with PHONE_LOCK:
                     res = deploy_chip_to_phone(sel, chip_catalog, dels)
-                    self._json(200 if res.get("ok") else 502, res)
+                self._json(200 if res.get("ok") else 502, res)
             elif path == "/api/res_deploy":
                 with LOCK:
                     res_catalog = get_resource_catalog()
                     ops = res_ops_from_raw(body.get("add"), res_catalog)
+                with PHONE_LOCK:
                     res = deploy_res_to_phone(ops, res_catalog)
-                    self._json(200 if res.get("ok") else 502, res)
+                self._json(200 if res.get("ok") else 502, res)
             elif path == "/api/loadout_refresh":
-                with LOCK:
+                with PHONE_LOCK:
                     res = loadout_refresh()
-                    self._json(200 if res.get("ok") else 502, res)
+                self._json(200 if res.get("ok") else 502, res)
             elif path == "/api/loadout_deploy":
-                with LOCK:
-                    order = loadout_ops_from_raw(body, loadout_state_current(None))
+                order = loadout_ops_from_raw(body, loadout_state_current(None))
+                with PHONE_LOCK:
                     res = deploy_loadout_to_phone(order)
-                    self._json(200 if res.get("ok") else 502, res)
+                self._json(200 if res.get("ok") else 502, res)
             else:
                 self._json(404, {"ok": False, "error": "not found"})
         except ValueError as e:

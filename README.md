@@ -559,6 +559,20 @@ tab (`POST /api/res_deploy` 200 from 192.168.1.33); the running V6.32 game appli
 `RES ADD | t=2026-12-24 21:24:54 | where=emit | id=10001 | key=coin | qty=1000 |
 before=40711 | after=41711 | delta=1000 | save=ok | cleared=1 | ok=1`, phone cfg cleared.
 Details in `card_ui/README.md` ("Phone browser on Wi-Fi").
+**2026-12-25 `card_ui` server fixes** (no payload change; V6.32 `src.lua` is still
+207,569 B, sha `af71fff7…`): `cardfilter.cfg` and `chipfilter.cfg` are untracked local
+state (gitignored; the files stay on disk); a resource, chip or loadout order is refused
+(502) while the phone cfg holds a pending order, or when the cfg text is bad or the adb
+read fails (a cleared cfg or a missing file passes); `write_cfg` is atomic; the handler
+socket timeout is 30 s (idle socket closed after 30.0 s); GETs cache phone status for
+1.5 s and run adb outside the global lock (one phone order or refresh at a time), with a
+fresh phone read after every deploy; the page adds fetch timeouts (20 s / 60 s) and
+refreshes the current tab's phone status (and wakes order polls) on `visibilitychange` /
+`pageshow`. Checks: `test_server.py` 55/55 PASS (fake phone, committed), inline script
+`node --check` ok, LAN gate 33/33 PASS; live read-only GETs on 8765: 4 parallel cold
+GETs 2.17 s wall (was 8.5–10.5 s), repeat inside the TTL 0.59 s wall. No real order was
+sent and the page was not run in a phone browser. Details in `card_ui/README.md`
+("Server reliability fixes (2026-12-25)").
 V6.31 (2026-12-24) adds the resource grant. A third `card_ui` tab (**Resources**) lists 65
 currencies and items from `kb/resources.json` (made by `recon/reskb.py --emit`; 5 groups:
 Currencies, Points & extras, Basic bag, Event bag, Shapers; 65 real 8.2.0 icons

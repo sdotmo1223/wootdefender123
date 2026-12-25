@@ -468,6 +468,68 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
   key and cookie travel in clear text on the local network. The moved game session was stopped in cleanup (its saved game data
   stays; the order saved with `save=ok`).
 
+## Server reliability fixes (2026-12-25, fake-phone test + live server check)
+
+- Local live state: `cardfilter.cfg` and `chipfilter.cfg` are removed from git (`git rm
+  --cached`) and added to `.gitignore` with `*.cfg.tmp` and `*.push.tmp`; the files stay
+  on disk. Page use no longer makes the worktree dirty.
+- Pending-order guard: `POST /api/res_deploy`, `POST /api/chip_deploy` and
+  `POST /api/loadout_deploy` read the phone cfg before the push (`read_phone_cfg`: `if
+  [ -f ... ]; then cat ...; else echo __CARD_UI_NOFILE__; fi`, so a missing file is not
+  confused with an adb error). A non-empty order (non-empty `add=`, `chip=` / `del=`,
+  `g=` / `ops=`), bad cfg text, or a failed adb read returns 502 with a message and
+  nothing is pushed. A cleared cfg (`add=`, `chip=0`, `ops=0`) or a missing file lets
+  the order through. A second Send cannot overwrite an order that the patch has not run
+  yet; the refused chip Send also keeps the local pick.
+- `write_cfg` is atomic (temp file + `os.replace`, under `CFG_LOCK`), like
+  `write_chip_cfg`. Card deploy pushes its own `.push.tmp` snapshot. Every push check
+  reads size and sha in one adb shell call (`remote_size_sha`).
+- Phone status cache: `cached_phone(kind, fetch)` keeps each tab's phone status
+  (`cards`, `chips`, `res`, `loadouts`) for `PHONE_TTL = 1.5 s`, runs one fetch per kind
+  at a time, and returns a copy. `fresh=True` waits for a fetch that is already running,
+  bumps the kind's generation and refetches; a fetch that started earlier cannot put its
+  older result back. Card deploy and Load from phone call `build_state(..., fresh=True)`;
+  chip, resource and loadout deploys and Refresh use `fresh=True` too, so no response
+  carries the old phone state while a GET is in flight. adb no longer runs under `LOCK`:
+  `LOCK` covers catalogs and local cfg files only; `PHONE_LOCK` runs one phone order or
+  refresh at a time; `CFG_LOCK` guards the fixed `.tmp` names. `/api/state` has the same
+  500 JSON guard as the other GETs.
+- Socket timeout: `Handler.timeout = HTTP_TIMEOUT` (30 s). An idle client socket was
+  closed after 30.0 s (raw socket, partial request).
+- Page (`index.html`): `apiFetch` wraps every call (20 s for GET and local saves, 60 s
+  for deploys, Load from phone and Refresh) with `AbortController` and reads the body
+  inside the timeout (a stalled body also stops); a timeout shows `request timed out
+  after N s (check the computer server and Wi-Fi)`. On `visibilitychange` back to
+  visible (and `pageshow` from the back/forward cache) the page refreshes the phone
+  status of the current tab, reloads that tab if its first load failed, and wakes the
+  2 s order polls (`pollWait` / `wakePollWaiters`) so a hidden-tab throttled poll checks
+  at once.
+- Checks: `python mod/flip-all/card_ui/test_server.py` (fake phone, no real cfg, stdlib
+  only) 55/55 PASS: atomic cfg writes, cache TTL / copy / single flight / fresh read
+  over an in-flight fetch, pending guard for res, chip and loadout (pending, cleared,
+  missing, bad text, adb error), no push on refusal, local pick kept, one-shot clear
+  after success, one-call size+sha, card deploy snapshot and `src_ok`, card deploy and
+  Load from phone fresh over a warm cache, and in-process HTTP: parallel `/api/chips` +
+  `/api/resources` faster than the serial sum, repeat GET from the cache,
+  `POST /api/selection` and `/api/chip_selection` under 0.4 s while a 0.5 s-per-call adb
+  GET runs, 502 on a pending res or chip order, 400 on a bad order. Inline page script:
+  `node --check` exit 0; 0 raw `fetch(` calls outside `apiFetch`; 19 `apiFetch(` call
+  sites; `apiFetch` behavior in Node (`api_fetch_timeout_test.mjs`): 3/3 PASS (JSON,
+  stalled headers, stalled body). Live server on 8765 (`open_ui.vbs --check`, `--lan`,
+  `0.0.0.0:8765`): LAN gate test 33/33 PASS; read-only GETs with the real phone: warm
+  `/api/state` 0.78 s, `/api/chips` 1.05 s, `/api/resources` 0.67 s, `/api/loadouts`
+  0.85 s; 4 parallel cold GETs 1.62–1.76 s each, wall 2.17 s (2.20 s on an earlier run;
+  was 8.5–10.5 s wall); 4 parallel GETs again within the TTL 0.59 s wall; all four
+  `ok=true`, connected, `src_ok=true`. On the earlier run the request log showed
+  `GET /?key=<redacted>` and 0 raw-key lines.
+- Audit follow-up (same day, one auditor pass): fixed the reproduced stale-status race
+  (card deploy / Load from phone now `fresh=True`, with the cache generation guard) and
+  the fail-open guard on adb errors (marker read, refuses on rc != 0); added the
+  committed test `test_server.py`.
+- Not checked live: no real order was sent to the phone (no push, phone cfg unchanged),
+  so the pending guard against a live pending cfg was not exercised; the page changes
+  were checked by syntax and an API-level Node test only, not in a phone browser.
+
 ## Files
 
 | file | role |
@@ -483,10 +545,11 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`; passes `--lan`, `--port`, `--no-browser`) |
 | `open_ui.vbs` | desktop launcher: starts the server hidden (`python.exe`, `--port 8765 --no-browser --lan`) when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
 | `lan_key.txt` | local LAN pairing key (32 hex chars, made on the first `--lan` start; gitignored; delete it with the server stopped to make a new key) |
+| `test_server.py` | fake-phone test of the server and HTTP API (stdlib only, no phone, no real cfg files): `python mod/flip-all/card_ui/test_server.py` → `RESULT PASS (55 checks, 0 failed)` |
 | `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
-| `../cardfilter.cfg` | the saved card selection (written on each change, pushed on deploy) |
-| `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
+| `../cardfilter.cfg` | the saved card selection (local file, gitignored; written on each change, pushed on deploy) |
+| `../chipfilter.cfg` | the saved chip pick: one exact chip item id (`chip=`, 0 = none; local file, gitignored; written by the Chips tab, pushed by **Send order** / **Send to bag**; the phone copy of a deploy may also hold one-shot `del=` ids) |
 | `../loadout.cfg.push.tmp`, `../loadout.req.push.tmp` | temporary local copies of a loadout order (`loadout.cfg`) and a refresh request (`loadout.req`), written by the Loadouts tab, pushed to the phone, then deleted; the patch clears the phone copies (`ops=0`, `token=`) |
 | `../resgrant.cfg.push.tmp` | temporary local copy of a resource order (`add=<id>:<qty>[,<id>:<qty>…]`), written by the Resources tab **Send order**, pushed to the phone `resgrant.cfg`, then deleted; the patch clears the phone copy |
 | `../../../kb/chips.json` | the chip catalog (133 types, 1375 chip items, 552 tiers) |

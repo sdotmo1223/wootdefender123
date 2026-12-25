@@ -109,6 +109,47 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 
+// Timeouts for API calls: a stalled server or Wi-Fi link must not leave the page
+// waiting forever (for example after the phone wakes up).
+const API_TIMEOUT_MS = 20000;
+const API_DEPLOY_TIMEOUT_MS = 60000;
+async function apiFetch(url, opts, timeoutMs) {
+  const ms = timeoutMs || API_TIMEOUT_MS;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    const res = await fetch(url, Object.assign({}, opts || {}, { signal: ctl.signal }));
+    const text = await res.text();  // read inside the timeout, so a stalled body also stops
+    return {
+      ok: res.ok, status: res.status,
+      json: async () => JSON.parse(text),
+      text: async () => text,
+    };
+  } catch (e) {
+    if (e && e.name === "AbortError") {
+      throw new Error("request timed out after " + Math.round(ms / 1000) + " s (check the computer server and Wi-Fi)");
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+// Order polls wait 2 s between checks; on a hidden tab the browser can stretch that
+// wait to a minute. Waking them when the page is visible again gives a fresh check now.
+const pollWakers = new Set();
+function pollWait(ms) {
+  return new Promise((resolve) => {
+    let t = null;
+    const done = () => { clearTimeout(t); pollWakers.delete(done); resolve(); };
+    t = setTimeout(done, ms);
+    pollWakers.add(done);
+  });
+}
+function wakePollWaiters() {
+  for (const done of Array.from(pollWakers)) done();
+}
+let currentTab = "cards";
+
 let catalog = [];
 let defaults = { trees: [], cards: [] };
 let bannedTrees = new Set();
@@ -283,7 +324,7 @@ async function saveNow() {
   const s = currentSel();
   const mySig = sigFromSel(s);
   try {
-    const r = await fetch("/api/selection", {
+    const r = await apiFetch("/api/selection", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s),
     });
     const d = await r.json();
@@ -315,9 +356,9 @@ async function deploy() {
   showStatus("info", "Deploying to phone…");
   const s = currentSel();
   try {
-    const r = await fetch("/api/deploy", {
+    const r = await apiFetch("/api/deploy", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s),
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "deploy failed");
     applyState(d);
@@ -333,9 +374,9 @@ async function deploy() {
 async function loadPhone() {
   showStatus("info", "Loading cardfilter.cfg from the phone…");
   try {
-    const r = await fetch("/api/load_phone", {
+    const r = await apiFetch("/api/load_phone", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "load failed");
     applyState(d);
@@ -885,7 +926,7 @@ async function saveChipSelection() {
     while (true) {
       chipSaveAgain = false;
       const my = chipSelId;
-      const r = await fetch("/api/chip_selection", {
+      const r = await apiFetch("/api/chip_selection", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chip: my }),
       });
@@ -969,11 +1010,11 @@ async function pollChipOrder(sent) {
   // CHIP DEL / CHIP GRANT line (not the one seen before the Send) belongs to it.
   const gen = ++chipPollGen;
   for (let i = 0; i < 24; i++) {
-    await new Promise((res) => setTimeout(res, 2000));
+    await pollWait(2000);
     if (gen !== chipPollGen) return;
     let p = null;
     try {
-      const r = await fetch("/api/chips");
+      const r = await apiFetch("/api/chips");
       const d = await r.json();
       p = d.ok ? (d.phone || null) : null;
     } catch (e) { return; }
@@ -1015,10 +1056,10 @@ async function sendChipToBag() {
   const sent = { chip: chip, dels: dels, baseLog: "" };
   showChipStatus("info", "Sending the order to the phone: " + chipOrderSummary(sent) + "…");
   try {
-    const r = await fetch("/api/chip_deploy", {
+    const r = await apiFetch("/api/chip_deploy", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chip: chip, del: dels }),
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "send failed");
     // One-shot order: the phone has it and the server cleared the local pick. Clear
@@ -1087,7 +1128,7 @@ function applyChipState(d) {
 
 async function loadChips() {
   try {
-    const r = await fetch("/api/chips");
+    const r = await apiFetch("/api/chips");
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "chips failed");
     applyChipState(d);
@@ -1461,11 +1502,11 @@ async function pollResOrder(sent) {
   // RES ADD lines for it are in resgrant.log.
   const gen = ++resPollGen;
   for (let i = 0; i < 24; i++) {
-    await new Promise((res) => setTimeout(res, 2000));
+    await pollWait(2000);
     if (gen !== resPollGen) return;
     let p = null;
     try {
-      const r = await fetch("/api/resources");
+      const r = await apiFetch("/api/resources");
       const d = await r.json();
       p = d.ok ? (d.phone || null) : null;
     } catch (e) { return; }
@@ -1496,10 +1537,10 @@ async function sendResOrder() {
   refreshResUI();
   showResStatus("info", "Sending the order to the phone: " + resOrderSummary(sent) + "…");
   try {
-    const r = await fetch("/api/res_deploy", {
+    const r = await apiFetch("/api/res_deploy", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ add: add }),
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "send failed");
     // One-shot order: the phone has it. Clear the page quantities so a second click
@@ -1560,7 +1601,7 @@ function applyResState(d) {
 
 async function loadResources() {
   try {
-    const r = await fetch("/api/resources");
+    const r = await apiFetch("/api/resources");
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "resources failed");
     applyResState(d);
@@ -2323,7 +2364,7 @@ function applyLoadoutState(d) {
 
 async function loadLoadouts() {
   try {
-    const r = await fetch("/api/loadouts");
+    const r = await apiFetch("/api/loadouts");
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "loadouts failed");
     applyLoadoutState(d);
@@ -2339,9 +2380,9 @@ async function refreshLoadouts(quiet) {
   refreshLoadUI();
   if (!quiet) showLoadStatus("info", "Asking the phone patch for the live loadouts (loadout.req → loadout_state.txt)…");
   try {
-    const r = await fetch("/api/loadout_refresh", {
+    const r = await apiFetch("/api/loadout_refresh", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "refresh failed");
     applyLoadoutState(d);
@@ -2401,11 +2442,11 @@ async function pollLoadOrder(sent) {
   // is judged when the phone cfg is cleared (ops=0) and new LD SET lines with the token arrive.
   const gen = ++ldPollGen;
   for (let i = 0; i < 24; i++) {
-    await new Promise((res) => setTimeout(res, 2000));
+    await pollWait(2000);
     if (gen !== ldPollGen) return;
     let p = null;
     try {
-      const r = await fetch("/api/loadouts");
+      const r = await apiFetch("/api/loadouts");
       const d = await r.json();
       p = d.ok ? (d.phone || null) : null;
     } catch (e) { return; }
@@ -2449,9 +2490,9 @@ async function submitLoadout() {
   const sent = { token: "", g: g, baseLog: (ldPhone && ldPhone.last_log) || "", expect: ldExpectList(diff), desc: ldDiffSummary(diff, g) };
   showLoadStatus("info", "Sending Loadout " + g + " to the phone: " + sent.desc + "…");
   try {
-    const r = await fetch("/api/loadout_deploy", {
+    const r = await apiFetch("/api/loadout_deploy", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-    });
+    }, API_DEPLOY_TIMEOUT_MS);
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "send failed");
     sent.token = d.token || "";
@@ -2478,6 +2519,7 @@ async function submitLoadout() {
 }
 
 function setTab(name) {
+  currentTab = name;
   const cards = name === "cards", chips = name === "chips", res = name === "res", load = name === "load";
   $("view-cards").hidden = !cards;
   $("view-chips").hidden = !chips;
@@ -2528,6 +2570,47 @@ $("btnResClear").addEventListener("click", () => {
 $("btnResSend").addEventListener("click", sendResOrder);
 $("resQ").addEventListener("input", applyResSearch);
 
+// Refresh the phone status when the page comes back to the screen (tab or app switch):
+// a hidden tab gets no timers, so its phone line and order poll can be stale.
+async function refreshVisiblePhone() {
+  const tab = currentTab;
+  try {
+    if (tab === "cards") {
+      const d = await (await apiFetch("/api/state")).json();
+      if (d.ok) {
+        if (d.phone) updatePhone(d.phone);
+        if (!catalog.length && d.trees) applyState(d);
+      }
+    } else if (tab === "chips") {
+      const d = await (await apiFetch("/api/chips")).json();
+      if (d.ok) {
+        if (d.phone) { chipPhoneInfo = d.phone; renderChipPhone(); }
+        if (!chipWeapons.length && d.weapons) applyChipState(d);
+      }
+    } else if (tab === "res") {
+      const d = await (await apiFetch("/api/resources")).json();
+      if (d.ok) {
+        if (d.phone) { resPhoneInfo = d.phone; renderResPhone(); }
+        if (!resItems.length && d.items) applyResState(d);
+      }
+    } else if (tab === "load") {
+      const d = await (await apiFetch("/api/loadouts")).json();
+      if (d.ok) applyLoadoutState(d);
+    }
+  } catch (e) {
+    // Quiet: keep the last phone line; Send and the order poll show errors.
+  }
+}
+let visRefreshTimer = null;
+function onPageVisible() {
+  if (document.visibilityState !== "visible") return;
+  wakePollWaiters();
+  clearTimeout(visRefreshTimer);
+  visRefreshTimer = setTimeout(refreshVisiblePhone, 150);
+}
+document.addEventListener("visibilitychange", onPageVisible);
+window.addEventListener("pageshow", (ev) => { if (ev.persisted) onPageVisible(); });
+
 (async function init() {
   try {
     const t = sessionStorage.getItem("cardTab");
@@ -2537,7 +2620,7 @@ $("resQ").addEventListener("input", applyResSearch);
   loadResources();
   loadLoadouts();
   try {
-    const r = await fetch("/api/state");
+    const r = await apiFetch("/api/state");
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || "state failed");
     applyState(d);

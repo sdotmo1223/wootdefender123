@@ -145,6 +145,31 @@ call runs the new code. A successful hot load writes the new craft to `<owner>.b
 - Restart at 15:06:03 booted V6.23 again (all five markers, `self-encoded 67756B from src 111674B`). The user reports that the rewards were kept after this restart; no skip has been logged in that session yet.
 - Result: the patch works across play sessions once the game saves. The 12:21 restart persistence is shown by the counters; the 15:06 restart persistence is user-observed. A restart before any save still rolls the reward back. Log copies: `local-only/agent-play/*_20261220_user.log`.
 
+## card_ui server fixes (2026-12-25, fake-phone test + live server check)
+
+- Request: fix the top review errors of `card_ui` without touching the patch payload:
+  untrack the live cfg files, refuse a second resource, chip or loadout order while one
+  is pending, refresh the phone status when the page is visible again with fetch
+  timeouts, add a server socket timeout, make `write_cfg` atomic, and speed up the API
+  by caching phone status and moving adb out of the global lock.
+- No payload change: `patch_flipall_v5.lua` is still 207,569 B, sha `af71fff7…` (V6.32).
+  Changed: `card_ui/server.py`, `card_ui/index.html`, new `card_ui/test_server.py`,
+  `.gitignore`, READMEs. `cardfilter.cfg` / `chipfilter.cfg` are untracked and ignored
+  (the files stay on disk).
+- Server: pending-order guard (502, nothing pushed; cleared `add=` / `chip=0` / `ops=0`
+  or a missing file passes; bad text or an adb read error refuses), atomic `write_cfg`,
+  one-call size+sha push check, phone status cache 1.5 s with a generation guard and
+  `fresh=True` after every deploy / Refresh, one phone order at a time under
+  `PHONE_LOCK`, adb outside `LOCK`, `Handler.timeout = 30`. Page: `apiFetch` timeouts
+  (20 s / 60 s), phone status refresh and order-poll wake on `visibilitychange` /
+  `pageshow`.
+- Checks: `python mod/flip-all/card_ui/test_server.py` 55/55 PASS, inline script
+  `node --check` exit 0, `apiFetch` Node test 3/3 PASS, LAN gate 33/33 PASS, idle socket
+  closed after 30.0 s. Live read-only GETs on 8765 with the real phone: 4 parallel cold
+  GETs 2.17 s wall (was 8.5–10.5 s); repeat inside the TTL 0.59 s wall. Not checked live:
+  no real order was sent (no push, phone cfg unchanged), no phone-browser run. Details and
+  numbers: `card_ui/README.md` ("Server reliability fixes (2026-12-25)").
+
 ## V6.32 loadouts (2026-12-24, headless test + fake-phone browser test + live test on a hidden display)
 
 - Request: a `card_ui` tab for loadouts that looks like the game's loadout page, shows the current loadouts, lets the user pick a loadout and choose what is in it (chips, skills, rangers, name), then Refresh or Submit to load it onto the game as if done on the phone.
@@ -293,6 +318,13 @@ Headless V6.31 resource-grant test (same runner; builds the mock `D._itemConfig`
 uv run --no-project --python 3.13 --with lupa python mod/flip-all/test_resgrant.py
 ```
 Expected last line: `RESULT PASS`.
+
+Headless `card_ui` server test (fake phone, no phone, no real cfg files, stdlib only, about 3 s; 55 checks):
+
+```
+python mod/flip-all/card_ui/test_server.py
+```
+Expected last line: `RESULT PASS (55 checks, 0 failed)`.
 
 On the phone: see `docs/return-plan-2026-12-11.md`, test T2. The short form:
 

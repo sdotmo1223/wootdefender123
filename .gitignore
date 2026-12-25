@@ -35,3 +35,9 @@ Thumbs.db
 
 # card_ui LAN pairing key (local only)
 mod/flip-all/card_ui/lan_key.txt
+
+# card_ui live game cfg files (written by page use; stay local)
+mod/flip-all/cardfilter.cfg
+mod/flip-all/chipfilter.cfg
+mod/flip-all/*.cfg.tmp
+mod/flip-all/*.push.tmp
