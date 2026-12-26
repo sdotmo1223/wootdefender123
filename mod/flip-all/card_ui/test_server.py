@@ -384,6 +384,19 @@ try:
     chk("skill items unique ids and req targets exist",
         len({it["id"] for it in sitems}) == len(sitems)
         and all(it["req"] == 0 or any(x["id"] == it["req"] for x in sitems) for it in sitems))
+    chk("skill catalog text is clean and every placeholder has a value list",
+        all("<" not in it["name"] and "<" not in it["desc"] for it in sitems)
+        and all(sorted(set(int(n) for n in re.findall(r"\{(\d+)\}", it["desc"])))
+                == list(range(len(it["vals"]))) for it in sitems),
+        [it["id"] for it in sitems
+         if sorted(set(int(n) for n in re.findall(r"\{(\d+)\}", it["desc"]))) != list(range(len(it["vals"])))])
+    chk("skill catalog 5 level values, link text kept, shield bonus fields",
+        all(len(lst) == 5 for it in sitems for lst in it["vals"])
+        and "[Bond Effect]" in next(it for it in sitems if it["id"] == 120903)["desc"]
+        and "[Paralyze]" in next(it for it in sitems if it["id"] == 141201)["desc"]
+        and [(it["id"], it["hp_pct"]) for it in sdome if it["hp_pct"]] == [(140102, 10)]
+        and all(it["hp"] > 0 and it["hp_pct"] == 0
+                for it in sdome if it["id"] not in (140101, 140102)))
 
     lstate = server.parse_loadout_state(
         "LD STATE | v=1 | t=2026-12-26 10:00:00 | cur=1 | unlocked=1 | token=abc | askill=2\n"
@@ -397,31 +410,65 @@ try:
     bs0 = server.build_skill_state(skill_cat, {"connected": False}, None)
     chk("skill state with no snapshot has empty owned", bs0["owned"] == {"role": [], "dome": []}
         and bs0["state"] is None, bs0.get("owned"))
+    bs_np = server.build_skill_state(skill_cat)
+    chk("skill state without phone has no phone key",
+        "phone" not in bs_np and bs_np["owned"] == {"role": [], "dome": []}
+        and bs_np["state"] is None and bs_np["payload_size"] > 0 and len(bs_np["payload_sha"]) == 64
+        and bs_np["state_name"] == "loadout_state.txt")
+    lstate2 = server.parse_loadout_state(
+        "LD STATE | v=1 | t=2026-12-26 10:00:00 | cur=1 | unlocked=1 | token=abc | askill=5\n"
+        "askill=role|120201|2|5|Iron Mecha|202\n"
+        "askill=role|120201|2|5|Iron Mecha|202\n"
+        "askill=core|120101|2|4|Core X|0\n"
+        "askill=ranger|19|0|0|Some Ranger|0\n"
+        "askill=dome|140701|100|6|Overlord Shield|0\n"
+        "end=1\n")
+    bs2 = server.build_skill_state(skill_cat, {"connected": True}, lstate2)
+    chk("skill state owned keeps only role and dome ids once",
+        bs2["owned"] == {"role": [120201], "dome": [140701]}, bs2.get("owned"))
 
     orig_skills = server.SKILLS_FILE
-    try:
+
+    def skill_load_error(mutate):
         raw = json.loads(orig_skills.read_text(encoding="utf-8"))
         bad = json.loads(json.dumps(raw))
-        bad["items"][0]["q"] = 9
+        mutate(bad)
         badf = tmpdir / "skills_bad.json"
         badf.write_text(json.dumps(bad), encoding="utf-8")
         server.SKILLS_FILE = badf
-        bad_err = None
         try:
             server.load_skill_catalog()
         except ValueError as e:
-            bad_err = str(e)
-        chk("bad skill catalog quality refused", bad_err is not None and "quality" in bad_err, bad_err)
-        bad = json.loads(json.dumps(raw))
-        bad["items"] = [it for it in bad["items"] if it["id"] != 120201]
-        badf.write_text(json.dumps(bad), encoding="utf-8")
-        bad_err = None
-        try:
-            server.load_skill_catalog()
-        except ValueError as e:
-            bad_err = str(e)
-        chk("skill catalog with a missing base card refused",
-            bad_err is not None and "unknown card" in bad_err, bad_err)
+            return str(e)
+        return None
+
+    try:
+        def sitem(bad, sid):
+            return next(it for it in bad["items"] if it["id"] == sid)
+
+        bad_cases = [
+            ("bad quality refused", lambda b: sitem(b, 120201).update(q=9), "quality"),
+            ("missing base card refused",
+             lambda b: b.update(items=[it for it in b["items"] if it["id"] != 120201]),
+             "unknown card"),
+            ("duplicate id refused",
+             lambda b: b["items"].append(dict(sitem(b, 120201))), "duplicate skill item id"),
+            ("unknown type refused",
+             lambda b: sitem(b, 120201).update(type="core"), "unknown type"),
+            ("skill card with no values refused",
+             lambda b: sitem(b, 120201).update(vals=[]), "no text or values"),
+            ("no-skill item with values refused",
+             lambda b: sitem(b, 120101).update(vals=[[1, 2, 3, 4, 5]]), "not a skill card"),
+            ("placeholder with no value list refused",
+             lambda b: sitem(b, 120201).update(desc=sitem(b, 120201)["desc"] + " {1}"),
+             "needs {1}"),
+            ("bad generation refused", lambda b: sitem(b, 120201).update(gen=4), "generation"),
+            ("dome bonus missing refused", lambda b: sitem(b, 140701).update(hp_pct=-1),
+             "bad hp_pct"),
+        ]
+        for label, mutate, needle in bad_cases:
+            err = skill_load_error(mutate)
+            chk("skill catalog " + label, err is not None and needle in err, err)
     finally:
         server.SKILLS_FILE = orig_skills
 
@@ -520,6 +567,14 @@ try:
             [t["id"] for t in d.get("types", [])] == ["role", "dome"])
         chk("GET /api/skills state header", (d.get("state") or {}).get("token") == "abc"
             and (d.get("state") or {}).get("t") == "2026-12-26 10:00:00", d.get("state"))
+        phone.reset({})
+        server._LOADOUT_STATE = None
+        server.phone_cache_clear("loadouts")
+        st, d, dt = get("/api/skills")
+        chk("GET /api/skills with no snapshot: empty owned, null state", st == 200 and d["ok"]
+            and d["owned"] == {"role": [], "dome": []} and d["state"] is None
+            and d.get("phone", {}).get("connected") is True and len(d["items"]) == 42,
+            (st, d.get("owned"), d.get("state")))
         st, d, dt = get("/api/state")
         chk("GET /api/state 200 ok", st == 200 and d["ok"] and "trees" in d, (st, d.get("ok")))
     finally:

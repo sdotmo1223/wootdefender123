@@ -445,9 +445,12 @@ from `kb/skills.json`, in two panels:
   for Role; `_effect` and `_skillLevelParam` for Dome); refs such as `_1232` expand to
   five values. Defaults come from the game constants (`DEFAULT_ROLE_SKIN` 120101,
   `DEFAULT_DOME_SKIN` 140101).
-- Checks: `test_server.py` has 15 new checks (catalog counts and fields, owned mapping
-  from a snapshot sample, bad catalog files refused, `GET /api/skills` over HTTP); 70/70
-  PASS. A headless Chrome test against the server with a fake phone (25 checks) passed:
+- Checks: `test_server.py` has 27 new checks (catalog counts, fields and text
+  invariants, owned mapping from a snapshot sample, non-role/dome `askill` lines ignored
+  and duplicate ids collapsed, 9 bad catalog files refused, `GET /api/skills` over HTTP
+  with and without a snapshot); 82/82 PASS. `recon/skillkb.py --emit` writes the same
+  `kb/skills.json` bytes (no git diff). A headless Chrome test against the server with a
+  fake phone (25 checks) passed:
   tab hidden until clicked, panels 29 + 13 entries, quality names, owned marks for role
   120201, 120903 and dome 140701, no-skill entries, value lines for 120502 and 120903,
   link text kept (`[Bond Effect]`, `[Paralyze]`), range fill `10 to 20` / `1 to 5`,
@@ -669,7 +672,7 @@ from `kb/skills.json`, in two panels:
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`; passes `--lan`, `--port`, `--no-browser`) |
 | `open_ui.vbs` | desktop launcher: starts the server hidden (`python.exe`, `--port 8765 --no-browser --lan`) when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
 | `lan_key.txt` | local LAN pairing key (32 hex chars, made on the first `--lan` start; gitignored; delete it with the server stopped to make a new key) |
-| `test_server.py` | fake-phone test of the server and HTTP API (stdlib only, no phone, no real cfg files): `python mod/flip-all/card_ui/test_server.py` → `RESULT PASS (70 checks, 0 failed)` |
+| `test_server.py` | fake-phone test of the server and HTTP API (stdlib only, no phone, no real cfg files): `python mod/flip-all/card_ui/test_server.py` → `RESULT PASS (82 checks, 0 failed)` |
 | `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (local file, gitignored; written on each change, pushed on deploy) |
