@@ -2290,3 +2290,71 @@ input.ld-pick-q[type="search"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------- role & shields tab ---------------- */
+
+.sk-row {
+  align-items: flex-start;
+  cursor: default;
+}
+
+.sk-art {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-art > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.sk-row.sk-noskill .sk-art > img {
+  opacity: .55;
+  filter: saturate(.5);
+}
+
+.sk-title .sk-tag {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 6px;
+  border-radius: 99px;
+  border: 1px solid rgba(60, 130, 200, .45);
+  background: rgba(6, 22, 44, .9);
+  color: #cfe3f8;
+  white-space: nowrap;
+}
+
+.sk-title .sk-owned { color: var(--green); border-color: rgba(90, 230, 170, .6); }
+.sk-title .sk-notowned { color: #8fb0d2; }
+.sk-title .sk-default { color: var(--cyan); border-color: rgba(90, 240, 255, .55); }
+.sk-title .sk-noskill-tag { color: #b9a3b0; border-color: rgba(200, 140, 160, .45); }
+
+.sk-desc {
+  display: block;
+  overflow: visible;
+  color: #b8d4ee;
+  font-size: 12px;
+}
+
+.sk-row.sk-noskill .sk-desc {
+  color: #7f9ab8;
+  font-style: italic;
+}
+
+.sk-vals {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #82a6c8;
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.sk-list {
+  max-height: 640px;
+}

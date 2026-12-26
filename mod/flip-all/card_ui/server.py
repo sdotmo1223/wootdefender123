@@ -12,7 +12,7 @@ need that 128-bit pairing key (cookie set by the link, or the X-Card-Key header)
 a private-network client address; the key is kept in card_ui/lan_key.txt (not in git).
 Requests from this computer (loopback) need no key.
 
-The page has four tabs.
+The page has five tabs.
 
 Cards: toggle weapon types and single cards. Each change writes
 mod/flip-all/cardfilter.cfg on this computer. Deploy pushes that file to the game's app
@@ -50,6 +50,13 @@ RES ADD line per item to resgrant.log and writes add= back to the phone cfg. If 
 item fails the checks, no item is added. Items with no game limit also use the
 Resources tab. The page clears its quantities after a successful Send.
 
+Role & Shields: read-only lists from kb/skills.json (made by recon/skillkb.py): every
+Role skin card (generation 1..3, quality, weapon, needed base card, skill text with the
+skill values per skin level) and every Shield (Dome) skin (skill text, shield HP bonus).
+The owned marker comes from the loadout snapshot (loadout_state.txt askill= lines, the
+skills the game reports as available for the account); Refresh pushes loadout.req and
+reads the new snapshot, the same way as the Loadouts tab. No order is sent from this tab.
+
 API:
     GET  /api/state           card catalog, saved card selection, phone status
     POST /api/selection       {"trees":[...],"cards":[...]} -> save locally
@@ -70,9 +77,11 @@ API:
                               "skills": [{"type": "core", "slot": 1, "id": 120101}],
                               "rangers": [{"dock": 2, "id": 19}]} ->
                               validate + push loadout.cfg to phone + verify
+    GET  /api/skills          role card + shield catalog (kb/skills.json), owned role/shield
+                              skill ids from the loadout snapshot, loadout phone status
 
 Phone status (adb) is cached for PHONE_TTL seconds (1.5 s) and runs outside LOCK, so
-the four GET endpoints can run at the same time. PHONE_LOCK runs one phone order (or
+the five GET endpoints can run at the same time. PHONE_LOCK runs one phone order (or
 refresh) at a time. A resource, chip or loadout order is refused (502) while the phone
 cfg still holds a pending order, so a second order cannot overwrite the first.
 The Handler socket timeout is 30 s. Local cfg writes use a temp file + os.replace.
@@ -137,6 +146,7 @@ CFG_FILE = MOD / "cardfilter.cfg"
 CHIP_CFG_FILE = MOD / "chipfilter.cfg"
 CHIPS_FILE = ROOT / "kb" / "chips.json"
 RESOURCES_FILE = ROOT / "kb" / "resources.json"
+SKILLS_FILE = ROOT / "kb" / "skills.json"
 RES_CFG_NAME = "resgrant.cfg"
 MAX_RES_OPS = 32          # matches RG_MAX_OPS in the payload
 LOADOUT_CFG_NAME = "loadout.cfg"
@@ -176,6 +186,7 @@ PHONE_LOCK = threading.Lock()  # one phone order / refresh at a time (adb)
 _CATALOG = None
 _CHIP_CATALOG = None
 _RES_CATALOG = None
+_SKILL_CATALOG = None
 _LOADOUT_STATE = None
 _PHONE_CACHE = {}          # kind -> (monotonic time, value, generation)
 _PHONE_CACHE_GEN = {}      # kind -> int, bumped by a fresh read or clear
@@ -1173,6 +1184,108 @@ def deploy_loadout_to_phone(order):
     return res
 
 
+# ---------------- role cards and shields (kb/skills.json) ----------------
+
+def load_skill_catalog():
+    """Load kb/skills.json (made by recon/skillkb.py) and check its shape."""
+    data = json.loads(SKILLS_FILE.read_text(encoding="utf-8"))
+    types = data.get("types")
+    items = data.get("items")
+    if not isinstance(types, list) or not types:
+        raise ValueError("skill catalog has no types: %s" % SKILLS_FILE)
+    if not isinstance(items, list) or not items:
+        raise ValueError("skill catalog has no items: %s" % SKILLS_FILE)
+    tids = set()
+    for t in types:
+        tid = t.get("id") if isinstance(t, dict) else None
+        if not isinstance(tid, str) or not tid or tid in tids or not t.get("name"):
+            raise ValueError("bad or duplicate skill type: %r" % (tid,))
+        tids.add(tid)
+    seen = set()
+    for it in items:
+        if not isinstance(it, dict):
+            raise ValueError("skill item is not an object: %r" % (it,))
+        sid = it.get("id")
+        if isinstance(sid, bool) or not isinstance(sid, int) or sid in seen:
+            raise ValueError("bad or duplicate skill item id: %r" % (sid,))
+        if it.get("type") not in tids:
+            raise ValueError("skill item %r has an unknown type: %r" % (sid, it.get("type")))
+        if not isinstance(it.get("name"), str) or not it["name"]:
+            raise ValueError("skill item %r has no name" % (sid,))
+        q = it.get("q")
+        if isinstance(q, bool) or not isinstance(q, int) or not (1 <= q <= 7):
+            raise ValueError("skill item %r has a bad quality: %r" % (sid, q))
+        gen = it.get("gen")
+        if isinstance(gen, bool) or not isinstance(gen, int) or not (1 <= gen <= 3):
+            raise ValueError("skill item %r has a bad generation: %r" % (sid, gen))
+        if not isinstance(it.get("skill"), bool) or not isinstance(it.get("desc"), str):
+            raise ValueError("skill item %r has no skill flag or desc" % (sid,))
+        vals = it.get("vals")
+        if not isinstance(vals, list) or len(vals) > 2:
+            raise ValueError("skill item %r has bad vals" % (sid,))
+        for lst in vals:
+            if (not isinstance(lst, list) or len(lst) != 5
+                    or not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in lst)):
+                raise ValueError("skill item %r has bad level values: %r" % (sid, lst))
+        if it["skill"] and (not vals or not it["desc"]):
+            raise ValueError("skill item %r is a skill card with no text or values" % (sid,))
+        if not it["skill"] and vals:
+            raise ValueError("skill item %r has skill values but is not a skill card" % (sid,))
+        for n in re.findall(r"\{(\d+)\}", it["desc"]):
+            if int(n) >= len(vals):
+                raise ValueError("skill item %r text needs {%s} but has %d value list(s)"
+                                 % (sid, n, len(vals)))
+        for k in ("weapon", "req"):
+            v = it.get(k)
+            if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                raise ValueError("skill item %r has a bad %s: %r" % (sid, k, v))
+        if it["type"] == "dome":
+            for k in ("hp", "hp_pct"):
+                v = it.get(k)
+                if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                    raise ValueError("skill item %r has a bad %s: %r" % (sid, k, v))
+        seen.add(sid)
+    for it in items:
+        if it["req"] and it["req"] not in seen:
+            raise ValueError("skill item %r needs an unknown card %r" % (it["id"], it["req"]))
+    return data
+
+
+def get_skill_catalog():
+    global _SKILL_CATALOG
+    if _SKILL_CATALOG is None:
+        _SKILL_CATALOG = load_skill_catalog()
+    return _SKILL_CATALOG
+
+
+def build_skill_state(skill_catalog, phone=None, state=None):
+    """Role card + shield catalog, with owned ids from the loadout snapshot (askill lines)."""
+    psize, psha = payload_info()
+    owned = {t["id"]: [] for t in skill_catalog["types"]}
+    if state:
+        for x in state.get("askills") or []:
+            t = x.get("type")
+            if t in owned and isinstance(x.get("id"), int) and x["id"] not in owned[t]:
+                owned[t].append(x["id"])
+    out = {
+        "ok": True,
+        "types": skill_catalog["types"],
+        "items": skill_catalog["items"],
+        "owned": owned,
+        "state": None,
+        "state_name": LOADOUT_STATE_NAME,
+        "cfg_name": LOADOUT_CFG_NAME,
+        "payload_size": psize,
+        "payload_sha": psha,
+    }
+    if state is not None:
+        out["state"] = {"t": state.get("t", ""), "token": state.get("token", ""),
+                        "cur": state.get("cur"), "unlocked": state.get("unlocked")}
+    if phone is not None:
+        out["phone"] = phone
+    return out
+
+
 # ---------------- config file ----------------
 
 def lua_number(tok):
@@ -1897,6 +2010,14 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 phone = cached_phone("loadouts", loadout_phone_status)
                 self._json(200, build_loadout_state(phone, loadout_state_current(phone)))
+            except Exception as e:
+                self._json(500, {"ok": False, "error": "server error: %s" % e})
+        elif path == "/api/skills":
+            try:
+                with LOCK:
+                    skill_catalog = get_skill_catalog()
+                phone = cached_phone("loadouts", loadout_phone_status)
+                self._json(200, build_skill_state(skill_catalog, phone, loadout_state_current(phone)))
             except Exception as e:
                 self._json(500, {"ok": False, "error": "server error: %s" % e})
         else:

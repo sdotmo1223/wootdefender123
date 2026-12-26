@@ -8,8 +8,9 @@ Expected last line: RESULT PASS (NN checks)
 Covers: cfg atomic writes, phone status cache (TTL, copy, single flight, fresh read
 after an in-flight GET), pending-order guard for resource / chip / loadout orders
 (pending, cleared, missing, bad text, adb error), one-call size+sha push check, card
-deploy snapshot and src_ok, and HTTP parallelism (adb outside LOCK, cache hits,
-a local POST not blocked by a slow adb GET, 502 on a pending order).
+deploy snapshot and src_ok, the role card / shield catalog (kb/skills.json) with owned
+ids from the loadout snapshot, and HTTP parallelism (adb outside LOCK, cache hits,
+a local POST not blocked by a slow adb GET, 502 on a pending order, GET /api/skills).
 """
 import hashlib
 import json
@@ -359,6 +360,71 @@ try:
         and r.get("phone", {}).get("cfg_matches") is True
         and r.get("selection") == {"trees": [2, 4], "cards": []}, r.get("phone"))
 
+    # ---------- role cards & shields catalog ----------
+    skill_cat = server.get_skill_catalog()
+    sitems = skill_cat["items"]
+    srole = [it for it in sitems if it["type"] == "role"]
+    sdome = [it for it in sitems if it["type"] == "dome"]
+    chk("skill catalog 29 role cards, 13 shields", len(srole) == 29 and len(sdome) == 13,
+        (len(srole), len(sdome)))
+    chk("skill catalog 26 role skill cards, 11 shield skills",
+        sum(1 for it in srole if it["skill"]) == 26 and sum(1 for it in sdome if it["skill"]) == 11,
+        (sum(1 for it in srole if it["skill"]), sum(1 for it in sdome if it["skill"])))
+    noskill = sorted(it["id"] for it in sitems if not it["skill"])
+    chk("skill catalog no-skill entries", noskill == [120001, 120002, 120101, 140101, 140102], noskill)
+    defaults = sorted(it["id"] for it in sitems if it.get("default"))
+    chk("skill catalog defaults X3 and Energy Shield", defaults == [120101, 140101], defaults)
+    iron = next(it for it in sitems if it["id"] == 120201)
+    chk("skill item Iron Mecha fields", iron["name"] == "Iron Mecha" and iron["weapon"] == 2
+        and iron["weapon_name"] == "Beam" and iron["q"] == 5 and iron["gen"] == 1
+        and iron["vals"] == [[1, 2, 3, 4, 5]] and "{0}" in iron["desc"], iron)
+    overlord = next(it for it in sitems if it["id"] == 140701)
+    chk("skill item Overlord Shield fields", overlord["type"] == "dome" and overlord["hp"] == 600
+        and overlord["vals"] == [[20, 30, 40, 50, 60]], overlord)
+    chk("skill items unique ids and req targets exist",
+        len({it["id"] for it in sitems}) == len(sitems)
+        and all(it["req"] == 0 or any(x["id"] == it["req"] for x in sitems) for it in sitems))
+
+    lstate = server.parse_loadout_state(
+        "LD STATE | v=1 | t=2026-12-26 10:00:00 | cur=1 | unlocked=1 | token=abc | askill=2\n"
+        "askill=role|120201|2|5|Iron Mecha|202\n"
+        "askill=dome|140701|100|6|Overlord Shield|0\n"
+        "end=1\n")
+    chk("loadout state sample parses askills", lstate is not None and len(lstate["askills"]) == 2, lstate)
+    bs = server.build_skill_state(skill_cat, {"connected": True}, lstate)
+    chk("skill state owned from askill lines", bs["owned"].get("role") == [120201]
+        and bs["owned"].get("dome") == [140701] and bs["state"]["token"] == "abc", bs.get("owned"))
+    bs0 = server.build_skill_state(skill_cat, {"connected": False}, None)
+    chk("skill state with no snapshot has empty owned", bs0["owned"] == {"role": [], "dome": []}
+        and bs0["state"] is None, bs0.get("owned"))
+
+    orig_skills = server.SKILLS_FILE
+    try:
+        raw = json.loads(orig_skills.read_text(encoding="utf-8"))
+        bad = json.loads(json.dumps(raw))
+        bad["items"][0]["q"] = 9
+        badf = tmpdir / "skills_bad.json"
+        badf.write_text(json.dumps(bad), encoding="utf-8")
+        server.SKILLS_FILE = badf
+        bad_err = None
+        try:
+            server.load_skill_catalog()
+        except ValueError as e:
+            bad_err = str(e)
+        chk("bad skill catalog quality refused", bad_err is not None and "quality" in bad_err, bad_err)
+        bad = json.loads(json.dumps(raw))
+        bad["items"] = [it for it in bad["items"] if it["id"] != 120201]
+        badf.write_text(json.dumps(bad), encoding="utf-8")
+        bad_err = None
+        try:
+            server.load_skill_catalog()
+        except ValueError as e:
+            bad_err = str(e)
+        chk("skill catalog with a missing base card refused",
+            bad_err is not None and "unknown card" in bad_err, bad_err)
+    finally:
+        server.SKILLS_FILE = orig_skills
+
     # ---------- HTTP: adb outside LOCK, cache, pending order 502 ----------
     phone.reset()
     phone.delay = 0.1
@@ -440,6 +506,20 @@ try:
             (st, d))
         st, d, dt = post("/api/res_deploy", {"add": []})
         chk("HTTP bad order still 400", st == 400 and d["ok"] is False, (st, d))
+        phone.delay = 0.0
+        phone.reset({"loadout_state.txt": "LD STATE | v=1 | t=2026-12-26 10:00:00 | cur=1 | unlocked=1 "
+                      "| token=abc | askill=1\naskill=role|120201|2|5|Iron Mecha|202\nend=1\n"})
+        server._LOADOUT_STATE = None
+        server.phone_cache_clear("loadouts")
+        st, d, dt = get("/api/skills")
+        chk("GET /api/skills 200 with owned role skill", st == 200 and d["ok"]
+            and d["owned"]["role"] == [120201] and d["owned"]["dome"] == []
+            and len(d["items"]) == 42 and d.get("phone", {}).get("connected") is True,
+            (st, d.get("owned")))
+        chk("GET /api/skills types role and dome",
+            [t["id"] for t in d.get("types", [])] == ["role", "dome"])
+        chk("GET /api/skills state header", (d.get("state") or {}).get("token") == "abc"
+            and (d.get("state") or {}).get("t") == "2026-12-26 10:00:00", d.get("state"))
         st, d, dt = get("/api/state")
         chk("GET /api/state 200 ok", st == 200 and d["ok"] and "trees" in d, (st, d.get("ok")))
     finally:

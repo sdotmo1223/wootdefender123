@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Card filter, chip picker, resources &amp; loadouts</title>
+<title>Card filter, chip picker, resources, loadouts, role cards &amp; shields</title>
 <link rel="icon" type="image/x-icon" href="card_ui.ico">
 <link rel="stylesheet" href="game_theme.css">
 <link rel="stylesheet" href="game_card_art.css">
@@ -12,12 +12,13 @@
 <header>
   <div class="top">
     <div>
-      <h1>Card filter, chip picker, resources &amp; loadouts</h1>
+      <h1>Card filter, chip picker, resources, loadouts, role cards &amp; shields</h1>
       <nav class="tabs" role="tablist" aria-label="Sections">
         <button type="button" class="tab active" id="tabCards" role="tab" aria-selected="true">Cards</button>
         <button type="button" class="tab" id="tabChips" role="tab" aria-selected="false">Chips</button>
         <button type="button" class="tab" id="tabRes" role="tab" aria-selected="false">Resources</button>
         <button type="button" class="tab" id="tabLoad" role="tab" aria-selected="false">Loadouts</button>
+        <button type="button" class="tab" id="tabSkill" role="tab" aria-selected="false">Role &amp; Shields</button>
       </nav>
     </div>
     <div class="actions" id="cardActions">
@@ -38,6 +39,9 @@
     <div class="actions" id="loadActions" hidden>
       <button id="btnLoadRefresh">Refresh</button>
       <button id="btnLoadSend" class="primary">Submit loadout</button>
+    </div>
+    <div class="actions" id="skillActions" hidden>
+      <button id="btnSkillRefresh">Refresh</button>
     </div>
   </div>
   <div id="view-cards">
@@ -87,10 +91,21 @@
     <div id="loadPhone" class="phone"></div>
     <div id="loadBox" class="ld-box"></div>
   </div>
+  <div id="view-skill" hidden>
+    <p class="sub">Every Role skill card and every Shield (Dome) skin from the game data: quality, generation, the weapon that triggers the Role skill, the base card a generation 2 or 3 card needs, and the skill text with its values for skin levels 1 to 5. The <b>Owned</b> mark comes from the loadout snapshot on the phone (<code>loadout_state.txt</code>: the skills the game lists as available for this account). <b>Refresh</b> asks the live patch for a new snapshot (<code>loadout.req</code> &rarr; <code>loadout_state.txt</code>). This tab is read-only: it sends no order.</p>
+    <div class="bar">
+      <input id="skillQ" type="search" placeholder="Search card, shield, weapon, skill text or id…" autocomplete="off">
+      <span id="skillCounts" class="counts"></span>
+      <span id="skillState" class="state"></span>
+    </div>
+    <div id="skillStatus" class="status"></div>
+    <div id="skillPhone" class="phone"></div>
+  </div>
 </header>
 <main id="grid"></main>
 <main id="chipGrid" hidden></main>
 <main id="resGrid" hidden></main>
+<main id="skillGrid" hidden></main>
 <div id="ldModal" class="ld-modal" hidden>
   <div class="ld-modal-box" role="dialog" aria-modal="true" aria-labelledby="ldModalTitle">
     <div class="ld-modal-head">
@@ -2518,28 +2533,298 @@ async function submitLoadout() {
   }
 }
 
+// ---------------- Role & Shields tab ----------------
+
+let skTypes = [];
+let skItems = [];
+let skOwnedSets = { role: new Set(), dome: new Set() };
+let skStateInfo = null;      // loadout snapshot header {t, token, cur, unlocked} or null
+let skPhoneInfo = null;
+let skRefreshing = false;
+let skLoaded = false;
+
+function skNum(v) { return Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100); }
+function skRange(vals) {
+  if (!vals.length) return "";
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo === hi) return skNum(lo);
+  return skNum(lo) + " to " + skNum(hi);
+}
+function skText(it) {
+  let t = it.desc || "";
+  (it.vals || []).forEach((vals, i) => { t = t.split("{" + i + "}").join(skRange(vals)); });
+  return t;
+}
+function skValsLine(it) {
+  const parts = (it.vals || []).map((vals, i) => "{" + i + "} = " + vals.map(skNum).join(" / "));
+  return parts.length ? "Skill values (Lv 1–5): " + parts.join(" · ") : "";
+}
+
+function skillArtHtml(it) {
+  if (it.type === "dome") return '<img src="game_art/res_10023.png" alt="" draggable="false">';
+  if (typeof GameArt !== "undefined" && GameArt.weaponIcon) return GameArt.weaponIcon(it.weapon, 36);
+  return "";
+}
+
+function skTag(cls, text) {
+  const s = document.createElement("span");
+  s.className = "res-q sk-tag " + cls;
+  s.textContent = text;
+  return s;
+}
+
+function renderSkillRow(it) {
+  const owned = !!(skOwnedSets[it.type] && skOwnedSets[it.type].has(it.id));
+  const row = document.createElement("div");
+  row.className = "chip-row res-row sk-row" + (it.skill ? "" : " sk-noskill");
+  row.dataset.id = it.id;
+  row.dataset.type = it.type;
+  row.dataset.search = [it.name, "#" + it.id, it.id, it.weapon_name, it.req_name, it.desc,
+    "gen " + it.gen, "q" + it.q, qualityName(it.q), it.skill ? "skill card" : "no skill card",
+    it.type === "dome" ? "shield dome" : "role"].join(" ").toLowerCase();
+  const art = document.createElement("span");
+  art.className = "chip-art res-art sk-art";
+  art.innerHTML = skillArtHtml(it);
+  const main = document.createElement("div");
+  main.className = "chip-main res-main";
+  const title = document.createElement("div");
+  title.className = "chip-title res-title sk-title";
+  title.append(document.createTextNode(it.name + " "));
+  const q = document.createElement("span");
+  q.className = "res-q";
+  q.dataset.q = it.q;
+  q.textContent = "Q" + it.q + " " + qualityName(it.q);
+  q.title = "Quality " + it.q + " · " + qualityName(it.q);
+  title.append(q);
+  if (it.skill) {
+    title.append(" ");
+    const ob = skTag(owned ? "sk-owned" : "sk-notowned", owned ? "Owned" : "Not owned");
+    ob.title = owned ? "The loadout snapshot lists this skill as available for the account"
+      : "The loadout snapshot does not list this skill";
+    title.append(ob);
+  }
+  if (it.default) { title.append(" "); title.append(skTag("sk-default", "Default")); }
+  if (!it.skill) { title.append(" "); title.append(skTag("sk-noskill-tag", "No skill card")); }
+  const meta = document.createElement("div");
+  meta.className = "chip-meta";
+  const bits = ["#" + it.id, "Gen " + it.gen];
+  if (it.type === "role") {
+    bits.push(it.weapon >= 1 && it.weapon <= 13 ? "Weapon: " + it.weapon_name
+      : (it.weapon === 1000 ? "Weapon: all weapons" : "Weapon: none"));
+  } else {
+    if (it.hp) bits.push("Shield HP +" + fmtNum(it.hp));
+    if (it.hp_pct) bits.push("Shield HP +" + it.hp_pct + "%");
+  }
+  if (it.req && it.req_name) bits.push("Needs " + it.req_name);
+  meta.textContent = bits.join(" · ");
+  main.append(title, meta);
+  const desc = document.createElement("div");
+  desc.className = "res-desc sk-desc";
+  if (it.skill) { desc.textContent = skText(it); desc.title = skText(it); }
+  else if (it.desc && it.desc !== "None") desc.textContent = it.desc;
+  else desc.textContent = "No skill card in the game's Skill Card list.";
+  main.append(desc);
+  const vals = skValsLine(it);
+  if (vals) {
+    const vl = document.createElement("div");
+    vl.className = "sk-vals";
+    vl.textContent = vals;
+    main.append(vl);
+  }
+  row.append(art, main);
+  return row;
+}
+
+function renderSkillGrid() {
+  const grid = $("skillGrid");
+  grid.innerHTML = "";
+  if (!skItems.length) {
+    grid.innerHTML = '<div class="empty">No role card catalog loaded. Run <code>python recon/skillkb.py --emit</code> and restart the UI server.</div>';
+    return;
+  }
+  for (const t of skTypes) {
+    const rows = skItems.filter((it) => it.type === t.id);
+    if (!rows.length) continue;
+    const set = skOwnedSets[t.id] || new Set();
+    const owned = rows.filter((it) => it.skill && set.has(it.id)).length;
+    const panel = document.createElement("section");
+    panel.className = "panel res-panel sk-panel";
+    panel.dataset.group = t.id;
+    panel.dataset.typeName = (t.name + " " + t.id + " " + (t.note || "")).toLowerCase();
+    const head = document.createElement("div");
+    head.className = "phead";
+    const left = document.createElement("div");
+    left.className = "tswitch";
+    const name = document.createElement("span");
+    name.className = "tname";
+    name.textContent = t.name;
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = rows.length + (rows.length === 1 ? " entry" : " entries") + " · " + owned + " owned";
+    left.append(name, badge);
+    head.append(left);
+    panel.append(head);
+    if (t.note) {
+      const note = document.createElement("div");
+      note.className = "res-note";
+      note.textContent = t.note;
+      panel.append(note);
+    }
+    const list = document.createElement("div");
+    list.className = "chips res-list sk-list";
+    for (const it of rows) list.append(renderSkillRow(it));
+    panel.append(list);
+    grid.append(panel);
+  }
+}
+
+function applySkillSearch() {
+  const q = $("skillQ").value.trim().toLowerCase();
+  document.querySelectorAll("#skillGrid .sk-panel").forEach((p) => {
+    const typeHit = !q || p.dataset.typeName.includes(q);
+    let any = false;
+    p.querySelectorAll(".sk-row").forEach((row) => {
+      const show = !q || typeHit || row.dataset.search.includes(q);
+      row.style.display = show ? "" : "none";
+      if (show) any = true;
+    });
+    p.style.display = (!q || any) ? "" : "none";
+  });
+}
+
+function refreshSkillUI() {
+  const role = skItems.filter((it) => it.type === "role");
+  const dome = skItems.filter((it) => it.type === "dome");
+  const setR = skOwnedSets.role || new Set();
+  const setD = skOwnedSets.dome || new Set();
+  const owned = role.filter((it) => it.skill && setR.has(it.id)).length
+    + dome.filter((it) => it.skill && setD.has(it.id)).length;
+  $("skillCounts").textContent = skItems.length
+    ? role.length + " role cards · " + dome.length + " shields · " + owned + " owned"
+    : "";
+  const el = $("skillState");
+  if (skRefreshing) { el.textContent = "Refreshing snapshot…"; el.className = "state"; }
+  else if (skStateInfo) { el.textContent = "Snapshot " + (skStateInfo.t || skStateInfo.token || "loaded"); el.className = "state"; }
+  else if (skLoaded) { el.textContent = "No loadout snapshot yet"; el.className = "state warn"; }
+  else { el.textContent = ""; el.className = "state"; }
+  const btn = $("btnSkillRefresh");
+  if (btn) btn.disabled = skRefreshing;
+}
+
+function clearSkillStatus() {
+  const st = $("skillStatus");
+  st.className = "status";
+  st.textContent = "";
+}
+
+function showSkillStatus(kind, text) {
+  const st = $("skillStatus");
+  st.className = "status show " + kind;
+  st.textContent = text || "";
+}
+
+function renderSkillPhone() {
+  const el = $("skillPhone");
+  if (!el) return;
+  const p = skPhoneInfo;
+  if (!p) { el.textContent = ""; el.title = ""; return; }
+  const bits = [];
+  if (!p.connected) bits.push("Phone: not connected" + (p.message ? " — " + p.message : ""));
+  else {
+    bits.push("Phone: connected (" + p.serial + ")");
+    if (p.src_ok) bits.push("src.lua = V6.32 patch");
+    else bits.push("src.lua is NOT the V6.32 patch — run hot_reload.sh first");
+    if (p.phone_ops === null || p.phone_ops === undefined) bits.push("no readable loadout.cfg on phone");
+    else if (p.phone_ops) bits.push("loadout.cfg: " + p.phone_ops + " change(s) pending");
+    if (!skStateInfo) bits.push("no loadout_state.txt yet — press Refresh, then open or close a panel in the game");
+  }
+  let line = bits.join(" · ");
+  if (p.last_log) line += "\nLast loadout.log: " + p.last_log;
+  el.textContent = line;
+  el.title = line;
+}
+
+function applySkillState(d) {
+  skTypes = d.types || [];
+  skItems = d.items || [];
+  skOwnedSets = {};
+  const owned = d.owned || {};
+  for (const t of skTypes) skOwnedSets[t.id] = new Set(owned[t.id] || []);
+  skStateInfo = d.state || null;
+  if (d.phone) skPhoneInfo = d.phone;
+  skLoaded = true;
+  renderSkillGrid();
+  refreshSkillUI();
+  renderSkillPhone();
+  applySkillSearch();
+}
+
+async function loadSkills() {
+  try {
+    const r = await apiFetch("/api/skills");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "skills failed");
+    applySkillState(d);
+  } catch (e) {
+    renderSkillGrid();
+    refreshSkillUI();
+    showSkillStatus("err", "Could not load role cards and shields: " + e.message);
+  }
+}
+
+async function refreshSkills(quiet) {
+  if (skRefreshing) return;
+  skRefreshing = true;
+  refreshSkillUI();
+  if (!quiet) showSkillStatus("info", "Asking the live patch for a fresh loadout snapshot (loadout.req)…");
+  try {
+    const r = await apiFetch("/api/loadout_refresh", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    }, API_DEPLOY_TIMEOUT_MS);
+    const d = await r.json();
+    if (d.phone) { skPhoneInfo = d.phone; renderSkillPhone(); }
+    if (!d.ok) throw new Error(d.error || "refresh failed");
+    const r2 = await apiFetch("/api/skills");
+    const d2 = await r2.json();
+    if (d2.ok) applySkillState(d2);
+    if (d.phone) { skPhoneInfo = d.phone; renderSkillPhone(); }
+    showSkillStatus("ok", (d.message || "Loadout snapshot refreshed.")
+      + (d2.ok ? "" : " (Could not reload the card list: " + (d2.error || "unknown error") + ")"));
+  } catch (e) {
+    showSkillStatus("err", "Refresh failed: " + e.message);
+  } finally {
+    skRefreshing = false;
+    refreshSkillUI();
+  }
+}
+
 function setTab(name) {
   currentTab = name;
-  const cards = name === "cards", chips = name === "chips", res = name === "res", load = name === "load";
+  const cards = name === "cards", chips = name === "chips", res = name === "res", load = name === "load", skill = name === "skill";
   $("view-cards").hidden = !cards;
   $("view-chips").hidden = !chips;
   $("view-res").hidden = !res;
   $("view-load").hidden = !load;
+  $("view-skill").hidden = !skill;
   $("cardActions").hidden = !cards;
   $("chipActions").hidden = !chips;
   $("resActions").hidden = !res;
   $("loadActions").hidden = !load;
+  $("skillActions").hidden = !skill;
   $("grid").hidden = !cards;
   $("chipGrid").hidden = !chips;
   $("resGrid").hidden = !res;
+  $("skillGrid").hidden = !skill;
   $("tabCards").classList.toggle("active", cards);
   $("tabChips").classList.toggle("active", chips);
   $("tabRes").classList.toggle("active", res);
   $("tabLoad").classList.toggle("active", load);
+  $("tabSkill").classList.toggle("active", skill);
   $("tabCards").setAttribute("aria-selected", String(cards));
   $("tabChips").setAttribute("aria-selected", String(chips));
   $("tabRes").setAttribute("aria-selected", String(res));
   $("tabLoad").setAttribute("aria-selected", String(load));
+  $("tabSkill").setAttribute("aria-selected", String(skill));
   if (!load) ldClosePicker();
   try { sessionStorage.setItem("cardTab", name); } catch (e) { /* private mode */ }
 }
@@ -2547,8 +2832,11 @@ $("tabCards").addEventListener("click", () => setTab("cards"));
 $("tabChips").addEventListener("click", () => setTab("chips"));
 $("tabRes").addEventListener("click", () => setTab("res"));
 $("tabLoad").addEventListener("click", () => setTab("load"));
+$("tabSkill").addEventListener("click", () => setTab("skill"));
 $("btnLoadRefresh").addEventListener("click", () => refreshLoadouts(false));
 $("btnLoadSend").addEventListener("click", submitLoadout);
+$("btnSkillRefresh").addEventListener("click", () => refreshSkills(false));
+$("skillQ").addEventListener("input", applySkillSearch);
 $("ldPickQ").addEventListener("input", applyLdPickFilter);
 $("ldModalClose").addEventListener("click", ldClosePicker);
 $("ldModal").addEventListener("click", (ev) => { if (ev.target === $("ldModal")) ldClosePicker(); });
@@ -2596,6 +2884,9 @@ async function refreshVisiblePhone() {
     } else if (tab === "load") {
       const d = await (await apiFetch("/api/loadouts")).json();
       if (d.ok) applyLoadoutState(d);
+    } else if (tab === "skill") {
+      const d = await (await apiFetch("/api/skills")).json();
+      if (d.ok) applySkillState(d);
     }
   } catch (e) {
     // Quiet: keep the last phone line; Send and the order poll show errors.
@@ -2614,11 +2905,12 @@ window.addEventListener("pageshow", (ev) => { if (ev.persisted) onPageVisible();
 (async function init() {
   try {
     const t = sessionStorage.getItem("cardTab");
-    if (t === "chips" || t === "res" || t === "load" || t === "cards") setTab(t);
+    if (t === "chips" || t === "res" || t === "load" || t === "skill" || t === "cards") setTab(t);
   } catch (e) { /* private mode */ }
   loadChips();
   loadResources();
   loadLoadouts();
+  loadSkills();
   try {
     const r = await apiFetch("/api/state");
     const d = await r.json();

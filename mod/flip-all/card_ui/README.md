@@ -1,7 +1,7 @@
-# card_ui: card filter deck builder + chip picker + resources + loadouts (V6.32)
+# card_ui: card filter deck builder + chip picker + resources + loadouts + role cards & shields (V6.32)
 
 A web page served on this computer (and, in `--lan` mode, on the same Wi-Fi for the phone
-browser) with four tabs: **Cards** picks which card types (and
+browser) with five tabs: **Cards** picks which card types (and
 single cards) stay in the skill roll, then pushes the choice to the phone without a
 restart or a hot reload; **Chips** lists every chip type in the game and builds one
 order with the real game sprites and the game UI colors: press **Remove** on any slot to put
@@ -16,6 +16,9 @@ adds them through the game's own calls, saves the game once and clears the phone
 slots, Role / Core / Dome skills, ranger docks, name), pulls a live snapshot with
 **Refresh**, keeps a change list per loadout and sends it with **Submit loadout**; the
 live V6.32 patch switches to that loadout and applies the changes as if done on the phone.
+**Role & Shields** lists every Role skill card (29) and Shield (Dome) skin (13) in the
+game with its skill text and values, and marks the ones the account owns from the loadout
+snapshot; it is read-only and sends no order.
 
 ## Run
 
@@ -390,6 +393,69 @@ one-shot order: the V6.32 patch reads it, runs the checks and the changes, then 
 change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh and
 `loadout.req` carries its token.
 
+## Role & Shields tab
+
+Open the page and click the **Role & Shields** tab. It is read-only: it sends no order
+and changes nothing on the phone. It lists every skill card and shield skin in the game
+from `kb/skills.json`, in two panels:
+
+- **Role Cards** (29 entries): every Role skin in game order (generation 1, 2, 3). 26
+  have a skill card; 3 have none (X3, the default role, and Party Vanguard, Child of
+  Celebration). Each row shows the weapon emblem (`weapon_icon_<weapon>_s`, or
+  `weapon_0` when no weapon or General), the name, the quality tag (Q4 Epic to Q7
+  Ultimate), the tags **Owned** / **Not owned**, **Default** (X3) and **No skill card**,
+  then `#id · Gen N · Weapon: <name>` (or `Weapon: all weapons` / `Weapon: none`) and
+  `Needs <base card>` for a generation 2 or 3 card that needs its base card.
+- **Shields** (13 entries): every Shield (Dome) skin in game order. 11 have a shield
+  skill; 2 have none (Energy Shield, the default shield, and Jubilee Aegis). Each row
+  shows the shield icon (`game_art/res_10023.png`), the same tags, and
+  `#id · Gen N · Shield HP +N · Shield HP +N%` when the skin gives a shield bonus
+  (Jubilee Aegis: `Shield HP +10%`).
+- The skill text is the game text with the value slots filled by the smallest to the
+  largest skin level value (for example `… releases the skill 1 to 5 additional times`),
+  and the line below gives the values for skin levels 1 to 5 (`Skill values (Lv 1–5):
+  {0} = 1 / 2 / 3 / 4 / 5`). Entries with no skill card show their lore text (X3, Energy
+  Shield) or `No skill card in the game's Skill Card list.` (Party Vanguard, Child of
+  Celebration, Jubilee Aegis — its game text is `None`).
+- **Owned** comes from the loadout snapshot on the phone (`loadout_state.txt`, the
+  `askill=type|id|…` lines: the skills the game lists as available for this account),
+  the same data the Loadouts tab uses. Role ids go to Role Cards and dome ids to Shields.
+  Entries without a skill card have no Owned tag (the game never lists them).
+- The line under the search box counts `29 role cards · 13 shields · N owned` and shows
+  the snapshot time (`Snapshot 2026-12-26 09:00:00`) or `No loadout snapshot yet`.
+  **Refresh** reuses the Loadouts tab refresh (`POST /api/loadout_refresh` → pushes
+  `loadout.req`, waits for `loadout_state.txt` with that token) and then reloads
+  `GET /api/skills`. The status bar shows the refresh result; the phone line shows the
+  phone state and the last `loadout.log` line.
+- The search box filters by name, id, weapon, base card, skill text, quality, generation
+  and panel name (`role`, `shield`, `dome`).
+- `GET /api/skills` returns the catalog and the phone state: `types`, `items`, `owned`
+  (`{role: [ids], dome: [ids]}` from the snapshot `askill` lines), `state` (`t`, `token`,
+  `cur`, `unlocked`, or `null` without a snapshot), `state_name`, `cfg_name`,
+  `payload_size`, `payload_sha` and `phone`. The server checks the catalog on load
+  (`load_skill_catalog`: types, item ids, quality, generation, `vals` shape, the `{0}` /
+  `{1}` slots in the skill text, no `vals` on entries without a skill card, required
+  card ids exist) and returns 500 if `kb/skills.json` is bad.
+- `kb/skills.json` comes from `python recon/skillkb.py --emit`: the 8.2.0 Lua payload
+  (`skin_role.lua`, `skin_dome.lua`, `duplicate_define.lua` with the duplicate-define
+  emulation for `_NNN` refs), the `en_us` text (tags such as `<link=…>`, `<u>` and
+  color tags are removed; the link text stays, for example `[Bond Effect]` and
+  `[Paralyze]`) and the weapon names from `kb/chips.json`. Skill values come from the
+  skin level params (`_skillLevelParamShow` / `_skillLevelParam` / `_skillLevelParam2`
+  for Role; `_effect` and `_skillLevelParam` for Dome); refs such as `_1232` expand to
+  five values. Defaults come from the game constants (`DEFAULT_ROLE_SKIN` 120101,
+  `DEFAULT_DOME_SKIN` 140101).
+- Checks: `test_server.py` has 15 new checks (catalog counts and fields, owned mapping
+  from a snapshot sample, bad catalog files refused, `GET /api/skills` over HTTP); 70/70
+  PASS. A headless Chrome test against the server with a fake phone (25 checks) passed:
+  tab hidden until clicked, panels 29 + 13 entries, quality names, owned marks for role
+  120201, 120903 and dome 140701, no-skill entries, value lines for 120502 and 120903,
+  link text kept (`[Bond Effect]`, `[Paralyze]`), range fill `10 to 20` / `1 to 5`,
+  search, 42 sprites loaded, 390 px width, no console errors. **Refresh** was not
+  clicked in the browser test (the reload after Refresh is covered by the server test
+  only); no phone test was done (the page reads the snapshot from `loadout_state.txt`,
+  the patch is unchanged).
+
 ## Phone browser on Wi-Fi (LAN mode, 2026-12-24)
 
 - Server: `python server.py --lan` (or `start.sh --lan`) binds `0.0.0.0:8765` and prints
@@ -592,9 +658,9 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 
 | file | role |
 |---|---|
-| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`, `/api/loadouts`, `/api/loadout_refresh`, `/api/loadout_deploy`); `--lan` = Wi-Fi mode (binds `0.0.0.0`, pairing-key gate, `lan_key.txt`) |
-| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) and Loadouts tab (loadout tabs, header with name box, gear and chip slots with real chip art, Role / Core / Dome skill slots, ranger docks, change list box, chip / skill / ranger picker modal, Refresh / Submit buttons, phone status) |
-| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, Loadouts view, change list and picker modal, FX canvas |
+| `server.py` | local HTTP server + JSON API + adb push/pull + the five game-look static files (`/game_theme.css`, `/game_card_art.css`, `/game_chip_art.js`, `/game_card_art.js`, `/game_fx.js`) + the page icon (`/card_ui.ico`) + the game sprites (`/game_art/<name>.png`, name check `^[A-Za-z0-9_]+\.png$`, other paths 404) (`/api/state`, `/api/selection`, `/api/deploy`, `/api/load_phone`, `/api/chips`, `/api/chip_selection`, `/api/chip_deploy` with optional `del` ids, `/api/resources`, `/api/res_deploy`, `/api/loadouts`, `/api/loadout_refresh`, `/api/loadout_deploy`, `/api/skills`); `--lan` = Wi-Fi mode (binds `0.0.0.0`, pairing-key gate, `lan_key.txt`) |
+| `index.html` | the page: Cards tab (type toggles, card toggles, search, deploy, phone status), Chips tab (chip type list, tier tags, quality and slot picker, Remove buttons, order list, picked chip box, Clear / Send buttons, chip phone status) Resources tab (5 group panels, quantity box per item, derived order box, Clear / Send buttons, resource phone status) and Loadouts tab (loadout tabs, header with name box, gear and chip slots with real chip art, Role / Core / Dome skill slots, ranger docks, change list box, chip / skill / ranger picker modal, Refresh / Submit buttons, phone status), Role & Shields tab (Role Cards and Shields panels, skill text and Lv 1–5 values, Owned / Not owned / Default / No skill card tags, search, Refresh, phone status) |
+| `game_theme.css` | game look for the whole page from the game palette (`ColorDefine.lua`): panels, tabs, quality colors, order list, Remove button, picked box, Resources rows and quantity boxes, Loadouts view, change list and picker modal, Role & Shields rows and tags, FX canvas |
 | `game_card_art.css` | styles for the sprite cells: weapon emblem (`.gc-weapon-art`, `.gc-card-art`) and chip cell (`.gc-chip`, frame, chip art, slot glyph) |
 | `game_chip_art.js` | `GameArt.chipIcon({part, q, id})` → HTML of the game chip cell (`<span class="gc-chip">` with frame, chip art and slot glyph `<img>`); `GameArt.qualityName(q)` (quality colors are the `--q1..--q7` tokens in `game_theme.css`; slot names come from the catalog in the page) |
 | `game_card_art.js` | `GameArt.weaponIcon(weaponId, size)` → game weapon emblem `<img>` (`weapon_0` = no weapon); `GameArt.cardArt(card, weaponId, opts)` → the same emblem, as the game skill card does; `GameArt.weaponHue(weaponId)` → panel stripe color (weapon names come from the catalog) |
@@ -603,7 +669,7 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 | `start.sh` | launcher (adds the Android SDK platform-tools folder to PATH, starts `server.py`; passes `--lan`, `--port`, `--no-browser`) |
 | `open_ui.vbs` | desktop launcher: starts the server hidden (`python.exe`, `--port 8765 --no-browser --lan`) when it is not up, then opens http://127.0.0.1:8765/ (`--check` = start/test only, no browser) |
 | `lan_key.txt` | local LAN pairing key (32 hex chars, made on the first `--lan` start; gitignored; delete it with the server stopped to make a new key) |
-| `test_server.py` | fake-phone test of the server and HTTP API (stdlib only, no phone, no real cfg files): `python mod/flip-all/card_ui/test_server.py` → `RESULT PASS (55 checks, 0 failed)` |
+| `test_server.py` | fake-phone test of the server and HTTP API (stdlib only, no phone, no real cfg files): `python mod/flip-all/card_ui/test_server.py` → `RESULT PASS (70 checks, 0 failed)` |
 | `make_shortcut.ps1` | puts the **Card Filter & Chip Picker** shortcut on this Windows desktop (runs `open_ui.vbs`, icon `card_ui.ico`) |
 | `card_ui.ico` | shortcut icon (256 px icon of the game's real Q7 Ultimate chip cell: frame, chip art, Controller badge) |
 | `../cardfilter.cfg` | the saved card selection (local file, gitignored; written on each change, pushed on deploy) |
@@ -614,6 +680,8 @@ change to `loadout.log`. `loadout_state.txt` is the snapshot written for Refresh
 | `../../../recon/chipkb.py` | builds `kb/chips.json` from the Lua payload (`--emit` writes it) |
 | `../../../kb/resources.json` | the resource catalog (65 items in 5 groups: id, key, name, desc, quality, group, bag, cap, type, icon; `max_qty` 9,999,999) |
 | `../../../recon/reskb.py` | builds `kb/resources.json` from the Lua payload (`--emit` writes it; also checks the 65 `res_<id>.png` icons) |
+| `../../../kb/skills.json` | the role card and shield catalog (29 Role skins, 13 Shield skins; quality, generation, weapon, base card, skill text, per-level values, shield HP bonus; `default` and `skill` flags) |
+| `../../../recon/skillkb.py` | builds `kb/skills.json` from the Lua payload (`--emit` writes it) |
 
 ## Notes
 
